@@ -37,3 +37,21 @@ export function pointerInitiated(options?: { hover?: boolean }): boolean {
 	const pointer = options?.hover ? Math.max(last.press, last.hover) : last.press;
 	return pointer > last.key && performance.now() - pointer < recent;
 }
+
+/** A change in layout can fire pointerenter even while the cursor is still. */
+export function createHoverIntent() {
+	let awaitingMove = false;
+	return {
+		enter(event: PointerEvent) {
+			awaitingMove = event.pointerType !== "touch" && !event.defaultPrevented;
+		},
+		move(event: PointerEvent) {
+			if (!awaitingMove || event.pointerType === "touch" || event.defaultPrevented) return false;
+			awaitingMove = false;
+			return true;
+		},
+		leave() {
+			awaitingMove = false;
+		},
+	};
+}

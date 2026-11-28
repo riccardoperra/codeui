@@ -7,11 +7,12 @@ afterEach(cleanup);
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-// A synthetic pointerenter stays in this test's frame. userEvent.hover moves the shared
+// Synthetic pointer events stay in this test's frame. userEvent.hover moves the shared
 // browser pointer, which can open a tooltip in another test file running beside this one.
 function hover(name: string) {
 	const trigger = screen.getByRole("button", { name }).closest('[data-cui="tooltip-trigger"]')!;
 	fireEvent(trigger, new PointerEvent("pointerenter", { pointerType: "mouse" }));
+	fireEvent.pointerMove(trigger, { pointerType: "mouse" });
 }
 
 it("opens 700ms after hover with the neutral fill by default", async () => {

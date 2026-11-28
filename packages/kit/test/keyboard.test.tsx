@@ -264,6 +264,7 @@ describe("Tooltip", () => {
 		));
 		const trigger = screen.getByRole("button", { name: "Copy" }).parentElement!;
 		fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
+		fireEvent.pointerMove(trigger, { pointerType: "mouse" });
 		await new Promise(resolve => setTimeout(resolve, 50));
 		expect(screen.getByRole("tooltip")).toHaveTextContent("Copy to clipboard");
 		// The description sits on the focusable child, where a screen reader reads it.

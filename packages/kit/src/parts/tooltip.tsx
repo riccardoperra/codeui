@@ -2,6 +2,7 @@ import { pickProps } from "../utils/pick-props";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/tooltip.css";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import { callHandler } from "@kobalte/utils";
 import {
 	Tooltip as KTooltip,
 	type TooltipContentProps,
@@ -13,6 +14,7 @@ import { type JSX, type ValidComponent } from "@solidjs/web";
 import * as styles from "../components/Tooltip/Tooltip.css";
 import { mergeClasses } from "../utils/css";
 import { LayerScope } from "../utils/layer-scope";
+import { createHoverIntent } from "../utils/open-source";
 import { createPopMotion, motionRef, PopMotionContext } from "../utils/pop-motion";
 
 const focusable =
@@ -25,10 +27,16 @@ function TriggerElement(
 	props: JSX.HTMLAttributes<HTMLDivElement> & {
 		type?: string;
 		"aria-describedby"?: string;
+		onTriggerPointerEnter?: JSX.EventHandlerUnion<HTMLDivElement, PointerEvent>;
 	},
 ) {
-	const local = pickProps(props, "type", "onFocus", "onBlur", "aria-describedby", "ref");
-	const others = omit(props, "type", "onFocus", "onBlur", "aria-describedby", "ref");
+	const keys = [
+		"type", "onFocus", "onBlur", "aria-describedby", "ref",
+		"onPointerEnter", "onPointerMove", "onPointerLeave", "onTriggerPointerEnter",
+	] as const;
+	const local = pickProps(props, ...keys);
+	const others = omit(props, ...keys);
+	const hover = createHoverIntent();
 	let wrapper!: HTMLDivElement;
 	createEffect(
 		() => local["aria-describedby"],
@@ -56,6 +64,18 @@ function TriggerElement(
 			]}
 			onFocusIn={local.onFocus}
 			onFocusOut={local.onBlur}
+			onPointerEnter={event => {
+				callHandler(event, local.onTriggerPointerEnter);
+				hover.enter(event);
+			}}
+			onPointerMove={event => {
+				callHandler(event, local.onPointerMove);
+				if (hover.move(event)) callHandler(event, local.onPointerEnter);
+			}}
+			onPointerLeave={event => {
+				if (event.pointerType !== "touch") hover.leave();
+				callHandler(event, local.onPointerLeave);
+			}}
 			{...others}
 		/>
 	);
@@ -131,11 +151,13 @@ export function Trigger<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, TriggerProps<T>>,
 ) {
 	const local = props as PolymorphicProps<"div", TriggerProps>;
-	const others = omit(local, "class");
+	const others = omit(local, "class", "onPointerEnter");
 	return (
 		<KTooltip.Trigger
 			as={TriggerElement}
 			{...others}
+			onPointerEnter={local.as ? local.onPointerEnter : undefined}
+			onTriggerPointerEnter={local.as ? undefined : local.onPointerEnter}
 			data-cui="tooltip-trigger"
 			class={mergeClasses(local.class, styles.trigger)}
 		/>

@@ -287,8 +287,8 @@ describe("Tooltip", () => {
 		// Finish the prior tooltip's focus cleanup and skip-delay window before mounting.
 		await new Promise(resolve => setTimeout(resolve, 350));
 		const button = renderTooltip();
-		fireEvent.pointerMove(button.parentElement!, { pointerType: "mouse" });
 		fireEvent.pointerEnter(button.parentElement!, { pointerType: "mouse" });
+		fireEvent.pointerMove(button.parentElement!, { pointerType: "mouse" });
 		await new Promise(resolve => setTimeout(resolve, 50));
 		expect(screen.getByRole("tooltip")).not.toHaveAttribute("data-motion");
 	});

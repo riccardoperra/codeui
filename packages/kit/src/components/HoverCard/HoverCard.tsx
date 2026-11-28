@@ -20,6 +20,7 @@ import {
 } from "solid-js";
 import { isServer, Portal, type JSX, type ValidComponent } from "@solidjs/web";
 import { mergeClasses } from "../../utils/css";
+import { createHoverIntent } from "../../utils/open-source";
 import * as styles from "./HoverCard.css";
 import {
 	createHoverCardHost,
@@ -294,7 +295,7 @@ export function HoverCardTrigger<T extends ValidComponent = "a">(
 	);
 	const card = useHoverCard();
 	let pointerType = "";
-	let awaitingHoverMove = false;
+	const hover = createHoverIntent();
 	return (
 		<Polymorphic
 			as="a"
@@ -304,20 +305,18 @@ export function HoverCardTrigger<T extends ValidComponent = "a">(
 			ref={[card.setTrigger, local.ref]}
 			onPointerEnter={(event: TriggerEvent<PointerEvent>) => {
 				callHandler(event, local.onPointerEnter);
-				// Layout changes can put the trigger under a stationary cursor.
-				awaitingHoverMove = event.pointerType !== "touch" && !event.defaultPrevented;
+				hover.enter(event);
 			}}
 			onPointerMove={(event: TriggerEvent<PointerEvent> & { currentTarget: HTMLAnchorElement }) => {
 				callHandler(event, local.onPointerMove);
-				if (awaitingHoverMove && event.pointerType !== "touch" && !event.defaultPrevented) {
-					awaitingHoverMove = false;
+				if (hover.move(event)) {
 					card.open({ x: event.clientX, y: event.clientY });
 				}
 			}}
 			onPointerLeave={(event: TriggerEvent<PointerEvent>) => {
 				callHandler(event, local.onPointerLeave);
 				if (event.pointerType !== "touch") {
-					awaitingHoverMove = false;
+					hover.leave();
 					card.cancelOpen();
 				}
 			}}
