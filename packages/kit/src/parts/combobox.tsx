@@ -10,7 +10,6 @@ import { callHandler } from "@kobalte/utils";
 import { mergeClasses } from "../utils/css";
 import { LayerScope } from "../utils/layer-scope";
 import { createPopMotion, motionRef, PopMotionContext } from "../utils/pop-motion";
-import { keepCollectionScrollLocal } from "../utils/collection-scroll";
 export { useComboboxContext } from "@kobalte/core/combobox";
 export {
 	createComboboxOptions,
@@ -193,9 +192,14 @@ export function Listbox<
 >(props: PolymorphicProps<T, ListboxProps<Option, OptGroup, T>>) {
 	const allProps = props as PolymorphicProps<"ul", ListboxProps<Option, OptGroup>> & Local;
 	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const others = omit(allProps, ...variantKeys, "scrollRef");
+	const context = K.useComboboxContext();
 	return (
-		<K.Listbox<Option, OptGroup> {...others} {...partAttributes("listbox", local)} />
+		<K.Listbox<Option, OptGroup>
+			{...others}
+			{...partAttributes("listbox", local)}
+			scrollRef={allProps.scrollRef ?? context.contentRef}
+		/>
 	);
 }
 
@@ -206,14 +210,8 @@ export function Item<T extends ValidComponent = "li">(
 ) {
 	const allProps = props as PolymorphicProps<"li", ItemProps> & Local;
 	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys, "ref");
-	return (
-		<K.Item
-			{...others}
-			{...partAttributes("item", local)}
-			ref={[keepCollectionScrollLocal, allProps.ref]}
-		/>
-	);
+	const others = omit(allProps, ...variantKeys);
+	return <K.Item {...others} {...partAttributes("item", local)} />;
 }
 
 export type ItemLabelProps<T extends ValidComponent = "div"> =

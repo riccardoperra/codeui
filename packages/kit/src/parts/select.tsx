@@ -3,7 +3,7 @@ import "@codeui/styles/theme.css";
 import "@codeui/styles/select.css";
 import * as K from "@kobalte/core/select";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
-import { For, omit } from "solid-js";
+import { createSignal, For, omit } from "solid-js";
 import { type ValidComponent } from "@solidjs/web";
 import type { BaseFieldProps } from "../components/Field/createBaseFieldProps";
 import { baseFieldVariants } from "../components/Field/Field.css";
@@ -14,7 +14,6 @@ import * as styles from "../components/Select/Select.css";
 import { mergeClasses } from "../utils/css";
 import { useNestedLayerMarker } from "../utils/layer-scope";
 import { createPopMotion, motionRef, PopMotionContext } from "../utils/pop-motion";
-import { keepCollectionScrollLocal } from "../utils/collection-scroll";
 
 export const selectParts = {
 	root: "select",
@@ -120,10 +119,15 @@ export function Listbox<
 	T extends ValidComponent = "ul",
 >(props: PolymorphicProps<T, ListboxProps<Option, OptGroup, T>>) {
 	const local = props as PolymorphicProps<"ul", ListboxProps<Option, OptGroup>>;
-	const others = omit(local, "class");
+	const others = omit(local, "class", "ref", "scrollRef");
+	const [listbox, setListbox] = createSignal<HTMLElement>(undefined, { ownedWrite: true });
+	const scrollContent = () =>
+		listbox()?.closest<HTMLElement>('[data-cui="select-content"]') ?? undefined;
 	return (
 		<K.Listbox<Option, OptGroup>
 			{...others}
+			ref={[setListbox, local.ref]}
+			scrollRef={local.scrollRef ?? scrollContent}
 			data-cui={selectParts.listbox}
 			class={mergeClasses(styles.listbox, local.class)}
 		/>
@@ -188,11 +192,10 @@ export function Item<T extends ValidComponent = "li">(
 	props: PolymorphicProps<T, ItemProps<T>>,
 ) {
 	const local = props as PolymorphicProps<"li", ItemProps>;
-	const others = omit(local, "class", "ref");
+	const others = omit(local, "class");
 	return (
 		<K.Item
 			{...others}
-			ref={[keepCollectionScrollLocal, local.ref]}
 			data-cui={selectParts.item}
 			class={mergeClasses(styles.item, local.class)}
 		/>

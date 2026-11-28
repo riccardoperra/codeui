@@ -18,7 +18,6 @@ import { ValidComponent } from "@solidjs/web";
 import { PolymorphicProps } from "@kobalte/core/polymorphic";
 import { mergeClasses } from "../../utils/css";
 import { createPopMotion, motionRef, PopMotionContext } from "../../utils/pop-motion";
-import { keepCollectionScrollLocal } from "../../utils/collection-scroll";
 
 type MenuMotion = {
 	present: () => boolean | undefined;
@@ -68,13 +67,12 @@ export function DropdownMenuItem<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, DropdownMenuItemProps<T>>,
 ) {
 	const local = props as PolymorphicProps<"div", DropdownMenuItemProps<T>>;
-	const others = omit(local, "rightSlot", "children", "ref");
+	const others = omit(local, "rightSlot", "children");
 
 	return (
 		<KDropdownMenu.Item
 			data-cui={"dropdownmenu-item"}
 			{...others}
-			ref={[keepCollectionScrollLocal, local.ref]}
 			class={mergeClasses(styles.item, props.class)}
 		>
 			{local.children}
@@ -117,12 +115,11 @@ export function DropdownSubMenuTrigger<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, DropdownSubMenuTriggerProps<T>>,
 ) {
 	const local = props as PolymorphicProps<"button", DropdownSubMenuTriggerProps<T>>;
-	const others = omit(local, "rightSlot", "children", "class", "ref");
+	const others = omit(local, "rightSlot", "children", "class");
 
 	return (
 		<KDropdownMenu.SubTrigger
 			{...others}
-			ref={[keepCollectionScrollLocal, local.ref]}
 			class={mergeClasses(styles.item, local.class)}
 		>
 			{local.children}

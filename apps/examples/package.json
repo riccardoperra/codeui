@@ -16,7 +16,7 @@
 		"@codeui/kit": "workspace:*",
 		"@fontsource-variable/inter": "^5.2.8",
 		"@fontsource-variable/jetbrains-mono": "^5.2.8",
-		"@kobalte/core": "2.0.0-alpha.5",
+		"@kobalte/core": "2.0.0",
 		"@lucide/solid": "1.77.0",
 		"prosemirror-commands": "^1.7.2",
 		"prosemirror-history": "^1.5.1",
