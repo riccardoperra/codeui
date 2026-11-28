@@ -24,8 +24,8 @@ afterEach(cleanup);
 function hover(trigger: HTMLElement, point?: { x: number; y: number }) {
 	const rect = trigger.getBoundingClientRect();
 	const { x, y } = point ?? { x: rect.left + 2, y: rect.top + 2 };
-	fireEvent.pointerMove(document, { pointerType: "mouse" });
 	fireEvent.pointerEnter(trigger, { pointerType: "mouse", clientX: x, clientY: y });
+	fireEvent.pointerMove(trigger, { pointerType: "mouse", clientX: x, clientY: y });
 }
 
 function Pair(props: { onA?: (open: boolean) => void; delayB?: number }) {

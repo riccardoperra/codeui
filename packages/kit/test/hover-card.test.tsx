@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
+import { userEvent } from "vitest/browser";
 import {
 	HoverCard,
 	HoverCardContent,
@@ -38,10 +39,41 @@ it("opens on keyboard focus without motion and closes on Escape, keeping focus",
 	expect(document.activeElement).toBe(trigger);
 });
 
+it("stays dismissed when layout exposes the trigger under a stationary pointer", async () => {
+	render(() => (
+		<div style={{ position: "relative", width: "160px" }}>
+			<HoverCardGroup>
+				<HoverCard openDelay={0}>
+					<HoverCardTrigger href="#thread" style={{ display: "block" }}>
+						Thread
+					</HoverCardTrigger>
+					<HoverCardContent>Thread details</HoverCardContent>
+				</HoverCard>
+			</HoverCardGroup>
+			<button style={{ position: "absolute", inset: 0 }}>Cover</button>
+		</div>
+	));
+	const cover = screen.getByRole("button", { name: "Cover" });
+	const trigger = screen.getByRole("link", { name: "Thread" });
+	await userEvent.hover(cover);
+	press("Tab");
+	trigger.focus();
+	await waitFor(() => expect(card()).toHaveTextContent("Thread details"));
+	const content = card()!;
+	press("Escape");
+	await expectDismissed(content);
+
+	const entered = vi.fn();
+	trigger.addEventListener("pointerenter", entered, { once: true });
+	cover.style.pointerEvents = "none";
+	await waitFor(() => expect(entered).toHaveBeenCalledOnce());
+	expect(card()).toBeNull();
+	expect(trigger).toHaveFocus();
+});
+
 it("opens when the pointer rests on the trigger", async () => {
 	const trigger = renderCard({ openDelay: 0 });
-	fireEvent.pointerMove(document, { pointerType: "mouse" });
-	fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
+	await userEvent.hover(trigger);
 	await waitFor(() => expect(card()).toBeInTheDocument());
 	expect(card()).not.toHaveAttribute("data-motion");
 });
@@ -122,6 +154,7 @@ it("stays closed on hover, focus and click while open is false", async () => {
 	const trigger = screen.getByRole("link", { name: "Fix flaky test" });
 	for (let round = 0; round < 2; round++) {
 		fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
+		fireEvent.pointerMove(trigger, { pointerType: "mouse" });
 		trigger.focus();
 		fireEvent.click(trigger);
 		await tick();
@@ -142,6 +175,7 @@ it("does not open an empty card when the card has no content", async () => {
 	));
 	const trigger = screen.getByRole("link", { name: "Fix flaky test" });
 	fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
+	fireEvent.pointerMove(trigger, { pointerType: "mouse" });
 	trigger.focus();
 	fireEvent.click(trigger);
 	await tick();

@@ -285,6 +285,7 @@ export function HoverCardTrigger<T extends ValidComponent = "a">(
 		"class",
 		"ref",
 		"onPointerEnter",
+		"onPointerMove",
 		"onPointerLeave",
 		"onFocus",
 		"onBlur",
@@ -293,6 +294,7 @@ export function HoverCardTrigger<T extends ValidComponent = "a">(
 	);
 	const card = useHoverCard();
 	let pointerType = "";
+	let awaitingHoverMove = false;
 	return (
 		<Polymorphic
 			as="a"
@@ -302,12 +304,22 @@ export function HoverCardTrigger<T extends ValidComponent = "a">(
 			ref={[card.setTrigger, local.ref]}
 			onPointerEnter={(event: TriggerEvent<PointerEvent>) => {
 				callHandler(event, local.onPointerEnter);
-				if (event.pointerType !== "touch" && !event.defaultPrevented)
+				// Layout changes can put the trigger under a stationary cursor.
+				awaitingHoverMove = event.pointerType !== "touch" && !event.defaultPrevented;
+			}}
+			onPointerMove={(event: TriggerEvent<PointerEvent> & { currentTarget: HTMLAnchorElement }) => {
+				callHandler(event, local.onPointerMove);
+				if (awaitingHoverMove && event.pointerType !== "touch" && !event.defaultPrevented) {
+					awaitingHoverMove = false;
 					card.open({ x: event.clientX, y: event.clientY });
+				}
 			}}
 			onPointerLeave={(event: TriggerEvent<PointerEvent>) => {
 				callHandler(event, local.onPointerLeave);
-				if (event.pointerType !== "touch") card.cancelOpen();
+				if (event.pointerType !== "touch") {
+					awaitingHoverMove = false;
+					card.cancelOpen();
+				}
 			}}
 			onPointerDown={(event: TriggerEvent<PointerEvent>) => {
 				callHandler(event, local.onPointerDown);
