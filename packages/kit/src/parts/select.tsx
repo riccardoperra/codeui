@@ -120,7 +120,9 @@ export function Listbox<
 >(props: PolymorphicProps<T, ListboxProps<Option, OptGroup, T>>) {
 	const local = props as PolymorphicProps<"ul", ListboxProps<Option, OptGroup>>;
 	const others = omit(local, "class", "ref", "scrollRef");
-	const [listbox, setListbox] = createSignal<HTMLElement>(undefined, { ownedWrite: true });
+	const [listbox, setListbox] = createSignal<HTMLElement | undefined>(undefined, {
+		ownedWrite: true,
+	});
 	const scrollContent = () =>
 		listbox()?.closest<HTMLElement>('[data-cui="select-content"]') ?? undefined;
 	return (
