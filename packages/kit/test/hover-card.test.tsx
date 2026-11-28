@@ -109,3 +109,42 @@ it("lists entries one per line with indent for nesting", async () => {
 		"Child",
 	);
 });
+
+it("stays closed on hover, focus and click while open is false", async () => {
+	render(() => (
+		<HoverCardGroup>
+			<HoverCard open={false} openDelay={0}>
+				<HoverCardTrigger href="#thread">Fix flaky test</HoverCardTrigger>
+				<HoverCardContent>Opened 2 hours ago by Codex</HoverCardContent>
+			</HoverCard>
+		</HoverCardGroup>
+	));
+	const trigger = screen.getByRole("link", { name: "Fix flaky test" });
+	for (let round = 0; round < 2; round++) {
+		fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
+		trigger.focus();
+		fireEvent.click(trigger);
+		await tick();
+		expect(card()).toBeNull();
+		fireEvent.pointerLeave(trigger, { pointerType: "mouse" });
+		trigger.blur();
+		await tick();
+	}
+});
+
+it("does not open an empty card when the card has no content", async () => {
+	render(() => (
+		<HoverCardGroup>
+			<HoverCard openDelay={0}>
+				<HoverCardTrigger href="#thread">Fix flaky test</HoverCardTrigger>
+			</HoverCard>
+		</HoverCardGroup>
+	));
+	const trigger = screen.getByRole("link", { name: "Fix flaky test" });
+	fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
+	trigger.focus();
+	fireEvent.click(trigger);
+	await tick();
+	expect(card()).toBeNull();
+	expect(trigger).toHaveAttribute("data-closed");
+});
