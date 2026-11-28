@@ -38,7 +38,7 @@ export function createDialogFocus(local: FocusHandlers) {
 	const handlers: Omit<Required<FocusHandlers>, "onEscapeKeyDown"> = {
 		onOpenAutoFocus: event => {
 			local.onOpenAutoFocus?.(event);
-			if (!event.defaultPrevented && context.contentRef()?.contains(document.activeElement)) {
+			if (!event.defaultPrevented && layer.contains(document.activeElement)) {
 				event.preventDefault();
 			}
 		},

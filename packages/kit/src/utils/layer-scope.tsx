@@ -40,10 +40,12 @@ export function useNestedLayerMarker() {
 }
 
 function containsPortaledTarget(element: HTMLElement | undefined, target: EventTarget | null) {
-	for (let node = target; node instanceof Node;) {
+	if (!element || !(target instanceof Node)) return false;
+	if (element.contains(target)) return true;
+	for (let node: Node | null = target; node;) {
 		if (node === element) return true;
 		// Solid links portal nodes to their declaration to route delegated events.
-		const host = "_$host" in node ? node._$host : undefined;
+		const host: unknown = "_$host" in node ? node._$host : undefined;
 		node = host instanceof Node ? host : node instanceof ShadowRoot ? node.host : node.parentNode;
 	}
 	return false;
@@ -62,6 +64,7 @@ export function createLayer(options: {
 	};
 	const adopting = !isServer && isHydrating();
 	let layers: Set<Layer> | undefined;
+	const contains = (target: EventTarget | null) => containsPortaledTarget(options.ref(), target);
 
 	// During hydration alpha.5 reads the layer ref before the server snapshot
 	// is released. Let the live layers handle Escape first.
@@ -100,11 +103,12 @@ export function createLayer(options: {
 	}, { ssrSource: "client" });
 	return {
 		scope: layer,
+		contains,
 		bypassTopMostLayerCheck: adopting,
 		allowsOutsideInteraction(event: Event) {
 			if (
 				(adopting && (!layers || topLayer(layers) !== layer)) ||
-				containsPortaledTarget(options.ref(), event.target)
+				contains(event.target)
 			) {
 				event.preventDefault();
 				return false;

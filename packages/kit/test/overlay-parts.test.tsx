@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
+import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { Dialog, DialogPanelContent } from "../src/components/Dialog/Dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "../src/components/Popover/Popover";
@@ -155,6 +155,27 @@ describe("Dialog parts", () => {
 });
 
 describe("Overlays inside a dialog", () => {
+	it("keeps focus in a portaled popover when the dialog's autofocus runs", async () => {
+		const onOpenAutoFocus = vi.fn();
+		render(() => (
+			<Dialog defaultOpen title="Settings" onOpenAutoFocus={onOpenAutoFocus}>
+				<Popover defaultOpen>
+					<PopoverTrigger>More details</PopoverTrigger>
+					<PopoverContent title="Details">
+						<button>More options</button>
+					</PopoverContent>
+				</Popover>
+			</Dialog>
+		));
+		await waitFor(() => expect(onOpenAutoFocus).toHaveBeenCalled());
+		const popover = screen.getByRole("dialog", { name: "Details" });
+		expect(screen.getByRole("button", { name: "More options" })).toHaveFocus();
+		press("Escape");
+		await expectDismissed(popover);
+		expect(screen.getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
+		await expectFocus(screen.getByRole("button", { name: "More details" }));
+	});
+
 	it.each([false, true])("keeps a nested popover available in a dialog with modal=%s", async modal => {
 		render(() => (
 			<Dialog defaultOpen modal={modal} title="Settings">
