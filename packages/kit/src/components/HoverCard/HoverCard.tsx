@@ -176,9 +176,10 @@ export function HoverCard(props: ParentProps<HoverCardProps>) {
 	const show = () => {
 		cancelOpen();
 		cancelClose();
-		if (state) host.show(entry);
+		if (untrack(wanted)) host.show(entry);
 		else setOpen(true);
 	};
+	const hasContent = () => untrack(surface) !== undefined;
 	const nested = createHoverCardHost();
 	const contains = (target: EventTarget | null) =>
 		target instanceof Node &&
@@ -189,12 +190,13 @@ export function HoverCard(props: ParentProps<HoverCardProps>) {
 	const controller: HoverCardController = {
 		open(point) {
 			cancelClose();
-			if (isOpen() || openTimer) return;
+			if (isOpen() || openTimer || !hasContent()) return;
 			const delay = host.openDelay(entry, point) ?? props.openDelay ?? 500;
 			if (delay <= 0) return show();
 			openTimer = setTimeout(show, delay);
 		},
 		openNow() {
+			if (!hasContent()) return;
 			if (!isOpen()) show();
 			else cancelClose();
 		},
