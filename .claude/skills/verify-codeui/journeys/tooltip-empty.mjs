@@ -8,7 +8,7 @@ export default async ({ page, step, check, focus, axe }) => {
 	for (const name of empties) {
 		await step(`hover ${name}`, async () => {
 			await page.getByRole("button", { name }).hover();
-			await page.waitForTimeout(600);
+			await page.waitForTimeout(1000);
 		});
 		await check(`hover ${name}: no bubble`, async () => ({
 			pass: (await bubbles()) === 0,
@@ -20,7 +20,7 @@ export default async ({ page, step, check, focus, axe }) => {
 	for (const [i, name] of empties.entries()) {
 		await step(`Tab to ${name}`, async () => {
 			await page.keyboard.press("Tab");
-			await page.waitForTimeout(600);
+			await page.waitForTimeout(1000);
 		});
 		await check(`focus ${name}: no bubble, no aria-describedby`, async () => {
 			const f = await focus();
