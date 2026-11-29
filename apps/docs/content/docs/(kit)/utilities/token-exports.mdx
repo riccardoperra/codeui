@@ -1,6 +1,6 @@
 ---
 title: "Token exports"
-description: "The JavaScript token objects and the @codeui/kit/tokens entry."
+description: "The JavaScript token objects and the @codeui/solid/tokens entry."
 ---
 
 The kit exports its tokens as JavaScript objects, so TypeScript and vanilla-extract code can reference them by path. Every leaf is a `var(--cui-…)` string. The values themselves are listed on [Tokens](/docs/foundations/tokens).
@@ -14,7 +14,7 @@ The kit exports its tokens as JavaScript objects, so TypeScript and vanilla-extr
 | [`layoutVars`](#layoutvars) | Current | One layout variable, `layoutBackgroundColor`. |
 | [`responsiveStyle`](#responsivestyle) | Current | A helper that writes min-width media queries. |
 
-## The `@codeui/kit/tokens` entry
+## The `@codeui/solid/tokens` entry
 
 ```ts title="consumer.css.ts"
 import { style } from "@vanilla-extract/css";
@@ -25,7 +25,7 @@ import {
 	layoutVars,
 	breakpoints,
 	responsiveStyle,
-} from "@codeui/kit/tokens";
+} from "@codeui/solid/tokens";
 
 export const consumer = style({
 	color: tokens.text.default,
@@ -40,24 +40,24 @@ export const consumer = style({
 });
 ```
 
-This file is `packages/kit/fixtures/tokens-consumer/consumer.css.ts`. `pnpm --filter @codeui/kit test:tokens-consumer` builds it against the packed `dist` output, once with the `import` export condition and once with `solid`.
+This file is `packages/kit/fixtures/tokens-consumer/consumer.css.ts`. `pnpm --filter @codeui/solid test:tokens-consumer` builds it against the packed `dist` output, once with the `import` export condition and once with `solid`.
 
-Import from `@codeui/kit/tokens` in every vanilla-extract `.css.ts` file. Import from `@codeui/kit` everywhere else.
+Import from `@codeui/solid/tokens` in every vanilla-extract `.css.ts` file. Import from `@codeui/solid` everywhere else.
 
 - **Named exports.** `tokens`, `themeTokens`, `themeVars`, `breakpoints`, `layoutVars` and `responsiveStyle`. Nothing else.
-- **Parity with the root.** `@codeui/kit` re-exports the same six objects from the same modules. A value from one entry is identical to the value from the other.
+- **Parity with the root.** `@codeui/solid` re-exports the same six objects from the same modules. A value from one entry is identical to the value from the other.
 - **No component code.** The entry imports nothing from `solid-js` or `@kobalte/*`. The fixture check fails the test if any file it reaches does.
 - **Side effects.** The token entry is a pure JavaScript object module. It does not load CSS or run vanilla-extract. Load `@codeui/styles/theme.css` for token values, or `all.css` for the theme and components. Applications that author their own `.css.ts` files still configure a compiler for those files.
 
 ### Why the root entry fails in a style file
 
-vanilla-extract evaluates every `.css.ts` file in Node during the build. The root entry imports every component, and with them Solid, Kobalte and JSX. That component code does not evaluate in the style build, so a `.css.ts` file that imports from `@codeui/kit` breaks the build. The kit's fixture reproduced this failure before the `tokens` entry existed. The entry gives style files the token objects without the components.
+vanilla-extract evaluates every `.css.ts` file in Node during the build. The root entry imports every component, and with them Solid, Kobalte and JSX. That component code does not evaluate in the style build, so a `.css.ts` file that imports from `@codeui/solid` breaks the build. The kit's fixture reproduced this failure before the `tokens` entry existed. The entry gives style files the token objects without the components.
 
 ## `tokens`
 
 ```ts
-import { tokens } from "@codeui/kit"; // in components
-import { tokens } from "@codeui/kit/tokens"; // in .css.ts files
+import { tokens } from "@codeui/solid"; // in components
+import { tokens } from "@codeui/solid/tokens"; // in .css.ts files
 ```
 
 <SolidDemo name="token-exports/inline-style" />
@@ -78,7 +78,7 @@ import { tokens } from "@codeui/kit/tokens"; // in .css.ts files
 ## `themeTokens`
 
 ```ts
-import { themeTokens } from "@codeui/kit";
+import { themeTokens } from "@codeui/solid";
 ```
 
 **Deprecated.** Use `tokens`. `themeTokens` keeps the scale names from before the `--cui-*` contract, so old style files keep compiling.
@@ -98,7 +98,7 @@ The groups that keep their old values retain separate legacy variables. Their re
 ## `themeVars`
 
 ```ts
-import { themeVars } from "@codeui/kit";
+import { themeVars } from "@codeui/solid";
 ```
 
 **Deprecated.** Use `tokens`. `themeVars` keeps the color names from before the `--cui-*` contract. Each name points at the closest `--cui-*` role, so it follows the theme.
@@ -121,7 +121,7 @@ The table shows 10 of the 43 names. `packages/kit/src/foundation/contract.css.ts
 ## `breakpoints`
 
 ```ts
-import { breakpoints } from "@codeui/kit";
+import { breakpoints } from "@codeui/solid";
 ```
 
 <SolidDemo name="token-exports/breakpoints" />
@@ -133,7 +133,7 @@ import { breakpoints } from "@codeui/kit";
 ## `layoutVars`
 
 ```ts
-import { layoutVars } from "@codeui/kit";
+import { layoutVars } from "@codeui/solid";
 
 layoutVars.layoutBackgroundColor; // "var(--…)"
 ```
@@ -151,7 +151,7 @@ The exported value gives the custom-property name as a `var(--…)` reference. S
 ## `responsiveStyle`
 
 ```ts
-import { responsiveStyle } from "@codeui/kit/tokens";
+import { responsiveStyle } from "@codeui/solid/tokens";
 
 responsiveStyle(style: {
 	xs?: CSSProps;

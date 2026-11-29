@@ -1,9 +1,9 @@
 ---
 title: "From @codeimage/ui"
-description: "Move a CodeImage screen from @codeimage/ui to @codeui/kit."
+description: "Move a CodeImage screen from @codeimage/ui to @codeui/solid."
 ---
 
-`@codeimage/ui` is the 2022 component package inside the CodeImage repository, at `packages/ui`. `@codeui/kit` replaces all of it. The kit has one token system, one theme attribute, and components with keyboard support that `@codeimage/ui` lacks. The end state is an app with no `packages/ui`.
+`@codeimage/ui` is the 2022 component package inside the CodeImage repository, at `packages/ui`. `@codeui/solid` replaces all of it. The kit has one token system, one theme attribute, and components with keyboard support that `@codeimage/ui` lacks. The end state is an app with no `packages/ui`.
 
 This page maps every export of `@codeimage/ui` that CodeImage still imports. Move one screen at a time. Both packages can stay installed in the same app while you migrate.
 
@@ -15,14 +15,14 @@ This page maps every export of `@codeimage/ui` that CodeImage still imports. Mov
 
 ## Export map
 
-| `@codeimage/ui` | `@codeui/kit` | Notes |
+| `@codeimage/ui` | `@codeui/solid` | Notes |
 | --- | --- | --- |
 | `Box` | `Stack`, or a plain element with a class | `Box` exposes the sprinkles API. The kit does not port it. |
 | `HStack`, `VStack` | `Stack` with `direction="row"` or `direction="column"` | `spacing` becomes `gap`. `alignItems` becomes `align`. |
 | `FlexField`, `Group` | `Stack` | Use the field's own `label` and `description` for field layout. |
 | `Text` | `Text` | Same polymorphic `as`. Sizes and weights map to the `--cui-font-*` scale. |
 | `textStyles` | `Text`, or `textStyles.root()` | `textStyles.root()` returns one class. Set `data-size`, `data-weight`, and `data-tone` on the element yourself. |
-| `themeVars`, `backgroundColorVar`, `colorVar` | `--cui-*` custom properties, or `tokens` from `@codeui/kit/tokens` | See [Map the theme variables](#map-the-theme-variables). |
+| `themeVars`, `backgroundColorVar`, `colorVar` | `--cui-*` custom properties, or `tokens` from `@codeui/solid/tokens` | See [Map the theme variables](#map-the-theme-variables). |
 | `withThemeMode`, `CodeImageThemeProvider` | `data-cui-theme` on `<html>` or on a subtree | The kit ships no provider. |
 | `darkGrayScale` | Stays in the app | It is a fixed palette, not a theme role. |
 | `toast`, `SnackbarHost` | `createToaster`, `Toaster` | See [Move toasts to createToaster](#move-toasts-to-createtoaster). |
@@ -158,7 +158,7 @@ The frame mode comes from the image settings, not from the appearance settings. 
 
 ## Map the theme variables
 
-Each semantic role of `themeVars` has a kit token. In a `.css.ts` file, import `tokens` from `@codeui/kit/tokens`. In plain CSS, write the `--cui-*` name. Common roles:
+Each semantic role of `themeVars` has a kit token. In a `.css.ts` file, import `tokens` from `@codeui/solid/tokens`. In plain CSS, write the `--cui-*` name. Common roles:
 
 | `themeVars` path | Kit token |
 | --- | --- |

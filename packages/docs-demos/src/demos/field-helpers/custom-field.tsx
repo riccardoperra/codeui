@@ -6,7 +6,7 @@ import {
 	type FieldWithErrorMessageSupport,
 	fieldStyles,
 	textFieldStyles,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { createSignal, For, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 

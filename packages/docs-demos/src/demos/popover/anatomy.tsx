@@ -1,5 +1,5 @@
-import { Button } from "@codeui/kit";
-import * as P from "@codeui/kit/popover/parts";
+import { Button } from "@codeui/solid";
+import * as P from "@codeui/solid/popover/parts";
 
 /** Open, with the panel rendered inline instead of in a portal. */
 export default function PopoverAnatomy() {

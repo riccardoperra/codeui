@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Button, Dialog, DialogPanelContent, DialogPanelFooter } from "@codeui/kit";
+import { Button, Dialog, DialogPanelContent, DialogPanelFooter } from "@codeui/solid";
 
 const changes = Array.from({ length: 40 }, (_, i) => `Snippet ${i + 1} moved to the "Archive" folder`);
 

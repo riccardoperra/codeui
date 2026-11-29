@@ -1,4 +1,4 @@
-import { TextField } from "@codeui/kit";
+import { TextField } from "@codeui/solid";
 import "./classes.css";
 
 export default function TextFieldClasses() {

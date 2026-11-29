@@ -1,4 +1,4 @@
-import { Accordion } from "@codeui/kit";
+import { Accordion } from "@codeui/solid";
 
 export default function AccordionAnatomy() {
 	return (

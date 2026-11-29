@@ -14,8 +14,8 @@ Each component has three layers. Each layer builds on the one before it.
 | Layer | File | Exported from | Who uses it |
 | --- | --- | --- | --- |
 | Styles | `packages/styles/css/components/<Name>/<Name>.css` | `@codeui/styles/<name>.css` | The parts |
-| Parts | `packages/kit/src/parts/<name>.tsx` | `@codeui/kit/<name>` | Apps that need a custom layout, and the ready component |
-| Ready component | `packages/kit/src/components/<Name>/<Name>.tsx` | `@codeui/kit` | Most apps |
+| Parts | `packages/kit/src/parts/<name>.tsx` | `@codeui/solid/<name>` | Apps that need a custom layout, and the ready component |
+| Ready component | `packages/kit/src/components/<Name>/<Name>.tsx` | `@codeui/solid` | Most apps |
 
 Wrap a Kobalte primitive when one exists. Check the [Kobalte 2 components](https://github.com/kobaltedev/kobalte/tree/solid2/packages/core/src) first. Build on plain elements only when Kobalte has nothing, as `Stack` and `Text` do.
 
@@ -140,9 +140,9 @@ it("names the badge with its text, not its icon", () => {
 - Add a server render test. It checks that the component renders on the server without the DOM and that labels point at their inputs. See [Verify accessibility and SSR](/docs/contributing/verify-accessibility-and-ssr).
 
 ```sh
-pnpm --filter @codeui/kit test:client
-pnpm --filter @codeui/kit test:ssr
-pnpm --filter @codeui/kit typecheck
+pnpm --filter @codeui/solid test:client
+pnpm --filter @codeui/solid test:ssr
+pnpm --filter @codeui/solid typecheck
 ```
 
 ## Add stories
@@ -169,7 +169,7 @@ Add the component page and its demos. [Add docs and demos](/docs/contributing/ad
 pnpm changeset
 ```
 
-Pick `@codeui/kit`. A new component is `minor`. A fix that changes no API is `patch`. While the kit is 0.x, a breaking change is also `minor`. Say what breaks in the summary, in one sentence a user can act on, such as "`Select` calls `onChange` only when the value changes."
+Pick `@codeui/solid`. A new component is `minor`. A fix that changes no API is `patch`. While the kit is 0.x, a breaking change is also `minor`. Say what breaks in the summary, in one sentence a user can act on, such as "`Select` calls `onChange` only when the value changes."
 
 ## Check before you open the pull request
 

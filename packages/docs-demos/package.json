@@ -19,7 +19,7 @@
 	},
 	"dependencies": {
 		"@codeui/inkstone": "workspace:*",
-		"@codeui/kit": "workspace:*",
+		"@codeui/solid": "workspace:*",
 		"@kobalte/core": "2.0.0",
 		"solid-js": "2.0.3",
 		"@solidjs/web": "2.0.3",

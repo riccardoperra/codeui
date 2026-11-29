@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsHeader, TabsList } from "@codeui/kit";
+import { Tabs, TabsContent, TabsHeader, TabsList } from "@codeui/solid";
 import "./showcase.css";
 
 export default function ProjectTabs() {

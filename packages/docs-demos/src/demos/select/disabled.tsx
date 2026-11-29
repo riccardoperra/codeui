@@ -1,4 +1,4 @@
-import { Select } from "@codeui/kit";
+import { Select } from "@codeui/solid";
 
 export default function SelectDisabledDemo() {
 	return (

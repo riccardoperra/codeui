@@ -1,4 +1,4 @@
-import { Stack, Switch, Text } from "@codeui/kit";
+import { Stack, Switch, Text } from "@codeui/solid";
 
 export default function StackSettingsRow() {
 	return (

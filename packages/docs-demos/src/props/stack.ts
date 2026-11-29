@@ -1,4 +1,4 @@
-import type { StackProps } from "@codeui/kit";
+import type { StackProps } from "@codeui/solid";
 import type { ValidComponent } from "@solidjs/web";
 import type { PropNotes } from "./notes";
 

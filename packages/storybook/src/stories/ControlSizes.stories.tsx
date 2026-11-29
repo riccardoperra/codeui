@@ -1,4 +1,4 @@
-import { Button, SegmentedControl, SegmentedControlItem, TextField } from "@codeui/kit";
+import { Button, SegmentedControl, SegmentedControlItem, TextField } from "@codeui/solid";
 import { For } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

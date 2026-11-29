@@ -1,4 +1,4 @@
-import type { PaginationProps } from "@codeui/kit";
+import type { PaginationProps } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 export type Pagination = Pick<PaginationProps, "page" | "onChange" | "size" | "rounded">;
 export type PaginationInherited = Pick<PaginationProps, "pages" | "initialPage" | "maxPages" | "showFirst" | "showLast" | "showPrev" | "showNext" | "firstContent" | "lastContent" | "prevContent" | "nextContent">;

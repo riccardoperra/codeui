@@ -1,4 +1,4 @@
-import type { ToastController } from "@codeui/kit";
+import type { ToastController } from "@codeui/solid";
 import { createContext, createEffect, createMemo, createSignal, useContext } from "solid-js";
 import type { LanguageId } from "./highlight";
 import { findPreset, presets, startPreset } from "./presets";

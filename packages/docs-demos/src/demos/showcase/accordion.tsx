@@ -1,4 +1,4 @@
-import { Accordion, type AccordionEntry, SegmentedControl, SegmentedControlItem, Switch } from "@codeui/kit";
+import { Accordion, type AccordionEntry, SegmentedControl, SegmentedControlItem, Switch } from "@codeui/solid";
 import { createSignal } from "solid-js";
 import { BellIcon, CardIcon, LockIcon } from "./icons";
 import "./showcase.css";

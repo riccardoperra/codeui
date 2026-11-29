@@ -1,4 +1,4 @@
-import { Switch } from "@codeui/kit";
+import { Switch } from "@codeui/solid";
 export default function Demo() {
 	return (
 		<Switch

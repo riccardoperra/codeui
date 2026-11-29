@@ -1,5 +1,5 @@
 ---
-"@codeui/kit": patch
+"@codeui/solid": patch
 "@codeui/styles": patch
 ---
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Button, Tooltip } from "@codeui/kit";
+import { Button, Tooltip } from "@codeui/solid";
 
 const placements = [
 	"top-start",

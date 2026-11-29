@@ -1,4 +1,4 @@
-import { Link, Text, type TextVariants } from "@codeui/kit";
+import { Link, Text, type TextVariants } from "@codeui/solid";
 import { For } from "solid-js";
 import "./showcase.css";
 

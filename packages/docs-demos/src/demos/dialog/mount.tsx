@@ -1,5 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import { Button, Dialog, DialogPanelContent } from "@codeui/kit";
+import { Button, Dialog, DialogPanelContent } from "@codeui/solid";
 
 export default function DialogMount() {
 	const [open, setOpen] = createSignal(false);

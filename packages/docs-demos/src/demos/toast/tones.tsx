@@ -1,4 +1,4 @@
-import { Button, createToaster, Toaster, type ToastOptions } from "@codeui/kit";
+import { Button, createToaster, Toaster, type ToastOptions } from "@codeui/solid";
 import { For } from "solid-js";
 
 const messages: ToastOptions[] = [

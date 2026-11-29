@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Combobox, createComboboxOptions } from "@codeui/kit";
+import { Button, Combobox, createComboboxOptions } from "@codeui/solid";
 
 type Preset = { id: number; name: string };
 

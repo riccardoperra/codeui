@@ -1,4 +1,4 @@
-import type { BaseFieldProps, FieldWithErrorMessageSupport } from "@codeui/kit";
+import type { BaseFieldProps, FieldWithErrorMessageSupport } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 
 /** Variants that createBaseFieldProps reads. */

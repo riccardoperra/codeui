@@ -1,4 +1,4 @@
-import { Listbox } from "@codeui/kit";
+import { Listbox } from "@codeui/solid";
 
 export default function ListboxAnatomy() {
 	return (

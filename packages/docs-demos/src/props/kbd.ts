@@ -1,11 +1,11 @@
-import type { KbdProps } from "@codeui/kit";
-import type { RootProps } from "@codeui/kit/kbd/parts";
+import type { KbdProps } from "@codeui/solid";
+import type { RootProps } from "@codeui/solid/kbd/parts";
 import type { PropNotes } from "./notes";
 
 /** Props that Kbd adds. Every other prop goes to the kbd element. */
 export type Kbd = Pick<KbdProps, "size" | "variant" | "classes" | "class">;
 
-/** Props of the Root part from @codeui/kit/kbd. */
+/** Props of the Root part from @codeui/solid/kbd. */
 export type KbdRoot = Pick<RootProps, "size" | "variant" | "class">;
 
 export const notes = {

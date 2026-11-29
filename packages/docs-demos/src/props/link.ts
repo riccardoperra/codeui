@@ -1,4 +1,4 @@
-import type { Link } from "@codeui/kit";
+import type { Link } from "@codeui/solid";
 import type { ComponentProps } from "@solidjs/web";
 import type { PropNotes } from "./notes";
 

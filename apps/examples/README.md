@@ -1,6 +1,6 @@
 # @codeui/examples
 
-Solid apps made with `@codeui/kit`. The docs site lists them at `/examples` and serves each one full screen at `/examples/<slug>/`.
+Solid apps made with `@codeui/solid`. The docs site lists them at `/examples` and serves each one full screen at `/examples/<slug>/`.
 
 | Slug | App | What it is |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Each app is a real consumer of the kit: Vite and `@solidjs/vite-plugin`, as [Ins
 ## Develop
 
 ```bash
-pnpm turbo run build --filter=@codeui/kit
+pnpm turbo run build --filter=@codeui/solid
 pnpm --filter @codeui/examples dev        # http://localhost:6160
 ```
 

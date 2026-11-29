@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/kit";
+import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
 const snippets: CommandItem[] = [
 	{ id: "hello", textValue: "hello-world.ts", label: "hello-world.ts", group: "Recent snippets" },

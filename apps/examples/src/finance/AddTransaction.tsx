@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogPanelContent, DialogPanelFooter, NumberField, OptionCardGroup, SegmentedControl, SegmentedControlItem, Stack, TextField } from "@codeui/kit";
+import { Button, Dialog, DialogPanelContent, DialogPanelFooter, NumberField, OptionCardGroup, SegmentedControl, SegmentedControlItem, Stack, TextField } from "@codeui/solid";
 import { createSignal, Show } from "solid-js";
 import { type AccountId, accounts, categories, type Category } from "./data";
 import { useLedger } from "./ledger";

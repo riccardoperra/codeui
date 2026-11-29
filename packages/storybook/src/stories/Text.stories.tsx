@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Stack, Text } from "@codeui/kit";
+import { Stack, Text } from "@codeui/solid";
 const meta = { title: "DesignSystem/Text", component: Text } satisfies Meta<typeof Text>;
 export default meta;
 type Story = StoryObj<typeof meta>;

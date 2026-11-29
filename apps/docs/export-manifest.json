@@ -1,21 +1,21 @@
 {
-	"$comment": "Docs anchor for every public @codeui/kit export, as page#anchor under apps/docs/content/docs/(kit). Checked by node tools/docs/coverage.mjs. Coordinator-owned: lanes do not edit it.",
+	"$comment": "Docs anchor for every public @codeui/solid export, as page#anchor under apps/docs/content/docs/(kit). Checked by node tools/docs/coverage.mjs. Coordinator-owned: lanes do not edit it.",
 	"ignore": {
-		"@codeui/kit/package.json": "Package metadata, not a user utility."
+		"@codeui/solid/package.json": "Package metadata, not a user utility."
 	},
 	"review": {
-		"@codeui/kit/accordion/parts:useAccordionContext": "Exported through the public accordion entry. Document its provider scope or hide it in a breaking release.",
-		"@codeui/kit/combobox/parts:useComboboxContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
-		"@codeui/kit/command-menu/parts:useCommandMenuContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
-		"@codeui/kit/option-card/parts:useRadioGroupContext": "Kobalte radio group context re-exported under a generic name. Document its provider scope or hide it in a breaking release.",
-		"@codeui/kit/progress/parts:useProgressContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
-		"@codeui/kit/slider/parts:useSliderContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
-		"@codeui/kit/switch/parts:useSwitchContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
-		"@codeui/kit:styleFieldMessage": "Requires vanilla-extract at build time. Document the requirement. Candidate for deprecation in a breaking release.",
-		"@codeui/kit/command-menu/parts:EngineProps": "Exposes engine internals. Confirm it is meant to be public."
+		"@codeui/solid/accordion/parts:useAccordionContext": "Exported through the public accordion entry. Document its provider scope or hide it in a breaking release.",
+		"@codeui/solid/combobox/parts:useComboboxContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
+		"@codeui/solid/command-menu/parts:useCommandMenuContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
+		"@codeui/solid/option-card/parts:useRadioGroupContext": "Kobalte radio group context re-exported under a generic name. Document its provider scope or hide it in a breaking release.",
+		"@codeui/solid/progress/parts:useProgressContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
+		"@codeui/solid/slider/parts:useSliderContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
+		"@codeui/solid/switch/parts:useSwitchContext": "Context hook on a public entry. Document its provider scope or hide it in a breaking release.",
+		"@codeui/solid:styleFieldMessage": "Requires vanilla-extract at build time. Document the requirement. Candidate for deprecation in a breaking release.",
+		"@codeui/solid/command-menu/parts:EngineProps": "Exposes engine internals. Confirm it is meant to be public."
 	},
 	"exports": {
-		"@codeui/kit": {
+		"@codeui/solid": {
 			"Accordion": "components/accordion#accordion",
 			"AccordionClasses": "components/accordion#anatomy",
 			"AccordionEntry": "utilities/control-helpers#createaccordionitems",
@@ -280,7 +280,7 @@
 			"HoverCardGroup": "components/hover-card#hovercardgroup",
 			"HoverCardGroupProps": "components/hover-card#hovercardgroup"
 		},
-		"@codeui/kit/accordion/parts": {
+		"@codeui/solid/accordion/parts": {
 			"AccordionClasses": "components/accordion#anatomy",
 			"AccordionPart": "components/accordion#anatomy",
 			"accordionParts": "components/accordion#anatomy",
@@ -307,7 +307,7 @@
 			"TriggerProps": "components/accordion#trigger",
 			"useAccordionContext": "components/accordion#useaccordioncontext"
 		},
-		"@codeui/kit/alert/parts": {
+		"@codeui/solid/alert/parts": {
 			"Action": "components/alert#action",
 			"ActionProps": "components/alert#action",
 			"AlertClasses": "components/alert#anatomy",
@@ -326,7 +326,7 @@
 			"Title": "components/alert#title",
 			"TitleProps": "components/alert#title"
 		},
-		"@codeui/kit/badge/parts": {
+		"@codeui/solid/badge/parts": {
 			"BadgeClasses": "components/badge#anatomy",
 			"BadgePart": "components/badge#anatomy",
 			"badgeParts": "components/badge#anatomy",
@@ -343,7 +343,7 @@
 			"Root": "components/badge#root",
 			"RootProps": "components/badge#root"
 		},
-		"@codeui/kit/combobox/parts": {
+		"@codeui/solid/combobox/parts": {
 			"Arrow": "components/combobox#arrow",
 			"ArrowProps": "components/combobox#arrow",
 			"ComboboxClasses": "components/combobox#anatomy",
@@ -393,7 +393,7 @@
 			"TriggerProps": "components/combobox#trigger",
 			"useComboboxContext": "components/combobox#usecomboboxcontext"
 		},
-		"@codeui/kit/command-menu/parts": {
+		"@codeui/solid/command-menu/parts": {
 			"CommandMenuClasses": "components/command-menu#anatomy",
 			"CommandMenuPart": "components/command-menu#anatomy",
 			"commandMenuParts": "components/command-menu#anatomy",
@@ -441,7 +441,7 @@
 			"TriggerProps": "components/command-menu#trigger",
 			"useCommandMenuContext": "components/command-menu#usecommandmenucontext"
 		},
-		"@codeui/kit/dialog/parts": {
+		"@codeui/solid/dialog/parts": {
 			"Body": "components/dialog#body",
 			"CloseButton": "components/dialog#closebutton",
 			"CloseButtonProps": "components/dialog#closebutton",
@@ -481,7 +481,7 @@
 			"Sidebar": "components/dialog#sidebar",
 			"SidebarProps": "components/dialog#sidebar"
 		},
-		"@codeui/kit/kbd/parts": {
+		"@codeui/solid/kbd/parts": {
 			"KbdClasses": "components/kbd#anatomy",
 			"KbdPart": "components/kbd#anatomy",
 			"kbdParts": "components/kbd#anatomy",
@@ -493,7 +493,7 @@
 			"Root": "components/kbd#root",
 			"RootProps": "components/kbd#root"
 		},
-		"@codeui/kit/option-card/parts": {
+		"@codeui/solid/option-card/parts": {
 			"Badge": "components/option-card#badge",
 			"BadgeProps": "components/option-card#badge",
 			"Description": "components/option-card#description",
@@ -527,7 +527,7 @@
 			"RootProps": "components/option-card#root",
 			"useRadioGroupContext": "components/option-card#useradiogroupcontext"
 		},
-		"@codeui/kit/popover/parts": {
+		"@codeui/solid/popover/parts": {
 			"Anchor": "components/popover#anchor",
 			"Arrow": "components/popover#arrow",
 			"CloseButton": "components/popover#closebutton",
@@ -547,7 +547,7 @@
 			"Title": "components/popover#title",
 			"Trigger": "components/popover#trigger"
 		},
-		"@codeui/kit/progress/parts": {
+		"@codeui/solid/progress/parts": {
 			"Fill": "components/progress#fill",
 			"FillProps": "components/progress#fill",
 			"Label": "components/progress#label",
@@ -567,7 +567,7 @@
 			"ValueLabel": "components/progress#valuelabel",
 			"ValueLabelProps": "components/progress#valuelabel"
 		},
-		"@codeui/kit/sheet/parts": {
+		"@codeui/solid/sheet/parts": {
 			"Body": "components/sheet#body",
 			"CloseButton": "components/sheet#closebutton",
 			"CloseButtonProps": "components/sheet#closebutton",
@@ -592,7 +592,7 @@
 			"Title": "components/sheet#title",
 			"Trigger": "components/sheet#trigger"
 		},
-		"@codeui/kit/skeleton/parts": {
+		"@codeui/solid/skeleton/parts": {
 			"Root": "components/skeleton#root",
 			"RootProps": "components/skeleton#root",
 			"SkeletonClasses": "components/skeleton#anatomy",
@@ -602,7 +602,7 @@
 			"SkeletonStyles": "components/skeleton#skeletonstyles",
 			"SkeletonVariants": "components/skeleton#variants"
 		},
-		"@codeui/kit/slider/parts": {
+		"@codeui/solid/slider/parts": {
 			"Description": "components/slider#description",
 			"DescriptionProps": "components/slider#description",
 			"ErrorMessage": "components/slider#errormessage",
@@ -630,7 +630,7 @@
 			"ValueLabel": "components/slider#valuelabel",
 			"ValueLabelProps": "components/slider#valuelabel"
 		},
-		"@codeui/kit/spinner/parts": {
+		"@codeui/solid/spinner/parts": {
 			"Indicator": "components/spinner#indicator",
 			"IndicatorProps": "components/spinner#indicator",
 			"Root": "components/spinner#root",
@@ -645,7 +645,7 @@
 			"Track": "components/spinner#track",
 			"TrackProps": "components/spinner#track"
 		},
-		"@codeui/kit/stack/parts": {
+		"@codeui/solid/stack/parts": {
 			"Gap": "components/stack#stack",
 			"Root": "components/stack#root",
 			"RootProps": "components/stack#root",
@@ -657,7 +657,7 @@
 			"StackStyles": "components/stack#stackstyles",
 			"StackVariants": "components/stack#variants"
 		},
-		"@codeui/kit/switch/parts": {
+		"@codeui/solid/switch/parts": {
 			"Control": "components/switch#control",
 			"ControlProps": "components/switch#control",
 			"Description": "components/switch#description",
@@ -681,7 +681,7 @@
 			"ThumbProps": "components/switch#thumb",
 			"useSwitchContext": "components/switch#useswitchcontext"
 		},
-		"@codeui/kit/text/parts": {
+		"@codeui/solid/text/parts": {
 			"Root": "components/text#root",
 			"RootProps": "components/text#root",
 			"TextClasses": "components/text#anatomy",
@@ -692,7 +692,7 @@
 			"TextStyles": "components/text#textstyles",
 			"TextVariants": "components/text#variants"
 		},
-		"@codeui/kit/toast/parts": {
+		"@codeui/solid/toast/parts": {
 			"Action": "components/toast#action",
 			"ActionProps": "components/toast#action",
 			"CloseButton": "components/toast#closebutton",
@@ -716,7 +716,7 @@
 			"ToastTone": "components/toast#variants",
 			"ToastVariants": "components/toast#variants"
 		},
-		"@codeui/kit/tokens": {
+		"@codeui/solid/tokens": {
 			"breakpoints": "utilities/token-exports#breakpoints",
 			"layoutVars": "utilities/token-exports#layoutvars",
 			"responsiveStyle": "utilities/token-exports#responsivestyle",
@@ -724,7 +724,7 @@
 			"themeVars": "utilities/token-exports#themevars",
 			"tokens": "utilities/token-exports#tokens"
 		},
-		"@codeui/kit/settings/parts": {
+		"@codeui/solid/settings/parts": {
 			"Control": "components/settings-row#control",
 			"ControlProps": "components/settings-row#control",
 			"createSettingsRowProps": "components/settings-row#createsettingsrowprops",
@@ -763,7 +763,7 @@
 			"SettingsRowStyles": "components/settings-row#settingsrowstyles",
 			"SettingsRowVariants": "components/settings-row#inline-and-wide"
 		},
-		"@codeui/kit/accordion": {
+		"@codeui/solid/accordion": {
 			"Accordion": "components/accordion#accordion",
 			"AccordionClasses": "components/accordion#anatomy",
 			"AccordionEntry": "utilities/control-helpers#createaccordionitems",
@@ -775,20 +775,20 @@
 			"AccordionVariants": "components/accordion#variants",
 			"createAccordionItems": "utilities/control-helpers#createaccordionitems"
 		},
-		"@codeui/kit/alert": {
+		"@codeui/solid/alert": {
 			"Alert": "components/alert#alert",
 			"AlertProps": "components/alert#alert"
 		},
-		"@codeui/kit/badge": {
+		"@codeui/solid/badge": {
 			"Badge": "components/badge#badge",
 			"BadgeProps": "components/badge#badge"
 		},
-		"@codeui/kit/button": {
+		"@codeui/solid/button": {
 			"Button": "components/button#button",
 			"ButtonProps": "components/button#button",
 			"buttonStyles": "utilities/styles-reference#buttonstyles"
 		},
-		"@codeui/kit/combobox": {
+		"@codeui/solid/combobox": {
 			"Combobox": "components/combobox#combobox",
 			"ComboboxClasses": "components/combobox#anatomy",
 			"ComboboxOption": "utilities/options-and-collections#createcomboboxoptions",
@@ -802,7 +802,7 @@
 			"createComboboxOptions": "utilities/options-and-collections#createcomboboxoptions",
 			"CreateComboboxOptionsReturn": "utilities/options-and-collections#createcomboboxoptions"
 		},
-		"@codeui/kit/command-menu": {
+		"@codeui/solid/command-menu": {
 			"CommandItem": "utilities/options-and-collections#filtercommanditems",
 			"CommandMenu": "components/command-menu#commandmenu",
 			"CommandMenuClasses": "components/command-menu#anatomy",
@@ -813,18 +813,18 @@
 			"CommandMenuStyles": "components/command-menu#commandmenustyles",
 			"filterCommandItems": "utilities/options-and-collections#filtercommanditems"
 		},
-		"@codeui/kit/dialog": {
+		"@codeui/solid/dialog": {
 			"Dialog": "components/dialog#dialog",
 			"DialogPanel": "components/dialog#dialogpanel",
 			"DialogPanelContent": "components/dialog#dialogpanelcontent",
 			"DialogPanelFooter": "components/dialog#dialogpanelfooter",
 			"DialogProps": "components/dialog#dialog"
 		},
-		"@codeui/kit/kbd": {
+		"@codeui/solid/kbd": {
 			"Kbd": "components/kbd#kbd",
 			"KbdProps": "components/kbd#kbd"
 		},
-		"@codeui/kit/option-card": {
+		"@codeui/solid/option-card": {
 			"createOptionCardItems": "utilities/control-helpers#createoptioncarditems",
 			"OptionCard": "components/option-card#optioncard",
 			"OptionCardClasses": "components/option-card#anatomy",
@@ -839,7 +839,7 @@
 			"OptionCardVariant": "components/option-card#variants",
 			"OptionCardVariants": "components/option-card#variants"
 		},
-		"@codeui/kit/popover": {
+		"@codeui/solid/popover": {
 			"Popover": "components/popover#popover",
 			"PopoverContent": "components/popover#popovercontent",
 			"PopoverContentProps": "components/popover#popovercontent",
@@ -847,7 +847,7 @@
 			"popoverStyles": "components/popover#popoverstyles",
 			"PopoverTrigger": "components/popover#popovertrigger"
 		},
-		"@codeui/kit/progress": {
+		"@codeui/solid/progress": {
 			"Progress": "components/progress#progress",
 			"ProgressClasses": "components/progress#anatomy",
 			"ProgressPart": "components/progress#anatomy",
@@ -857,13 +857,13 @@
 			"ProgressStyles": "components/progress#progressstyles",
 			"ProgressVariants": "components/progress#variants"
 		},
-		"@codeui/kit/select": {
+		"@codeui/solid/select": {
 			"createSelectOptions": "utilities/options-and-collections#createselectoptions",
 			"Select": "components/select#select",
 			"SelectClasses": "components/select#anatomy",
 			"SelectProps": "components/select#select"
 		},
-		"@codeui/kit/select/parts": {
+		"@codeui/solid/select/parts": {
 			"Content": "components/select#styled-parts-api",
 			"ContentProps": "components/select#styled-parts-api",
 			"Description": "components/select#styled-parts-api",
@@ -898,7 +898,7 @@
 			"Value": "components/select#styled-parts-api",
 			"ValueProps": "components/select#styled-parts-api"
 		},
-		"@codeui/kit/settings": {
+		"@codeui/solid/settings": {
 			"createSettingsRowProps": "components/settings-row#createsettingsrowprops",
 			"SettingsGroup": "components/settings-row#settingsgroup",
 			"SettingsGroupClasses": "components/settings-row#anatomy",
@@ -919,15 +919,15 @@
 			"SettingsRowStyles": "components/settings-row#settingsrow",
 			"SettingsRowVariants": "components/settings-row#variants"
 		},
-		"@codeui/kit/sheet": {
+		"@codeui/solid/sheet": {
 			"Sheet": "components/sheet#sheet",
 			"SheetProps": "components/sheet#sheet"
 		},
-		"@codeui/kit/skeleton": {
+		"@codeui/solid/skeleton": {
 			"Skeleton": "components/skeleton#skeleton",
 			"SkeletonProps": "components/skeleton#skeleton"
 		},
-		"@codeui/kit/slider": {
+		"@codeui/solid/slider": {
 			"createSliderProps": "utilities/control-helpers#createsliderprops",
 			"Slider": "components/slider#slider",
 			"SliderClasses": "components/slider#anatomy",
@@ -938,11 +938,11 @@
 			"SliderStyles": "components/slider#sliderstyles",
 			"SliderVariants": "components/slider#variants"
 		},
-		"@codeui/kit/spinner": {
+		"@codeui/solid/spinner": {
 			"Spinner": "components/spinner#spinner",
 			"SpinnerProps": "components/spinner#spinner"
 		},
-		"@codeui/kit/stack": {
+		"@codeui/solid/stack": {
 			"Gap": "components/stack#stack",
 			"Stack": "components/stack#stack",
 			"StackClasses": "components/stack#anatomy",
@@ -953,7 +953,7 @@
 			"StackStyles": "components/stack#stackstyles",
 			"StackVariants": "components/stack#variants"
 		},
-		"@codeui/kit/switch": {
+		"@codeui/solid/switch": {
 			"createSwitchProps": "utilities/control-helpers#createswitchprops",
 			"Switch": "components/switch#switch",
 			"SwitchClasses": "components/switch#anatomy",
@@ -964,7 +964,7 @@
 			"SwitchStyles": "components/switch#switchstyles",
 			"SwitchVariants": "components/switch#variants"
 		},
-		"@codeui/kit/text": {
+		"@codeui/solid/text": {
 			"Text": "components/text#text",
 			"TextClasses": "components/text#anatomy",
 			"TextPart": "components/text#anatomy",
@@ -974,7 +974,7 @@
 			"TextStyles": "components/text#textstyles",
 			"TextVariants": "components/text#variants"
 		},
-		"@codeui/kit/toast": {
+		"@codeui/solid/toast": {
 			"createToaster": "components/toast#createtoaster",
 			"CreateToasterOptions": "components/toast#createtoaster",
 			"ToastAction": "components/toast#createtoaster",
@@ -987,11 +987,11 @@
 			"ToastOptions": "components/toast#createtoaster",
 			"ToastPromiseOptions": "components/toast#createtoaster"
 		},
-		"@codeui/kit/checkbox": {
+		"@codeui/solid/checkbox": {
 			"Checkbox": "components/checkbox#checkbox",
 			"CheckBoxProps": "components/checkbox#checkbox"
 		},
-		"@codeui/kit/dropdown-menu": {
+		"@codeui/solid/dropdown-menu": {
 			"DropdownMenu": "components/dropdown-menu#dropdownmenu",
 			"DropdownMenuContent": "components/dropdown-menu#dropdownmenucontent",
 			"DropdownMenuItem": "components/dropdown-menu#dropdownmenuitem",
@@ -1003,72 +1003,72 @@
 			"DropdownSubMenuContent": "components/dropdown-menu#dropdownsubmenucontent",
 			"DropdownSubMenuTrigger": "components/dropdown-menu#dropdownsubmenutrigger"
 		},
-		"@codeui/kit/icon-button": {
+		"@codeui/solid/icon-button": {
 			"IconButton": "components/icon-button#iconbutton"
 		},
-		"@codeui/kit/link": {
+		"@codeui/solid/link": {
 			"Link": "components/link#link"
 		},
-		"@codeui/kit/listbox": {
+		"@codeui/solid/listbox": {
 			"Listbox": "components/listbox#listbox",
 			"ListboxClasses": "components/listbox#listbox",
 			"ListboxItem": "components/listbox#listboxitem",
 			"ListboxProps": "components/listbox#listbox"
 		},
-		"@codeui/kit/number-field": {
+		"@codeui/solid/number-field": {
 			"NumberField": "components/number-field#numberfield",
 			"NumberFieldLabel": "components/number-field#numberfieldlabel",
 			"NumberFieldProps": "components/number-field#numberfield"
 		},
-		"@codeui/kit/pagination": {
+		"@codeui/solid/pagination": {
 			"Pagination": "components/pagination#pagination",
 			"PaginationProps": "components/pagination#pagination"
 		},
-		"@codeui/kit/radio-list": {
+		"@codeui/solid/radio-list": {
 			"RadioList": "components/radio-list#radiolist",
 			"RadioListClasses": "components/radio-list#radiolist",
 			"RadioListItem": "components/radio-list#radiolistitem",
 			"RadioListItemProps": "components/radio-list#radiolistitem",
 			"RadioListProps": "components/radio-list#radiolist"
 		},
-		"@codeui/kit/segmented-control": {
+		"@codeui/solid/segmented-control": {
 			"SegmentedControl": "components/segmented-control#segmentedcontrol",
 			"SegmentedControlClasses": "components/segmented-control#segmentedcontrol",
 			"SegmentedControlItem": "components/segmented-control#segmentedcontrolitem",
 			"SegmentedControlItemProps": "components/segmented-control#segmentedcontrolitem",
 			"SegmentedControlProps": "components/segmented-control#segmentedcontrol"
 		},
-		"@codeui/kit/svg-icon": {
+		"@codeui/solid/svg-icon": {
 			"SvgIcon": "utilities/icons#svgicon"
 		},
-		"@codeui/kit/tabs": {
+		"@codeui/solid/tabs": {
 			"Tabs": "components/tabs#tabs",
 			"TabsContent": "components/tabs#tabscontent",
 			"TabsHeader": "components/tabs#tabsheader",
 			"TabsList": "components/tabs#tabslist"
 		},
-		"@codeui/kit/text-area": {
+		"@codeui/solid/text-area": {
 			"TextArea": "components/text-area#textarea",
 			"TextAreaLabel": "components/text-area#textarealabel",
 			"TextAreaProps": "components/text-area#textarea"
 		},
-		"@codeui/kit/text-field": {
+		"@codeui/solid/text-field": {
 			"TextField": "components/text-field#textfield",
 			"TextFieldLabel": "components/text-field#textfieldlabel",
 			"TextFieldProps": "components/text-field#textfield",
 			"textFieldStyles": "utilities/styles-reference#textfieldstyles"
 		},
-		"@codeui/kit/tooltip": {
+		"@codeui/solid/tooltip": {
 			"Tooltip": "components/tooltip#tooltip",
 			"TooltipProps": "components/tooltip#tooltip",
 			"TooltipDefaults": "components/tooltip#defaults-for-a-whole-app",
 			"TooltipProvider": "components/tooltip#defaults-for-a-whole-app"
 		},
-		"@codeui/kit/virtualized-listbox": {
+		"@codeui/solid/virtualized-listbox": {
 			"VirtualizedListbox": "components/virtualized-listbox#virtualizedlistbox",
 			"VirtualizedListboxProps": "components/virtualized-listbox#virtualizedlistbox"
 		},
-		"@codeui/kit/checkbox/parts": {
+		"@codeui/solid/checkbox/parts": {
 			"Content": "components/checkbox#styled-parts-api",
 			"ContentProps": "components/checkbox#styled-parts-api",
 			"Control": "components/checkbox#styled-parts-api",
@@ -1086,7 +1086,7 @@
 			"Root": "components/checkbox#styled-parts-api",
 			"RootProps": "components/checkbox#styled-parts-api"
 		},
-		"@codeui/kit/dropdown-menu/parts": {
+		"@codeui/solid/dropdown-menu/parts": {
 			"Content": "components/dropdown-menu#styled-parts-api",
 			"ContentProps": "components/dropdown-menu#styled-parts-api",
 			"Group": "components/dropdown-menu#styled-parts-api",
@@ -1114,7 +1114,7 @@
 			"Trigger": "components/dropdown-menu#styled-parts-api",
 			"TriggerProps": "components/dropdown-menu#styled-parts-api"
 		},
-		"@codeui/kit/listbox/parts": {
+		"@codeui/solid/listbox/parts": {
 			"Item": "components/listbox#styled-parts-api",
 			"ItemDescription": "components/listbox#styled-parts-api",
 			"ItemDescriptionProps": "components/listbox#styled-parts-api",
@@ -1128,7 +1128,7 @@
 			"Section": "components/listbox#styled-parts-api",
 			"SectionProps": "components/listbox#styled-parts-api"
 		},
-		"@codeui/kit/number-field/parts": {
+		"@codeui/solid/number-field/parts": {
 			"Controls": "components/number-field#styled-parts-api",
 			"ControlsProps": "components/number-field#styled-parts-api",
 			"Description": "components/number-field#styled-parts-api",
@@ -1144,7 +1144,7 @@
 			"Root": "components/number-field#styled-parts-api",
 			"RootProps": "components/number-field#styled-parts-api"
 		},
-		"@codeui/kit/pagination/parts": {
+		"@codeui/solid/pagination/parts": {
 			"createPaginationState": "components/pagination#styled-parts-api",
 			"Item": "components/pagination#styled-parts-api",
 			"ItemProps": "components/pagination#styled-parts-api",
@@ -1152,7 +1152,7 @@
 			"Root": "components/pagination#styled-parts-api",
 			"RootProps": "components/pagination#styled-parts-api"
 		},
-		"@codeui/kit/radio-list/parts": {
+		"@codeui/solid/radio-list/parts": {
 			"Description": "components/radio-list#styled-parts-api",
 			"DescriptionProps": "components/radio-list#styled-parts-api",
 			"ErrorMessage": "components/radio-list#styled-parts-api",
@@ -1176,7 +1176,7 @@
 			"Root": "components/radio-list#styled-parts-api",
 			"RootProps": "components/radio-list#styled-parts-api"
 		},
-		"@codeui/kit/segmented-control/parts": {
+		"@codeui/solid/segmented-control/parts": {
 			"Indicator": "components/segmented-control#styled-parts-api",
 			"IndicatorProps": "components/segmented-control#styled-parts-api",
 			"Item": "components/segmented-control#styled-parts-api",
@@ -1186,7 +1186,7 @@
 			"Root": "components/segmented-control#styled-parts-api",
 			"RootProps": "components/segmented-control#styled-parts-api"
 		},
-		"@codeui/kit/tabs/parts": {
+		"@codeui/solid/tabs/parts": {
 			"Content": "components/tabs#styled-parts-api",
 			"ContentProps": "components/tabs#styled-parts-api",
 			"Indicator": "components/tabs#styled-parts-api",
@@ -1198,7 +1198,7 @@
 			"Trigger": "components/tabs#styled-parts-api",
 			"TriggerProps": "components/tabs#styled-parts-api"
 		},
-		"@codeui/kit/text-area/parts": {
+		"@codeui/solid/text-area/parts": {
 			"Description": "components/text-area#styled-parts-api",
 			"DescriptionProps": "components/text-area#styled-parts-api",
 			"ErrorMessage": "components/text-area#styled-parts-api",
@@ -1210,7 +1210,7 @@
 			"Root": "components/text-area#styled-parts-api",
 			"RootProps": "components/text-area#styled-parts-api"
 		},
-		"@codeui/kit/text-field/parts": {
+		"@codeui/solid/text-field/parts": {
 			"Description": "components/text-field#styled-parts-api",
 			"DescriptionProps": "components/text-field#styled-parts-api",
 			"ErrorMessage": "components/text-field#styled-parts-api",
@@ -1222,7 +1222,7 @@
 			"Root": "components/text-field#styled-parts-api",
 			"RootProps": "components/text-field#styled-parts-api"
 		},
-		"@codeui/kit/tooltip/parts": {
+		"@codeui/solid/tooltip/parts": {
 			"Content": "components/tooltip#styled-parts-api",
 			"ContentProps": "components/tooltip#styled-parts-api",
 			"Portal": "components/tooltip#styled-parts-api",
@@ -1234,7 +1234,7 @@
 			"Provider": "components/tooltip#defaults-for-a-whole-app",
 			"TooltipDefaults": "components/tooltip#defaults-for-a-whole-app"
 		},
-		"@codeui/kit/table": {
+		"@codeui/solid/table": {
 			"Table": "components/table#table",
 			"TableClasses": "components/table#anatomy",
 			"TablePart": "components/table#anatomy",
@@ -1247,7 +1247,7 @@
 			"TableStyles": "components/table#tablestyles",
 			"TableVariants": "components/table#variants"
 		},
-		"@codeui/kit/hover-card": {
+		"@codeui/solid/hover-card": {
 			"HoverCard": "components/hover-card#hovercard",
 			"HoverCardClasses": "components/hover-card#anatomy",
 			"HoverCardContent": "components/hover-card#hovercardcontent",
@@ -1266,7 +1266,7 @@
 			"HoverCardGroup": "components/hover-card#hovercardgroup",
 			"HoverCardGroupProps": "components/hover-card#hovercardgroup"
 		},
-		"@codeui/kit/resizable": {
+		"@codeui/solid/resizable": {
 			"Resizable": "components/resizable#resizable",
 			"ResizableClasses": "components/resizable#anatomy",
 			"ResizableHandle": "components/resizable#resizablehandle",
@@ -1282,14 +1282,14 @@
 			"ResizableStyles": "components/resizable#resizablestyles",
 			"ResizeStrategy": "components/resizable#resizablestyles"
 		},
-		"@codeui/kit/avatar": {
+		"@codeui/solid/avatar": {
 			"Avatar": "components/avatar#avatar",
 			"avatarHue": "components/avatar#avatarhue",
 			"avatarInitials": "components/avatar#avatarinitials",
 			"AvatarProps": "components/avatar#avatar",
 			"avatarVars": "components/avatar#avatar"
 		},
-		"@codeui/kit/avatar/parts": {
+		"@codeui/solid/avatar/parts": {
 			"AvatarClasses": "components/avatar#anatomy",
 			"avatarHue": "components/avatar#avatarhue",
 			"avatarInitials": "components/avatar#avatarinitials",

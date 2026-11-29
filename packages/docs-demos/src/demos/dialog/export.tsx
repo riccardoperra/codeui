@@ -7,8 +7,8 @@ import {
 	SettingsGroup,
 	SettingsRow,
 	Stack,
-} from "@codeui/kit";
-import * as Dialog from "@codeui/kit/dialog/parts";
+} from "@codeui/solid";
+import * as Dialog from "@codeui/solid/dialog/parts";
 import { createSignal, For } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { CopyIcon, DownloadIcon, ExternalIcon, LayersIcon, SlidersIcon, TextIcon } from "../build-settings/icons";

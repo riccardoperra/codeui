@@ -1,4 +1,4 @@
-import type { SliderProps } from "@codeui/kit";
+import type { SliderProps } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 export type Slider = Pick<
 	SliderProps,
@@ -27,7 +27,7 @@ export type SliderInherited = Pick<
 	| "name"
 	| "getValueLabel"
 >;
-import type * as P from "@codeui/kit/slider/parts";
+import type * as P from "@codeui/solid/slider/parts";
 export type SliderDescription = Pick<P.DescriptionProps, "orientation">;
 export type SliderErrorMessage = Pick<P.ErrorMessageProps, "orientation">;
 export type SliderFill = Pick<P.FillProps, "orientation">;

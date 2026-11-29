@@ -1,4 +1,4 @@
-import { Stack, TextField } from "@codeui/kit";
+import { Stack, TextField } from "@codeui/solid";
 
 export default function TextFieldStates() {
 	return (

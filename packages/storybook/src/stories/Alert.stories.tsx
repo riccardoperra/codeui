@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Alert, Button, icons } from "@codeui/kit";
+import { Alert, Button, icons } from "@codeui/solid";
 import { For } from "solid-js";
 import { DocsContainerTitle } from "./components/Section.jsx";
 

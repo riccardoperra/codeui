@@ -1,4 +1,4 @@
-import { Link } from "@codeui/kit";
+import { Link } from "@codeui/solid";
 
 export default function LinkDemo() {
 	return (

@@ -1,5 +1,5 @@
 import "./layout.css";
-import { VirtualizedListbox } from "@codeui/kit";
+import { VirtualizedListbox } from "@codeui/solid";
 import { createSignal } from "solid-js";
 const topics = ["Authentication", "Cache", "Database", "Export", "File upload", "GraphQL", "HTTP", "Image resize", "JSON", "Keyboard"];
 const operations = ["validation", "retry", "timeout", "pagination", "serialization", "logging", "streaming", "cancellation", "error handling", "configuration"];

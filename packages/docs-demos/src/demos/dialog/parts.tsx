@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@codeui/kit";
-import * as D from "@codeui/kit/dialog/parts";
+import { Button } from "@codeui/solid";
+import * as D from "@codeui/solid/dialog/parts";
 
 export default function DialogParts() {
 	const [open, setOpen] = createSignal(false);

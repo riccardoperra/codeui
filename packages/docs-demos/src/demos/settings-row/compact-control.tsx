@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem, SettingsGroup, SettingsRow, Switch } from "@codeui/kit";
+import { SegmentedControl, SegmentedControlItem, SettingsGroup, SettingsRow, Switch } from "@codeui/solid";
 import "./settings-row.css";
 
 export default function CompactControl() {

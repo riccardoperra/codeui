@@ -1,4 +1,4 @@
-import type { ListboxProps } from "@codeui/kit";
+import type { ListboxProps } from "@codeui/solid";
 import type { ListboxItemProps } from "../../../kit/src/components/Listbox/Listbox";
 import type { PropNotes } from "./notes";
 export type Listbox = Pick<ListboxProps<string, never>, "class" | "classes" | "size" | "variant" | "bordered" | "itemLabel">;

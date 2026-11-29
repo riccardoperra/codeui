@@ -1,4 +1,4 @@
-import { OptionCardGroup, SettingsGroup, SettingsRow } from "@codeui/kit";
+import { OptionCardGroup, SettingsGroup, SettingsRow } from "@codeui/solid";
 import "./settings-row.css";
 
 export default function Wide() {

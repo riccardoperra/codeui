@@ -8,7 +8,7 @@ import {
 	IconButton,
 	Link,
 	Tooltip,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import BookOpen from "@lucide/solid/icons/book-open";
 import Code from "@lucide/solid/icons/code";
 import Ellipsis from "@lucide/solid/icons/ellipsis";

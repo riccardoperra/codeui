@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Avatar } from "@codeui/kit";
+import { Avatar } from "@codeui/solid";
 import { For } from "solid-js";
 import { DocsContainerTitle, DocsItemsContainer } from "./components/Section.jsx";
 

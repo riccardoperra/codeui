@@ -1,4 +1,4 @@
-import { Badge, Link, Slider, Spinner, Stack } from "@codeui/kit";
+import { Badge, Link, Slider, Spinner, Stack } from "@codeui/solid";
 import { createSignal } from "solid-js";
 
 // Before, with @codeimage/ui:

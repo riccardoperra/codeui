@@ -1,4 +1,4 @@
-import { Accordion, type AccordionEntry, Badge, Button, Progress, Slider, Text } from "@codeui/kit";
+import { Accordion, type AccordionEntry, Badge, Button, Progress, Slider, Text } from "@codeui/solid";
 import CalendarClock from "@lucide/solid/icons/calendar-clock";
 import PiggyBank from "@lucide/solid/icons/piggy-bank";
 import Target from "@lucide/solid/icons/target";

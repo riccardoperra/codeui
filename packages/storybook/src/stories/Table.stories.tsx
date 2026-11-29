@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Table } from "@codeui/kit";
+import { Table } from "@codeui/solid";
 import ExportFormats from "../../../docs-demos/src/demos/table/basic";
 
 const meta = { title: "DesignSystem/Table", component: Table } satisfies Meta<

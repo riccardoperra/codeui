@@ -1,4 +1,4 @@
-import { Button, Spinner } from "@codeui/kit";
+import { Button, Spinner } from "@codeui/solid";
 
 export default function Demo() {
 	return (

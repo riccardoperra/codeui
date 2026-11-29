@@ -60,14 +60,14 @@ Keyboard focus ignores `openDelay` and opens the tooltip at once.
 Wrap the app in `TooltipProvider` to set the defaults of every tooltip below it. A prop on one tooltip still wins.
 
 ```tsx
-import { TooltipProvider } from "@codeui/kit";
+import { TooltipProvider } from "@codeui/solid";
 
 <TooltipProvider openDelay={500} closeDelay={100}>
 	<App />
 </TooltipProvider>;
 ```
 
-It takes `openDelay`, `closeDelay`, `skipDelayDuration`, `gutter`, `shift` and `variant`. With parts, import it as `Provider` from `@codeui/kit/tooltip/parts`.
+It takes `openDelay`, `closeDelay`, `skipDelayDuration`, `gutter`, `shift` and `variant`. With parts, import it as `Provider` from `@codeui/solid/tooltip/parts`.
 `skipDelayDuration` is how long after a tooltip closes the next one opens at once, without its delay or its animation. The kit default is 400ms.
 
 ### Icon button trigger
@@ -102,7 +102,7 @@ Inherited from Kobalte's [tooltip](https://kobalte.dev/docs/core/components/tool
 
 ## Styled parts API
 
-Use `@codeui/kit/tooltip/parts` to build a reusable tooltip with a specific trigger and content. Put `Trigger` and `Portal` in `Root`, and put `Content` inside `Portal`. Render the trigger as a focusable control, for example with `as={Button}`. Use `Content` for the description and keep interactive actions outside the tooltip.
+Use `@codeui/solid/tooltip/parts` to build a reusable tooltip with a specific trigger and content. Put `Trigger` and `Portal` in `Root`, and put `Content` inside `Portal`. Render the trigger as a focusable control, for example with `as={Button}`. Use `Content` for the description and keep interactive actions outside the tooltip.
 
 ## Accessibility
 

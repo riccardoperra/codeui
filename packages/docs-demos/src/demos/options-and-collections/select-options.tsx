@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { createSelectOptions, Select } from "@codeui/kit";
+import { createSelectOptions, Select } from "@codeui/solid";
 
 type Theme = { id: string; name: string };
 

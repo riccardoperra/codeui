@@ -1,5 +1,5 @@
 ---
-"@codeui/kit": minor
+"@codeui/solid": minor
 ---
 
-Add `Alert` with its parts at `@codeui/kit/alert/parts`, and the styled toast parts at `@codeui/kit/toast/parts`.
+Add `Alert` with its parts at `@codeui/solid/alert/parts`, and the styled toast parts at `@codeui/solid/toast/parts`.

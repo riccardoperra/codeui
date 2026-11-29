@@ -1,4 +1,4 @@
-import { Button, createToaster, Toaster } from "@codeui/kit";
+import { Button, createToaster, Toaster } from "@codeui/solid";
 
 // Before, with @codeimage/ui:
 //   toast.success("Snippet saved", { position: "bottom-center" });

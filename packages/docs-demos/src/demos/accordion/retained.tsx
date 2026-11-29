@@ -1,4 +1,4 @@
-import { Accordion } from "@codeui/kit";
+import { Accordion } from "@codeui/solid";
 import { createSignal } from "solid-js";
 export default function Demo() {
 	const [value, setValue] = createSignal<string | null>("frame");

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks that every public @codeui/kit export has a docs anchor.
+// Checks that every public @codeui/solid export has a docs anchor.
 //
 //   node tools/docs/coverage.mjs                 check, fail on errors, list draft pages
 //   node tools/docs/coverage.mjs --strict        also fail while any page is a draft
@@ -89,7 +89,7 @@ for (const [entry, symbols] of Object.entries(manifest.exports))
 		if (!exported.has(`${entry}:${symbol}`)) errors.push(`${entry} ${symbol}: stale manifest entry, the symbol is not exported.`);
 
 const packageExports = Object.keys(JSON.parse(readFileSync(path.join(root, 'packages/kit/package.json'), 'utf8')).exports)
-	.map(key => (key === '.' ? '@codeui/kit' : `@codeui/kit/${key.slice(2)}`));
+	.map(key => (key === '.' ? '@codeui/solid' : `@codeui/solid/${key.slice(2)}`));
 const entries = new Set(exports.map(e => e.entry));
 for (const key of packageExports)
 	if (!entries.has(key) && !manifest.ignore[key]) errors.push(`${key}: package export with no declarations and no ignore reason.`);

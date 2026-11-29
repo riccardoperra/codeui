@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/kit";
+import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
 function Swatch(props: { colors: [string, string] }) {
 	return (

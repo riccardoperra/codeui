@@ -1,4 +1,4 @@
-import { Alert, type AlertProps } from "@codeui/kit";
+import { Alert, type AlertProps } from "@codeui/solid";
 import { For } from "solid-js";
 import "./showcase.css";
 

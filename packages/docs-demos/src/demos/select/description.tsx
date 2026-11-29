@@ -1,4 +1,4 @@
-import { Select } from "@codeui/kit";
+import { Select } from "@codeui/solid";
 
 const scales = ["1x", "2x", "3x", "4x"];
 

@@ -1,4 +1,4 @@
-import type { CheckBoxProps } from "@codeui/kit";
+import type { CheckBoxProps } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 export type Checkbox = Pick<
 	CheckBoxProps,

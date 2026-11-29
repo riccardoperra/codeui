@@ -1,4 +1,4 @@
-import { IconButton, Text, Tooltip } from "@codeui/kit";
+import { IconButton, Text, Tooltip } from "@codeui/solid";
 import Maximize2 from "@lucide/solid/icons/maximize-2";
 import Minimize2 from "@lucide/solid/icons/minimize-2";
 import X from "@lucide/solid/icons/x";

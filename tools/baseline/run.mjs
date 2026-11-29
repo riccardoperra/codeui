@@ -46,7 +46,7 @@ try{
 }finally{await writeFile('pnpm-lock.yaml',lock)}
 for(const cmd of ['build:kit','test','typecheck'])await run(cmd.replace(':','-'),'pnpm',[cmd]);
 const temp=await mkdtemp(path.join(tmpdir(),'codeui-baseline-'));
-await run('pack','pnpm',['--filter','@codeui/kit','pack','--pack-destination',temp]);
+await run('pack','pnpm',['--filter','@codeui/solid','pack','--pack-destination',temp]);
 if(results.at(-1).code)await run('pack-compatible','pnpm',['--dir',path.join(root,'packages/kit'),'pack','--pack-destination',temp]);
 const tar=(await readdir(temp)).find(x=>x.endsWith('.tgz'));
 if(tar){

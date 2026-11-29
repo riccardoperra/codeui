@@ -1,5 +1,5 @@
-import { Badge } from "@codeui/kit";
-import * as S from "@codeui/kit/stack/parts";
+import { Badge } from "@codeui/solid";
+import * as S from "@codeui/solid/stack/parts";
 
 export default function StackParts() {
 	return (

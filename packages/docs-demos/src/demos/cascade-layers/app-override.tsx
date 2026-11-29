@@ -1,4 +1,4 @@
-import { Button } from "@codeui/kit";
+import { Button } from "@codeui/solid";
 import "./app-override.css";
 
 export default function CascadeAppOverride() {

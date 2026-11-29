@@ -1,4 +1,4 @@
-import { HoverCard, HoverCardContent, HoverCardTrigger, Link } from "@codeui/kit";
+import { HoverCard, HoverCardContent, HoverCardTrigger, Link } from "@codeui/solid";
 
 export default function HoverCardDelays() {
 	return (

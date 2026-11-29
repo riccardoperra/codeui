@@ -15,7 +15,7 @@ import {
 	Select,
 	Text,
 	TextField,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { formatDay, formatMoney } from "../shared/format";

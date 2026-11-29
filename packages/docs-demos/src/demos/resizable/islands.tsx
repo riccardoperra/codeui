@@ -1,4 +1,4 @@
-import { Resizable, ResizableHandle, ResizablePanel, Text } from "@codeui/kit";
+import { Resizable, ResizableHandle, ResizablePanel, Text } from "@codeui/solid";
 
 /** Each island leaves 4px on the handle side, so two islands sit 8px apart and the handle fills the gap. */
 const island = (side: "start" | "end") => ({

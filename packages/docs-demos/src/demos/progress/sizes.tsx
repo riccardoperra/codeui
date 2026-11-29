@@ -1,4 +1,4 @@
-import { Progress, Stack } from "@codeui/kit";
+import { Progress, Stack } from "@codeui/solid";
 
 export default function Demo() {
 	return (

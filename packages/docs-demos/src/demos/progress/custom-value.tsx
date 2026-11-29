@@ -1,4 +1,4 @@
-import * as P from "@codeui/kit/progress/parts";
+import * as P from "@codeui/solid/progress/parts";
 
 export default function Demo() {
 	return (

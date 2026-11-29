@@ -1,4 +1,4 @@
-import { NumberField } from "@codeui/kit";
+import { NumberField } from "@codeui/solid";
 
 export default function NumberFieldAnatomy() {
 	return (

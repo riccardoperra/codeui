@@ -1,4 +1,4 @@
-import type { RadioListProps, RadioListItemProps } from "@codeui/kit";
+import type { RadioListProps, RadioListItemProps } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 export type RadioList = Pick<
 	RadioListProps,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { icons, Tabs } from "@codeui/kit";
+import { icons, Tabs } from "@codeui/solid";
 import { For } from "solid-js";
 import { DocsContainerFlex } from "./components/Section.jsx";
 

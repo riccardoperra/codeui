@@ -33,7 +33,7 @@ jobs:
       - run: pnpm build:kit
 
       - name: Pack the preview packages
-        run: pnpm --filter '@codeui/kit...' pack --recursive --pack-destination "$RUNNER_TEMP/codeui-preview"
+        run: pnpm --filter '@codeui/solid...' pack --recursive --pack-destination "$RUNNER_TEMP/codeui-preview"
 
       - name: Upload installable packages
         id: artifact
@@ -61,7 +61,7 @@ jobs:
             const { readFileSync } = require('node:fs');
             const { join } = require('node:path');
             const { packages } = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, 'codeui-preview.json'), 'utf8'));
-            const kit = packages.find(pkg => pkg.name === '@codeui/kit');
+            const solid = packages.find(pkg => pkg.name === '@codeui/solid');
             const marker = '<!-- codeui-package-preview -->';
             const body = [
               marker,
@@ -70,10 +70,10 @@ jobs:
               `Built from \`${context.payload.pull_request.head.sha.slice(0, 7)}\`.`,
               '',
               '\`\`\`sh',
-              `npm install ${kit.url}`,
+              `npm install ${solid.url}`,
               '\`\`\`',
               '',
-              'The kit installs matching previews of \`@codeui/styles\` and \`@codeui/inkstone\`.',
+              'Installing \`@codeui/solid\` also installs matching previews of \`@codeui/styles\` and \`@codeui/inkstone\`.',
               '',
               ...packages.map(pkg => `- [${pkg.name}](${pkg.url})`),
             ].join('\n');

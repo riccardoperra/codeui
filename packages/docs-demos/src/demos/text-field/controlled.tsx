@@ -1,4 +1,4 @@
-import { Stack, Text, TextField } from "@codeui/kit";
+import { Stack, Text, TextField } from "@codeui/solid";
 import { createSignal } from "solid-js";
 
 export default function TextFieldControlled() {

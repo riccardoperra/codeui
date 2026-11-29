@@ -1,4 +1,4 @@
-import { Combobox, fieldLabelStyles, NumberField, SegmentedControl, SegmentedControlItem, Slider } from "@codeui/kit";
+import { Combobox, fieldLabelStyles, NumberField, SegmentedControl, SegmentedControlItem, Slider } from "@codeui/solid";
 import "./showcase.css";
 
 const zones = ["Europe/Rome", "Europe/London", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Australia/Sydney"];

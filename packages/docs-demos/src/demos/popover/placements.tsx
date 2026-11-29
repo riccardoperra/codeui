@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/kit";
+import { Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/solid";
 
 const placements = [
 	"top-start",

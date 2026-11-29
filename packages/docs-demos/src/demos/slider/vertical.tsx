@@ -1,4 +1,4 @@
-import { Slider } from "@codeui/kit";
+import { Slider } from "@codeui/solid";
 export default function Demo() {
 	return (
 		<Slider

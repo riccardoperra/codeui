@@ -1,5 +1,5 @@
-import { Progress, Stack } from "@codeui/kit";
-import * as P from "@codeui/kit/progress/parts";
+import { Progress, Stack } from "@codeui/solid";
+import * as P from "@codeui/solid/progress/parts";
 
 export default function Demo() {
 	return (

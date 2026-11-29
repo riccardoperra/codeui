@@ -1,5 +1,5 @@
 import type { ComponentProps } from "@solidjs/web";
-import type { Select as KitSelect } from "@codeui/kit";
+import type { Select as KitSelect } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 
 type SelectProps = ComponentProps<typeof KitSelect>;

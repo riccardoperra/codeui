@@ -1,4 +1,4 @@
-import { Button, type CommandItem, CommandMenu, createSelectOptions, createToaster, IconButton, Kbd, SegmentedControl, SegmentedControlItem, Select, Sheet, Text, Toaster } from "@codeui/kit";
+import { Button, type CommandItem, CommandMenu, createSelectOptions, createToaster, IconButton, Kbd, SegmentedControl, SegmentedControlItem, Select, Sheet, Text, Toaster } from "@codeui/solid";
 import PanelRight from "@lucide/solid/icons/panel-right";
 import Plus from "@lucide/solid/icons/plus";
 import Search from "@lucide/solid/icons/search";

@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem, Dialog, Button } from "@codeui/kit";
+import { SegmentedControl, SegmentedControlItem, Dialog, Button } from "@codeui/solid";
 import { createSignal } from "solid-js";
 export default function Demo() {
 	let trigger!: HTMLButtonElement;

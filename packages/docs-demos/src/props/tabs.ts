@@ -1,4 +1,4 @@
-import type { Tabs as Root, TabsList as List, TabsHeader as Header, TabsContent as Content } from "@codeui/kit";
+import type { Tabs as Root, TabsList as List, TabsHeader as Header, TabsContent as Content } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 export type Tabs = Pick<Parameters<typeof Root>[0], "variant">;
 export type TabsInherited = Pick<Parameters<typeof Root>[0], "value" | "defaultValue" | "onChange" | "orientation" | "activationMode" | "disabled" | "class">;

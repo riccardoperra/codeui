@@ -1,4 +1,4 @@
-import { Button, TextField, TextFieldProps } from "@codeui/kit";
+import { Button, TextField, TextFieldProps } from "@codeui/solid";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { DocsItemsContainer, DocsMultipleItemsContainer } from "./components/Section.jsx";
 import { For } from "solid-js";

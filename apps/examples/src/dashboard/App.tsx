@@ -1,4 +1,4 @@
-import { Button, type CommandItem, CommandMenu, createToaster, DropdownMenuItem, IconButton, Kbd, Sheet, Text, Toaster, Tooltip } from "@codeui/kit";
+import { Button, type CommandItem, CommandMenu, createToaster, DropdownMenuItem, IconButton, Kbd, Sheet, Text, Toaster, Tooltip } from "@codeui/solid";
 import Activity from "@lucide/solid/icons/activity";
 import ChartNoAxesColumn from "@lucide/solid/icons/chart-no-axes-column";
 import Menu from "@lucide/solid/icons/menu";

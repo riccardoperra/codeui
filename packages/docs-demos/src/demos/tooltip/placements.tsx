@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Button, Tooltip } from "@codeui/kit";
+import { Button, Tooltip } from "@codeui/solid";
 
 const placements = ["top", "right", "bottom", "left", "top-start", "bottom-end"] as const;
 

@@ -36,15 +36,15 @@ try {
 			path.join(scratch, "dialog.js"),
 			kind === "css"
 				? 'import "@codeui/styles/dialog.css"; export const open = () => "dialog";'
-				: 'import {Root} from "@codeui/kit/dialog/parts"; export const open = () => Root;',
+				: 'import {Root} from "@codeui/solid/dialog/parts"; export const open = () => Root;',
 		);
 		const scenarios =
 			kind === "solid"
 				? {
 						unused:
-							'import {Button} from "@codeui/kit"; document.body.textContent="No component";',
-						button: 'import {Button} from "@codeui/kit"; window.Button=Button;',
-						lazy: 'import {Button} from "@codeui/kit"; window.Button=Button; window.openDialog=()=>import("./dialog.js").then(module=>module.open());',
+							'import {Button} from "@codeui/solid"; document.body.textContent="No component";',
+						button: 'import {Button} from "@codeui/solid"; window.Button=Button;',
+						lazy: 'import {Button} from "@codeui/solid"; window.Button=Button; window.openDialog=()=>import("./dialog.js").then(module=>module.open());',
 					}
 				: {
 						unused:

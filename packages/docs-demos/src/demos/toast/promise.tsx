@@ -1,4 +1,4 @@
-import { Button, createToaster, Toaster } from "@codeui/kit";
+import { Button, createToaster, Toaster } from "@codeui/solid";
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 

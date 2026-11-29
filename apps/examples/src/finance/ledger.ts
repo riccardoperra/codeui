@@ -1,5 +1,5 @@
 import { createContext, createMemo, createSignal, useContext } from "solid-js";
-import type { ToastController } from "@codeui/kit";
+import type { ToastController } from "@codeui/solid";
 import {
 	type Account,
 	balance,

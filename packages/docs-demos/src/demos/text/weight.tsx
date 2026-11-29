@@ -1,4 +1,4 @@
-import { Stack, Text, type TextVariants } from "@codeui/kit";
+import { Stack, Text, type TextVariants } from "@codeui/solid";
 import { For } from "solid-js";
 
 const weights: NonNullable<TextVariants["weight"]>[] = ["normal", "medium", "semibold"];

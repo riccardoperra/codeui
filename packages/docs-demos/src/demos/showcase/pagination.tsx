@@ -1,4 +1,4 @@
-import { Pagination } from "@codeui/kit";
+import { Pagination } from "@codeui/solid";
 import { createSignal } from "solid-js";
 import "./showcase.css";
 

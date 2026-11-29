@@ -11,7 +11,7 @@ export const Route = createFileRoute('/')({
   component: Home,
 });
 
-const installCommand = 'pnpm add @codeui/kit';
+const installCommand = 'pnpm add @codeui/solid';
 
 function Home() {
   return (

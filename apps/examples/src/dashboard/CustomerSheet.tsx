@@ -1,4 +1,4 @@
-import { Badge, Button, SegmentedControl, SegmentedControlItem, Sheet, type SheetProps, Text } from "@codeui/kit";
+import { Badge, Button, SegmentedControl, SegmentedControlItem, Sheet, type SheetProps, Text } from "@codeui/solid";
 import { createMemo, For, Show } from "solid-js";
 import { formatMoneyWhole, formatNumber } from "../shared/format";
 import { createIsPhone } from "../shared/media";

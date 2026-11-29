@@ -1,4 +1,4 @@
-import { Button, Text } from "@codeui/kit";
+import { Button, Text } from "@codeui/solid";
 
 export default function TokensUsage() {
 	return (

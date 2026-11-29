@@ -1,4 +1,4 @@
-import { Button, createToaster, Toaster, type ToastController } from "@codeui/kit";
+import { Button, createToaster, Toaster, type ToastController } from "@codeui/solid";
 import { createContext, useContext } from "solid-js";
 import { type JSX } from "@solidjs/web";
 

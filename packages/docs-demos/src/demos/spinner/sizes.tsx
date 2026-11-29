@@ -1,4 +1,4 @@
-import { Spinner, Stack } from "@codeui/kit";
+import { Spinner, Stack } from "@codeui/solid";
 
 export default function Demo() {
 	return (

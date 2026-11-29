@@ -57,7 +57,7 @@ function componentStub(page) {
 		placed.add(anchor);
 		return `### ${display(anchors.get(anchor), anchor)}`;
 	};
-	const subEntry = page.subpath && `@codeui/kit/${page.subpath}`;
+	const subEntry = page.subpath && `@codeui/solid/${page.subpath}`;
 	const ready = page.owns.map(s => slug(s));
 	const parts = [...anchors].filter(([anchor, symbols]) => !sectionIds.has(anchor) && !ready.includes(anchor) && !/styles$/.test(anchor) && symbols.some(s => s.entry === subEntry)).map(([a]) => a);
 	const styles = [...anchors.keys()].filter(a => /styles$/.test(a));
@@ -88,7 +88,7 @@ function utilityStub(page) {
 	const anchors = anchorsByPage.get(page.slug) ?? new Map();
 	const order = [...new Set([...page.owns.map(s => slug(s)), ...anchors.keys()])];
 	const out = [];
-	if (page.slug === 'utilities/token-exports') out.push('## The `@codeui/kit/tokens` entry', '', todo('Named exports, parity with the root entry, side effects, and packed-consumer behavior.'), '');
+	if (page.slug === 'utilities/token-exports') out.push('## The `@codeui/solid/tokens` entry', '', todo('Named exports, parity with the root entry, side effects, and packed-consumer behavior.'), '');
 	for (const anchor of order) {
 		const symbols = anchors.get(anchor);
 		out.push(`## ${display(symbols, anchor)}`, '', todo(`Import path, signature, parameters, return value, one example, and edge cases. Covers ${symbols.map(s => `${s.entry} ${s.symbol}`).join(', ')}.`), '');

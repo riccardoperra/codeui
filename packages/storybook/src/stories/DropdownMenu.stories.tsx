@@ -11,7 +11,7 @@ import {
 	DropdownSubMenu,
 	DropdownSubMenuContent,
 	DropdownSubMenuTrigger,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { JSX } from "@solidjs/web";
 
 const meta = {

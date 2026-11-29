@@ -6,8 +6,8 @@ import {
 	CommandMenu,
 	CommandMenuParts,
 	icons,
-} from "@codeui/kit";
-import * as M from "@codeui/kit/command-menu/parts";
+} from "@codeui/solid";
+import * as M from "@codeui/solid/command-menu/parts";
 import { createSignal, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 

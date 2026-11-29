@@ -1,4 +1,4 @@
-import type { DialogProps } from "@codeui/kit";
+import type { DialogProps } from "@codeui/solid";
 import type {
 	BodyProps,
 	CloseButtonProps,
@@ -9,7 +9,7 @@ import type {
 	RootProps,
 	SectionProps,
 	SidebarProps,
-} from "@codeui/kit/dialog/parts";
+} from "@codeui/solid/dialog/parts";
 import type { PropNotes } from "./notes";
 
 /** Props that Dialog adds on top of Kobalte's dialog root. */

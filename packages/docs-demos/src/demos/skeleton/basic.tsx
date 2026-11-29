@@ -1,4 +1,4 @@
-import { Skeleton, Stack } from "@codeui/kit";
+import { Skeleton, Stack } from "@codeui/solid";
 
 export default function Demo() {
 	return (

@@ -1,4 +1,4 @@
-import { Kbd, Stack, Text } from "@codeui/kit";
+import { Kbd, Stack, Text } from "@codeui/solid";
 
 export default function KbdBasic() {
 	return (

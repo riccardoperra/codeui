@@ -1,4 +1,4 @@
-import { Button, createToaster, Toaster } from "@codeui/kit";
+import { Button, createToaster, Toaster } from "@codeui/solid";
 
 export default function ToastDuration() {
 	// Every toast of this controller closes after 3 seconds unless it sets its own duration.

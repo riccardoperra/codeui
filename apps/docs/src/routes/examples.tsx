@@ -8,7 +8,7 @@ export const Route = createFileRoute('/examples')({
   head: () => ({
     meta: [
       { title: 'Made with CodeUI' },
-      { name: 'description', content: 'Full-screen Solid apps built with @codeui/kit and the Inkstone design language.' },
+      { name: 'description', content: 'Full-screen Solid apps built with @codeui/solid and the Inkstone design language.' },
     ],
   }),
   component: Examples,

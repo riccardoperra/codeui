@@ -1,6 +1,6 @@
 # @codeui/docs
 
-The documentation site for `@codeui/kit`, built with [Fumadocs](https://fumadocs.dev) on TanStack Start.
+The documentation site for `@codeui/solid`, built with [Fumadocs](https://fumadocs.dev) on TanStack Start.
 
 The site is React. The kit demos are Solid. They meet only through built files:
 

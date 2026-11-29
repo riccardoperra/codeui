@@ -1,4 +1,4 @@
-import { Button } from "@codeui/kit";
+import { Button } from "@codeui/solid";
 import { createSignal } from "solid-js";
 import { PlusIcon } from "./icons";
 import "./showcase.css";

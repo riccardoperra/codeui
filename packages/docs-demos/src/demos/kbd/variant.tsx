@@ -1,4 +1,4 @@
-import { Kbd, Stack } from "@codeui/kit";
+import { Kbd, Stack } from "@codeui/solid";
 
 export default function KbdVariant() {
 	return (

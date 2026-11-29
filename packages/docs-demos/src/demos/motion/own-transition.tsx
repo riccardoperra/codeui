@@ -1,4 +1,4 @@
-import { Text } from "@codeui/kit";
+import { Text } from "@codeui/solid";
 import { For } from "solid-js";
 import "./own-transition.css";
 

@@ -1,4 +1,4 @@
-import { Stack, Text, tokens } from "@codeui/kit";
+import { Stack, Text, tokens } from "@codeui/solid";
 
 // `tokens` holds var(--cui-…) strings. `themeVars` and `themeTokens` still
 // work and point at the same variables, but new code reads `tokens`.

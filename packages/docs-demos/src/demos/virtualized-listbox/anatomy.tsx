@@ -1,5 +1,5 @@
 import "./layout.css";
-import { VirtualizedListbox } from "@codeui/kit";
+import { VirtualizedListbox } from "@codeui/solid";
 import { createSignal } from "solid-js";
 
 const languages = ["TypeScript", "Rust", "Python", "Go", "Kotlin", "Swift", "Ruby", "Java"];

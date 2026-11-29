@@ -8,7 +8,7 @@ import {
 	Slider,
 	Switch,
 	TextField,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { createMemo, createSignal, For } from "solid-js";
 
 interface Theme {

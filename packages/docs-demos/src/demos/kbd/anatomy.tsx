@@ -1,4 +1,4 @@
-import { Kbd } from "@codeui/kit";
+import { Kbd } from "@codeui/solid";
 
 export default function KbdAnatomy() {
 	return <Kbd>Esc</Kbd>;

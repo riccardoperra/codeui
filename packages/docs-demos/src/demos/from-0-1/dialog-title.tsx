@@ -1,4 +1,4 @@
-import { Badge, Button, Dialog, DialogPanelContent, Stack } from "@codeui/kit";
+import { Badge, Button, Dialog, DialogPanelContent, Stack } from "@codeui/solid";
 import { createSignal } from "solid-js";
 
 // In 0.1.x, `title` took a string and there was no `description`.

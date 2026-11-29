@@ -1,4 +1,4 @@
-import { Alert } from "@codeui/kit";
+import { Alert } from "@codeui/solid";
 
 export default function Demo() {
 	return (

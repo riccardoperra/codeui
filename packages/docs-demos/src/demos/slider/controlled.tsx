@@ -1,4 +1,4 @@
-import { Slider } from "@codeui/kit";
+import { Slider } from "@codeui/solid";
 import { createSignal } from "solid-js";
 export default function Demo() {
 	const [value, setValue] = createSignal(75);

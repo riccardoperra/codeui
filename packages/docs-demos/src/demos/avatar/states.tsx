@@ -1,4 +1,4 @@
-import { Avatar, Stack, Text } from "@codeui/kit";
+import { Avatar, Stack, Text } from "@codeui/solid";
 import { picture } from "./people";
 
 export default function AvatarStates() {

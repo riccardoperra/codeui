@@ -1,4 +1,4 @@
-import { Button, createToaster, Toaster } from "@codeui/kit";
+import { Button, createToaster, Toaster } from "@codeui/solid";
 
 export default function ToastIsolated() {
 	const app = createToaster();

@@ -1,4 +1,4 @@
-import { Badge, Button, SettingsGroup, SettingsRow, Switch } from "@codeui/kit";
+import { Badge, Button, SettingsGroup, SettingsRow, Switch } from "@codeui/solid";
 import "./settings-row.css";
 
 export default function Markers() {

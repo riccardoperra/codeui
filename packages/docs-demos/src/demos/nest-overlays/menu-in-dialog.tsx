@@ -9,7 +9,7 @@ import {
 	DropdownMenuPortal,
 	DropdownMenuTrigger,
 	Tooltip,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 export default function MenuInDialog() {
 	const [open, setOpen] = createSignal(false);

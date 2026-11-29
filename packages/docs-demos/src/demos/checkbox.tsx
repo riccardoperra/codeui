@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Checkbox } from "@codeui/kit";
+import { Checkbox } from "@codeui/solid";
 
 export default function CheckboxDemo() {
 	const [lineNumbers, setLineNumbers] = createSignal(true);

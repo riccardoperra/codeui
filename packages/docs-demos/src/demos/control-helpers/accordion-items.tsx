@@ -1,4 +1,4 @@
-import { Accordion, createAccordionItems, type AccordionEntry } from "@codeui/kit";
+import { Accordion, createAccordionItems, type AccordionEntry } from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 export default function Demo() {
 	const [entries] = createSignal<readonly AccordionEntry[]>([

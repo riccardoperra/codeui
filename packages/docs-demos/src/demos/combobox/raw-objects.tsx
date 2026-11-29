@@ -1,4 +1,4 @@
-import { Combobox } from "@codeui/kit";
+import { Combobox } from "@codeui/solid";
 
 type Theme = { id: string; name: string; dark: boolean; disabled: boolean };
 

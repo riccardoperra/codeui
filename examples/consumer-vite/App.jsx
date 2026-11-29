@@ -1,6 +1,6 @@
-import { Button } from "@codeui/kit/button";
-import { Select } from "@codeui/kit/select";
-import { TextField } from "@codeui/kit/text-field";
+import { Button } from "@codeui/solid/button";
+import { Select } from "@codeui/solid/select";
+import { TextField } from "@codeui/solid/text-field";
 import {
 	Switch,
 	Dialog,
@@ -9,7 +9,7 @@ import {
 	PopoverContent,
 	SegmentedControl,
 	SegmentedControlItem,
-} from "@codeui/kit";
+} from "@codeui/solid";
 export default function App() {
 	return (
 		<main data-cui-theme="dark">

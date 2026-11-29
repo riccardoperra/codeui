@@ -4,7 +4,7 @@ Inkstone CSS for HTML and Solid applications. The package ships standard CSS, pu
 
 ## Load CSS
 
-Solid components from `@codeui/kit` load their CSS and theme automatically. For CSS-only consumers, load the theme and the stylesheets you use.
+Solid components from `@codeui/solid` load their CSS and theme automatically. For CSS-only consumers, load the theme and the stylesheets you use.
 
 ```js
 import "@codeui/styles/theme.css";
@@ -154,7 +154,7 @@ A behavior adapter supplies accessibility, event handlers, keyboard and focus ma
 - `data-motion="none"` suppresses overlay motion. `data-cui-replaced` and `data-swipe` (`move`, `cancel`, `end`) reflect toast lifecycle and gesture state.
 - Set `html[data-cui-input]` to `keyboard` or `pointer` based on the last input modality so keyboard focus and motion rules apply. When orientation also drives keyboard navigation or ARIA, keep the adapter's orientation in sync with the appearance options.
 
-`@codeui/styles/contract.json` lists public classes, part names, base part classes, variable references, and the `$appearance` schema. `@codeui/styles/manifest.json` lists each CSS entry's component and module dependency closure. The `internal/` exports support `@codeui/kit` and are not application API.
+`@codeui/styles/contract.json` lists public classes, part names, base part classes, variable references, and the `$appearance` schema. `@codeui/styles/manifest.json` lists each CSS entry's component and module dependency closure. The `internal/` exports support `@codeui/solid` and are not application API.
 
 ## Customize tokens and geometry
 
@@ -179,7 +179,7 @@ Custom overlay and progress implementations supply these neutral geometry inputs
 | `--cui-toast-swipe-move-x`              | Current horizontal swipe distance |
 | `--cui-toast-swipe-end-x`               | Final horizontal swipe distance   |
 
-`@codeui/kit` maps its engine geometry to these inputs. A theme scope must contain portal content or its host to pass inherited brand, radius, and component overrides.
+`@codeui/solid` maps its engine geometry to these inputs. A theme scope must contain portal content or its host to pass inherited brand, radius, and component overrides.
 
 All component rules live under `cui`. The build puts the shared order `cui.base`, `cui.components`, and `cui.overrides` at the start of every CSS entry, so any entry can load first. In source, wrap rules in the appropriate layer block. The field label uses `base`. IconButton uses `overrides`, so its padding wins over Button in either import order. Unlayered application CSS can override normal library rules.
 

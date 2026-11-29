@@ -1,4 +1,4 @@
-import { NumberField } from "@codeui/kit";
+import { NumberField } from "@codeui/solid";
 import { createSignal } from "solid-js";
 
 export default function NumberFieldBasic() {

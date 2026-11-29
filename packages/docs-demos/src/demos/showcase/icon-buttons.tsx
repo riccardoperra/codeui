@@ -1,4 +1,4 @@
-import { IconButton, Tooltip } from "@codeui/kit";
+import { IconButton, Tooltip } from "@codeui/solid";
 import { For } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { ArchiveIcon, CopyIcon, DownloadIcon, MoreIcon, PinIcon, ShareIcon, TrashIcon } from "./icons";

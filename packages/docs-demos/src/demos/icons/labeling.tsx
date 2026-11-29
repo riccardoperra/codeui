@@ -1,4 +1,4 @@
-import { icons, Stack, SvgIcon, Text } from "@codeui/kit";
+import { icons, Stack, SvgIcon, Text } from "@codeui/solid";
 export default function Labeling() {
 	return <Stack gap="4">
 		<Stack direction="row" align="center"><icons.CheckIcon size="16px" aria-hidden="true" /><Text>Export saved</Text></Stack>

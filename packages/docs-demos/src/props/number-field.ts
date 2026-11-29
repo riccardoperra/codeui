@@ -1,4 +1,4 @@
-import type { NumberFieldLabel, NumberFieldProps } from "@codeui/kit";
+import type { NumberFieldLabel, NumberFieldProps } from "@codeui/solid";
 import type { ComponentProps } from "@solidjs/web";
 import type { PropNotes } from "./notes";
 

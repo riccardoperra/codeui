@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Stack, Switch } from "@codeui/kit";
+import { Stack, Switch } from "@codeui/solid";
 const meta = { title: "DesignSystem/Switch", component: Switch } satisfies Meta<
 	typeof Switch
 >;

@@ -1,5 +1,5 @@
 import { createMemo, createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/kit";
+import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
 type Theme = { id: string; name: string; background: string; text: string; accent: string };
 

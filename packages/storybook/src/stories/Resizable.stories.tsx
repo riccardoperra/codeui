@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Resizable, ResizableHandle, ResizablePanel } from "@codeui/kit";
+import { Resizable, ResizableHandle, ResizablePanel } from "@codeui/solid";
 
 const meta = {
 	title: "DesignSystem/Resizable",

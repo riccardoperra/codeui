@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Tooltip } from "@codeui/kit";
+import { Button, Tooltip } from "@codeui/solid";
 
 /** Open, with the content rendered under the trigger instead of on document.body. */
 export default function TooltipAnatomy() {

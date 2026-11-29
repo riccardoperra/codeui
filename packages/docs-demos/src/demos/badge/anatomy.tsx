@@ -1,4 +1,4 @@
-import { Badge, icons } from "@codeui/kit";
+import { Badge, icons } from "@codeui/solid";
 
 export default function BadgeAnatomy() {
 	return (

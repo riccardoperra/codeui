@@ -1,4 +1,4 @@
-import { Badge, Button, IconButton, Popover, PopoverContent, PopoverTrigger, Slider, Text, TextField, Tooltip } from "@codeui/kit";
+import { Badge, Button, IconButton, Popover, PopoverContent, PopoverTrigger, Slider, Text, TextField, Tooltip } from "@codeui/solid";
 import Check from "@lucide/solid/icons/check";
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import TriangleAlert from "@lucide/solid/icons/triangle-exclamation-point";

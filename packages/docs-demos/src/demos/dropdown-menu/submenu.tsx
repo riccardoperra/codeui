@@ -9,7 +9,7 @@ import {
 	DropdownSubMenu,
 	DropdownSubMenuContent,
 	DropdownSubMenuTrigger,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 export default function DropdownMenuSubmenu() {
 	return (

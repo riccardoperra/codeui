@@ -11,13 +11,13 @@ export default defineConfig({
 				resolve: {
 					alias: [
 						{
-							find: "@codeui/kit/tokens",
+							find: "@codeui/solid/tokens",
 							replacement: fileURLToPath(
 								new URL("../kit/src/tokens.ts", import.meta.url),
 							),
 						},
 						{
-							find: /^@codeui\/kit\/([^/]+)\/parts$/,
+							find: /^@codeui\/solid\/([^/]+)\/parts$/,
 							replacement: fileURLToPath(new URL("../kit/src/parts/$1", import.meta.url)),
 						},
 					],

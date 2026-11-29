@@ -1,4 +1,4 @@
-import { Switch } from "@codeui/kit";
+import { Switch } from "@codeui/solid";
 import { createSignal } from "solid-js";
 export default function Demo() {
 	const [checked, setChecked] = createSignal(true);

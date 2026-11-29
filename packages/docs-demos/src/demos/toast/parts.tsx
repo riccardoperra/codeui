@@ -1,5 +1,5 @@
-import { Button, icons } from "@codeui/kit";
-import * as T from "@codeui/kit/toast/parts";
+import { Button, icons } from "@codeui/solid";
+import * as T from "@codeui/solid/toast/parts";
 import { toaster } from "@kobalte/core/toast";
 import { createUniqueId } from "solid-js";
 

@@ -1,4 +1,4 @@
-import { createBaseFieldProps, fieldStyles, textFieldStyles } from "@codeui/kit";
+import { createBaseFieldProps, fieldStyles, textFieldStyles } from "@codeui/solid";
 
 export default function BaseStyle() {
 	const field = createBaseFieldProps({ size: "sm", variant: "filled" });

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Button, Skeleton } from "@codeui/kit";
+import { Button, Skeleton } from "@codeui/solid";
 
 const meta = {
 	title: "DesignSystem/Skeleton",

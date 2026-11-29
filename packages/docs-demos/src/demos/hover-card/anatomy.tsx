@@ -7,7 +7,7 @@ import {
 	HoverCardTrigger,
 	Link,
 	Text,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 /** Open, with the card rendered under the trigger instead of on document.body. */
 export default function HoverCardAnatomy() {

@@ -46,7 +46,7 @@ try {
 	const fixture = await readFile(new URL("./consumer.css.ts", import.meta.url), "utf8");
 	await writeFile(
 		path.join(directory, "consumer.css.ts"),
-		rootEntry ? fixture.replace("@codeui/kit/tokens", "@codeui/kit") : fixture,
+		rootEntry ? fixture.replace("@codeui/solid/tokens", "@codeui/solid") : fixture,
 	);
 	const output = await build({
 		configFile: false,
@@ -72,7 +72,7 @@ try {
 	assert.match(css, /background: var\(--cui-surface-canvas\)/);
 	assert.match(css, /padding: var\(--cui-space-2\)/);
 	console.log(
-		`${rootEntry ? "@codeui/kit" : "@codeui/kit/tokens"} consumer build passed (${solid ? "solid" : "import"} condition)`,
+		`${rootEntry ? "@codeui/solid" : "@codeui/solid/tokens"} consumer build passed (${solid ? "solid" : "import"} condition)`,
 	);
 } finally {
 	await rm(directory, { recursive: true, force: true });

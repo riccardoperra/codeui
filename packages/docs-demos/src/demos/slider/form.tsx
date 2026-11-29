@@ -1,4 +1,4 @@
-import { Slider, Button } from "@codeui/kit";
+import { Slider, Button } from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 export default function Demo() {
 	const [result, setResult] = createSignal("");

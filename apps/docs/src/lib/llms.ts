@@ -2,12 +2,12 @@ import type { Item, Node, Root } from 'fumadocs-core/page-tree';
 import kit from '../../../../packages/kit/package.json';
 import { docsLlms, source } from './source';
 
-// The curated /llms.txt index and the /llms-full.txt bundle for @codeui/kit.
+// The curated /llms.txt index and the /llms-full.txt bundle for @codeui/solid.
 // Both walk the kit sidebar. The full bundle also includes the Inkstone colour rules.
 
 const subpaths = Object.keys(kit.exports)
 	.filter(key => key !== '.' && key !== './package.json' && key !== './tokens')
-	.map(key => `@codeui/kit/${key.slice(2)}`);
+	.map(key => `@codeui/solid/${key.slice(2)}`);
 
 const markdownUrl = (url: string) => `${url.replace(/\/$/, '')}.md`;
 const colourGuide = source.getPage(['design', 'color']);
@@ -40,14 +40,14 @@ function roots(tree: Root) {
 export function kitIndex() {
 	const { kitRoot, designRoot } = roots(source.getPageTree());
 	return [
-		`# CodeUI kit (@codeui/kit ${kit.version})`,
+		`# CodeUI kit (@codeui/solid ${kit.version})`,
 		'',
 		'> Accessible Solid components with the CodeImage look, built on Kobalte. Every color, radius, and spacing value is a --cui-* CSS custom property.',
 		'',
-		`- Install: \`pnpm add @codeui/kit solid-js\`. Peer dependency: solid-js ${kit.peerDependencies['solid-js']}. Solid components automatically import their CSS and theme. CSS-only consumers load theme.css and component files, or all.css. No vanilla-extract plugin is required. See Installation.`,
-		'- Ready components import from `@codeui/kit` or a component entry such as `@codeui/kit/combobox`.',
+		`- Install: \`pnpm add @codeui/solid solid-js\`. Peer dependency: solid-js ${kit.peerDependencies['solid-js']}. Solid components automatically import their CSS and theme. CSS-only consumers load theme.css and component files, or all.css. No vanilla-extract plugin is required. See Installation.`,
+		'- Ready components import from `@codeui/solid` or a component entry such as `@codeui/solid/combobox`.',
 		`- Styled parts for custom layouts: ${subpaths.filter(s => s.endsWith('/parts')).map(s => `\`${s}\``).join(', ')}.`,
-		'- Token objects import from `@codeui/kit` or `@codeui/kit/tokens`.',
+		'- Token objects import from `@codeui/solid` or `@codeui/solid/tokens`.',
 		...(colourGuide ? [`- Use the [Inkstone colour rules](${markdownUrl(colourGuide.url)}) when styling an interface.`] : []),
 		'- Each link below is the Markdown of one page. [All kit pages in one file](/llms-full.txt).',
 		...(kitRoot?.type === 'folder' ? section(kitRoot.children, 2) : []),

@@ -1,4 +1,4 @@
-import { Button, createToaster, Toaster, type ToastId } from "@codeui/kit";
+import { Button, createToaster, Toaster, type ToastId } from "@codeui/solid";
 
 export default function ToastController() {
 	const notifications = createToaster();

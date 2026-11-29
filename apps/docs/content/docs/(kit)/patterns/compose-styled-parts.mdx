@@ -11,9 +11,9 @@ Build an app-level primitive from styled parts when you need a layout that you c
 This `PickerPopover` sets a shared layout for compact pickers. Its close button sits beside the title. Callers supply the trigger label, panel title, and content.
 
 ```tsx title="PickerPopover.tsx"
-import { Button } from "@codeui/kit/button";
-import * as P from "@codeui/kit/popover/parts";
-import { Stack } from "@codeui/kit/stack";
+import { Button } from "@codeui/solid/button";
+import * as P from "@codeui/solid/popover/parts";
+import { Stack } from "@codeui/solid/stack";
 import type { ParentProps } from "solid-js";
 
 type PickerPopoverProps = ParentProps<{
@@ -45,7 +45,7 @@ export function PickerPopover(props: PickerPopoverProps) {
 Use the primitive anywhere that needs this layout. Supply the picker itself as children.
 
 ```tsx
-import { RadioList, RadioListItem } from "@codeui/kit/radio-list";
+import { RadioList, RadioListItem } from "@codeui/solid/radio-list";
 import { PickerPopover } from "./PickerPopover";
 
 <PickerPopover triggerLabel="Typography" title="Typography" closeLabel="Close typography">
@@ -69,14 +69,14 @@ The examples below build a Line height popover. Start with the ready component a
 
 <SolidDemo name="compose-styled-parts/ready" />
 
-Import `Popover`, `PopoverTrigger`, and `PopoverContent` from `@codeui/kit/popover` or the kit root. `PopoverContent` portals the panel and renders the title and the description for you.
+Import `Popover`, `PopoverTrigger`, and `PopoverContent` from `@codeui/solid/popover` or the kit root. `PopoverContent` portals the panel and renders the title and the description for you.
 Pick this layer first. You own the content and the state. The kit owns the arrangement, the IDs, and the ARIA links.
 
 ### Compose the styled parts
 
 <SolidDemo name="compose-styled-parts/parts" />
 
-The parts come from `@codeui/kit/popover/parts`, or `@codeui/kit/dialog/parts` for a dialog. Each part wraps one Kobalte primitive, adds the kit class, and sets a `data-cui` attribute.
+The parts come from `@codeui/solid/popover/parts`, or `@codeui/solid/dialog/parts` for a dialog. Each part wraps one Kobalte primitive, adds the kit class, and sets a `data-cui` attribute.
 Pick this layer when the ready component fixes something you need to change. Here the close button sits next to the title, which `PopoverContent` does not render.
 
 You own the arrangement. Keep every part inside its `Root` in the Solid tree, including when you use `Portal`. Keep `Title` inside `Content` so the panel has an accessible name. Use `Trigger as={Button}` when the trigger should use the kit’s Button styling.
@@ -86,7 +86,7 @@ You own the arrangement. Keep every part inside its `Root` in the Solid tree, in
 
 <SolidDemo name="compose-styled-parts/styles" />
 
-Here Kobalte's `Popover` renders every element, and `popoverStyles` from `@codeui/kit/popover/parts` supplies the classes. The trigger takes its class from `buttonStyles.button`.
+Here Kobalte's `Popover` renders every element, and `popoverStyles` from `@codeui/solid/popover/parts` supplies the classes. The trigger takes its class from `buttonStyles.button`.
 Pick this layer when you need a Kobalte option or element that no kit part exposes, but still want the kit look.
 
 You own the composition and the `data-cui` attributes. Copy them from `popoverParts` or `dialogParts`, so CSS and tests that target a part still match.

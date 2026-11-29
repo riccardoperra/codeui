@@ -1,4 +1,4 @@
-import { RadioList, RadioListItem } from "@codeui/kit";
+import { RadioList, RadioListItem } from "@codeui/solid";
 export default function Demo() {
 	return (
 		<RadioList label="Export format" readOnly defaultValue="png">

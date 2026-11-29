@@ -1,4 +1,4 @@
-import { Stack, Text, type Gap } from "@codeui/kit";
+import { Stack, Text, type Gap } from "@codeui/solid";
 import { For } from "solid-js";
 
 const gaps: Gap[] = ["0.5", "1", "1.5", "2", "3", "4", "6", "8"];

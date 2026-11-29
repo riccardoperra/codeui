@@ -1,4 +1,4 @@
-import { Listbox } from "@codeui/kit";
+import { Listbox } from "@codeui/solid";
 
 const languages = ["TypeScript", "Rust", "Python", "Go"];
 

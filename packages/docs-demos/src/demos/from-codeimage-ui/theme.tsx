@@ -1,4 +1,4 @@
-import { Stack, Text } from "@codeui/kit";
+import { Stack, Text } from "@codeui/solid";
 import "./theme.css";
 
 export default function ThemeAttribute() {

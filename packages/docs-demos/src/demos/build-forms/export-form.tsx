@@ -1,4 +1,4 @@
-import { Button, NumberField, Stack, Text, TextArea, TextField } from "@codeui/kit";
+import { Button, NumberField, Stack, Text, TextArea, TextField } from "@codeui/solid";
 import { createSignal, Show } from "solid-js";
 import { createStore } from "solid-js";
 
