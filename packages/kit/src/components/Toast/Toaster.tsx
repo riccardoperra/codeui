@@ -2,6 +2,7 @@ import { toaster as engine, useToastContext } from "@kobalte/core/toast";
 import {
 	type Accessor,
 	createContext,
+	createEffect,
 	createMemo,
 	createSignal,
 	getOwner,
@@ -18,6 +19,7 @@ import { ToneIcon } from "../../icons/ToneIcon";
 import * as T from "../../parts/toast";
 import { mergeClasses } from "../../utils/css";
 import { Spinner } from "../Spinner/Spinner";
+import { stackToasts } from "./stack";
 
 /** Scoped to the controller that returned it. Two controllers can return the same id. */
 export type ToastId = number;
@@ -320,6 +322,11 @@ export type ToasterProps = Omit<
 	position?: T.ToastPosition;
 	/** The close button's accessible name, in the app's language. */
 	closeLabel: string;
+	/**
+	 * Lists every toast in full. By default the toasts stack like a deck,
+	 * newest in front, and fan out while the pointer or focus is on them.
+	 */
+	expand?: boolean;
 	/** Classes for the region and list. Per-toast classes go in the toast options. */
 	classes?: Pick<T.ToastClasses, "region" | "list">;
 };
@@ -329,7 +336,12 @@ export type ToasterProps = Omit<
  * providers: toast content renders here and can read their context.
  */
 export function Toaster(props: ToasterProps) {
-	const others = omit(props, "toaster", "closeLabel", "classes", "class");
+	const others = omit(props, "toaster", "closeLabel", "classes", "class", "expand");
+	let list: HTMLElement | undefined;
+	createEffect(
+		() => props.expand,
+		expand => (expand || !list ? undefined : stackToasts(list)),
+	);
 	return (
 		<ToasterContext value={{ closeLabel: () => props.closeLabel }}>
 			<T.Region
@@ -337,7 +349,11 @@ export function Toaster(props: ToasterProps) {
 				regionId={props.toaster.regionId}
 				class={mergeClasses(props.classes?.region, props.class)}
 			>
-				<T.List class={props.classes?.list} />
+				<T.List
+					ref={list}
+					class={props.classes?.list}
+					data-cui-stack={props.expand ? undefined : ""}
+				/>
 			</T.Region>
 		</ToasterContext>
 	);

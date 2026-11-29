@@ -28,6 +28,7 @@ Preconditions:
 - **Motion and description.** `drive.mjs designsystem-tooltip--tooltip-story --journey .claude/skills/verify-codeui/journeys/tooltip-motion.mjs`.
 - **Empty content.** `drive.mjs designsystem-tooltip--empty-content --journey .claude/skills/verify-codeui/journeys/tooltip-empty.mjs`.
 - **Toast.** `drive.mjs designsystem-toaster--with-action --journey .claude/skills/verify-codeui/journeys/toast-rise.mjs`.
+- **Toast stack.** `drive.mjs designsystem-toaster--stacked --journey .claude/skills/verify-codeui/journeys/toast-stack.mjs`. Collapsed: the front toast is lowest and two peek above with hidden content. Hover and Tab both fan the stack out with no overlap. Stories that need every toast in full pass `expand` (Tones).
 - **Dismiss.** After hover, press Escape; expect count 0.
 - **Theme.** Screenshot the open tooltip in both themes (`step('hovered')`).
 

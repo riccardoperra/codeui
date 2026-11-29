@@ -14,6 +14,8 @@ const adapterAttributes = new Set([
 	"data-closed",
 	"data-contained",
 	"data-cui-replaced",
+	"data-cui-stack",
+	"data-cui-stack-index",
 	"data-disabled",
 	"data-dragging",
 	"data-expanded",

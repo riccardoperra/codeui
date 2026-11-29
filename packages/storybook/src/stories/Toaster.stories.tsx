@@ -18,6 +18,7 @@ function Frame(props: {
 	label: string;
 	height: string;
 	position?: ToastPosition;
+	expand?: boolean;
 	toasts?: ToastOptions[];
 	children?: (toaster: ToastController) => JSX.Element;
 }) {
@@ -32,6 +33,7 @@ function Frame(props: {
 				toaster={toaster}
 				position={props.position}
 				limit={5}
+				expand={props.expand}
 				closeLabel="Dismiss"
 				aria-label={`${props.label} notifications`}
 			/>
@@ -52,6 +54,7 @@ export const Tones: Story = {
 		<Frame
 			label="Tones"
 			height="420px"
+			expand
 			toasts={(["neutral", "info", "success", "warning", "danger"] as const).map(
 				tone => ({
 					tone,
@@ -59,6 +62,37 @@ export const Tones: Story = {
 					description: "Snippet exported to your downloads.",
 				}),
 			)}
+		/>
+	),
+};
+
+/** The default: newest in front, older ones peek behind. Hover or focus to fan out. */
+export const Stacked: Story = {
+	render: () => (
+		<Frame
+			label="Stacked"
+			height="420px"
+			position="bottom-right"
+			toasts={[
+				{
+					tone: "info",
+					title: "Mary mentioned you in #welcome",
+					description: "Hello! For my actual job I have no bot-specific skills.",
+					action: { label: "Open Inbox", onClick: ({ dismiss }) => dismiss() },
+				},
+				{
+					tone: "info",
+					title: "100xDeveloper in #welcome",
+					description:
+						"Hi! My own skills are code-review, which reviews a branch, a PR or work in progress since a fixed point, on two axes.",
+					action: { label: "Open Inbox", onClick: ({ dismiss }) => dismiss() },
+				},
+				{
+					tone: "success",
+					title: "Snippet exported",
+					description: "Saved to your downloads.",
+				},
+			]}
 		/>
 	),
 };
