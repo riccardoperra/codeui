@@ -2,7 +2,7 @@ import {
 	createOptionCardItems,
 	OptionCardGroup,
 	type OptionCardEntry,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { createSignal } from "solid-js";
 export default function Demo() {
 	const [entries] = createSignal<readonly OptionCardEntry[]>([

@@ -1,4 +1,4 @@
-import { Badge, type BadgeProps } from "@codeui/kit";
+import { Badge, type BadgeProps } from "@codeui/solid";
 import { For } from "solid-js";
 import "./showcase.css";
 

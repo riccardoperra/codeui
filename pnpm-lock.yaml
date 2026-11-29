@@ -145,7 +145,7 @@ importers:
 
   apps/examples:
     dependencies:
-      '@codeui/kit':
+      '@codeui/solid':
         specifier: workspace:*
         version: link:../../packages/kit
       '@fontsource-variable/inter':
@@ -209,7 +209,7 @@ importers:
       '@codeui/inkstone':
         specifier: workspace:*
         version: link:../inkstone
-      '@codeui/kit':
+      '@codeui/solid':
         specifier: workspace:*
         version: link:../kit
       '@codeui/styles':
@@ -346,7 +346,7 @@ importers:
 
   packages/storybook:
     dependencies:
-      '@codeui/kit':
+      '@codeui/solid':
         specifier: workspace:^
         version: link:../kit
       '@codeui/styles':

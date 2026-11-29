@@ -9,7 +9,7 @@ Unit tests prove the logic. A user meets the component in a browser, with a keyb
 | --- | --- | --- |
 | Browser journey | Keyboard, focus, and the visible result, in dark and light | `verify-codeui` skill, on Storybook |
 | Automated audit | Contrast, names, and roles across every story | `node tools/baseline/run.mjs` |
-| SSR test | The server renders without the DOM, and labels point at inputs | `pnpm --filter @codeui/kit test:ssr` |
+| SSR test | The server renders without the DOM, and labels point at inputs | `pnpm --filter @codeui/solid test:ssr` |
 | Manual pass | Narrow viewport, long labels, and a screen reader | Your browser |
 
 ## Drive a story in the browser
@@ -100,7 +100,7 @@ it("server renders labelled headers and expanded content without DOM measurement
 ```
 
 ```sh
-pnpm --filter @codeui/kit test:ssr
+pnpm --filter @codeui/solid test:ssr
 ```
 
 A file in `packages/kit/test` whose name ends in `.ssr.test.tsx` runs in the server config. That config compiles Solid with `generate: "ssr"` and resolves the `solid` and `node` export conditions, so no DOM exists.

@@ -1,4 +1,4 @@
-import type { ResizableHandleProps, ResizablePanelProps, ResizableProps } from "@codeui/kit";
+import type { ResizableHandleProps, ResizablePanelProps, ResizableProps } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 
 /** Kobalte resizable root options, plus the kit classes. */

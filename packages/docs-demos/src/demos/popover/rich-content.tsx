@@ -1,4 +1,4 @@
-import { Badge, Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/kit";
+import { Badge, Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/solid";
 
 export default function PopoverRichContent() {
 	return (

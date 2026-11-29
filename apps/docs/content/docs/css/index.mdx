@@ -3,7 +3,7 @@ title: Overview
 description: Inkstone styles as plain CSS, for HTML pages and any framework.
 ---
 
-`@codeui/styles` is the stylesheet behind `@codeui/kit`, published on its own. It ships standard CSS files, `cui-` class names, `data-*` variant attributes, and small class helpers. It has no framework peer and no runtime that injects styles.
+`@codeui/styles` is the stylesheet behind `@codeui/solid`, published on its own. It ships standard CSS files, `cui-` class names, `data-*` variant attributes, and small class helpers. It has no framework peer and no runtime that injects styles.
 
 <HtmlDemo name="playground/starter" />
 
@@ -25,13 +25,13 @@ CSS styles state. It does not create it. A static page shows a menu open or a ta
 - Toggles the `data-*` state attributes the CSS reads.
 - Positions overlays and writes geometry variables such as `--cui-progress-fill-width`.
 
-Native controls carry much of this for free: a `button`, an `input type="checkbox"`, or a `table` needs no script. Composite widgets such as Select, Tabs, Dialog, or Command menu need behavior. Write it yourself, use a headless library, or use the Solid components in [`@codeui/kit`](/docs).
+Native controls carry much of this for free: a `button`, an `input type="checkbox"`, or a `table` needs no script. Composite widgets such as Select, Tabs, Dialog, or Command menu need behavior. Write it yourself, use a headless library, or use the Solid components in [`@codeui/solid`](/docs).
 
 ## When to use it
 
 | You build with | Use |
 | --- | --- |
-| Solid | [`@codeui/kit`](/docs). It loads this CSS and supplies the behavior. |
+| Solid | [`@codeui/solid`](/docs). It loads this CSS and supplies the behavior. |
 | Static HTML, a server template, or a CMS | `@codeui/styles` and the markup on these pages. |
 | React, Vue, Svelte, Angular, or Web Components | `@codeui/styles` plus your own or a headless behavior layer. The `StyleProps` helpers return the attributes to spread. |
 

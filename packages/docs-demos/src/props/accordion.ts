@@ -1,5 +1,5 @@
-import type { AccordionProps } from "@codeui/kit";
-import type * as Parts from "@codeui/kit/accordion/parts";
+import type { AccordionProps } from "@codeui/solid";
+import type * as Parts from "@codeui/solid/accordion/parts";
 import type { ComponentProps } from "@solidjs/web";
 import type { PropNotes } from "./notes";
 

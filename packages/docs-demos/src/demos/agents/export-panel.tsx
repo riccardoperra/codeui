@@ -1,4 +1,4 @@
-import { Button, createToaster, Select, Stack, Switch, Text, Toaster } from "@codeui/kit";
+import { Button, createToaster, Select, Stack, Switch, Text, Toaster } from "@codeui/solid";
 import { createSignal } from "solid-js";
 import "./export-panel.css";
 

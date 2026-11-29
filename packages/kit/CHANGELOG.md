@@ -1,4 +1,4 @@
-# @codeui/kit
+# @codeui/solid
 
 ## 0.1.5
 

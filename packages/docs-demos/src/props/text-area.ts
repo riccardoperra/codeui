@@ -1,4 +1,4 @@
-import type { TextAreaLabel, TextAreaProps } from "@codeui/kit";
+import type { TextAreaLabel, TextAreaProps } from "@codeui/solid";
 import type { ComponentProps } from "@solidjs/web";
 import type { PropNotes } from "./notes";
 

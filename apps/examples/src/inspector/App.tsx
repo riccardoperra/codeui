@@ -1,4 +1,4 @@
-import { Button, createToaster, DropdownMenuItem, IconButton, Kbd, SegmentedControl, SegmentedControlItem, Sheet, Text, Toaster } from "@codeui/kit";
+import { Button, createToaster, DropdownMenuItem, IconButton, Kbd, SegmentedControl, SegmentedControlItem, Sheet, Text, Toaster } from "@codeui/solid";
 import FileCheck from "@lucide/solid/icons/file-check";
 import PanelLeft from "@lucide/solid/icons/panel-left";
 import RotateCcw from "@lucide/solid/icons/rotate-ccw";

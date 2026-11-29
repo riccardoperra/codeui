@@ -1,4 +1,4 @@
-import { Badge, stackStyles } from "@codeui/kit";
+import { Badge, stackStyles } from "@codeui/solid";
 
 export default function StackStylesDemo() {
 	return (

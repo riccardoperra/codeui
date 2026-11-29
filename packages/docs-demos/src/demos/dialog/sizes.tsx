@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Button, Dialog, DialogPanelContent } from "@codeui/kit";
+import { Button, Dialog, DialogPanelContent } from "@codeui/solid";
 
 const sizes = ["xs", "sm", "md", "lg", "xl", "full"] as const;
 type Size = (typeof sizes)[number];

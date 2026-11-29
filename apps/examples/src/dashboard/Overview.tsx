@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem, Text } from "@codeui/kit";
+import { SegmentedControl, SegmentedControlItem, Text } from "@codeui/solid";
 import { For } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { BarChart, BarList, ChartLegend, LineChart, type Series, Sparkline } from "../shared/charts";

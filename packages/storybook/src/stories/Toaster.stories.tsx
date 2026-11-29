@@ -5,8 +5,8 @@ import {
 	Toaster,
 	type ToastController,
 	type ToastOptions,
-} from "@codeui/kit";
-import type { ToastPosition } from "@codeui/kit/toast/parts";
+} from "@codeui/solid";
+import type { ToastPosition } from "@codeui/solid/toast/parts";
 import { onSettled } from "solid-js";
 import { type JSX } from "@solidjs/web";
 

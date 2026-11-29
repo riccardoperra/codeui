@@ -1,4 +1,4 @@
-import type { IconButton } from "@codeui/kit";
+import type { IconButton } from "@codeui/solid";
 import type { ComponentProps } from "@solidjs/web";
 import type { PropNotes } from "./notes";
 

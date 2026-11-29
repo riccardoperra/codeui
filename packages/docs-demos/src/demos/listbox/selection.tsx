@@ -1,4 +1,4 @@
-import { Listbox } from "@codeui/kit";
+import { Listbox } from "@codeui/solid";
 import { createSignal } from "solid-js";
 export default function Selection() {
 	const [selected, setSelected] = createSignal(new Set(["PNG"]));

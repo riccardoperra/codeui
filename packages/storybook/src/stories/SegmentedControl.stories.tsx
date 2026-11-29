@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Button, SegmentedControl, SegmentedControlItem } from "@codeui/kit";
+import { Button, SegmentedControl, SegmentedControlItem } from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 import { DocsItemsContainer } from "./components/Section.jsx";
 

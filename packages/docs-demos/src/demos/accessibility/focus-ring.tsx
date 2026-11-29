@@ -1,4 +1,4 @@
-import { Button, Switch, TextField } from "@codeui/kit";
+import { Button, Switch, TextField } from "@codeui/solid";
 
 export default function FocusRing() {
 	return (

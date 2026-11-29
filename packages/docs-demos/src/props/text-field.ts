@@ -1,4 +1,4 @@
-import type { TextFieldLabel, TextFieldProps } from "@codeui/kit";
+import type { TextFieldLabel, TextFieldProps } from "@codeui/solid";
 import type { ComponentProps } from "@solidjs/web";
 import type { PropNotes } from "./notes";
 

@@ -1,4 +1,4 @@
-import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Link, Text } from "@codeui/kit";
+import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Link, Text } from "@codeui/solid";
 
 export default function HoverCardBasic() {
 	return (

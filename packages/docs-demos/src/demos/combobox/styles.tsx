@@ -1,4 +1,4 @@
-import { comboboxStyles } from "@codeui/kit/combobox/parts";
+import { comboboxStyles } from "@codeui/solid/combobox/parts";
 
 export default function ComboboxStylesDemo() {
 	return (

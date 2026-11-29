@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Slider, Stack } from "@codeui/kit";
+import { Slider, Stack } from "@codeui/solid";
 const meta = { title: "DesignSystem/Slider", component: Slider } satisfies Meta<
 	typeof Slider
 >;

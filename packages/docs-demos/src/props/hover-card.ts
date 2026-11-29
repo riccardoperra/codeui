@@ -3,7 +3,7 @@ import type {
 	HoverCardGroupProps,
 	HoverCardItemProps,
 	HoverCardProps,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import type { PropNotes } from "./notes";
 
 /** Props that HoverCard adds or changes on Kobalte's popover root. */

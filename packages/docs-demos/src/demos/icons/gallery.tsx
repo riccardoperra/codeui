@@ -1,4 +1,4 @@
-import { icons, Stack, Text } from "@codeui/kit";
+import { icons, Stack, Text } from "@codeui/solid";
 import { For } from "solid-js";
 const gallery = Object.entries(icons);
 export default function Gallery() {

@@ -5,7 +5,7 @@ description: The design language of CodeUI and CodeImage. A dark, matte interfac
 
 An inkstone is the stone used in East Asian calligraphy to grind ink. It is dark and matte, and its surface is carved into a well where the ink collects. The stone never draws attention to itself. The ink is the only thing on it that shines.
 
-Inkstone, the design language of `@codeui/kit`, follows the same idea. **The interface is the stone and the user's work is the ink.** The interface stays dark, matte and steady, so the user's work is the most vivid thing on the screen. In CodeImage the work is a code screenshot. In another app it can be a chart, a document or a canvas.
+Inkstone, the design language of `@codeui/solid`, follows the same idea. **The interface is the stone and the user's work is the ink.** The interface stays dark, matte and steady, so the user's work is the most vivid thing on the screen. In CodeImage the work is a code screenshot. In another app it can be a chart, a document or a canvas.
 
 <FigInkstone n={1} caption={<><b>The work is the only thing that shines.</b> Everything around it is a few steps of grey, and blue appears once. Point at a number or a line of the legend to find the part.</>} />
 
@@ -44,14 +44,14 @@ Radii are concentric, numbers use tabular figures, and labels reserve the width 
 The rules are kept in one file, [`packages/kit/DESIGN.md`](https://github.com/riccardoperra/codeui/blob/main/packages/kit/DESIGN.md). It is short and says what to do, so people and coding agents can read it before any change. It ships inside the package, so an app always reads the version that matches its kit:
 
 ```
-node_modules/@codeui/kit/DESIGN.md
+node_modules/@codeui/solid/DESIGN.md
 ```
 
 These pages explain why each rule exists, which builds were tried, what was learned from them, and where the kit still disagrees with its own rules. When the two disagree, `DESIGN.md` wins, and the page should be fixed.
 
 ## Using Inkstone in an app
 
-1. Point your agents and your own `DESIGN.md` at `node_modules/@codeui/kit/DESIGN.md`. Your file records only your product's decisions. CodeImage's file, for example, keeps the frame, the theme picker and the export flow.
+1. Point your agents and your own `DESIGN.md` at `node_modules/@codeui/solid/DESIGN.md`. Your file records only your product's decisions. CodeImage's file, for example, keeps the frame, the theme picker and the export flow.
 2. Use the `--cui-*` tokens. If you need a value the kit does not have, define it in your app on top of the kit tokens.
 3. Run the review checklist in `DESIGN.md` §12 on every visual change.
 4. When your app finds a better rule, change it in the kit, so every app gets it.

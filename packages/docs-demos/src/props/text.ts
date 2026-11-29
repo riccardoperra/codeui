@@ -1,4 +1,4 @@
-import type { TextProps } from "@codeui/kit";
+import type { TextProps } from "@codeui/solid";
 import type { ValidComponent } from "@solidjs/web";
 import type { PropNotes } from "./notes";
 

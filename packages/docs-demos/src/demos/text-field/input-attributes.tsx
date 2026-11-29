@@ -1,4 +1,4 @@
-import { TextField } from "@codeui/kit";
+import { TextField } from "@codeui/solid";
 
 export default function TextFieldInputAttributes() {
 	return (

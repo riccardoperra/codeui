@@ -1,4 +1,4 @@
-import { Select } from "@codeui/kit";
+import { Select } from "@codeui/solid";
 
 const formats = ["PNG", "SVG", "JPEG", "WebP"];
 

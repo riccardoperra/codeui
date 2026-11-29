@@ -1,4 +1,4 @@
-import { Badge, Stack, Text } from "@codeui/kit";
+import { Badge, Stack, Text } from "@codeui/solid";
 import { For } from "solid-js";
 
 const languages = ["TypeScript", "Rust", "Python", "Go", "Kotlin", "Swift", "Elixir", "Haskell", "Zig", "OCaml"];

@@ -8,7 +8,7 @@ import {
 	DropdownMenuTrigger,
 	Kbd,
 	Stack,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 export default function KbdInMenu() {
 	return (

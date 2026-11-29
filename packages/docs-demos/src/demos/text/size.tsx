@@ -1,4 +1,4 @@
-import { Stack, Text, type TextVariants } from "@codeui/kit";
+import { Stack, Text, type TextVariants } from "@codeui/solid";
 import { For } from "solid-js";
 
 const sizes: NonNullable<TextVariants["size"]>[] = ["badge", "xs", "caption", "sm", "md", "lg", "xl", "2xl"];

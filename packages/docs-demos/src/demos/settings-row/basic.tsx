@@ -1,4 +1,4 @@
-import { NumberField, SegmentedControl, SegmentedControlItem, SettingsGroup, SettingsRow, Switch } from "@codeui/kit";
+import { NumberField, SegmentedControl, SegmentedControlItem, SettingsGroup, SettingsRow, Switch } from "@codeui/solid";
 import "./settings-row.css";
 
 export default function Basic() {

@@ -11,7 +11,7 @@
 		"build": "turbo run build",
 		"api:update": "node tools/api-snapshot.mjs --update",
 		"api:check": "node tools/api-snapshot.mjs",
-		"build:kit": "turbo run build --filter=@codeui/kit",
+		"build:kit": "turbo run build --filter=@codeui/solid",
 		"test": "turbo run test --filter=!@codeui/*playground && pnpm run test:stories",
 		"typecheck": "turbo run typecheck --filter=!@codeui/*playground",
 		"build-test": "turbo run build test typecheck --filter=!@codeui/*playground",
@@ -28,7 +28,7 @@
 		"docs:check-llms": "node tools/docs/check-llms.mjs",
 		"docs:lint": "node tools/docs/lint-demos.mjs && node tools/docs/lint-links.mjs && node tools/docs/lint-anatomy.mjs",
 		"palette:generate": "node tools/palette/generate.mjs",
-		"test:hydration": "pnpm --filter @codeui/kit test:hydration",
+		"test:hydration": "pnpm --filter @codeui/solid test:hydration",
 		"test:stories": "pnpm --filter @codeui/storybook-playground test:stories"
 	},
 	"devDependencies": {

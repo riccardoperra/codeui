@@ -1,4 +1,4 @@
-import { Button, type CommandItem, CommandMenu, Kbd } from "@codeui/kit";
+import { Button, type CommandItem, CommandMenu, Kbd } from "@codeui/solid";
 import { createSignal } from "solid-js";
 import "./showcase.css";
 

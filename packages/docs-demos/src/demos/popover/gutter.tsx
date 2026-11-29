@@ -1,4 +1,4 @@
-import { Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/kit";
+import { Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/solid";
 
 export default function PopoverGutter() {
 	return (

@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem } from "@codeui/kit";
+import { SegmentedControl, SegmentedControlItem } from "@codeui/solid";
 import { createSignal } from "solid-js";
 export default function Demo() {
 	const [value, setValue] = createSignal("dark");

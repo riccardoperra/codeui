@@ -1,6 +1,6 @@
-# @codeui/kit verification map
+# @codeui/solid verification map
 
-This directory is the maintained source for verifying what a user of @codeui/kit components sees and does. Read this index, then use the matching feature file as the recipe. All recipes drive Storybook stories through `scripts/drive.mjs`.
+This directory is the maintained source for verifying what a user of @codeui/solid components sees and does. Read this index, then use the matching feature file as the recipe. All recipes drive Storybook stories through `scripts/drive.mjs`.
 
 ## Baseline preconditions
 

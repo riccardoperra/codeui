@@ -1,5 +1,5 @@
 ---
-"@codeui/kit": minor
+"@codeui/solid": minor
 ---
 
 Rename the appearance `theme` prop to `variant`. This is a breaking change.

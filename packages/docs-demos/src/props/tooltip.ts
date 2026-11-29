@@ -1,5 +1,5 @@
 import type { ComponentProps } from "@solidjs/web";
-import type { Tooltip as TooltipComponent } from "@codeui/kit";
+import type { Tooltip as TooltipComponent } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 
 type TooltipProps = ComponentProps<typeof TooltipComponent>;

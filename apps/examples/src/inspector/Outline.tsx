@@ -1,4 +1,4 @@
-import { Badge, Text } from "@codeui/kit";
+import { Badge, Text } from "@codeui/solid";
 import TriangleAlert from "@lucide/solid/icons/triangle-exclamation-point";
 import { createMemo, For, Show } from "solid-js";
 import { useBench } from "./bench";

@@ -6,7 +6,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuPortal,
 	DropdownMenuTrigger,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 export default function DropdownMenuControlled() {
 	const [open, setOpen] = createSignal(false);

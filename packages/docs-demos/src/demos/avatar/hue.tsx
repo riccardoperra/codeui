@@ -1,4 +1,4 @@
-import { Avatar, Stack, Text } from "@codeui/kit";
+import { Avatar, Stack, Text } from "@codeui/solid";
 
 export default function AvatarHue() {
 	return (

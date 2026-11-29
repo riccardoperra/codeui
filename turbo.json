@@ -9,7 +9,7 @@
 			"cache": false
 		},
 		"@codeui/playground#build": {
-			"dependsOn": ["@codeui/kit#build"]
+			"dependsOn": ["@codeui/solid#build"]
 		},
 		"build": {
 			"dependsOn": ["^build"],
@@ -40,7 +40,7 @@
 				"dist/**"
 			]
 		},
-		"@codeui/kit#test": {
+		"@codeui/solid#test": {
 			"dependsOn": [
 				"build"
 			]

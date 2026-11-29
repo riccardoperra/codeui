@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Dialog, DialogPanelContent, SegmentedControl, SegmentedControlItem } from "@codeui/kit";
+import { Button, Dialog, DialogPanelContent, SegmentedControl, SegmentedControlItem } from "@codeui/solid";
 
 export default function SegmentedInDialog() {
 	const [open, setOpen] = createSignal(false);

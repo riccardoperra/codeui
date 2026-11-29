@@ -1,4 +1,4 @@
-import { Button, Select, TextArea, TextField } from "@codeui/kit";
+import { Button, Select, TextArea, TextField } from "@codeui/solid";
 import { createSignal } from "solid-js";
 import "./showcase.css";
 

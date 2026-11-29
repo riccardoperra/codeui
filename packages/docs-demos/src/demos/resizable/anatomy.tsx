@@ -1,4 +1,4 @@
-import { Resizable, ResizableHandle, ResizablePanel, Text } from "@codeui/kit";
+import { Resizable, ResizableHandle, ResizablePanel, Text } from "@codeui/solid";
 
 export default function ResizableAnatomy() {
 	return (

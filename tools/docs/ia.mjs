@@ -7,9 +7,9 @@
  * - `slug`: path under `apps/docs/content/docs/(kit)/`, without `.mdx`. The URL is `/docs/<slug>`.
  * - `kind`: `guide`, `component`, or `utility`. It picks the stub template.
  * - `lane`: the unit from the docs plan that writes the page. See LANES.md.
- * - `owns` (components and utilities): the root `@codeui/kit` value exports documented on the page.
+ * - `owns` (components and utilities): the root `@codeui/solid` value exports documented on the page.
  *   Types attach to their owner by name. Subpath exports attach through `subpath`.
- * - `subpath`: the `@codeui/kit/<subpath>/parts` styled-parts entry documented on a component page.
+ * - `subpath`: the `@codeui/solid/<subpath>/parts` styled-parts entry documented on a component page.
  * - `todo`: what the page must cover, copied into the stub.
  */
 
@@ -202,9 +202,9 @@ export const groups = [
 			utility('styles-reference', 'Styles reference', 'The style exports of the kit, and where each one is documented.', '16',
 				['buttonStyles', 'fieldStyles', 'fieldErrorStyles', 'fieldLabelStyles', 'textFieldStyles', 'dropdownMenuStyles', 'popoverStyles'],
 				'One section per legacy style namespace: recipes, strings, theme variables, and variant types. Link each component\'s Styles export section for the part functions.'),
-			utility('token-exports', 'Token exports', 'The JavaScript token objects and the @codeui/kit/tokens entry.', '03',
+			utility('token-exports', 'Token exports', 'The JavaScript token objects and the @codeui/solid/tokens entry.', '03',
 				['tokens', 'themeTokens', 'themeVars', 'breakpoints', 'layoutVars', 'responsiveStyle'],
-				'One section per symbol. The @codeui/kit/tokens entry: named exports, parity with the root, side effects, packed-consumer behavior.'),
+				'One section per symbol. The @codeui/solid/tokens entry: named exports, parity with the root, side effects, packed-consumer behavior.'),
 			utility('classes', 'Classes', 'How to pass classes to the kit and how the kit joins them.', '16',
 				['mergeClasses'],
 				'mergeClasses accepted values and joining behavior. It does not resolve Tailwind conflicts. FieldClasses keys.'),
@@ -216,9 +216,9 @@ export const groups = [
 	{
 		title: 'Migration',
 		pages: [
-			guide('migration/from-codeimage-ui', 'From @codeimage/ui', 'Move a CodeImage screen from @codeimage/ui to @codeui/kit.', '17',
+			guide('migration/from-codeimage-ui', 'From @codeimage/ui', 'Move a CodeImage screen from @codeimage/ui to @codeui/solid.', '17',
 				'Exact import and behavior mappings. Every import compiles.'),
-			guide('migration/from-0-1', 'From 0.1.x', 'Upgrade an app from @codeui/kit 0.1.x.', '17',
+			guide('migration/from-0-1', 'From 0.1.x', 'Move an existing CodeUI app to Solid 2 and the new component package.', '17',
 				'Exact import and behavior mappings. Every import compiles.'),
 		],
 	},
@@ -236,7 +236,7 @@ export const groups = [
 	{
 		title: 'Agent reference',
 		pages: [
-			guide('agents', 'API reference for agents', 'Imports, signatures, and limits of @codeui/kit in one page, for coding agents.', '17',
+			guide('agents', 'API reference for agents', 'Imports, signatures, and limits of @codeui/solid in one page, for coding agents.', '17',
 				'Exact public import paths, ready exports, parts conventions, controlled state, field helpers, token names, SSR toast ownership, and known unavailable APIs. Link full component references.'),
 		],
 	},

@@ -1,4 +1,4 @@
-import { Button, Skeleton, Stack } from "@codeui/kit";
+import { Button, Skeleton, Stack } from "@codeui/solid";
 import { createSignal } from "solid-js";
 
 export default function Demo() {

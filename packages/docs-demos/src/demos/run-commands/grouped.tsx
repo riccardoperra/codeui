@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/kit";
+import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
 type Action = { id: string; name: string; shortcut?: string };
 type AppCommand = CommandItem & { run: () => void };

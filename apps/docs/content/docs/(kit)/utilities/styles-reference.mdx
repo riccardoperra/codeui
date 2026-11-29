@@ -20,49 +20,49 @@ The published `@codeui/styles/contract.json` includes the options, allowed value
 
 ## `buttonStyles`
 
-Advanced raw namespace from `@codeui/kit`. These exports expose class names, variant helpers and CSS variable references.
+Advanced raw namespace from `@codeui/solid`. These exports expose class names, variant helpers and CSS variable references.
 
 `button()` returns the base class string. Set `data-size`, `data-variant`, or the `data-ghost` presence attribute on custom markup. `buttonIcon` and `buttonText` are class strings. `buttonVars` exposes the local CSS variables.
 
 ## `fieldStyles`
 
-Advanced raw namespace from `@codeui/kit`. These exports expose class names, variant helpers and CSS variable references.
+Advanced raw namespace from `@codeui/solid`. These exports expose class names, variant helpers and CSS variable references.
 
 `baseFieldVariants()` returns the base class. Set `data-size` and `data-variant` on the input. `FieldSizes` contains size names, `baseFieldTheme` is a class string, and `baseFieldVars`, `inputHeight`, and `fontSize` provide CSS variable references.
 
 ## `fieldErrorStyles`
 
-Advanced raw namespace from `@codeui/kit`. These exports expose class names, variant helpers and CSS variable references.
+Advanced raw namespace from `@codeui/solid`. These exports expose class names, variant helpers and CSS variable references.
 
 `errorMessage` is a class string for a field error. There are no callable recipes or variants.
 
 ## `fieldLabelStyles`
 
-Advanced raw namespace from `@codeui/kit`. These exports expose class names, variant helpers and CSS variable references.
+Advanced raw namespace from `@codeui/solid`. These exports expose class names, variant helpers and CSS variable references.
 
 `label` is a class string for a field label. There are no callable recipes or variants.
 
 ## `textFieldStyles`
 
-Advanced raw namespace from `@codeui/kit`. These exports expose class names, variant helpers and CSS variable references.
+Advanced raw namespace from `@codeui/solid`. These exports expose class names, variant helpers and CSS variable references.
 
 `baseFieldContainer` and `textField` are class strings. There are no callable recipes or variants.
 
 ## `dropdownMenuStyles`
 
-Advanced raw namespace from `@codeui/kit`. These exports expose class names, variant helpers and CSS variable references.
+Advanced raw namespace from `@codeui/solid`. These exports expose class names, variant helpers and CSS variable references.
 
 `content`, `subMenuContent`, `separator`, `item`, and `rightSlot` are class strings. `dropdownMenuThemeVars` is a variable contract. There are no callable recipes or variants.
 
 ## `popoverStyles`
 
-Advanced raw namespace from `@codeui/kit`. These exports expose class names, variant helpers and CSS variable references.
+Advanced raw namespace from `@codeui/solid`. These exports expose class names, variant helpers and CSS variable references.
 
 The root namespace exports `content()` for the base classes. Use `data-variant="bordered"` for the bordered variant. The namespace also exposes the title and description classes and the `popoverThemeVars` variable contract.
 
 ## `styleFieldMessage`
 
-Advanced helper from `@codeui/kit` for use inside a vanilla-extract style definition.
+Advanced helper from `@codeui/solid` for use inside a vanilla-extract style definition.
 It accepts a complete map from each control size (`xs`, `sm`, `md`, `lg`) to a font size from `xs` through `xl`.
 It returns a style object with `selectors`, not a class string or a component.
 The selectors match ancestor `data-field-size` values and set the mapped font size.
@@ -74,7 +74,7 @@ Each helper returns a stable class string. Set the variant attributes described 
 
 ### `accordionStyles`
 
-Import from `@codeui/kit/accordion/parts`. Also exported from `@codeui/kit`.
+Import from `@codeui/solid/accordion/parts`. Also exported from `@codeui/solid`.
 
 | Function | Returns |
 | --- | --- |
@@ -96,7 +96,7 @@ See [Accordion](/docs/components/accordion) for composition and state attributes
 
 ### `alertStyles`
 
-Import from `@codeui/kit/alert/parts`.
+Import from `@codeui/solid/alert/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -114,7 +114,7 @@ See [Alert](/docs/components/alert) for composition and state attributes.
 
 ### `badgeStyles`
 
-Import from `@codeui/kit/badge/parts`.
+Import from `@codeui/solid/badge/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -130,7 +130,7 @@ See [Badge](/docs/components/badge) for composition and state attributes.
 
 ### `comboboxStyles`
 
-Import from `@codeui/kit/combobox/parts`. Also exported from `@codeui/kit`.
+Import from `@codeui/solid/combobox/parts`. Also exported from `@codeui/solid`.
 
 | Function | Returns |
 | --- | --- |
@@ -158,7 +158,7 @@ See [Combobox](/docs/components/combobox) for composition and state attributes.
 
 ### `commandMenuStyles`
 
-Import from `@codeui/kit/command-menu/parts`. Also exported from `@codeui/kit`.
+Import from `@codeui/solid/command-menu/parts`. Also exported from `@codeui/solid`.
 
 | Function | Returns |
 | --- | --- |
@@ -186,7 +186,7 @@ See [Command menu](/docs/components/command-menu) for composition and state attr
 
 ### `dialogStyles`
 
-Import from `@codeui/kit/dialog/parts`.
+Import from `@codeui/solid/dialog/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -209,7 +209,7 @@ See [Dialog](/docs/components/dialog) for composition and state attributes.
 
 ### `kbdStyles`
 
-Import from `@codeui/kit/kbd/parts`.
+Import from `@codeui/solid/kbd/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -223,7 +223,7 @@ See [Kbd](/docs/components/kbd) for composition and state attributes.
 
 ### `optionCardStyles`
 
-Import from `@codeui/kit/option-card/parts`. Also exported from `@codeui/kit`.
+Import from `@codeui/solid/option-card/parts`. Also exported from `@codeui/solid`.
 
 | Function | Returns |
 | --- | --- |
@@ -248,7 +248,7 @@ See [Option card](/docs/components/option-card) for composition and state attrib
 
 ### `popoverStyles`
 
-Import from `@codeui/kit/popover/parts`.
+Import from `@codeui/solid/popover/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -268,7 +268,7 @@ See [Popover](/docs/components/popover) for composition and state attributes.
 
 ### `progressStyles`
 
-Import from `@codeui/kit/progress/parts`. Also exported from `@codeui/kit`.
+Import from `@codeui/solid/progress/parts`. Also exported from `@codeui/solid`.
 
 | Function | Returns |
 | --- | --- |
@@ -286,7 +286,7 @@ See [Progress](/docs/components/progress) for composition and state attributes.
 
 ### `sheetStyles`
 
-Import from `@codeui/kit/sheet/parts`.
+Import from `@codeui/solid/sheet/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -309,7 +309,7 @@ See [Sheet](/docs/components/sheet) for composition and state attributes.
 
 ### `skeletonStyles`
 
-Import from `@codeui/kit/skeleton/parts`.
+Import from `@codeui/solid/skeleton/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -323,7 +323,7 @@ See [Skeleton](/docs/components/skeleton) for composition and state attributes.
 
 ### `sliderStyles`
 
-Import from `@codeui/kit/slider/parts`. Also exported from `@codeui/kit`.
+Import from `@codeui/solid/slider/parts`. Also exported from `@codeui/solid`.
 
 | Function | Returns |
 | --- | --- |
@@ -345,7 +345,7 @@ See [Slider](/docs/components/slider) for composition and state attributes.
 
 ### `spinnerStyles`
 
-Import from `@codeui/kit/spinner/parts`.
+Import from `@codeui/solid/spinner/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -361,7 +361,7 @@ See [Spinner](/docs/components/spinner) for composition and state attributes.
 
 ### `stackStyles`
 
-Import from `@codeui/kit/stack/parts`.
+Import from `@codeui/solid/stack/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -377,7 +377,7 @@ See [Stack](/docs/components/stack) for composition and state attributes.
 
 ### `switchStyles`
 
-Import from `@codeui/kit/switch/parts`. Also exported from `@codeui/kit`.
+Import from `@codeui/solid/switch/parts`. Also exported from `@codeui/solid`.
 
 | Function | Returns |
 | --- | --- |
@@ -397,7 +397,7 @@ See [Switch](/docs/components/switch) for composition and state attributes.
 
 ### `textStyles`
 
-Import from `@codeui/kit/text/parts`.
+Import from `@codeui/solid/text/parts`.
 
 | Function | Returns |
 | --- | --- |
@@ -411,7 +411,7 @@ See [Text](/docs/components/text) for composition and state attributes.
 
 ### `toastStyles`
 
-Import from `@codeui/kit/toast/parts`.
+Import from `@codeui/solid/toast/parts`.
 
 | Function | Returns |
 | --- | --- |

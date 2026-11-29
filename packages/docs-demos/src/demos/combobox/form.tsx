@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Combobox } from "@codeui/kit";
+import { Button, Combobox } from "@codeui/solid";
 
 const languages = ["TypeScript", "JavaScript", "Rust", "Python", "Go"];
 

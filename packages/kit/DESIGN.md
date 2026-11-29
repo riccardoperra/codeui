@@ -1,9 +1,9 @@
 # Inkstone
 
-Inkstone is the design language of `@codeui/kit` and CodeImage. This file is the specification. Read it before you build or change any interface that uses the kit, in this repository or in an app.
+Inkstone is the design language of `@codeui/solid` and CodeImage. This file is the specification. Read it before you build or change any interface that uses the kit, in this repository or in an app.
 
 - **This file says what to do.** Each rule has a one-line reason. The documentation site (`apps/docs/content/docs/design/`) explains the reasoning at length, with examples.
-- **It ships with the package** as `node_modules/@codeui/kit/DESIGN.md`, so an app reads the version that matches its kit. An app's own `DESIGN.md` starts from this file and records only its product decisions.
+- **It ships with the package** as `node_modules/@codeui/solid/DESIGN.md`, so an app reads the version that matches its kit. An app's own `DESIGN.md` starts from this file and records only its product decisions.
 - **CodeImage is the reference app.** When CodeImage and this file disagree, open an issue and fix one of them. Do not copy the drift.
 
 Rules are plain statements. **Proposed** marks a rule that the kit or CodeImage does not follow yet. Token names are the `--cui-*` custom properties from `@codeui/styles/theme.css`.

@@ -1,4 +1,4 @@
-import { Text, breakpoints } from "@codeui/kit";
+import { Text, breakpoints } from "@codeui/solid";
 import { For } from "solid-js";
 
 export default function Breakpoints() {

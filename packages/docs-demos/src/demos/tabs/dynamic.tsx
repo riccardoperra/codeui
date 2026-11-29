@@ -1,4 +1,4 @@
-import { Button, Tabs, TabsList, TabsHeader, TabsContent } from "@codeui/kit";
+import { Button, Tabs, TabsList, TabsHeader, TabsContent } from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 export default function Dynamic() {
 	const [tabs, setTabs] = createSignal([{ id: "snippet-1", title: "Fetch with retries" }]);

@@ -1,4 +1,4 @@
-import { RadioList, RadioListItem } from "@codeui/kit";
+import { RadioList, RadioListItem } from "@codeui/solid";
 
 export default function RadioListAnatomy() {
 	return (

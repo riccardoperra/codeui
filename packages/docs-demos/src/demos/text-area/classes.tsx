@@ -1,4 +1,4 @@
-import { TextArea } from "@codeui/kit";
+import { TextArea } from "@codeui/solid";
 import "./classes.css";
 
 export default function TextAreaClasses() {

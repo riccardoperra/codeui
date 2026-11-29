@@ -1,4 +1,4 @@
-import { SvgIcon } from "@codeui/kit";
+import { SvgIcon } from "@codeui/solid";
 // TODO: add icon
 import { SvgIconProps } from "../../../../kit/src/icons/SvgIcon";
 

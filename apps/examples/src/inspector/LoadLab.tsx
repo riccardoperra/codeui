@@ -1,4 +1,4 @@
-import { Button, NumberField, SegmentedControl, SegmentedControlItem, Slider, Switch, Text } from "@codeui/kit";
+import { Button, NumberField, SegmentedControl, SegmentedControlItem, Slider, Switch, Text } from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 import { formatNumber } from "../shared/format";
 import { createControlSize } from "../shared/size";

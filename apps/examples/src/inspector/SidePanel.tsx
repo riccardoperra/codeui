@@ -1,4 +1,4 @@
-import { Accordion, type AccordionEntry, SegmentedControl, SegmentedControlItem, Text } from "@codeui/kit";
+import { Accordion, type AccordionEntry, SegmentedControl, SegmentedControlItem, Text } from "@codeui/solid";
 import FlaskConical from "@lucide/solid/icons/flask-conical";
 import Gauge from "@lucide/solid/icons/gauge";
 import ListTree from "@lucide/solid/icons/list-tree";

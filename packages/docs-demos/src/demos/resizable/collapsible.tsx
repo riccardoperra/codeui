@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Resizable, ResizableHandle, ResizablePanel, Text } from "@codeui/kit";
+import { Resizable, ResizableHandle, ResizablePanel, Text } from "@codeui/solid";
 
 /** Padding goes on a child: on the panel it would add to the size Kobalte sets. */
 const pane = { padding: "var(--cui-space-4)" };

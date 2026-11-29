@@ -1,4 +1,4 @@
-import { OptionCardGroup, Stack } from "@codeui/kit";
+import { OptionCardGroup, Stack } from "@codeui/solid";
 const items = [{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }, { value: "system", label: "System", disabled: true }];
 export default function Disabled() {
 	return <Stack gap="6">

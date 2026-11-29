@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { RadioList, RadioListItem, RadioListProps } from "@codeui/kit";
+import { RadioList, RadioListItem, RadioListProps } from "@codeui/solid";
 import { For } from "solid-js";
 import { DocsMultipleItemsContainer } from "./components/Section.jsx";
 

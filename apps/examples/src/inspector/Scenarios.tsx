@@ -1,4 +1,4 @@
-import { Alert, Button, Listbox, Text } from "@codeui/kit";
+import { Alert, Button, Listbox, Text } from "@codeui/solid";
 import Play from "@lucide/solid/icons/play";
 import { createSignal } from "solid-js";
 import { createControlSize } from "../shared/size";

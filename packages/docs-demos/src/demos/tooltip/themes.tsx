@@ -1,4 +1,4 @@
-import { Button, Tooltip } from "@codeui/kit";
+import { Button, Tooltip } from "@codeui/solid";
 
 export default function TooltipThemes() {
 	return (

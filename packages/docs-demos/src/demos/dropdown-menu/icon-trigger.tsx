@@ -6,7 +6,7 @@ import {
 	DropdownMenuTrigger,
 	IconButton,
 	icons,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 export default function DropdownMenuIconTrigger() {
 	return (

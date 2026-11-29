@@ -36,7 +36,7 @@ Each section holds a TODO comment that says what goes in it. Fill the section, t
 ## Write a demo
 
 ```tsx title="packages/docs-demos/src/demos/toast/basic.tsx"
-import { Button, createToaster, Toaster } from "@codeui/kit";
+import { Button, createToaster, Toaster } from "@codeui/solid";
 
 export default function ToastBasic() {
 	const notifications = createToaster();
@@ -63,7 +63,7 @@ There is no registry. The client and server bundles find demos with `import.meta
 
 - Write one demo per variant axis and one per distinct state. Add composition demos that show the component in a real screen.
 - Use CodeImage content, such as snippet names, export formats, and editor settings. Do not use "foo" and "bar".
-- Import ready components from `@codeui/kit` and parts as a namespace from `@codeui/kit/<name>`. Copy what an app would write.
+- Import ready components from `@codeui/solid` and parts as a namespace from `@codeui/solid/<name>`. Copy what an app would write.
 - Follow the same rules as kit code. Read values from `--cui-*` tokens. Give every control an accessible name.
 - A demo can import a plain `.css` file next to it. The page does not print imported CSS, so paste it under the demo in a `css` code block with a `title`.
 - Add `source="hidden"` to `SolidDemo` only for a demo whose code teaches nothing, such as a token swatch grid.
@@ -78,8 +78,8 @@ pnpm --filter @codeui/docs-demos exec tsc --noEmit -p .
 ## Write a props table
 
 ```ts title="packages/docs-demos/src/props/badge.ts"
-import type { BadgeProps } from "@codeui/kit";
-import type { RootProps, IconProps, LabelProps } from "@codeui/kit/badge/parts";
+import type { BadgeProps } from "@codeui/solid";
+import type { RootProps, IconProps, LabelProps } from "@codeui/solid/badge/parts";
 import type { PropNotes } from "./notes";
 
 export type Badge = Pick<
@@ -107,7 +107,7 @@ The generator keeps each shown type short:
 - A kit alias name, such as `Gap` or `SelectClasses`, links to its declaration. The full type opens under the row.
 - The build fails when a shown type is longer than 80 characters. Set `type` in the prop's note to a shorter form. The table keeps the full type under the row.
 
-- Import kit symbols with `import type` only. The generator loads these files in Node, and a runtime import of `@codeui/kit` crashes it.
+- Import kit symbols with `import type` only. The generator loads these files in Node, and a runtime import of `@codeui/solid` crashes it.
 - Export one `Pick<…>` projection per ready export and one per styled part. Keep only the props the kit adds or changes.
 - Add a `<Name>Inherited` projection for the Kobalte props that change behavior, such as `open` or `onChange`. Link the Kobalte page for the rest.
 - Put the default and a one-line description of each prop in `notes`, keyed by projection name. The description from the JSDoc comment is used when the note has none.

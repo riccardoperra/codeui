@@ -1,5 +1,5 @@
 ---
-"@codeui/kit": minor
+"@codeui/solid": minor
 "@codeui/styles": minor
 ---
 

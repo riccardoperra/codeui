@@ -1,4 +1,4 @@
-import { Combobox } from "@codeui/kit";
+import { Combobox } from "@codeui/solid";
 
 const fonts = ["JetBrains Mono", "Fira Code", "Source Code Pro"];
 

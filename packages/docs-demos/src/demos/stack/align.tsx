@@ -1,4 +1,4 @@
-import { Badge, Stack, Text, tokens } from "@codeui/kit";
+import { Badge, Stack, Text, tokens } from "@codeui/solid";
 import { For } from "solid-js";
 
 const aligns = ["start", "center", "end", "stretch", "baseline"] as const;

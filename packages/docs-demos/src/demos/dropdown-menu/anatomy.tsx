@@ -1,4 +1,4 @@
-import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@codeui/kit";
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@codeui/solid";
 
 /** An open, non-modal menu drawn inline so the figure leaves the page interactive. */
 export default function DropdownMenuAnatomy() {

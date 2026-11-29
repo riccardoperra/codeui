@@ -1,5 +1,5 @@
-import type { AvatarProps } from "@codeui/kit";
-import type { RootProps } from "@codeui/kit/avatar/parts";
+import type { AvatarProps } from "@codeui/solid";
+import type { RootProps } from "@codeui/solid/avatar/parts";
 import type { PropNotes } from "./notes";
 
 /** Props that Avatar adds. Every other prop goes to the root span. */
@@ -16,7 +16,7 @@ export type Avatar = Pick<
 	| "class"
 >;
 
-/** Props of the Root part from @codeui/kit/avatar/parts. */
+/** Props of the Root part from @codeui/solid/avatar/parts. */
 export type AvatarRoot = Pick<RootProps, "size" | "unassigned" | "hue" | "class">;
 
 export const notes = {

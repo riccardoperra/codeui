@@ -21,7 +21,7 @@ import {
 	Text,
 	TextField,
 	Tooltip,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import { createEffect, createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { formatMoneyWhole, formatNumber } from "../shared/format";

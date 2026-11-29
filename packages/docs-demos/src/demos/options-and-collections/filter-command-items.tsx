@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { filterCommandItems, TextField, type CommandItem } from "@codeui/kit";
+import { filterCommandItems, TextField, type CommandItem } from "@codeui/solid";
 
 const commands: CommandItem[] = [
 	{ id: "export-png", textValue: "Export as PNG", label: "Export as PNG", group: "Export" },

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Button, Combobox, createComboboxOptions, icons, Stack } from "@codeui/kit";
-import * as C from "@codeui/kit/combobox/parts";
+import { Button, Combobox, createComboboxOptions, icons, Stack } from "@codeui/solid";
+import * as C from "@codeui/solid/combobox/parts";
 import { createSignal } from "solid-js";
 import { type JSX } from "@solidjs/web";
 

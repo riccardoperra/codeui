@@ -6,7 +6,7 @@ import {
 	layoutVars,
 	breakpoints,
 	responsiveStyle,
-} from "@codeui/kit/tokens";
+} from "@codeui/solid/tokens";
 
 export const consumer = style({
 	color: tokens.text.default,

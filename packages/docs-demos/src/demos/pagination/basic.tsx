@@ -1,4 +1,4 @@
-import { Pagination } from "@codeui/kit";
+import { Pagination } from "@codeui/solid";
 import { createSignal } from "solid-js";
 export default function Basic() {
 	const [page, setPage] = createSignal(1);

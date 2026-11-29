@@ -1,4 +1,4 @@
-import { Badge, Stack, Text } from "@codeui/kit";
+import { Badge, Stack, Text } from "@codeui/solid";
 
 export default function StackAnatomy() {
 	return (

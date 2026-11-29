@@ -27,31 +27,31 @@
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
 		"paths": {
-			"@codeui/kit": [
+			"@codeui/solid": [
 				"../kit/src/index.tsx"
 			],
-			"@codeui/kit/dialog/parts": [
+			"@codeui/solid/dialog/parts": [
 				"../kit/src/parts/dialog.tsx"
 			],
-			"@codeui/kit/accordion/parts": [
+			"@codeui/solid/accordion/parts": [
 				"../kit/src/parts/accordion.tsx"
 			],
-			"@codeui/kit/popover/parts": [
+			"@codeui/solid/popover/parts": [
 				"../kit/src/parts/popover.tsx"
 			],
-			"@codeui/kit/combobox/parts": [
+			"@codeui/solid/combobox/parts": [
 				"../kit/src/parts/combobox.tsx"
 			],
-			"@codeui/kit/command-menu/parts": [
+			"@codeui/solid/command-menu/parts": [
 				"../kit/src/parts/command-menu.tsx"
 			],
-			"@codeui/kit/alert/parts": [
+			"@codeui/solid/alert/parts": [
 				"../kit/src/parts/alert.tsx"
 			],
-			"@codeui/kit/toast/parts": [
+			"@codeui/solid/toast/parts": [
 				"../kit/src/parts/toast.tsx"
 			],
-			"@codeui/kit/sheet/parts": [
+			"@codeui/solid/sheet/parts": [
 				"../kit/src/parts/sheet.tsx"
 			]
 		}

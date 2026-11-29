@@ -1,4 +1,4 @@
-import { Button, Kbd, Stack } from "@codeui/kit";
+import { Button, Kbd, Stack } from "@codeui/solid";
 
 export default function KbdInButton() {
 	return (

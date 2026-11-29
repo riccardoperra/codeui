@@ -29,4 +29,4 @@ const buttonHeight = tokens.control.height.md; // var(--cui-control-height-md)
 - `@codeui/inkstone/resolver.json` is the DTCG resolver for tools that need the original sources.
 - `@codeui/inkstone/custom-media.css` provides the shared breakpoint aliases for a build tool that supports draft custom media. `@codeui/inkstone/layers.css` declares the shared cascade order.
 
-`@codeui/styles` adds component CSS and its local token aliases. `@codeui/kit` loads the theme and styles for Solid components automatically.
+`@codeui/styles` adds component CSS and its local token aliases. `@codeui/solid` loads the theme and styles for Solid components automatically.

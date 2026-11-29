@@ -6,7 +6,7 @@ import {
 	HoverCardTrigger,
 	Link,
 	Text,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { For } from "solid-js";
 
 // Each state changes shape as well as colour. A finished entry shows no icon.

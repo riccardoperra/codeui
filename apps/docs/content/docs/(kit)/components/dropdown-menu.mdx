@@ -47,7 +47,7 @@ The `rightSlot` of an item and of a submenu trigger renders in a `div` without a
 <SolidDemo name="dropdown-menu/groups" />
 
 Split related actions with `DropdownMenuSeparator`. Keep a destructive action, such as Delete, in its own group at the end.
-Use `Group` and `GroupLabel` from `@codeui/kit/dropdown-menu/parts` to label a set of actions. Add your own styles to the group label or render it as a kit `Text`.
+Use `Group` and `GroupLabel` from `@codeui/solid/dropdown-menu/parts` to label a set of actions. Add your own styles to the group label or render it as a kit `Text`.
 
 ### Submenu
 
@@ -135,12 +135,12 @@ Kobalte's `DropdownMenu.Separator`. A line between groups. It also replaces any 
 
 ## Styled parts API
 
-Import from `@codeui/kit/dropdown-menu/parts` to build a menu with a reusable structure. Keep `Trigger` and `Portal` under the same `Root`. Use `GroupLabel` inside `Group` to name a set of related items.
+Import from `@codeui/solid/dropdown-menu/parts` to build a menu with a reusable structure. Keep `Trigger` and `Portal` under the same `Root`. Use `GroupLabel` inside `Group` to name a set of related items.
 
 ```tsx
-import { Button } from "@codeui/kit/button";
-import * as M from "@codeui/kit/dropdown-menu/parts";
-import { Text } from "@codeui/kit/text";
+import { Button } from "@codeui/solid/button";
+import * as M from "@codeui/solid/dropdown-menu/parts";
+import { Text } from "@codeui/solid/text";
 
 <M.Root>
 	<M.Trigger as={Button} variant="secondary">Export</M.Trigger>

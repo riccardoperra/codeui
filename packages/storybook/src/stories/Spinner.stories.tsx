@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Button, Spinner } from "@codeui/kit";
+import { Button, Spinner } from "@codeui/solid";
 import { For } from "solid-js";
 import { DocsItemsContainer } from "./components/Section.jsx";
 

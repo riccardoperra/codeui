@@ -7,7 +7,7 @@ description: "Add classes to individual kit parts."
 
 <SolidDemo name="classes/field" />
 
-`mergeClasses` is a public root export from `@codeui/kit`.
+`mergeClasses` is a public root export from `@codeui/solid`.
 Its signature is `(...classNames: Array<string | null | undefined>) => string`.
 It removes falsy entries and joins the remaining strings with one space.
 Empty input returns an empty string. Duplicate classes and whitespace inside a string remain unchanged.
@@ -15,7 +15,7 @@ It does not resolve Tailwind conflicts. Booleans, arrays, and objects are not ac
 
 ## `FieldClasses`
 
-`FieldClasses` is a public type from `@codeui/kit`. Every key is optional and accepts a string.
+`FieldClasses` is a public type from `@codeui/solid`. Every key is optional and accepts a string.
 The keys identify named parts. They are not literal `data-cui` attribute values.
 
 | Key | TextField `data-cui` |

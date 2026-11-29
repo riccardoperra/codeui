@@ -1,4 +1,4 @@
-import { Kbd, Stack, Text } from "@codeui/kit";
+import { Kbd, Stack, Text } from "@codeui/solid";
 import { createSignal, onSettled, Show } from "solid-js";
 
 /** True on macOS, iOS and iPadOS. Reads the browser, so call it only after mount. */

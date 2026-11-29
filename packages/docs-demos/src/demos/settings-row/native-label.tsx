@@ -1,4 +1,4 @@
-import { SettingsGroup, SettingsRow, TextField } from "@codeui/kit";
+import { SettingsGroup, SettingsRow, TextField } from "@codeui/solid";
 import "./settings-row.css";
 
 export default function NativeLabel() {

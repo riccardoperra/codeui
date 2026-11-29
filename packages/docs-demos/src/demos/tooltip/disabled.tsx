@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Switch, Tooltip } from "@codeui/kit";
+import { Button, Switch, Tooltip } from "@codeui/solid";
 
 export default function TooltipDisabled() {
 	const [hints, setHints] = createSignal(false);

@@ -8,7 +8,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 	Toaster,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { createSignal } from "solid-js";
 import "./showcase.css";
 

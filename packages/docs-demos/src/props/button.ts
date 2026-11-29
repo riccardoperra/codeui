@@ -1,5 +1,5 @@
 import type { ComponentProps } from "@solidjs/web";
-import type { Button as KitButton, ButtonProps } from "@codeui/kit";
+import type { Button as KitButton, ButtonProps } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 
 export type Button = Pick<ButtonProps, "variant" | "size" | "ghost" | "pill" | "block" | "loading" | "leftIcon" | "class">;

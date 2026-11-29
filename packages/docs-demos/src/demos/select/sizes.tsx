@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Select } from "@codeui/kit";
+import { Select } from "@codeui/solid";
 
 const sizes = ["xs", "sm", "md", "lg"] as const;
 const fonts = ["JetBrains Mono", "Fira Code", "Source Code Pro"];

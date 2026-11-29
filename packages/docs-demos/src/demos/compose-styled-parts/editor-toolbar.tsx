@@ -1,4 +1,4 @@
-import { Button, Switch } from "@codeui/kit";
+import { Button, Switch } from "@codeui/solid";
 import { createSignal } from "solid-js";
 import "./editor-toolbar.css";
 

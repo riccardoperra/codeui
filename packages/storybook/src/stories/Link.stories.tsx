@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Link } from "@codeui/kit";
+import { Link } from "@codeui/solid";
 
 // TODO: improve?
 // More on how to set up stories at: https://storybook.js.org/docs/7.0/solid/writing-stories/introduction

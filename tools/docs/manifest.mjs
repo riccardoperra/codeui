@@ -63,15 +63,15 @@ export function propose(exports) {
 		return `${page.slug}#styled-parts-api`;
 	};
 
-	const rootValues = exports.filter(e => e.entry === '@codeui/kit' && e.kind === 'value').map(e => e.symbol);
+	const rootValues = exports.filter(e => e.entry === '@codeui/solid' && e.kind === 'value').map(e => e.symbol);
 	const rootAssignment = new Map();
 	const out = {};
 	const assign = (e, target) => {
 		(out[e.entry] ??= {})[e.symbol] = target;
-		if (e.entry === '@codeui/kit') rootAssignment.set(e.symbol, target);
+		if (e.entry === '@codeui/solid') rootAssignment.set(e.symbol, target);
 	};
 
-	for (const e of exports.filter(x => x.entry === '@codeui/kit')) {
+	for (const e of exports.filter(x => x.entry === '@codeui/solid')) {
 		if (owned.has(e.symbol)) { assign(e, owned.get(e.symbol)); continue; }
 		if (typeOwners[e.symbol]) { assign(e, typeOwners[e.symbol]); continue; }
 		const parts = partsPage(e.symbol);
@@ -88,9 +88,9 @@ export function propose(exports) {
 		else assign(e, owned.get(owner));
 	}
 
-	for (const e of exports.filter(x => x.entry !== '@codeui/kit')) {
+	for (const e of exports.filter(x => x.entry !== '@codeui/solid')) {
 		const fromRoot = rootAssignment.get(e.symbol);
-		const subpath = e.entry.slice('@codeui/kit/'.length).replace(/\/parts$/, '');
+		const subpath = e.entry.slice('@codeui/solid/'.length).replace(/\/parts$/, '');
 		const page = bySubpath.get(subpath);
 		if (fromRoot && !fromRoot.startsWith('utilities/styles-reference#') && (!page || fromRoot.startsWith(`${page.slug}#`) || fromRoot.startsWith('utilities/'))) {
 			assign(e, fromRoot);

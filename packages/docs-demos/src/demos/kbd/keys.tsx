@@ -1,4 +1,4 @@
-import { Kbd, Stack } from "@codeui/kit";
+import { Kbd, Stack } from "@codeui/solid";
 import { For } from "solid-js";
 
 const keys = ["Esc", "Enter", "Tab", "Space", "⌫", "↑", "↓", "←", "→", "/", "?"];

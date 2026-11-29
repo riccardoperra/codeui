@@ -40,12 +40,15 @@ let cssServer;
 try {
 	run("pnpm", ["run", "build:kit"]);
 	const tarballs = {};
-	for (const name of ["inkstone", "styles", "kit"]) {
-		run("pnpm", ["--dir", `packages/${name}`, "pack", "--pack-destination", scratch]);
+	for (const directory of ["inkstone", "styles", "kit"]) {
+		const packageDir = join(root, "packages", directory);
+		const { name } = JSON.parse(readFileSync(join(packageDir, "package.json"), "utf8"));
+		const tarballPrefix = `${name.slice(1).replace("/", "-")}-`;
+		run("pnpm", ["--dir", packageDir, "pack", "--pack-destination", scratch]);
 		tarballs[name] = join(
 			scratch,
 			readdirSync(scratch).find(
-				file => file.startsWith(`codeui-${name}-`) && file.endsWith(".tgz"),
+				file => file.startsWith(tarballPrefix) && file.endsWith(".tgz"),
 			),
 		);
 	}
@@ -55,7 +58,7 @@ try {
 		join(inkstone, "package.json"),
 		JSON.stringify({
 			private: true,
-			dependencies: { "@codeui/inkstone": `file:${tarballs.inkstone}` },
+			dependencies: { "@codeui/inkstone": `file:${tarballs["@codeui/inkstone"]}` },
 		}),
 	);
 	run("npm", ["install", "--no-audit", "--no-fund"], inkstone);
@@ -90,9 +93,10 @@ assert.equal(require("@codeui/inkstone/package.json").dependencies, undefined);
 		const cwd = join(scratch, name);
 		cpSync(join(root, "examples", `consumer-${name}`), cwd, { recursive: true });
 		const manifest = JSON.parse(readFileSync(join(cwd, "package.json"), "utf8"));
-		if (name !== "css") manifest.dependencies["@codeui/kit"] = `file:${tarballs.kit}`;
-		manifest.dependencies["@codeui/styles"] = `file:${tarballs.styles}`;
-		manifest.dependencies["@codeui/inkstone"] = `file:${tarballs.inkstone}`;
+		for (const [packageName, tarball] of Object.entries(tarballs)) {
+			if (name === "css" && packageName === "@codeui/solid") continue;
+			manifest.dependencies[packageName] = `file:${tarball}`;
+		}
 		writeFileSync(join(cwd, "package.json"), JSON.stringify(manifest, null, 2));
 		run("npm", ["install", "--no-audit", "--no-fund"], cwd);
 

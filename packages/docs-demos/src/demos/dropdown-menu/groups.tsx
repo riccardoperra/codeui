@@ -6,7 +6,7 @@ import {
 	DropdownMenuPortal,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 export default function DropdownMenuGroups() {
 	return (

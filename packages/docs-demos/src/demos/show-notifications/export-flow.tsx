@@ -1,4 +1,4 @@
-import { Button, createToaster, Toaster } from "@codeui/kit";
+import { Button, createToaster, Toaster } from "@codeui/solid";
 
 const snippet = `fn main() {\n    println!("Hello, CodeImage");\n}`;
 

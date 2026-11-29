@@ -9,7 +9,7 @@ import {
 	SettingsGroup,
 	SettingsRow,
 	Switch,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { For } from "solid-js";
 import { type JSX } from "@solidjs/web";
 

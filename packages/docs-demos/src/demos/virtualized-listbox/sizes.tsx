@@ -1,5 +1,5 @@
 import "./layout.css";
-import { VirtualizedListbox } from "@codeui/kit";
+import { VirtualizedListbox } from "@codeui/solid";
 import { For } from "solid-js";
 const options = ["JetBrains Mono", "Fira Code", "Source Code Pro"].map(label => ({ value: label, label, disabled: label === "Source Code Pro" }));
 export default function Sizes() {

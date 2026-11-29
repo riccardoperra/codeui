@@ -1,4 +1,4 @@
-import { SettingsRow, Switch } from "@codeui/kit";
+import { SettingsRow, Switch } from "@codeui/solid";
 import "./showcase.css";
 
 export default function Notifications() {

@@ -1,4 +1,4 @@
-import { Checkbox } from "@codeui/kit";
+import { Checkbox } from "@codeui/solid";
 import "./showcase.css";
 
 export default function EmailTopics() {

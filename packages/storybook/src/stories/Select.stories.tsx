@@ -1,4 +1,4 @@
-import { Button, createSelectOptions, Select, TextFieldProps } from "@codeui/kit";
+import { Button, createSelectOptions, Select, TextFieldProps } from "@codeui/solid";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import {
 	DocsContainerFlex,

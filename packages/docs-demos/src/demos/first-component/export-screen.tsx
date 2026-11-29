@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Stack, Text, TextField } from "@codeui/kit";
+import { Button, Stack, Text, TextField } from "@codeui/solid";
 export default function ExportScreen() {
 	const [name, setName] = createSignal("Fetch example");
 	const [saved, setSaved] = createSignal(false);

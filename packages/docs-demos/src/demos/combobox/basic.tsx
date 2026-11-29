@@ -1,4 +1,4 @@
-import { Combobox } from "@codeui/kit/combobox";
+import { Combobox } from "@codeui/solid/combobox";
 
 const languages = ["TypeScript", "JavaScript", "Rust", "Python", "Go", "Kotlin", "Swift"];
 

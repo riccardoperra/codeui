@@ -1,4 +1,4 @@
-import { Badge, Stack, Text } from "@codeui/kit";
+import { Badge, Stack, Text } from "@codeui/solid";
 
 // Before, with @codeimage/ui:
 //   <HStack spacing="2" alignItems="center"> ... </HStack>

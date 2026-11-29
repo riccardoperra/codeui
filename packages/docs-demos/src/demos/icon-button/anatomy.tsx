@@ -1,4 +1,4 @@
-import { IconButton, icons } from "@codeui/kit";
+import { IconButton, icons } from "@codeui/solid";
 
 export default function IconButtonAnatomy() {
 	return (

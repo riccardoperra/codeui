@@ -1,4 +1,4 @@
-import { Button, Sheet } from "@codeui/kit";
+import { Button, Sheet } from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 
 function Example(props: { side?: "left" | "right" | "bottom" }) {

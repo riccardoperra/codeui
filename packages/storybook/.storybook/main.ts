@@ -34,19 +34,19 @@ const config: StorybookConfig = {
 		return mergeConfig(config, {
 			// Add dependencies to pre-optimization
 			optimizeDeps: {
-				// @codeui/kit resolves to JSX source under the "solid" condition, so
+				// @codeui/solid resolves to JSX source under the "solid" condition, so
 				// pre-bundle its plain JS dependencies instead of the kit itself.
 				include: [
 					"storybook-dark-mode",
 					"@kobalte/utils",
-					"@codeui/kit > clsx",
-					"@codeui/kit > @maskito/core",
-					"@codeui/kit > @maskito/kit",
-					"@codeui/kit > @solid-primitives/controlled-signal",
-					"@codeui/kit > @solid-primitives/pagination",
-					"@codeui/kit > @solid-primitives/scheduled",
-					"@codeui/kit > @solid-primitives/utils",
-					"@codeui/kit > @tanstack/virtual-core",
+					"@codeui/solid > clsx",
+					"@codeui/solid > @maskito/core",
+					"@codeui/solid > @maskito/kit",
+					"@codeui/solid > @solid-primitives/controlled-signal",
+					"@codeui/solid > @solid-primitives/pagination",
+					"@codeui/solid > @solid-primitives/scheduled",
+					"@codeui/solid > @solid-primitives/utils",
+					"@codeui/solid > @tanstack/virtual-core",
 				],
 			},
 		});

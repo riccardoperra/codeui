@@ -1,4 +1,4 @@
-import { OptionCardGroup } from "@codeui/kit";
+import { OptionCardGroup } from "@codeui/solid";
 import type { JSX } from "@solidjs/web";
 
 // Schematic previews in each option's own colours (Inkstone §9.4).

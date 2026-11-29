@@ -1,4 +1,4 @@
-import { Listbox } from "@codeui/kit";
+import { Listbox } from "@codeui/solid";
 const groups = [
 	{ label: "Web", languages: ["TypeScript", "CSS"] },
 	{ label: "Systems", languages: ["Rust", "Go"] },

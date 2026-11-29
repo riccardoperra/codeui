@@ -1,4 +1,4 @@
-import { OptionCardGroup } from "@codeui/kit";
+import { OptionCardGroup } from "@codeui/solid";
 
 // A schematic in each option's own colours: the orb is the mode, the rim
 // follows the text colour so it reads on either theme.

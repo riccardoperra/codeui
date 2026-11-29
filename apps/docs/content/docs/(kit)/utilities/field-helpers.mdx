@@ -42,7 +42,7 @@ The invalid and disabled styles key on the `data-invalid` and `data-disabled` at
 ## `createFieldLabelProps`
 
 ```ts
-import { createFieldLabelProps } from "@codeui/kit";
+import { createFieldLabelProps } from "@codeui/solid";
 
 function createFieldLabelProps<T extends ValidComponent = "label">(
 	props: PolymorphicProps<T>,
@@ -67,7 +67,7 @@ The label font size follows the nearest `data-field-size` attribute, from 12px a
 ## `createFieldErrorMessageProps`
 
 ```ts
-import { createFieldErrorMessageProps, type FieldWithErrorMessageSupport } from "@codeui/kit";
+import { createFieldErrorMessageProps, type FieldWithErrorMessageSupport } from "@codeui/solid";
 
 function createFieldErrorMessageProps<T extends FieldWithErrorMessageSupport>(
 	props: T,
@@ -83,7 +83,7 @@ The helper renders nothing and sets no id or role. Render the message only while
 ## `styleFieldMessage`
 
 ```ts
-import { styleFieldMessage } from "@codeui/kit";
+import { styleFieldMessage } from "@codeui/solid";
 
 function styleFieldMessage(
 	sizesMap: Record<"xs" | "sm" | "md" | "lg", "xs" | "sm" | "md" | "lg" | "xl">,
@@ -113,7 +113,7 @@ Use it when you add a text part to a custom field, such as a character counter, 
 
 ## Field style exports
 
-These namespaces hold the classes and variables that the helpers and the ready fields use. Import them from `@codeui/kit`.
+These namespaces hold the classes and variables that the helpers and the ready fields use. Import them from `@codeui/solid`.
 
 | Export                                | Holds                                                                               |
 | ------------------------------------- | ----------------------------------------------------------------------------------- |

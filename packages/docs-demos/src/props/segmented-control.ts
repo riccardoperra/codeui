@@ -1,4 +1,4 @@
-import type { SegmentedControlProps, SegmentedControlItemProps } from "@codeui/kit";
+import type { SegmentedControlProps, SegmentedControlItemProps } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 export type SegmentedControl = Pick<
 	SegmentedControlProps,

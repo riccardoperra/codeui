@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { HoverCard, HoverCardContent, HoverCardTrigger, Link } from "@codeui/kit";
+import { HoverCard, HoverCardContent, HoverCardTrigger, Link } from "@codeui/solid";
 
 const placements = ["top-start", "right-start", "bottom-start", "left-start"] as const;
 

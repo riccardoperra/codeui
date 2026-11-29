@@ -1,5 +1,5 @@
-import { Button } from "@codeui/kit";
-import * as S from "@codeui/kit/sheet/parts";
+import { Button } from "@codeui/solid";
+import * as S from "@codeui/solid/sheet/parts";
 export default function Demo() {
 	return <S.Root modal={false}>
 		<S.Trigger as={Button} variant="secondary">Open layers</S.Trigger>

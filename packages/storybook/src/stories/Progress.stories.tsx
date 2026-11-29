@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { Progress, Stack } from "@codeui/kit";
+import { Progress, Stack } from "@codeui/solid";
 const meta = { title: "DesignSystem/Progress", component: Progress } satisfies Meta<
 	typeof Progress
 >;

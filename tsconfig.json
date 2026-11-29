@@ -31,7 +31,7 @@
 			"@testing-library/jest-dom/vitest"
 		],
 		"paths": {
-			"@codeui/kit": [
+			"@codeui/solid": [
 				"./packages/kit/src/index.tsx"
 			]
 		}

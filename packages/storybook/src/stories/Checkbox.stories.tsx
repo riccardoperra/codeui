@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Checkbox, CheckBoxProps } from "@codeui/kit";
+import { Checkbox, CheckBoxProps } from "@codeui/solid";
 import { For } from "solid-js";
 import { DocsMultipleItemsContainer } from "./components/Section.jsx";
 

@@ -4,17 +4,17 @@
 
 # CodeUI - [CodeImage](https://github.com/riccardoperra/codeimage) UI Kit
 
-Install `@codeui/kit`, `solid-js@^2`, and `@solidjs/web@^2`. Use `@solidjs/vite-plugin` to compile Solid JSX. Solid components import their compiled CSS and theme automatically. No CSS import or vanilla-extract plugin is required in your app.
+Install `@codeui/solid`, `solid-js@^2`, and `@solidjs/web@^2`. Use `@solidjs/vite-plugin` to compile Solid JSX. Solid components import their compiled CSS and theme automatically. No CSS import or vanilla-extract plugin is required in your app.
 
 ```ts
-import { Button } from "@codeui/kit";
+import { Button } from "@codeui/solid";
 ```
 
-Each component loads its stylesheet and shared dependencies. Bundlers can remove unused component modules and their CSS. Token-only imports from `@codeui/kit/tokens` remain free of CSS imports.
+Each component loads its stylesheet and shared dependencies. Bundlers can remove unused component modules and their CSS. Token-only imports from `@codeui/solid/tokens` remain free of CSS imports.
 
 The styles package can be installed without Solid. The library builds its styles from plain CSS and DTCG design tokens. Selection is per component, with all its variants and states retained.
 
-In vanilla-extract `*.css.ts` files, import `tokens`, `themeVars`, `themeTokens`, `layoutVars`, `breakpoints`, and `responsiveStyle` from `@codeui/kit/tokens`.
+In vanilla-extract `*.css.ts` files, import `tokens`, `themeVars`, `themeTokens`, `layoutVars`, `breakpoints`, and `responsiveStyle` from `@codeui/solid/tokens`.
 This entry has no Solid or Kobalte imports and is safe to evaluate during style builds in Node; the root entry keeps the same exports for compatibility.
 
 ## Theming with plain CSS
@@ -68,7 +68,7 @@ Set `data-cui-theme="dark"` or `data-cui-theme="light"` on `<html>` or on any su
 }
 ```
 
-The names follow `--cui-<role>-<name>`. The roles are `surface`, `text`, `action`, `accent`, `border`, `focus`, `shadow`, `radius`, `space`, `control`, `font` and `motion`. [`k5-token-map.json`](../../docs/kit-2026/design/k5-token-map.json) lists every name with its dark and light value. In TypeScript, `tokens` from `@codeui/kit` holds the same names as `var(--cui-…)` strings.
+The names follow `--cui-<role>-<name>`. The roles are `surface`, `text`, `action`, `accent`, `border`, `focus`, `shadow`, `radius`, `space`, `control`, `font` and `motion`. [`k5-token-map.json`](../../docs/kit-2026/design/k5-token-map.json) lists every name with its dark and light value. In TypeScript, `tokens` from `@codeui/solid` holds the same names as `var(--cui-…)` strings.
 
 ## Changelog
 

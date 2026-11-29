@@ -1,11 +1,11 @@
-import type { AlertProps } from "@codeui/kit";
+import type { AlertProps } from "@codeui/solid";
 import type {
 	RootProps,
 	IconProps,
 	TitleProps,
 	DescriptionProps,
 	ActionProps,
-} from "@codeui/kit/alert/parts";
+} from "@codeui/solid/alert/parts";
 import type { PropNotes } from "./notes";
 
 export type Alert = Pick<

@@ -1,4 +1,4 @@
-import { Listbox, VirtualizedListbox } from "@codeui/kit";
+import { Listbox, VirtualizedListbox } from "@codeui/solid";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
 type Story = StoryObj<typeof meta>;

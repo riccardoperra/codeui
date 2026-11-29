@@ -9,7 +9,7 @@ Dialog and Popover open from a trigger, move focus inside, trap Tab while modal,
 - `dialog-dismiss` closes on Escape and on `dialog-close-button`, and returns focus to the trigger.
 - `dialog-sizes` renders `xs`, `sm`, `md`, `lg`, `xl`, `full` panels.
 - `dialog-overflow` scrolls long content inside the panel with a footer.
-- `dialog-parts` composes `@codeui/kit/dialog/parts` parts (`Root`, `Trigger`, `Overlay`, `Positioner`, `Content`, `Header`, `Title`, `CloseButton`, `Description`, `Body`, `Footer`).
+- `dialog-parts` composes `@codeui/solid/dialog/parts` parts (`Root`, `Trigger`, `Overlay`, `Positioner`, `Content`, `Header`, `Title`, `CloseButton`, `Description`, `Body`, `Footer`).
 - `dialog-settings-layout` composes `size="settings"`, `chrome="inset"`, `Sidebar`, `Nav`, `NavItem`, `Main` and `Section`: arrow keys, Home and End move focus in the nav, Enter selects, `aria-current="page"` marks the current section.
 - `dialog-export-layout` composes `size="export"`, `chrome="inset"`, a `layout="split"` body, an actions `Footer` and a two-column `Section` well; both stack at 768px and below.
 - `dialog-motion` sets `data-motion="none"` on the panel and positioner after a keyboard open or close. A journey cannot prove the animation itself (the harness disables animations).
@@ -21,7 +21,7 @@ Dialog and Popover open from a trigger, move focus inside, trap Tab while modal,
 - `hovercard-touch` opens the card on a touch tap without following the link, places it on the right of the trigger by default, keeps the floating surface (dialog fill, shadow with the dark inset ring, radius 16, max width 320), closes on an outside press, and opens at once on a mouse click. Journey: `journeys/hovercard-touch.mjs` on `designsystem-hovercard--hover-card-story`.
 - `hovercard-edge` flips the card to the left when there is no room on the right. Journey: `journeys/hovercard-edge.mjs` on `designsystem-hovercard--edge-placement`.
 - `hovercard-list` renders `HoverCardList`: one 28px line per entry, 16px indent per depth, truncated titles, named state icons, capped at 24rem with its own scroll. Journey: `journeys/hovercard-list.mjs` on `designsystem-hovercard--task-list`.
-- `popover-parts` composes `@codeui/kit/popover/parts` parts with title, description, arrow and close button.
+- `popover-parts` composes `@codeui/solid/popover/parts` parts with title, description, arrow and close button.
 
 ## How to get to it (user POV)
 

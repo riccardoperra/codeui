@@ -6,7 +6,7 @@ import {
 	HoverCardTrigger,
 	Link,
 	Text,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 const columns = [
 	{ name: "Files", items: ["fetch-retry.ts", "hover-card.tsx", "tokens.css"] },

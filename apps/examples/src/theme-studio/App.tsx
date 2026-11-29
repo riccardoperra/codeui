@@ -19,7 +19,7 @@ import {
 	Sheet,
 	Toaster,
 	Tooltip,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import ChevronDown from "@lucide/solid/icons/chevron-down";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import Copy from "@lucide/solid/icons/copy";

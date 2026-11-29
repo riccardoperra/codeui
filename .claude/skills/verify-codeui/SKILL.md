@@ -1,11 +1,11 @@
 ---
 name: verify-codeui
-description: Prove @codeui/kit component behavior in the browser the way a user meets it - launch Storybook (packages/storybook) on a free port, drive a story with Playwright using keyboard, roles and data-cui parts in dark and light themes, and save screenshots, a JSON transcript and axe results. Use before claiming a kit component, part, token or theme change works, when reviewing a kit PR, or when a story looks wrong.
+description: Prove @codeui/solid component behavior in the browser the way a user meets it - launch Storybook (packages/storybook) on a free port, drive a story with Playwright using keyboard, roles and data-cui parts in dark and light themes, and save screenshots, a JSON transcript and axe results. Use before claiming a kit component, part, token or theme change works, when reviewing a kit PR, or when a story looks wrong.
 ---
 
 # verify-codeui
 
-@codeui/kit is a Solid component library on Kobalte. Users meet it as rendered components, so proofs run in **Storybook in a real browser**: `packages/storybook` (storybook-solidjs-vite 10), one story per URL at `iframe.html?id=<story-id>&viewMode=story`. Storybook imports kit **source** (`packages/kit/src`) through tsconfig paths, so a kit build is not needed to prove a component.
+@codeui/solid is a Solid component library on Kobalte. Users meet it as rendered components, so proofs run in **Storybook in a real browser**: `packages/storybook` (storybook-solidjs-vite 10), one story per URL at `iframe.html?id=<story-id>&viewMode=story`. Storybook imports kit **source** (`packages/kit/src`) through tsconfig paths, so a kit build is not needed to prove a component.
 
 Other surfaces, not driven by this skill: the packed kit consumed by example apps (PR #79) and the Fumadocs docs site (PR #85). Neither is on `fix/baseline-determinism`.
 

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { OptionCardGroup } from "@codeui/kit";
+import { OptionCardGroup } from "@codeui/solid";
 
 const items = [
 	{

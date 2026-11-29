@@ -1,5 +1,5 @@
 ---
-"@codeui/kit": minor
+"@codeui/solid": minor
 ---
 
-Add a component-free `@codeui/kit/tokens` entry for vanilla-extract style files evaluated in Node.
+Add a component-free `@codeui/solid/tokens` entry for vanilla-extract style files evaluated in Node.

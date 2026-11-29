@@ -1,4 +1,4 @@
-import { Table, TableScrollArea, type TableProps } from "@codeui/kit";
+import { Table, TableScrollArea, type TableProps } from "@codeui/solid";
 
 export default function ExportFormats(props: Pick<TableProps, "size" | "striped">) {
 	return (

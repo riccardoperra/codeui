@@ -1,5 +1,5 @@
 ---
-"@codeui/kit": minor
+"@codeui/solid": minor
 ---
 
-Add styled Combobox parts at `@codeui/kit/combobox/parts`, `comboboxStyles` and the `createComboboxOptions` helper.
+Add styled Combobox parts at `@codeui/solid/combobox/parts`, `comboboxStyles` and the `createComboboxOptions` helper.

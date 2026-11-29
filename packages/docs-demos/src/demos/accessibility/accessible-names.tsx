@@ -1,4 +1,4 @@
-import { IconButton, Tooltip } from "@codeui/kit";
+import { IconButton, Tooltip } from "@codeui/solid";
 
 export default function AccessibleNames() {
 	return (

@@ -6,7 +6,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuPortal,
 	DropdownMenuTrigger,
-} from "@codeui/kit";
+} from "@codeui/solid";
 
 export default function DropdownMenuBasic() {
 	const [last, setLast] = createSignal("none");

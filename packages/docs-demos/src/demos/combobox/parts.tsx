@@ -1,5 +1,5 @@
-import { icons } from "@codeui/kit";
-import * as C from "@codeui/kit/combobox/parts";
+import { icons } from "@codeui/solid";
+import * as C from "@codeui/solid/combobox/parts";
 
 type Language = { extension: string; name: string; description: string; legacy?: boolean };
 

@@ -7,7 +7,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const kit = path.join(root, 'packages/kit');
 
 /**
- * Every public export of @codeui/kit, read from the emitted declarations of each
+ * Every public export of @codeui/solid, read from the emitted declarations of each
  * package.json export entry. Requires `pnpm build:kit` first.
  *
  * @returns {{ entry: string, symbol: string, kind: 'value' | 'type' }[]}
@@ -30,7 +30,7 @@ export function listKitExports() {
 		for (const symbol of checker.getExportsOfModule(moduleSymbol)) {
 			const target = symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
 			const kind = target.flags & ts.SymbolFlags.Value ? 'value' : 'type';
-			out.push({ entry: entry === '.' ? '@codeui/kit' : `@codeui/kit/${entry.slice(2)}`, symbol: symbol.name, kind });
+			out.push({ entry: entry === '.' ? '@codeui/solid' : `@codeui/solid/${entry.slice(2)}`, symbol: symbol.name, kind });
 		}
 	}
 	return out.sort((a, b) => a.entry.localeCompare(b.entry) || a.symbol.localeCompare(b.symbol));

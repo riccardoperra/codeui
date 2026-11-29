@@ -10,7 +10,7 @@ The component package requires Solid 2 and `@solidjs/web`. It uses Kobalte 2.0.0
 ## Install
 
 ```sh
-pnpm add @codeui/kit solid-js@^2 @solidjs/web@^2
+pnpm add @codeui/solid solid-js@^2 @solidjs/web@^2
 pnpm add -D vite@^8 @solidjs/vite-plugin@^3
 ```
 
@@ -32,7 +32,7 @@ Set `jsxImportSource` to `@solidjs/web` in `tsconfig.json`. To upgrade an existi
 Import a Solid component normally. Its module imports the compiled component stylesheet, shared styles and theme.
 
 ```ts title="App.tsx"
-import { Button } from "@codeui/kit";
+import { Button } from "@codeui/solid";
 ```
 
 No manual CSS import is required. With production tree shaking, unused component modules and their CSS can be removed. All variants and runtime states of an included component remain available. The library does not purge individual selectors.
@@ -41,7 +41,7 @@ No manual CSS import is required. With production tree shaking, unused component
 
 <SolidDemo name="first-component/export-screen" />
 
-Import ready components from `@codeui/kit` or a component entry such as `@codeui/kit/button`. Import styled parts from the component’s `/parts` entry. See [Ready or parts](/docs/ready-or-parts).
+Import ready components from `@codeui/solid` or a component entry such as `@codeui/solid/button`. Import styled parts from the component’s `/parts` entry. See [Ready or parts](/docs/ready-or-parts).
 
 ## Pick a theme
 

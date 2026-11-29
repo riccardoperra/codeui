@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Select } from "@codeui/kit";
+import { Button, Select } from "@codeui/solid";
 
 const formats = ["PNG", "SVG", "JPEG"];
 

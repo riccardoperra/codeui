@@ -12,11 +12,11 @@ import {
 	SegmentedControlItem,
 	Switch,
 	TextField,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { DocsItemsContainer } from "./components/Section.jsx";
-import * as D from "@codeui/kit/dialog/parts";
+import * as D from "@codeui/solid/dialog/parts";
 
 // More on how to set up stories at: https://storybook.js.org/docs/7.0/solid/writing-stories/introduction
 const meta = {

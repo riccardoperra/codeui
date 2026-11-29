@@ -34,7 +34,7 @@
 		"vitest": "4.1.12"
 	},
 	"dependencies": {
-		"@codeui/kit": "workspace:^",
+		"@codeui/solid": "workspace:^",
 		"@kobalte/core": "2.0.0",
 		"@kobalte/utils": "2.0.0",
 

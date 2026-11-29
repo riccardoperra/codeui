@@ -1,11 +1,11 @@
-import type { ProgressProps } from "@codeui/kit";
+import type { ProgressProps } from "@codeui/solid";
 import type {
 	RootProps,
 	LabelProps,
 	TrackProps,
 	FillProps,
 	ValueLabelProps,
-} from "@codeui/kit/progress/parts";
+} from "@codeui/solid/progress/parts";
 import type { PropNotes } from "./notes";
 
 export type Progress = Pick<

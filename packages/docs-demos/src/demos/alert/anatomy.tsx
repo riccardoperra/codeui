@@ -1,4 +1,4 @@
-import { Alert, Button } from "@codeui/kit";
+import { Alert, Button } from "@codeui/solid";
 
 export default function AlertAnatomy() {
 	return (

@@ -1,5 +1,5 @@
 import "../shared/base.css";
-import { Badge, Link, Text } from "@codeui/kit";
+import { Badge, Link, Text } from "@codeui/solid";
 import { For } from "solid-js";
 import { render } from "@solidjs/web";
 import { docsUrl, examples } from "../shared/examples";
@@ -14,7 +14,7 @@ function Gallery() {
 					Made with CodeUI
 				</Text>
 				<Text as="p" size="sm" tone="muted">
-					Solid apps built with <Link href={docsUrl}>@codeui/kit</Link> and the Inkstone design language.
+					Solid apps built with <Link href={docsUrl}>@codeui/solid</Link> and the Inkstone design language.
 				</Text>
 			</header>
 			<ul class="gallery-list">

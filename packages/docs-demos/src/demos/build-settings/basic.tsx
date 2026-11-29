@@ -9,8 +9,8 @@ import {
 	type SettingsRowControlProps,
 	Switch,
 	TextField,
-} from "@codeui/kit";
-import * as Dialog from "@codeui/kit/dialog/parts";
+} from "@codeui/solid";
+import * as Dialog from "@codeui/solid/dialog/parts";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { createStore } from "solid-js";

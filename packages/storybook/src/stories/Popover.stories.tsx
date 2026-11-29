@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/kit";
+import { Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/solid";
 import { DocsItemsContainer } from "./components/Section.jsx";
 import { For } from "solid-js";
-import * as P from "@codeui/kit/popover/parts";
+import * as P from "@codeui/solid/popover/parts";
 
 const placements = [
 	"top-start",

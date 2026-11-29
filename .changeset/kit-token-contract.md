@@ -1,5 +1,5 @@
 ---
-"@codeui/kit": minor
+"@codeui/solid": minor
 ---
 
 Adopt one token contract as CSS custom properties, with the CodeImage look as the default theme.

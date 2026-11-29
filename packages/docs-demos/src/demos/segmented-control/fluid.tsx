@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem } from "@codeui/kit";
+import { SegmentedControl, SegmentedControlItem } from "@codeui/solid";
 export default function Demo() {
 	return (
 		<div style={{ width: "100%", "min-height": "var(--cui-space-32)" }}>

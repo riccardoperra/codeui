@@ -1,4 +1,4 @@
-import { OptionCardGroup, Stack, Text, type OptionCardEntry } from "@codeui/kit";
+import { OptionCardGroup, Stack, Text, type OptionCardEntry } from "@codeui/solid";
 import { createSignal } from "solid-js";
 type Mode = "dark" | "light" | "system";
 export default function Controlled() {

@@ -1,4 +1,4 @@
-import { Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/kit";
+import { Button, Popover, PopoverContent, PopoverTrigger } from "@codeui/solid";
 import "./override.css";
 
 export default function ComposeOverride() {

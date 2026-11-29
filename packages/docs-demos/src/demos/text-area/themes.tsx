@@ -1,4 +1,4 @@
-import { Stack, TextArea } from "@codeui/kit";
+import { Stack, TextArea } from "@codeui/solid";
 
 export default function TextAreaThemes() {
 	return (

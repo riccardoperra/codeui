@@ -1,4 +1,4 @@
-import type { ToastController } from "@codeui/kit";
+import type { ToastController } from "@codeui/solid";
 import { createContext, createMemo, createSignal, useContext } from "solid-js";
 import { createStore } from "solid-js";
 import {

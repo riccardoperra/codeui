@@ -1,4 +1,4 @@
-import { Checkbox, Button } from "@codeui/kit";
+import { Checkbox, Button } from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 export default function Demo() {
 	const [result, setResult] = createSignal("Submit to inspect");

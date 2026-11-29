@@ -17,7 +17,7 @@ export function useSegmentedControlContext() {
 	const context = useContext(SegmentedControlContext);
 	if (context === undefined) {
 		throw new Error(
-			"[@codeui/kit]: `useSegmentedControlContext` must be used within a `SegmentedControl` component",
+			"[@codeui/solid]: `useSegmentedControlContext` must be used within a `SegmentedControl` component",
 		);
 	}
 	return context;

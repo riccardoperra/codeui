@@ -1,5 +1,5 @@
 import { createEffect, createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/kit";
+import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
 const library = [
 	"hello-world.ts",

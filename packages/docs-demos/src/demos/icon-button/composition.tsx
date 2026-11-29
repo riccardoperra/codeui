@@ -1,4 +1,4 @@
-import { IconButton, Tooltip, icons } from "@codeui/kit";
+import { IconButton, Tooltip, icons } from "@codeui/solid";
 
 export default function Demo() {
 	return (

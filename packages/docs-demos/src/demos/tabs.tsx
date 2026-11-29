@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Tabs, TabsContent, TabsHeader, TabsList } from "@codeui/kit";
+import { Tabs, TabsContent, TabsHeader, TabsList } from "@codeui/solid";
 
 export default function TabsDemo() {
 	const [tab, setTab] = createSignal("editor");

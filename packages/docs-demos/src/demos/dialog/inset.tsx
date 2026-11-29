@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogPanelContent, DialogPanelFooter } from "@codeui/kit";
+import { Button, Dialog, DialogPanelContent, DialogPanelFooter } from "@codeui/solid";
 import { createSignal } from "solid-js";
 
 export default function DialogInset() {

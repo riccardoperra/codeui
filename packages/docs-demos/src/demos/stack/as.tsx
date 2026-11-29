@@ -1,4 +1,4 @@
-import { Link, Stack } from "@codeui/kit";
+import { Link, Stack } from "@codeui/solid";
 
 export default function StackAs() {
 	return (

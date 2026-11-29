@@ -1,4 +1,4 @@
-import { Badge, type Gap, Stack, Text } from "@codeui/kit";
+import { Badge, type Gap, Stack, Text } from "@codeui/solid";
 import { For } from "solid-js";
 
 const gaps: Gap[] = [

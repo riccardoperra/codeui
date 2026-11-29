@@ -1,4 +1,4 @@
-import { Stack, TextField } from "@codeui/kit";
+import { Stack, TextField } from "@codeui/solid";
 import { For } from "solid-js";
 
 const sizes = ["xs", "sm", "md", "lg"] as const;

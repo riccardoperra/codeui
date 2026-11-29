@@ -1,4 +1,4 @@
-import { RadioList, RadioListItem, Button } from "@codeui/kit";
+import { RadioList, RadioListItem, Button } from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 export default function Demo() {
 	const [result, setResult] = createSignal("");

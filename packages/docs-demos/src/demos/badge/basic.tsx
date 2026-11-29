@@ -1,4 +1,4 @@
-import { Badge } from "@codeui/kit";
+import { Badge } from "@codeui/solid";
 
 export default function BadgeBasic() {
 	return (

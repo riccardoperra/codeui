@@ -10,7 +10,7 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: 'CodeUI' },
-      { name: 'description', content: 'Documentation for @codeui/kit, the Solid UI kit behind CodeImage.' },
+      { name: 'description', content: 'Documentation for @codeui/solid, the Solid UI kit behind CodeImage.' },
     ],
     links: [{ rel: 'stylesheet', href: appCss }],
   }),

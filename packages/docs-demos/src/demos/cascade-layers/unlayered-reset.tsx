@@ -1,4 +1,4 @@
-import { Button } from "@codeui/kit";
+import { Button } from "@codeui/solid";
 import "./unlayered-reset.css";
 
 export default function CascadeUnlayeredReset() {

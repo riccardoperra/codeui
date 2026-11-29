@@ -1,5 +1,5 @@
-import { Badge, createSettingsRowProps, Switch } from "@codeui/kit";
-import * as Settings from "@codeui/kit/settings/parts";
+import { Badge, createSettingsRowProps, Switch } from "@codeui/solid";
+import * as Settings from "@codeui/solid/settings/parts";
 import "./settings-row.css";
 
 export default function Parts() {

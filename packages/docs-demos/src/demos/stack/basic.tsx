@@ -1,4 +1,4 @@
-import { Button, Stack, Text } from "@codeui/kit";
+import { Button, Stack, Text } from "@codeui/solid";
 
 export default function StackBasic() {
 	return (

@@ -41,7 +41,7 @@ Only the root has a kit `data-cui` attribute. Kobalte supplies state and orienta
 
 `variant="inline"` makes TabsList insert an indicator aligned with the selected header.
 The default variant has no indicator. The variant does not change panel behavior.
-Import `Indicator` from `@codeui/kit/tabs/parts` to place it explicitly.
+Import `Indicator` from `@codeui/solid/tabs/parts` to place it explicitly.
 
 ### Vertical orientation
 
@@ -93,10 +93,10 @@ The package root exports the four components, but does not re-export their props
 
 ## Styled parts API
 
-Import `Root`, `List`, `Trigger`, `Content`, and `Indicator` from `@codeui/kit/tabs/parts`. Put each trigger in `List` and match its `value` to a panel. Add `Indicator` inside `List` when you want the inline treatment.
+Import `Root`, `List`, `Trigger`, `Content`, and `Indicator` from `@codeui/solid/tabs/parts`. Put each trigger in `List` and match its `value` to a panel. Add `Indicator` inside `List` when you want the inline treatment.
 
 ```tsx
-import * as T from "@codeui/kit/tabs/parts";
+import * as T from "@codeui/solid/tabs/parts";
 
 <T.Root defaultValue="preview" variant="inline">
 	<T.List aria-label="Editor views">

@@ -7,7 +7,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 	IconButton,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { createSignal, For } from "solid-js";
 import { MoreIcon } from "./icons";
 import "./showcase.css";

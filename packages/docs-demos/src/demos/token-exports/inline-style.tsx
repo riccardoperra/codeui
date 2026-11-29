@@ -1,4 +1,4 @@
-import { Text, tokens } from "@codeui/kit";
+import { Text, tokens } from "@codeui/solid";
 
 export default function InlineStyle() {
 	return (

@@ -1,4 +1,4 @@
-import { Accordion, type AccordionEntry, OptionCardGroup, SegmentedControl, SegmentedControlItem, Slider, Switch, Text, TextField } from "@codeui/kit";
+import { Accordion, type AccordionEntry, OptionCardGroup, SegmentedControl, SegmentedControlItem, Slider, Switch, Text, TextField } from "@codeui/solid";
 import AppWindow from "@lucide/solid/icons/app-window";
 import Code from "@lucide/solid/icons/code";
 import Palette from "@lucide/solid/icons/palette";

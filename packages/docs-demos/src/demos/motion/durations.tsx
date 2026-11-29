@@ -1,4 +1,4 @@
-import { Button } from "@codeui/kit";
+import { Button } from "@codeui/solid";
 import { For, createSignal, onSettled } from "solid-js";
 
 const durations = ["fast", "normal", "panel", "slow"] as const;

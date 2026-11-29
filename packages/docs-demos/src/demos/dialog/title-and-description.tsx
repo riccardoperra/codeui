@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Badge, Button, Dialog, DialogPanelContent, Kbd } from "@codeui/kit";
+import { Badge, Button, Dialog, DialogPanelContent, Kbd } from "@codeui/solid";
 
 export default function DialogTitleAndDescription() {
 	const [open, setOpen] = createSignal(false);

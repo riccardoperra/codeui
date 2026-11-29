@@ -1,4 +1,4 @@
-import { Button, Switch } from "@codeui/kit";
+import { Button, Switch } from "@codeui/solid";
 import { For } from "solid-js";
 import "./brand-override.css";
 

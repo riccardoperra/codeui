@@ -35,7 +35,7 @@ if (page) {
 } else {
 	const index = await get('/llms.txt');
 	check(index.status === 200 && index.type.startsWith('text/plain'), `/llms.txt is ${index.status} ${index.type}`);
-	check(/^# CodeUI kit \(@codeui\/kit \d/.test(index.body), '/llms.txt names the kit and its version');
+	check(/^# CodeUI kit \(@codeui\/solid \d/.test(index.body), '/llms.txt names the kit and its version');
 	check(index.body.includes('[Inkstone colour rules](/docs/design/color.md)'), '/llms.txt points to the colour rules');
 	const links = [...index.body.matchAll(/\]\((\/[^)]+)\)/g)].map(m => m[1]);
 	check(links.length > 60, `/llms.txt links ${links.length} files`);

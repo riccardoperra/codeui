@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Combobox, createComboboxOptions } from "@codeui/kit";
+import { Combobox, createComboboxOptions } from "@codeui/solid";
 
 type Language = { extension: string; name: string; legacy?: boolean };
 

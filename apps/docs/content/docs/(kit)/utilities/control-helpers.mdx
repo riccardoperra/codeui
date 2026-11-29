@@ -7,9 +7,9 @@ description: "Reactive mappings for custom control compositions and entry metada
 
 <SolidDemo name="control-helpers/switch" />
 
-Import `createSwitchProps` from `@codeui/kit`. Its signature is `createSwitchProps(props: Accessor<SwitchProps>)`. Call it once in your component and pass an accessor so later signal changes remain visible.
+Import `createSwitchProps` from `@codeui/solid`. Its signature is `createSwitchProps(props: Accessor<SwitchProps>)`. Call it once in your component and pass an accessor so later signal changes remain visible.
 
-The result contains `root`, `input`, `label`, `description`, and `errorMessage` accessors. Spread each accessor result onto its matching styled part from `@codeui/kit/switch/parts`. Root retains checked state, callbacks, and form props. Input receives the derived ID, accessible name, and input class. Label receives its ID and `for` association. Message accessors supply IDs and classes.
+The result contains `root`, `input`, `label`, `description`, and `errorMessage` accessors. Spread each accessor result onto its matching styled part from `@codeui/solid/switch/parts`. Root retains checked state, callbacks, and form props. Input receives the derived ID, accessible name, and input class. Label receives its ID and `for` association. Message accessors supply IDs and classes.
 
 <PropsTable name="SwitchHelperInput" />
 
@@ -19,7 +19,7 @@ The helper renders no DOM and does not insert the control, thumb, or messages. `
 
 <SolidDemo name="control-helpers/slider" />
 
-Import `createSliderProps` from `@codeui/kit`. Its signature is `createSliderProps(props: Accessor<SliderProps>)`. The return value contains `root`, `input`, `label`, `description`, and `errorMessage` accessors.
+Import `createSliderProps` from `@codeui/solid`. Its signature is `createSliderProps(props: Accessor<SliderProps>)`. The return value contains `root`, `input`, `label`, `description`, and `errorMessage` accessors.
 
 Root converts scalar `value` and `defaultValue` to one-element arrays. An undefined scalar stays undefined so Kobalte can manage uncontrolled state. The root callbacks forward the first array value to scalar `onChange` and `onChangeEnd` callbacks. Input receives a derived ID and `type="hidden"`. Place Input inside Thumb so Kobalte can read its index and submit the value under the root name.
 
@@ -31,7 +31,7 @@ The helper supplies props, not the ready Slider behavior. A custom composition o
 
 <SolidDemo name="control-helpers/option-card-items" />
 
-Import `createOptionCardItems` and `OptionCardEntry` from `@codeui/kit`. The signature is `createOptionCardItems<T extends string>(items: Accessor<readonly OptionCardEntry<T>[]>)`.
+Import `createOptionCardItems` and `OptionCardEntry` from `@codeui/solid`. The signature is `createOptionCardItems<T extends string>(items: Accessor<readonly OptionCardEntry<T>[]>)`.
 
 The helper returns `{ items }` with the original accessor. It does not copy, filter, or memoize entries. Read `result.items()` in JSX to preserve reactive updates. The string generic keeps selection values tied to your entry type. An empty array is valid and renders no choices.
 
@@ -43,7 +43,7 @@ The helper returns `{ items }` with the original accessor. It does not copy, fil
 
 <SolidDemo name="control-helpers/accordion-items" />
 
-Import `createAccordionItems` and `AccordionEntry` from `@codeui/kit`. Its signature is `createAccordionItems(accessor: Accessor<readonly AccordionEntry[]>)`.
+Import `createAccordionItems` and `AccordionEntry` from `@codeui/solid`. Its signature is `createAccordionItems(accessor: Accessor<readonly AccordionEntry[]>)`.
 
 The result is a memoized accessor that removes `content` from each entry. It retains `value`, `title`, `icon`, `summary`, and `disabled`. Use the result for navigation or summaries. Pass the original entries to Accordion to render panels. Empty input produces an empty metadata array.
 

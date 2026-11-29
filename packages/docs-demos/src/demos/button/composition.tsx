@@ -1,4 +1,4 @@
-import { Button, Link } from "@codeui/kit";
+import { Button, Link } from "@codeui/solid";
 
 export default function Demo() {
 	return (

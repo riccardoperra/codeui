@@ -8,7 +8,7 @@ import {
 	HoverCardList,
 	HoverCardTrigger,
 	Text,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import { For } from "solid-js";
 
 const meta = {

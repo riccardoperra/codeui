@@ -1,4 +1,4 @@
-import { tokens } from "@codeui/kit";
+import { tokens } from "@codeui/solid";
 import { TokenTable, cssNames } from "./token-table";
 
 export default function TokensStatus() {

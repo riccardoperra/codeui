@@ -1,4 +1,4 @@
-import { Button, Progress, Skeleton } from "@codeui/kit";
+import { Button, Progress, Skeleton } from "@codeui/solid";
 import { createSignal, onCleanup, Show } from "solid-js";
 import "./showcase.css";
 

@@ -1,4 +1,4 @@
-import type { CommandItem, CommandMenuProps } from "@codeui/kit";
+import type { CommandItem, CommandMenuProps } from "@codeui/solid";
 import type {
 	ContentProps,
 	ItemIndicatorProps,
@@ -6,7 +6,7 @@ import type {
 	ListboxProps,
 	PortalProps,
 	RootProps,
-} from "@codeui/kit/command-menu/parts";
+} from "@codeui/solid/command-menu/parts";
 import type { PropNotes } from "./notes";
 
 /** Example shapes for the generic Content props. */

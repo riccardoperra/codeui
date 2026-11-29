@@ -1,5 +1,5 @@
-import type { SkeletonProps } from "@codeui/kit";
-import type { RootProps } from "@codeui/kit/skeleton/parts";
+import type { SkeletonProps } from "@codeui/solid";
+import type { RootProps } from "@codeui/solid/skeleton/parts";
 import type { PropNotes } from "./notes";
 
 export type Skeleton = Pick<

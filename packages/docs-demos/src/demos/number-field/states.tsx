@@ -1,4 +1,4 @@
-import { NumberField, Stack } from "@codeui/kit";
+import { NumberField, Stack } from "@codeui/solid";
 
 export default function NumberFieldStates() {
 	return (

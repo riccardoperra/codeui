@@ -1,4 +1,4 @@
-import { Badge, Stack } from "@codeui/kit";
+import { Badge, Stack } from "@codeui/solid";
 
 export default function Demo() {
 	return (

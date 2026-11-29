@@ -1,4 +1,4 @@
-import { Select } from "@codeui/kit";
+import { Select } from "@codeui/solid";
 
 // In 0.1.x: slotClasses={{ input: "font-picker-trigger", errorLabel: "font-picker-error" }}
 // `slotClasses` still works and is deprecated. Move to `classes`, keyed by part name.

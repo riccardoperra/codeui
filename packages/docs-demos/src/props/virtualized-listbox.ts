@@ -1,4 +1,4 @@
-import type { VirtualizedListboxProps } from "@codeui/kit";
+import type { VirtualizedListboxProps } from "@codeui/solid";
 import type { PropNotes } from "./notes";
 export type VirtualizedListbox = Pick<VirtualizedListboxProps<never>, "options" | "virtualizerOptions" | "class" | "classes" | "size" | "variant" | "bordered" | "itemLabel">;
 export type VirtualizedListboxInherited = Pick<VirtualizedListboxProps<never>, "value" | "defaultValue" | "onChange" | "selectionMode" | "selectionBehavior" | "disallowEmptySelection">;

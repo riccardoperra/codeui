@@ -1,4 +1,4 @@
-import { Alert, icons, Stack } from "@codeui/kit";
+import { Alert, icons, Stack } from "@codeui/solid";
 
 export default function Demo() {
 	return (

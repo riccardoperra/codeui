@@ -3,7 +3,7 @@ import type {
 	SliderProps,
 	OptionCardEntry,
 	AccordionEntry,
-} from "@codeui/kit";
+} from "@codeui/solid";
 import type { PropNotes } from "./notes";
 export type SwitchHelperInput = Pick<
 	SwitchProps,

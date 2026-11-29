@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { HoverCard, HoverCardContent, HoverCardTrigger, Link, Text } from "@codeui/kit";
+import { HoverCard, HoverCardContent, HoverCardTrigger, Link, Text } from "@codeui/solid";
 
 const threads = [
 	{

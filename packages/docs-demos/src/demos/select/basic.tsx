@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Select } from "@codeui/kit/select";
+import { Select } from "@codeui/solid/select";
 
 const fonts = ["JetBrains Mono", "Fira Code", "Source Code Pro", "Cascadia Code"];
 

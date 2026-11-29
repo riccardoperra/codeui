@@ -1,4 +1,4 @@
-import { Text } from "@codeui/kit";
+import { Text } from "@codeui/solid";
 import { For } from "solid-js";
 import { BarList, ChartLegend, LineChart, type Series } from "../shared/charts";
 import { formatChange, formatMoney, formatMoneyWhole, formatPercent } from "../shared/format";

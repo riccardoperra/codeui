@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem } from "@codeui/kit";
+import { SegmentedControl, SegmentedControlItem } from "@codeui/solid";
 
 export default function SegmentedControlAnatomy() {
 	return (

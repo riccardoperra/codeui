@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Pagination } from "@codeui/kit";
+import { Pagination } from "@codeui/solid";
 import {
 	DocsContainerFlex,
 	DocsContainerTitle,

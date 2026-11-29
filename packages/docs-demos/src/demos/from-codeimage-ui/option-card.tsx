@@ -1,4 +1,4 @@
-import { OptionCardGroup } from "@codeui/kit";
+import { OptionCardGroup } from "@codeui/solid";
 import { createSignal } from "solid-js";
 
 // Before, with @codeimage/ui: one <RadioBlock> per choice, with click

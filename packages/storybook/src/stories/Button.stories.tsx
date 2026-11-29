@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { Button } from "@codeui/kit";
+import { Button } from "@codeui/solid";
 import { For } from "solid-js";
 import { ShareIcon } from "./components/ShareIcon.jsx";
 import { DocsItemsContainer, DocsMultipleItemsContainer } from "./components/Section.jsx";

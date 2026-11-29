@@ -13,7 +13,7 @@
 		"skipLibCheck": true,
 		"strict": true,
 		"paths": {
-			"@codeui/kit": ["./src/index.tsx"]
+			"@codeui/solid": ["./src/index.tsx"]
 		}
 	},
 	"extends": "../../tsconfig.json",
