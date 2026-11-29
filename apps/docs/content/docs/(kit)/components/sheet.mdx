@@ -38,7 +38,13 @@ Use [Dialog](/docs/components/dialog) for a blocking decision. Use [Popover](/do
 
 <SolidDemo name="sheet/sides" />
 
-`side` accepts `left`, `right`, and `bottom`. Bottom is the default.
+`side` accepts `left`, `right`, and `bottom`. Bottom is the default. A left or right sheet floats 8px in from the top, bottom and its edge, with every corner rounded, and is 24rem wide (set `--cui-sheet-width` on the content to change it). At 768px and below it becomes a bottom sheet.
+
+### In a container
+
+Pass `mount` an element other than `document.body`, and the sheet and its scrim cover that element instead of the viewport. Give the element `position: relative`. CodeLoom mounts its side sheet in the content island, so the sidebar stays uncovered and usable.
+
+Change what the sheet shows while it stays open, and it swaps in place with no close and reopen. For a nonmodal sheet beside a list, keep a click on another row from dismissing it: call `event.preventDefault()` in `contentProps.onInteractOutside` when the target is a row.
 
 <SolidDemo name="sheet/nonmodal" />
 
@@ -46,11 +52,11 @@ Modal sheets render a scrim and trap focus. `modal={false}` removes the scrim an
 
 <SolidDemo name="sheet/draggable" />
 
-`draggable` adds a handle only to a bottom sheet. The placement union rejects draggable left and right sheets.
+`draggable` adds a handle to a bottom sheet. A left or right sheet renders the handle only while it is a bottom sheet, at 768px and below.
 
 <SolidDemo name="sheet/motion" />
 
-`motion="auto"` slides on pointer open and close. Keyboard actions do not animate. Reduced motion replaces the slide with a fade. `motion="none"` disables presence animation.
+`motion="auto"` slides on pointer open and close: in over 260ms on the drawer curve, out over 200ms ease-out. The slide is a CSS transition, so reopening a sheet mid-exit turns it around from where it is. Keyboard actions do not animate. Reduced motion replaces the slide with a fade. `motion="none"` disables presence animation.
 
 A downward drag tracks the handle 1:1. Dragging above the open position applies rubber band resistance. A downward flick above 0.5 px/ms or a drag beyond 35% of the sheet height dismisses it. Short drags and `pointercancel` settle back open. A new grab can interrupt the settle. Reduced motion skips the settle animation.
 
@@ -58,7 +64,7 @@ Drag events belong to `Handle`, not `Body`. Scrollable body content scrolls with
 
 ## States
 
-The live demo controls `open` with `onOpenChange`. Parts also support `defaultOpen` for uncontrolled state. Closed content unmounts after its exit animation unless Kobalte force mounting is enabled.
+The live demo controls `open` with `onOpenChange`. Parts also support `defaultOpen` for uncontrolled state. Closed content stays mounted until its exit transition ends, then unmounts unless `forceMount` is set. During the exit the sheet is inert and the page under it takes clicks.
 
 ## Ready API
 
@@ -132,7 +138,7 @@ Kobalte Dialog.Overlay with scrim styles. Include it only for a modal sheet.
 
 ### `Portal`
 
-Kobalte Dialog.Portal. `mount` selects the browser destination. It renders no wrapper.
+Kobalte Dialog.Portal. `mount` selects the browser destination. It renders no wrapper. With a `mount` other than `document.body`, the overlay and the content get `data-contained` and cover that element.
 
 <PropsTable name="SheetPortal" />
 

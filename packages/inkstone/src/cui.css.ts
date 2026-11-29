@@ -192,7 +192,8 @@ const values = {
 			"rise": "var(--cui-motion-duration-rise)"
 		},
 		"ease": {
-			"out": "var(--cui-motion-ease-out)"
+			"out": "var(--cui-motion-ease-out)",
+			"drawer": "var(--cui-motion-ease-drawer)"
 		}
 	}
 } as const;

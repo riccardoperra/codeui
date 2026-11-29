@@ -250,7 +250,7 @@ If you cannot name the purpose (feedback, origin, state change, avoiding a jump,
 | ------------------------------ | ---------------------------------- | --------------------------------------- |
 | `--cui-motion-ease-out`        | `cubic-bezier(0.23, 1, 0.32, 1)`   | Enter, respond, default                 |
 | `--cui-motion-ease-in-out`     | `cubic-bezier(0.77, 0, 0.175, 1)` (proposed) | Something moving across the screen |
-| `--cui-motion-ease-drawer`     | `cubic-bezier(0.32, 0.72, 0, 1)` (proposed)  | Sheets and drawers         |
+| `--cui-motion-ease-drawer`     | `cubic-bezier(0.32, 0.72, 0, 1)`   | Sheets and drawers entering             |
 | `--cui-motion-duration-fast`   | 120ms                              | Press, switch, colour, exit             |
 | `--cui-motion-duration-normal` | 160ms                              | Tooltip, small popover                  |
 | `--cui-motion-duration-panel`  | 200ms                              | Accordion, popover, content change      |
@@ -269,7 +269,7 @@ If you cannot name the purpose (feedback, origin, state change, avoiding a jump,
 | **Collapse to origin** | Closing something that lives on elsewhere | Scale and move into where it can be found again, 200ms ease-out (What's new → nudge) |
 | **Rise**           | Corner card, toast                           | From the edge, 400ms (`--cui-motion-duration-rise`); leave 200ms. The kit uses its ease-out |
 | **Reveal**         | A surface growing in place                   | `clip-path`, 260ms ease-out                                                     |
-| **Slide**          | Phone sheet                                  | `translateY(100%)` → 0, 280ms drawer curve; out 150–200ms; tracks the finger 1:1 when dragged |
+| **Slide**          | Sheet: phone sheet, side sheet               | From its edge to 0, 260ms (`slow`) drawer curve; out 200ms (`panel`) ease-out; reverses if reopened mid-exit; tracks the finger 1:1 when dragged; reduced motion fades in place |
 | **Ring**           | Selection ring                               | `scale(0.92)` → 1 with fade, 200ms                                              |
 
 Rules for every movement:
@@ -291,6 +291,8 @@ Rules for every movement:
 - **No materials.** Unlike Apple's design language, Inkstone has no translucency or `backdrop-filter` on the interface. Matte is a trait.
 
 The kit's popover, hover card, menu, list popovers and tooltip follow Pop, and its toast follows Rise. Pop uses CSS keyframes. The kit keeps each closing surface mounted until its exit finishes. The rest of the kit's motion is slower than these rules today: buttons press in 200ms `ease`, and the focus ring transitions with `ease-in`. **Proposed:** move them to Press and a 120ms colour change.
+
+The kit sheet follows Slide with transitions, and its scrim fades with it. It stays mounted until its exit ends, and the page under it takes clicks during that exit. Opened or closed from the keyboard, it does not move.
 
 The kit dialog follows Pop with keyframes: in from `scale(0.96)` over 200ms, out toward `scale(0.98)` over 120ms, and its scrim fades with it. Opened or closed from the keyboard, it does not move. Moving it to transitions is still proposed.
 
@@ -360,10 +362,11 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
 | Popover      | Pick a value for one row               | None     | Moves in, returns to the trigger     |
 | Menu         | Choose an action                       | None     | Moves in, returns to the trigger     |
 | Command menu | Find anything by name                  | None     | Trapped, returns on close            |
-| Sheet        | A panel on a phone                     | None     | Trapped                              |
+| Sheet        | A panel on a phone; a side sheet for a record's details or form | Scrim when modal | Trapped when modal, returns on close |
 | Dialog       | Settings, or a decision that blocks    | Scrim    | Trapped, returns on close            |
 
 - A picker opens anchored to its row, over the panel that holds it: 360px, radius 16, padding 16.
+- A side sheet floats 8px in from the top, bottom and its edge of the area it covers, with all corners rounded. Mount it in the content island so it and its scrim cover the island, not the sidebar. Choosing another record while it is open swaps its content in place. At 768px and below it becomes a bottom sheet with the grip.
 - A dialog is for settings and for blocking decisions, not for confirming something undoable.
 - A tooltip is one line that names one thing. A description, or more than one fact, goes in a hover card beside its trigger, on the right unless there is no room, wrapped at about 20rem. It opens on click too, so touch works. Never use the `title` attribute. Everything in a hover card is reachable another way. Use the kit `HoverCard`: `right-start` by default, a click or tap opens it at once, Pop motion, and the floating surface. Moving to the next trigger while a card is open moves that card: it slides to the new trigger and resizes to the new content in 200ms ease-out, with no second pop. From the keyboard it swaps in place. Hover cards share one card per page; a `HoverCardGroup` gives a set of triggers their own. A text trigger has a dotted underline in the hint tone that takes the text colour on hover and while open.
   <!-- 2026-11-26: "anziché usare title dovevamo usare hovercard laterale a destra" -->

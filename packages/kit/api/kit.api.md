@@ -216,6 +216,7 @@ declare const values: {
         };
         readonly ease: {
             readonly out: "var(--cui-motion-ease-out)";
+            readonly drawer: "var(--cui-motion-ease-drawer)";
         };
     };
 };
@@ -562,6 +563,7 @@ export declare const themeValues: {
         };
         readonly ease: {
             readonly out: "cubic-bezier(0.23, 1, 0.32, 1)";
+            readonly drawer: "cubic-bezier(0.32, 0.72, 0, 1)";
         };
     };
 };
@@ -4786,15 +4788,17 @@ export declare function createSettingsRowProps(props: Accessor<SettingsRowFieldP
 import type { DialogContentProps as KDialogContentProps } from "@kobalte/core/dialog";
 import { type JSX } from "@solidjs/web";
 import * as S from "../../parts/sheet.js";
-/** Only a bottom sheet can be dragged to dismiss. */
 export type SheetPlacement = {
-    /** Edge the sheet is attached to. Defaults to `bottom`. */
-    side?: "bottom";
-    /** Shows a handle that closes the sheet on a tap or a downward drag. Defaults to false. */
+    /**
+     * Edge the sheet is attached to. Defaults to `bottom`. A `left` or `right`
+     * sheet floats inset from the edges, and becomes a bottom sheet at 768px and below.
+     */
+    side?: S.SheetSide;
+    /**
+     * Shows a handle that closes the sheet on a tap or a downward drag. A side
+     * sheet shows it only while it is a bottom sheet. Defaults to false.
+     */
     draggable?: boolean;
-} | {
-    side: "left" | "right";
-    draggable?: false;
 };
 export type SheetProps = SheetPlacement & SheetOptions;
 type SheetOptions = Omit<S.RootProps, "children"> & {
@@ -4802,7 +4806,10 @@ type SheetOptions = Omit<S.RootProps, "children"> & {
     title?: JSX.Element;
     description?: JSX.Element;
     footer?: JSX.Element;
-    /** Node the sheet is portaled into. Defaults to `document.body`. */
+    /**
+     * Node the sheet is portaled into. Defaults to `document.body`. Any other node
+     * is covered instead of the viewport; give it `position: relative`.
+     */
     mount?: HTMLElement;
     /** Shows the close button in the header. Defaults to true. */
     showCloseButton?: boolean;
@@ -6144,7 +6151,15 @@ export { sheetParts, type SheetPart, type SheetClasses, type SheetSide, type She
 export type RootProps = KDialogRootProps & {
     motion?: SheetMotion;
 };
+/**
+ * Kobalte unmounts a closed dialog at once, so the root holds the sheet open
+ * until its exit transition ends. Opening it again mid-exit reverses the slide.
+ */
 export declare function Root(props: RootProps): JSX.Element;
+/**
+ * With `mount`, the sheet covers that element instead of the viewport. Give the
+ * element `position: relative` (or any containing block) and a size.
+ */
 export declare function Portal(props: KDialogPortalProps): JSX.Element;
 export declare function Trigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, KDialogTriggerProps<T>>): JSX.Element;
 export declare function Overlay<T extends ValidComponent = "div">(props: PolymorphicProps<T, KDialogOverlayProps<T>>): JSX.Element;

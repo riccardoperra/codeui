@@ -34,7 +34,7 @@ Naming the movements gives designers, developers and agents a shared vocabulary.
 | **Collapse to origin** | Closing something that lives on elsewhere | Shrinks into where it can be found again, 200ms |
 | **Rise** | Corner card, toast | From the edge 400ms; leaves in 200ms |
 | **Reveal** | A surface growing in place | `clip-path`, 260ms |
-| **Slide** | Phone sheet | Up from below, 280ms drawer curve; follows the finger when dragged |
+| **Slide** | Phone sheet, side sheet | From its edge in 260ms on the drawer curve; out in 200ms ease-out; turns around if reopened mid-exit; follows the finger when dragged |
 | **Ring** | Selection ring | From `scale(0.92)` with a fade, 200ms |
 
 ### The best example: collapse to origin
@@ -85,4 +85,4 @@ The kit's own components are slower and softer than the app that uses them.
 | Dialog: Pop as keyframes, in 200ms from `scale(0.96)`, out 120ms toward `scale(0.98)`, scrim fades, no motion from the keyboard | Pop, as a reversible transition |
 | Segmented indicator: 160ms ease-out on click, instant from the keyboard | 200ms ease-out, or no animation in working panels |
 
-Two curves are also missing from the tokens: `--cui-motion-ease-in-out` and `--cui-motion-ease-drawer`.
+One curve is still missing from the tokens: `--cui-motion-ease-in-out`. The drawer curve is `--cui-motion-ease-drawer`, and the kit sheet slides on it.

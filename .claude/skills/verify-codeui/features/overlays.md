@@ -1,6 +1,6 @@
 # Overlays
 
-Dialog and Popover open from a trigger, move focus inside, trap Tab while modal, close on Escape or the close button, and return focus to the trigger. Both render the same in dark and light themes. Sheet and CommandMenu arrive in later PRs; add them here when their stories land.
+Dialog and Popover open from a trigger, move focus inside, trap Tab while modal, close on Escape or the close button, and return focus to the trigger. Both render the same in dark and light themes. Sheet follows the same focus rules; CommandMenu arrives in a later PR.
 
 ## Sub-features
 
@@ -21,6 +21,9 @@ Dialog and Popover open from a trigger, move focus inside, trap Tab while modal,
 - `hovercard-touch` opens the card on a touch tap without following the link, places it on the right of the trigger by default, keeps the floating surface (dialog fill, shadow with the dark inset ring, radius 16, max width 320), closes on an outside press, and opens at once on a mouse click. Journey: `journeys/hovercard-touch.mjs` on `designsystem-hovercard--hover-card-story`.
 - `hovercard-edge` flips the card to the left when there is no room on the right. Journey: `journeys/hovercard-edge.mjs` on `designsystem-hovercard--edge-placement`.
 - `hovercard-list` renders `HoverCardList`: one 28px line per entry, 16px indent per depth, truncated titles, named state icons, capped at 24rem with its own scroll. Journey: `journeys/hovercard-list.mjs` on `designsystem-hovercard--task-list`.
+- `sheet-side` a right sheet mounted in a content island: floats 8px in from the island's top, right and bottom; the scrim covers only the island; Enter opens it with `data-motion="none"` and focus inside; Escape and a scrim click close it and return focus to the opener; at 390×844 it becomes a full-width bottom sheet with the grip. Journey: `journeys/sheet-drawer.mjs` on `designsystem-sheet--drawer`.
+- `sheet-swap` choosing another row, or Edit, swaps the open sheet's content: same element, `data-expanded` never removed. Journeys: `journeys/sheet-drawer.mjs` (Edit, modal) and `journeys/sheet-swap.mjs` on `designsystem-sheet--drawer-nonmodal` (row clicks).
+- `sheet-motion` the slide itself. drive.mjs disables motion, so `node scripts/sheet-motion.mjs <url> designsystem-sheet--sides "Open (right)" [reduce]` samples the content and scrim with motion on: pointer enter 260ms transform on the drawer curve, exit 200ms ease-out and still mounted at 150ms, reopen mid-exit reverses, keyboard `data-motion="none"`, reduced motion opacity only.
 - `popover-parts` composes `@codeui/solid/popover/parts` parts with title, description, arrow and close button.
 
 ## How to get to it (user POV)

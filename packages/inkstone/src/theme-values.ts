@@ -314,7 +314,8 @@ export const themeValues = {
 			"rise": "400ms"
 		},
 		"ease": {
-			"out": "cubic-bezier(0.23, 1, 0.32, 1)"
+			"out": "cubic-bezier(0.23, 1, 0.32, 1)",
+			"drawer": "cubic-bezier(0.32, 0.72, 0, 1)"
 		}
 	}
 } as const;
