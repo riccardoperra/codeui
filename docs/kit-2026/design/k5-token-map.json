@@ -1136,6 +1136,14 @@
       "dark": "cubic-bezier(0.23, 1, 0.32, 1)",
       "light": "cubic-bezier(0.23, 1, 0.32, 1)",
       "source": "measured preview and DESIGN.md; threads rule"
+    },
+    {
+      "group": "motion",
+      "token": "motion.ease.drawer",
+      "css": "--cui-motion-ease-drawer",
+      "dark": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "light": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "source": "DESIGN.md §7.3 Slide (sheet and side sheet enter); iOS drawer curve"
     }
   ],
   "mappings": {

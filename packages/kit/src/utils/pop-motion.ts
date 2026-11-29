@@ -17,8 +17,18 @@ type MotionTarget = {
 export const PopMotionContext = createContext<((target: MotionTarget) => void) | null>(null);
 const popExit = /^cui-motion-(pop|fade)-out$/;
 
-/** Hold Kobalte's portalled content through its CSS exit. Alpha.5 unmounts at once. */
-export function createPopMotion<Args extends unknown[]>(props: OverlayProps<Args>) {
+/** The Pop exit keyframes. */
+const isPopExit = (animation: Animation) =>
+	animation instanceof CSSAnimation && popExit.test(animation.animationName);
+
+/**
+ * Hold Kobalte's portalled content through its CSS exit. Alpha.5 unmounts at once.
+ * `isExit` picks the animations that make up the exit; it defaults to Pop's keyframes.
+ */
+export function createPopMotion<Args extends unknown[]>(
+	props: OverlayProps<Args>,
+	isExit: (animation: Animation) => boolean = isPopExit,
+) {
 	const [requested, setRequested] = createSignal(untrack(() => props.defaultOpen ?? false));
 	const [target, setTarget] = createSignal<MotionTarget>();
 	const [animate, setAnimate] = createSignal(false);
@@ -56,21 +66,23 @@ export function createPopMotion<Args extends unknown[]>(props: OverlayProps<Args
 			};
 			queueMicrotask(() => {
 				if (listeners.signal.aborted) return;
-				const exits = element.getAnimations().filter(animation =>
-					animation instanceof CSSAnimation && popExit.test(animation.animationName),
-				);
+				// A finished exit that fills forwards still shows up in getAnimations().
+				const running = () =>
+					element.getAnimations().filter(animation => animation.playState !== "finished" && isExit(animation));
+				const exits = running();
 				if (!exits.length) {
 					finish();
 					return;
 				}
-				const onExit = (event: AnimationEvent) => {
-					if (event.target === element && popExit.test(event.animationName)) {
+				const onExit = (event: Event) => {
+					if (event.target === element && !running().length) {
 						clearTimeout(timeout);
 						timeout = setTimeout(finish, 0);
 					}
 				};
-				element.addEventListener("animationend", onExit, { signal: listeners.signal });
-				element.addEventListener("animationcancel", onExit, { signal: listeners.signal });
+				for (const type of ["animationend", "animationcancel", "transitionend", "transitioncancel"]) {
+					element.addEventListener(type, onExit, { signal: listeners.signal });
+				}
 				// The finished promises settle before CSS events. Use them as a fallback
 				// if the page intercepts an event or the animation is replaced.
 				void Promise.allSettled(exits.map(animation => animation.finished)).then(() => {

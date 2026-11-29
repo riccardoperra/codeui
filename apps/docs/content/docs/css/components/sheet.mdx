@@ -32,6 +32,7 @@ The overlay and the content are siblings. Put the overlay first.
 | `data-side` on the content | `bottom`, `left`, `right` | `bottom` |
 | `data-expanded` on the overlay and the content | Presence | Off |
 | `data-motion` on the overlay and the content | `none` | None |
+| `data-contained` on the overlay and the content | Presence | Off |
 
 ## Variants
 
@@ -41,14 +42,18 @@ The overlay and the content are siblings. Put the overlay first.
 
 <HtmlDemo name="sheet/right" minHeight={360} />
 
-`data-side="left"` and `data-side="right"` pin the sheet to that edge at full height. It is 24rem wide, and at least 40px narrower than the viewport. The corners on the open edge are rounded.
+`data-side="left"` and `data-side="right"` float the sheet 8px in from the top, bottom and that edge, with every corner rounded. It is 24rem wide, or `--cui-sheet-width`, and never wider than the area less the insets. At 768px and below it is a bottom sheet.
+
+### Contained
+
+`data-contained` on the overlay and the content positions them `absolute` instead of `fixed`, so they cover their nearest positioned ancestor instead of the viewport.
 A bottom sheet spans the width and stops 40px below the top of the viewport. Omitting `data-side` renders a bottom sheet.
 
 ### Handle
 
 <HtmlDemo name="sheet/handle" minHeight={360} />
 
-Put a `button.cui-sheet-handle` first in a bottom sheet. It is a 40px tall hit area with a 40×4 bar. Give it an accessible name, because it has no text.
+Put a `button.cui-sheet-handle` first in a bottom sheet. It is a 40px tall hit area with a 40×4 bar. Give it an accessible name, because it has no text. Above 768px a left or right sheet hides its handle; render it there only at 768px and below, or focus may land on a hidden button.
 The handle has `touch-action: none`, so a script can track a drag on it while the body still scrolls.
 
 ### Non-modal
@@ -61,12 +66,12 @@ Leave out the overlay and the page behind stays visible and usable. Set `aria-mo
 
 ### Open
 
-`data-expanded` on the content slides it in from its side over the panel duration. `data-expanded` on the overlay fades the scrim in.
-Without `data-expanded`, both play their exit animation and stay hidden: the content off screen and the scrim transparent. Set it on an open sheet even without a script.
+`data-expanded` on the content slides it in from its side, over 260ms on `--cui-motion-ease-drawer`. `data-expanded` on the overlay fades the scrim in. Both are transitions that start from `@starting-style`, so adding `data-expanded` again mid-exit turns them around.
+Without `data-expanded`, both transition out over 200ms ease-out and stay hidden: the content off screen and the scrim transparent. Set it on an open sheet even without a script.
 
 ### Closing
 
-Remove `data-expanded` from both while they are still in the page. The content slides out and the overlay fades. Remove the markup when the animation ends.
+Remove `data-expanded` from both while they are still in the page. The content slides out and the overlay fades. Remove the markup on the content's `transitionend`.
 
 ### No motion
 

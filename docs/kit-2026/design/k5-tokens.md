@@ -196,6 +196,7 @@ Token paths refer to the proposed exported `tokens` object. The CSS name is stab
 | `motion.duration.slow` | `--cui-motion-duration-slow` | `260ms` | `260ms` | measured preview fast/normal/panel; DESIGN.md 260ms ceiling for usual transitions |
 | `motion.duration.rise` | `--cui-motion-duration-rise` | `400ms` | `400ms` | DESIGN.md §7.3 Rise (toast, corner card); measured preview toast 350ms and Nudge 400ms |
 | `motion.ease.out` | `--cui-motion-ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | `cubic-bezier(0.23, 1, 0.32, 1)` | measured preview and DESIGN.md; threads rule |
+| `motion.ease.drawer` | `--cui-motion-ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | `cubic-bezier(0.32, 0.72, 0, 1)` | DESIGN.md §7.3 Slide (sheet and side sheet enter); iOS drawer curve |
 
 ## Public CSS and vanilla-extract coexistence
 

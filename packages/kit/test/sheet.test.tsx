@@ -107,6 +107,43 @@ describe("Sheet", () => {
 		host.remove();
 	});
 
+	it("covers a mount node other than the body instead of the viewport", () => {
+		const host = document.createElement("section");
+		host.style.position = "relative";
+		document.body.append(host);
+		render(() => <Sheet open side="right" title="Layers" mount={host} />);
+		const sheet = screen.getByRole("dialog");
+		const overlay = host.querySelector<HTMLElement>(`[data-cui="${S.sheetParts.overlay}"]`)!;
+		expect(getComputedStyle(sheet).position).toBe("absolute");
+		expect(getComputedStyle(overlay).position).toBe("absolute");
+		host.remove();
+	});
+
+	it("stays until its exit ends, keeps the page clickable meanwhile, and turns around when reopened", async () => {
+		const opener = renderOpener({ side: "right" });
+		fireEvent.pointerDown(opener);
+		fireEvent.click(opener);
+		const sheet = screen.getByRole("dialog");
+		await new Promise(resolve => setTimeout(resolve, 400));
+
+		const close = screen.getByRole("button", { name: "close" });
+		fireEvent.pointerDown(close);
+		fireEvent.click(close);
+		await tick();
+		expect(sheet).toBeInTheDocument();
+		expect(sheet).not.toHaveAttribute("data-expanded");
+		expect(document.body.style.pointerEvents).not.toBe("none");
+
+		fireEvent.pointerDown(opener);
+		fireEvent.click(opener);
+		await tick();
+		expect(screen.getByRole("dialog")).toBe(sheet);
+		expect(sheet).toHaveAttribute("data-expanded");
+
+		press("Escape");
+		await expectSheetDismissed(sheet);
+	});
+
 	it("moves focus in, keeps it inside while modal, and returns it to the opener", async () => {
 		const opener = renderOpener();
 		fireEvent.click(opener);

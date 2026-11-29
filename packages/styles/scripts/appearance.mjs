@@ -12,6 +12,7 @@ const adapterAttributes = new Set([
 	"data-active",
 	"data-checked",
 	"data-closed",
+	"data-contained",
 	"data-cui-replaced",
 	"data-disabled",
 	"data-dragging",

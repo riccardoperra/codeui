@@ -337,7 +337,8 @@
           "rise": "var(--cui-motion-duration-rise)"
         },
         "ease": {
-          "out": "var(--cui-motion-ease-out)"
+          "out": "var(--cui-motion-ease-out)",
+          "drawer": "var(--cui-motion-ease-drawer)"
         }
       }
     }
@@ -3030,6 +3031,10 @@
             "left",
             "right"
           ],
+          "base": {
+            "value": "bottom",
+            "class": "cui-sheet-content"
+          },
           "default": "bottom"
         }
       },

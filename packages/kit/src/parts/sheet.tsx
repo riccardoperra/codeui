@@ -16,7 +16,7 @@ import {
 } from "@kobalte/core/dialog";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
 import { callHandler } from "@kobalte/utils";
-import { type Accessor, createContext, createMemo, createSignal, onCleanup, onSettled, Show, useContext, omit } from "solid-js";
+import { type Accessor, createContext, createMemo, createSignal, onCleanup, onSettled, Show, untrack, useContext, omit } from "solid-js";
 import { type ComponentProps, type JSX, type ValidComponent } from "@solidjs/web";
 import * as styles from "../components/Sheet/Sheet.css";
 import { IconButton, type IconButtonProps } from "../components/IconButton/IconButton";
@@ -26,6 +26,7 @@ import { LayerScope } from "../utils/layer-scope";
 import { createDialogFocus } from "./dialog-focus";
 import { createSheetDrag } from "./sheet-drag";
 import { pointerInitiated, trackInput } from "../utils/open-source";
+import { createPopMotion } from "../utils/pop-motion";
 
 import { sheetParts, type SheetPart, type SheetClasses, type SheetSide, type SheetMotion, type SheetStyles, sheetStyles } from "@codeui/styles/sheet";
 export { sheetParts, type SheetPart, type SheetClasses, type SheetSide, type SheetMotion, type SheetStyles, sheetStyles } from "@codeui/styles/sheet";
@@ -35,11 +36,25 @@ type SheetContextValue = {
 	setOverlay: (element: HTMLElement | undefined) => void;
 	/** Closes without the exit slide, for a sheet a drag already moved off screen. */
 	closeInPlace: () => void;
+	/** Registers the content, so the root keeps it mounted through its exit. */
+	setExitTarget: (target: { element: HTMLElement; applyMotion: () => boolean } | undefined) => void;
 };
 
 const SheetContext = createContext<SheetContextValue | null>(null);
 
-function MotionScope(props: { motion?: SheetMotion; children?: JSX.Element }) {
+/** True inside a Portal mounted somewhere other than `document.body`. */
+const ContainedContext = createContext(false);
+
+/** The exit is a transition on the content's transform or opacity. */
+const isSheetExit = (animation: Animation) =>
+	animation instanceof CSSTransition &&
+	(animation.transitionProperty === "transform" || animation.transitionProperty === "opacity");
+
+function MotionScope(props: {
+	motion?: SheetMotion;
+	setExitTarget: SheetContextValue["setExitTarget"];
+	children?: JSX.Element;
+}) {
 	const dialog = useDialogContext();
 	const [overlay, setOverlay] = createSignal<HTMLElement>();
 	let inPlace = false;
@@ -54,7 +69,7 @@ function MotionScope(props: { motion?: SheetMotion; children?: JSX.Element }) {
 		dialog.close();
 	};
 	return (
-		<SheetContext value={{ moves, overlay, setOverlay, closeInPlace }}>
+		<SheetContext value={{ moves, overlay, setOverlay, closeInPlace, setExitTarget: props.setExitTarget }}>
 			{props.children}
 		</SheetContext>
 	);
@@ -67,20 +82,39 @@ const motionAttribute = () => {
 
 export type RootProps = KDialogRootProps & { motion?: SheetMotion };
 
+/**
+ * Kobalte unmounts a closed dialog at once, so the root holds the sheet open
+ * until its exit transition ends. Opening it again mid-exit reverses the slide.
+ */
 export function Root(props: RootProps) {
 	const local = props;
-	const others = omit(props, "motion", "children");
+	const others = omit(props, "motion", "children", "forceMount", "onOpenChange");
+	const exit = createPopMotion(props, isSheetExit);
 	onSettled(trackInput);
 	return (
-		<KDialog {...others}>
-			<MotionScope motion={local.motion}>{local.children}</MotionScope>
+		<KDialog {...others} forceMount={exit.forceMount()} onOpenChange={exit.onOpenChange}>
+			<MotionScope motion={local.motion} setExitTarget={exit.setTarget}>
+				{local.children}
+			</MotionScope>
 		</KDialog>
 	);
 }
 
+/**
+ * With `mount`, the sheet covers that element instead of the viewport. Give the
+ * element `position: relative` (or any containing block) and a size.
+ */
 export function Portal(props: KDialogPortalProps) {
 	const context = useDialogContext();
-	return <Show when={context.contentPresent() || context.overlayPresent()}><HydratablePortal {...props} /></Show>;
+	const others = omit(props, "children");
+	const contained = () => props.mount !== undefined && props.mount !== document.body;
+	return (
+		<Show when={context.contentPresent() || context.overlayPresent()}>
+			<HydratablePortal {...others}>
+				<ContainedContext value={contained()}>{props.children}</ContainedContext>
+			</HydratablePortal>
+		</Show>
+	);
 }
 
 export function Trigger<T extends ValidComponent = "button">(
@@ -104,12 +138,17 @@ export function Overlay<T extends ValidComponent = "div">(
 	const others = omit(local, "class", "ref");
 	const motion = motionAttribute();
 	const context = useContext(SheetContext);
+	const dialog = useDialogContext();
+	const contained = useContext(ContainedContext);
 	onCleanup(() => context?.setOverlay(undefined));
 	return (
 		<KDialog.Overlay
 			ref={[local.ref, (element: HTMLElement) => context?.setOverlay(element)]}
 			data-cui={sheetParts.overlay}
 			data-motion={motion()}
+			data-contained={contained ? "" : undefined}
+			// A closing scrim lets clicks through to the page.
+			inert={!dialog.isOpen() || undefined}
 			class={mergeClasses(sheetStyles.overlay(), local.class)}
 			{...others}
 		/>
@@ -128,15 +167,26 @@ export type ContentProps<T extends ValidComponent = "div"> = KDialogContentProps
 export function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, ContentProps<T>>) {
 	const allProps = props as PolymorphicProps<"div", ContentProps>;
 	const local = pickProps(allProps, "class", "side");
-	const others = omit(allProps, "class", "side", "onOpenAutoFocus", "onCloseAutoFocus", "onInteractOutside", "onFocusOutside", "onPointerDownOutside");
+	const others = omit(allProps, "class", "side", "ref", "onOpenAutoFocus", "onCloseAutoFocus", "onInteractOutside", "onFocusOutside", "onPointerDownOutside");
 	const { layer, props: focus } = createDialogFocus(allProps);
 	const motion = motionAttribute();
+	const context = useContext(SheetContext);
+	const contained = useContext(ContainedContext);
 	return (
 		<LayerScope layer={layer}>
 			<KDialog.Content
+				ref={[
+					allProps.ref,
+					(element: HTMLElement) =>
+						context?.setExitTarget({ element, applyMotion: () => untrack(context.moves) }),
+				]}
 				data-cui={sheetParts.content}
 				data-side={local.side ?? "bottom"}
 				data-motion={motion()}
+				data-contained={contained ? "" : undefined}
+				// The scrim catches outside clicks. Kobalte's body lock would outlive the
+				// close and swallow clicks for the whole exit.
+				disableOutsidePointerEvents={false}
 				class={mergeClasses(styles.content(), local.class)}
 				{...focus}
 				{...others}

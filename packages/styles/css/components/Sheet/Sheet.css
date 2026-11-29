@@ -1,127 +1,125 @@
-@keyframes cui-sheet-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes cui-sheet-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes cui-sheet-slide_bottom_enter {
-  from {
-    transform: translateY(100%);
-  }
-}
-@keyframes cui-sheet-slide_bottom_exit {
-  to {
-    transform: translateY(100%);
-  }
-}
-@keyframes cui-sheet-slide_left_enter {
-  from {
-    transform: translateX(-100%);
-  }
-}
-@keyframes cui-sheet-slide_left_exit {
-  to {
-    transform: translateX(-100%);
-  }
-}
-@keyframes cui-sheet-slide_right_enter {
-  from {
-    transform: translateX(100%);
-  }
-}
-@keyframes cui-sheet-slide_right_exit {
-  to {
-    transform: translateX(100%);
-  }
-}
 @layer cui.components {
+  /*
+   * Motion: transitions, so a sheet reopened mid-exit turns around from where
+   * it is. Enter over 260ms on the drawer curve, leave over 200ms ease-out.
+   * Opened or closed from the keyboard, data-motion="none" skips both.
+   */
   .cui-sheet-overlay {
     position: fixed;
     inset: 0;
     z-index: 40;
     background-color: var(--cui-surface-scrim);
-    animation: cui-sheet-fade-out var(--cui-motion-duration-panel) var(--cui-motion-ease-out) forwards;
+    transition: opacity var(--cui-motion-duration-slow) var(--cui-motion-ease-out);
   }
-  .cui-sheet-overlay[data-expanded] {
-    animation: cui-sheet-fade-in var(--cui-motion-duration-panel) var(--cui-motion-ease-out);
+  .cui-sheet-overlay:not([data-expanded]) {
+    opacity: 0;
+    transition-duration: var(--cui-motion-duration-panel);
   }
-  .cui-sheet-overlay[data-motion=none], .cui-sheet-overlay[data-motion=none][data-expanded] {
-    animation: none;
+  @starting-style {
+    .cui-sheet-overlay[data-expanded] {
+      opacity: 0;
+    }
   }
+  .cui-sheet-overlay[data-contained] {
+    position: absolute;
+  }
+  .cui-sheet-overlay[data-motion=none] {
+    transition: none;
+  }
+
+  /* A bottom sheet, and every sheet at 768px and below. */
   .cui-sheet-content {
+    --cui-sheet-inset: var(--cui-space-2);
+    --cui-sheet-width: 24rem;
     position: fixed;
     z-index: 40;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: calc(100% - var(--cui-space-10));
+    border-radius: var(--cui-radius-xl) var(--cui-radius-xl) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
     color: var(--cui-text-dialog);
     background-color: var(--cui-surface-dialog);
     box-shadow: var(--cui-shadow-dialog);
     outline: none;
+    transition: transform var(--cui-motion-duration-slow) var(--cui-motion-ease-drawer);
   }
-  :where(.cui-sheet-content) {
-    &:is(:not([data-side]), [data-side="bottom"]) {
-      left: 0;
-      right: 0;
-      bottom: 0;
-      max-height: calc(100dvh - var(--cui-space-10));
-      border-radius: var(--cui-radius-xl) var(--cui-radius-xl) 0 0;
-      padding-bottom: env(safe-area-inset-bottom);
-      animation: cui-sheet-slide_bottom_exit var(--cui-motion-duration-panel) var(--cui-motion-ease-out) forwards;
+  .cui-sheet-content:not([data-expanded]) {
+    transform: translateY(100%);
+    transition-duration: var(--cui-motion-duration-panel);
+    transition-timing-function: var(--cui-motion-ease-out);
+  }
+  @starting-style {
+    .cui-sheet-content[data-expanded] {
+      transform: translateY(100%);
+    }
+  }
+  .cui-sheet-content[data-contained] {
+    position: absolute;
+  }
 
-      &[data-expanded] {
-        animation: cui-sheet-slide_bottom_enter var(--cui-motion-duration-panel) var(--cui-motion-ease-out);
+  /* A side sheet floats inset from the top, bottom and its edge. */
+  @media (min-width: 769px) {
+    .cui-sheet-content:where([data-side="left"], [data-side="right"]) {
+      top: var(--cui-sheet-inset);
+      bottom: var(--cui-sheet-inset);
+      left: auto;
+      right: auto;
+      width: min(var(--cui-sheet-width), calc(100% - 2 * var(--cui-sheet-inset)));
+      max-height: none;
+      border-radius: var(--cui-radius-xl);
+      padding-bottom: 0;
+    }
+    .cui-sheet-content:where([data-side="left"]) {
+      left: calc(var(--cui-sheet-inset) + env(safe-area-inset-left));
+    }
+    .cui-sheet-content:where([data-side="right"]) {
+      right: calc(var(--cui-sheet-inset) + env(safe-area-inset-right));
+    }
+    .cui-sheet-content:not([data-expanded]):where([data-side="left"]) {
+      transform: translateX(calc(-100% - var(--cui-sheet-inset)));
+    }
+    .cui-sheet-content:not([data-expanded]):where([data-side="right"]) {
+      transform: translateX(calc(100% + var(--cui-sheet-inset)));
+    }
+    @starting-style {
+      .cui-sheet-content[data-expanded]:where([data-side="left"]) {
+        transform: translateX(calc(-100% - var(--cui-sheet-inset)));
       }
-
-      &[data-motion=none], &[data-motion=none][data-expanded] {
-        animation: none;
+      .cui-sheet-content[data-expanded]:where([data-side="right"]) {
+        transform: translateX(calc(100% + var(--cui-sheet-inset)));
       }
     }
+    /* The grip belongs to the bottom sheet a side sheet becomes on a phone. */
+    .cui-sheet-content:where([data-side="left"], [data-side="right"]) > .cui-sheet-handle {
+      display: none;
+    }
+  }
 
-    &[data-side="left"] {
-      top: 0;
-      bottom: 0;
-      width: min(24rem, calc(100vw - var(--cui-space-10)));
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      left: 0;
-      border-radius: 0 var(--cui-radius-xl) var(--cui-radius-xl) 0;
-      padding-left: env(safe-area-inset-left);
-      animation: cui-sheet-slide_left_exit var(--cui-motion-duration-panel) var(--cui-motion-ease-out) forwards;
-
-      &[data-expanded] {
-        animation: cui-sheet-slide_left_enter var(--cui-motion-duration-panel) var(--cui-motion-ease-out);
-      }
-
-      &[data-motion=none], &[data-motion=none][data-expanded] {
-        animation: none;
+  /* Reduced motion: the sheet fades in place. */
+  @media (--cui-reduced-motion) {
+    .cui-sheet-content {
+      transition-property: opacity;
+      transition-timing-function: var(--cui-motion-ease-out);
+    }
+    .cui-sheet-content:not([data-expanded]) {
+      transform: none;
+      opacity: 0;
+    }
+    @starting-style {
+      .cui-sheet-content[data-expanded] {
+        transform: none;
+        opacity: 0;
       }
     }
-
-    &[data-side="right"] {
-      top: 0;
-      bottom: 0;
-      width: min(24rem, calc(100vw - var(--cui-space-10)));
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      right: 0;
-      border-radius: var(--cui-radius-xl) 0 0 var(--cui-radius-xl);
-      padding-right: env(safe-area-inset-right);
-      animation: cui-sheet-slide_right_exit var(--cui-motion-duration-panel) var(--cui-motion-ease-out) forwards;
-
-      &[data-expanded] {
-        animation: cui-sheet-slide_right_enter var(--cui-motion-duration-panel) var(--cui-motion-ease-out);
-      }
-
-      &[data-motion=none], &[data-motion=none][data-expanded] {
-        animation: none;
-      }
-    }
+  }
+  .cui-sheet-content[data-motion=none] {
+    transition: none;
   }
   .cui-sheet-header {
     display: flex;
@@ -196,39 +194,6 @@
     flex-shrink: 0;
     padding: var(--cui-space-4) var(--cui-space-6);
     border-top: var(--cui-border-width) solid var(--cui-border-dialog-title);
-  }
-  @media (--cui-reduced-motion) {
-    .cui-sheet-overlay {
-      animation-name: cui-sheet-fade-out;
-    }
-    .cui-sheet-overlay[data-expanded] {
-      animation-name: cui-sheet-fade-in;
-    }
-    :where(.cui-sheet-content) {
-      &:is(:not([data-side]), [data-side="bottom"]) {
-        animation-name: cui-sheet-fade-out;
-      }
-
-      &:is(:not([data-side]), [data-side="bottom"])[data-expanded] {
-        animation-name: cui-sheet-fade-in;
-      }
-
-      &[data-side="left"] {
-        animation-name: cui-sheet-fade-out;
-      }
-
-      &[data-side="left"][data-expanded] {
-        animation-name: cui-sheet-fade-in;
-      }
-
-      &[data-side="right"] {
-        animation-name: cui-sheet-fade-out;
-      }
-
-      &[data-side="right"][data-expanded] {
-        animation-name: cui-sheet-fade-in;
-      }
-    }
   }
   @media (--cui-coarse-pointer) {
     .cui-sheet-close-button::after {

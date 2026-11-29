@@ -142,20 +142,16 @@ describe("Sheet drag to dismiss", () => {
 		await expectFocus(opener);
 	});
 
-	it("shows the handle only on a draggable bottom sheet", () => {
+	it("shows the handle only on a draggable sheet", () => {
 		render(() => (
 			<>
 				<Sheet open modal={false} aria-label="Plain" showCloseButton={false} />
 				<Sheet open modal={false} aria-label="Docked" draggable showCloseButton={false} />
 			</>
 		));
-		expect(screen.getByRole("dialog", { name: "Plain" })).not.toContainElement(
-			document.querySelector<HTMLElement>(`[data-cui="${S.sheetParts.handle}"]`),
-		);
-		expect(screen.getByRole("dialog", { name: "Docked" })).toContainElement(
-			document.querySelector<HTMLElement>(`[data-cui="${S.sheetParts.handle}"]`),
-		);
-		// @ts-expect-error a side sheet cannot be dragged
-		void (() => <Sheet side="right" draggable />);
+		const handle = (name: string) =>
+			screen.getByRole("dialog", { name }).querySelector(`[data-cui="${S.sheetParts.handle}"]`);
+		expect(handle("Plain")).toBeNull();
+		expect(handle("Docked")).not.toBeNull();
 	});
 });
