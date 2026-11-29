@@ -1,7 +1,7 @@
 {
 	"name": "@codeui/storybook-playground",
 	"private": true,
-	"version": "0.0.2",
+	"version": "0.0.3",
 	"type": "module",
 	"scripts": {
 		"dev": "storybook dev -p 6006",
@@ -18,7 +18,6 @@
 		"@storybook/builder-vite": "10.6.7",
 		"@testing-library/jest-dom": "6.5.0",
 		"@types/node": "22.5.4",
-
 		"@vitest/browser-playwright": "4.1.12",
 		"@vitest/runner": "4.1.12",
 		"playwright": "1.56.1",
@@ -37,7 +36,6 @@
 		"@codeui/solid": "workspace:^",
 		"@kobalte/core": "2.0.0",
 		"@kobalte/utils": "2.0.0",
-
 		"solid-js": "2.0.3",
 		"@solidjs/web": "2.0.3",
 		"@codeui/styles": "workspace:*"
