@@ -1,5 +1,13 @@
 # @codeui/storybook-playground
 
+## 0.0.4
+
+### Patch Changes
+
+- Updated dependencies [7100f31]
+  - @codeui/solid@0.3.0
+  - @codeui/styles@0.3.0
+
 ## 0.0.3
 
 ### Patch Changes
