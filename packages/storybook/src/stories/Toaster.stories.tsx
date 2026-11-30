@@ -93,7 +93,28 @@ export const Stacked: Story = {
 					description: "Saved to your downloads.",
 				},
 			]}
-		/>
+		>
+			{toaster => {
+				let count = 0;
+				return (
+					<div style={{ padding: "16px" }}>
+						<Button
+							variant="secondary"
+							onClick={() =>
+								toaster.show({
+									tone: "info",
+									title: `Notification ${++count}`,
+									description: "Someone replied in #welcome.",
+									duration: 6000,
+								})
+							}
+						>
+							Add notification
+						</Button>
+					</div>
+				);
+			}}
+		</Frame>
 	),
 };
 

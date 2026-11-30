@@ -11,9 +11,9 @@ export default async ({ page, step, check, theme }) => {
 		const m = await page.evaluate(() => {
 			const region = document.querySelector("[data-cui=toast-region]");
 			const frame = region.parentElement.getBoundingClientRect();
-			const toasts = [...document.querySelectorAll("[role=status]")];
-			const last = toasts.at(-1).getBoundingClientRect();
-			const c = getComputedStyle(toasts.at(-1));
+			const front = document.querySelector("[role=status][data-front]");
+			const last = front.getBoundingClientRect();
+			const c = getComputedStyle(front);
 			return { gap: Math.round(frame.bottom - last.bottom), radius: c.borderRadius, fontSize: c.fontSize, lineHeight: c.lineHeight };
 		});
 		return { pass: m.gap === 80 && m.radius === "16px" && m.lineHeight !== "normal", ...m };

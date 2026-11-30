@@ -1,4 +1,3 @@
-import { toaster as engine } from "@kobalte/core/toast";
 import { createContext, createRoot, useContext } from "solid-js";
 import {
 	cleanup,
@@ -17,7 +16,6 @@ import { toastParts } from "../src/parts/toast";
 import { expectDismissed, tick } from "./helpers";
 
 afterEach(() => {
-	engine.clear();
 	cleanup();
 	vi.useRealTimers();
 });
@@ -161,7 +159,9 @@ describe("createToaster", () => {
 		notifications.show({ description: "Closeable" });
 		notifications.show({ description: "Stuck", closeable: false });
 		await waitFor(() => expect(screen.getAllByRole("status")).toHaveLength(2));
-		const [closeable, stuck] = screen.getAllByRole("status");
+		const [closeable, stuck] = ["Closeable", "Stuck"].map(
+			text => screen.getByText(text).closest<HTMLElement>("[role=status]")!,
+		);
 		expect(within(closeable).getByRole("button", { name: "Close" })).toBeInTheDocument();
 		expect(within(stuck).queryByRole("button")).toBeNull();
 		fireEvent.click(within(closeable).getByRole("button", { name: "Close" }));
@@ -237,6 +237,48 @@ describe("createToaster", () => {
 		));
 		notifications.show({ description: () => `Lingua: ${useContext(Locale)}` });
 		expect(await screen.findByText("Lingua: it")).toBeInTheDocument();
+	});
+});
+
+describe("stack", () => {
+	it("shows the newest toasts and hides older ones past the limit", async () => {
+		const notifications = createToaster();
+		render(() => <Toaster toaster={notifications} closeLabel="Close" limit={2} />);
+		["One", "Two", "Three"].forEach(description => notifications.show({ description }));
+		await waitFor(() => expect(screen.getAllByRole("status")).toHaveLength(3));
+		const toast = (text: string) => screen.getByText(text).closest("[role=status]")!;
+		expect(toast("Three")).toHaveAttribute("data-front");
+		expect(toast("Two")).not.toHaveAttribute("data-hidden");
+		expect(toast("One")).toHaveAttribute("data-hidden");
+	});
+
+	it("fans out while the pointer or focus is on the toasts", async () => {
+		const notifications = createToaster();
+		mount(notifications);
+		notifications.show({ description: "First" });
+		notifications.show({ description: "Second" });
+		await waitFor(() => expect(screen.getAllByRole("status")).toHaveLength(2));
+		const [toast] = screen.getAllByRole("status");
+		const list = toast.parentElement!;
+		expect(list).not.toHaveAttribute("data-expanded");
+		fireEvent.pointerMove(toast);
+		await tick();
+		expect(list).toHaveAttribute("data-expanded");
+		expect(toast).toHaveAttribute("data-expanded");
+		fireEvent.pointerLeave(list);
+		await tick();
+		expect(list).not.toHaveAttribute("data-expanded");
+		toast.focus();
+		await tick();
+		expect(list).toHaveAttribute("data-expanded");
+	});
+
+	it("stays fanned out with expand", async () => {
+		const notifications = createToaster();
+		render(() => <Toaster toaster={notifications} closeLabel="Close" expand />);
+		notifications.show({ description: "Open" });
+		const toast = await screen.findByRole("status");
+		expect(toast.parentElement).toHaveAttribute("data-expanded");
 	});
 });
 

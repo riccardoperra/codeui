@@ -103,9 +103,9 @@ Every timer of a `Toaster` pauses while the pointer is over its toasts or focus 
 
 All three do nothing when the id is not open. A `ToastId` is a number scoped to its controller. Two controllers can return the same id.
 
-### Queue
+### Stack
 
-A `Toaster` shows three toasts at once. Set `limit` to change that. A later toast waits until a visible one closes, and its timer starts when it appears.
+A `Toaster` stacks its toasts like a deck: the newest in front, two older ones peeking behind it. Hovering or focusing the stack fans the toasts out, and every timer pauses until the pointer and focus leave. Timers also pause while the page is hidden. Set `limit` to show more or fewer toasts; older ones stay open but hidden. Set `expand` to keep the toasts fanned out. Swipe a toast toward the region's edge to dismiss it, and press alt+T to move focus to the toasts.
 
 ### Two toasters on one page
 
@@ -120,10 +120,6 @@ Each controller has its own toasts, ids, and default duration. `clear()` on one 
 `Toaster` renders the region and list that show one controller's toasts. Place it inside the app's providers.
 
 <PropsTable name="Toaster" />
-
-Inherited from Kobalte's [toast region](https://kobalte.dev/docs/core/components/toast):
-
-<PropsTable name="ToasterInherited" />
 
 ### `createToaster`
 

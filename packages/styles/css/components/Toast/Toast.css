@@ -22,6 +22,16 @@
     opacity: 0;
   }
 }
+@keyframes cui-toast-swipe-out-stacked {
+  from {
+    transform: var(--cui-toast-y) translate(var(--cui-toast-swipe-x, 0px), var(--cui-toast-swipe-y, 0px));
+    opacity: 1;
+  }
+  to {
+    transform: var(--cui-toast-y) var(--cui-toast-swipe-to);
+    opacity: 0;
+  }
+}
 @keyframes cui-toast-swipe-out {
   from {
     transform: translateX(var(--cui-toast-swipe-end-x));
@@ -139,29 +149,39 @@
     }
   }
   .cui-toast-list[data-cui-stack] {
+    --cui-toast-lift: -1;
     --cui-toast-peek: var(--cui-space-3);
-    --cui-toast-shadow-room: var(--cui-space-8);
+    --cui-toast-room: calc(-1 * var(--cui-space-8));
     position: relative;
-    isolation: isolate;
     width: 100%;
-    height: var(--cui-toast-front-height, auto);
+    height: var(--cui-toast-front-height);
+    gap: var(--cui-space-3);
     pointer-events: auto;
   }
-  .cui-toast-list[data-cui-stack]:is(:hover, :focus-within) {
-    height: var(--cui-toast-stack-height, auto);
+  [data-position^=top] .cui-toast-list[data-cui-stack] {
+    --cui-toast-lift: 1;
+  }
+  .cui-toast-list[data-cui-stack][data-expanded] {
+    height: var(--cui-toast-stack-height);
+  }
+  .cui-toast-list[data-cui-stack][data-empty] {
+    pointer-events: none;
   }
   [data-cui-stack] > .cui-toast {
+    --cui-toast-y: translateY(calc(var(--cui-toast-lift) * -100%));
     --cui-toast-cut: max(0px, var(--cui-toast-height) - var(--cui-toast-front-height));
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    z-index: calc(10 - var(--cui-toast-index, 0));
+    z-index: var(--cui-toast-z);
     width: 100%;
+    opacity: 0;
+    transform: var(--cui-toast-y);
     transform-origin: top center;
-    translate: 0 calc(var(--cui-toast-height) - var(--cui-toast-front-height) - var(--cui-toast-index, 0) * var(--cui-toast-peek));
-    scale: calc(1 - var(--cui-toast-index, 0) * 0.05);
-    clip-path: inset(calc(-1 * var(--cui-toast-shadow-room)) calc(-1 * var(--cui-toast-shadow-room)) var(--cui-toast-cut) calc(-1 * var(--cui-toast-shadow-room)));
-    transition-property: translate, scale, clip-path, opacity;
+    clip-path: inset(var(--cui-toast-room));
+    touch-action: none;
+    animation: none;
+    transition-property: transform, opacity, clip-path;
     transition-duration: var(--cui-motion-duration-rise);
     transition-timing-function: var(--cui-motion-ease-out);
   }
@@ -169,33 +189,60 @@
     top: 0;
     bottom: auto;
     transform-origin: bottom center;
-    translate: 0 calc(var(--cui-toast-front-height) - var(--cui-toast-height) + var(--cui-toast-index, 0) * var(--cui-toast-peek));
-    clip-path: inset(var(--cui-toast-cut) calc(-1 * var(--cui-toast-shadow-room)) calc(-1 * var(--cui-toast-shadow-room)));
   }
-  [data-cui-stack] > .cui-toast:is([data-cui-stack-index="0"], :not([data-cui-stack-index])) {
-    translate: 0 0;
-    clip-path: inset(calc(-1 * var(--cui-toast-shadow-room)));
+  [data-cui-stack] > .cui-toast > * {
+    transition: opacity var(--cui-motion-duration-rise) var(--cui-motion-ease-out);
   }
-  [data-cui-stack] > .cui-toast:not([data-cui-stack-index="0"]) > * {
+  [data-cui-stack] > .cui-toast[data-mounted] {
+    --cui-toast-y: translateY(0);
+    opacity: 1;
+  }
+  [data-cui-stack] > .cui-toast[data-mounted]:not([data-expanded], [data-front]) {
+    --cui-toast-y: translateY(calc(var(--cui-toast-lift) * (var(--cui-toast-index) * var(--cui-toast-peek) - var(--cui-toast-height) + var(--cui-toast-front-height)))) scale(calc(1 - var(--cui-toast-index) * 0.05));
+    clip-path: inset(var(--cui-toast-room) var(--cui-toast-room) var(--cui-toast-cut) var(--cui-toast-room));
+  }
+  [data-position^=top] [data-cui-stack] > .cui-toast[data-mounted]:not([data-expanded], [data-front]) {
+    clip-path: inset(var(--cui-toast-cut) var(--cui-toast-room) var(--cui-toast-room) var(--cui-toast-room));
+  }
+  [data-cui-stack] > .cui-toast:not([data-expanded], [data-front]) > * {
     opacity: 0;
-    transition: opacity var(--cui-motion-duration-panel) var(--cui-motion-ease-out);
   }
-  [data-cui-stack] > .cui-toast:not([data-cui-stack-index="0"], [data-cui-stack-index="1"], [data-cui-stack-index="2"]) {
+  [data-cui-stack] > .cui-toast[data-mounted][data-expanded] {
+    --cui-toast-y: translateY(calc(var(--cui-toast-lift) * var(--cui-toast-offset)));
+  }
+  [data-cui-stack] > .cui-toast[data-hidden] {
     opacity: 0;
     pointer-events: none;
   }
-  [data-cui-stack]:is(:hover, :focus-within) > .cui-toast {
-    translate: 0 calc(-1 * var(--cui-toast-offset, 0px));
-    scale: 1;
-    clip-path: inset(calc(-1 * var(--cui-toast-shadow-room)));
-    opacity: 1;
-    pointer-events: auto;
-    & > * {
-      opacity: 1;
-    }
+  [data-cui-stack] > .cui-toast[data-closed] {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: var(--cui-motion-duration-panel);
   }
-  [data-position^=top] [data-cui-stack]:is(:hover, :focus-within) > .cui-toast {
-    translate: 0 var(--cui-toast-offset, 0px);
+  [data-cui-stack] > .cui-toast[data-closed][data-front]:not([data-swipe-out]) {
+    --cui-toast-y: translateY(calc(var(--cui-toast-lift) * -100%));
+  }
+  [data-cui-stack] > .cui-toast[data-closed][data-expanded]:not([data-front], [data-swipe-out]) {
+    --cui-toast-y: translateY(calc(var(--cui-toast-lift) * var(--cui-toast-offset) + var(--cui-toast-lift) * -100%));
+  }
+  [data-cui-stack] > .cui-toast[data-swiping] {
+    transform: var(--cui-toast-y) translate(var(--cui-toast-swipe-x, 0px), var(--cui-toast-swipe-y, 0px));
+    transition: none;
+  }
+  [data-cui-stack] > .cui-toast[data-swipe-out] {
+    animation: cui-toast-swipe-out-stacked var(--cui-motion-duration-panel) var(--cui-motion-ease-out) forwards;
+  }
+  [data-cui-stack] > .cui-toast[data-swipe-out=left] {
+    --cui-toast-swipe-to: translate(calc(var(--cui-toast-swipe-x, 0px) - 100%), 0);
+  }
+  [data-cui-stack] > .cui-toast[data-swipe-out=right] {
+    --cui-toast-swipe-to: translate(calc(var(--cui-toast-swipe-x, 0px) + 100%), 0);
+  }
+  [data-cui-stack] > .cui-toast[data-swipe-out=top] {
+    --cui-toast-swipe-to: translate(0, calc(var(--cui-toast-swipe-y, 0px) - 100%));
+  }
+  [data-cui-stack] > .cui-toast[data-swipe-out=bottom] {
+    --cui-toast-swipe-to: translate(0, calc(var(--cui-toast-swipe-y, 0px) + 100%));
   }
   :where(.cui-toast) {
     &:is(:not([data-tone]), [data-tone="neutral"]) {
@@ -328,8 +375,12 @@
     .cui-toast[data-swipe=end] {
       animation-name: cui-toast-fade-out;
     }
-    [data-cui-stack] > .cui-toast {
+    [data-cui-stack] > .cui-toast,
+    [data-cui-stack] > .cui-toast[data-closed] {
       transition-property: opacity;
+    }
+    [data-cui-stack] > .cui-toast[data-swipe-out] {
+      animation-name: cui-toast-fade-out;
     }
   }
   @media (hover: hover) {
