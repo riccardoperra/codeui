@@ -63,7 +63,7 @@ A `Toaster` has one `position`. The default is `bottom-center`. Toasts rise from
 
 `title` and `description` take JSX or a callback. The callback receives the toast context, `{ id, dismiss }`, so the content can close its own toast. The content renders inside `Toaster`, so it reads the context of the providers around `Toaster`, such as the locale.
 
-`icon` replaces the tone icon. `icon: null` hides it. `theme` picks the toast's theme. The default, `inverted`, renders the opposite of the theme around the `Toaster`, as CodeImage does: a light card on a dark page, and a dark card on a light page. It follows the page when the theme changes while the toast is open. `page` uses the page theme. `light` and `dark` force one.
+`icon` replaces the tone icon. `icon: null` hides it. `theme` picks the toast's theme. The default, `page`, follows the theme around the `Toaster`. `inverted` renders its opposite, as CodeImage does: a light card on a dark page, and a dark card on a light page, and it flips when the page theme changes while the toast is open. `light` and `dark` force one. Set `theme` on `Toaster` to give all its toasts one theme; a toast's own `theme` overrides it.
 
 ### Action
 

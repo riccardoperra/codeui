@@ -5,7 +5,7 @@ import type { PropNotes } from "./notes";
 /** The props of Toaster. */
 export type Toaster = Pick<
 	ToasterProps,
-	"toaster" | "closeLabel" | "position" | "limit" | "expand" | "hotkey" | "aria-label" | "class" | "classes"
+	"toaster" | "closeLabel" | "position" | "limit" | "expand" | "hotkey" | "theme" | "aria-label" | "class" | "classes"
 >;
 
 /** The options createToaster takes. */
@@ -31,6 +31,7 @@ export const notes = {
 		limit: { default: "3", description: "Toasts shown in the stack. Older toasts stay open but hidden behind them." },
 		expand: { default: "false", description: "Keeps every toast fanned out instead of stacking them." },
 		hotkey: { default: '["altKey", "KeyT"]', description: "Keys that move focus to the toast list." },
+		theme: { default: '"page"', description: "Theme of every toast. `inverted` renders the opposite of the page theme." },
 		"aria-label": { default: '"Notifications (alt+T)"', description: "Accessible name of the region." },
 		class: { description: "Class merged after the kit styles on the region." },
 		classes: { description: "Classes for the region and list parts. Per-toast classes go in the toast options." },
@@ -46,7 +47,7 @@ export const notes = {
 		action: { description: "An inline text button. Its `onClick` receives the toast context. The toast stays open." },
 		closeable: { default: "true", description: "Shows the close button." },
 		duration: { default: "createToaster duration", description: "Milliseconds before the toast closes. `Infinity` keeps it open." },
-		theme: { description: "Renders the toast in this theme, whatever the page theme." },
+		theme: { default: "Toaster theme", description: "Overrides the Toaster theme for this toast." },
 		class: { description: "Class merged after the kit styles on the toast root." },
 		classes: { description: "Classes for the parts of this toast, keyed by part name." },
 	},

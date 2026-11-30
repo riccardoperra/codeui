@@ -13,7 +13,7 @@ import { CloseIcon } from "../../icons/CloseIcon";
 import { ToneIcon } from "../../icons/ToneIcon";
 import { toastParts, toastStyles } from "../../parts/toast";
 import { mergeClasses } from "../../utils/css";
-import type { ToastContent, ToastEntry, ToastStore } from "./controller";
+import type { ToastContent, ToastEntry, ToastStore, ToastTheme } from "./controller";
 import { createSwipe, type SwipeSide } from "./swipe";
 
 /** Sonner unmounts 200ms after a toast starts to leave; Inkstone's leave is 200ms too. */
@@ -31,6 +31,7 @@ export type ToastItemProps = {
 	paused: Accessor<boolean>;
 	swipeSides: Accessor<SwipeSide[]>;
 	closeLabel: Accessor<string>;
+	theme: Accessor<ToastTheme>;
 	onHeight: (height: number | undefined) => void;
 	onInteract: (interacting: boolean) => void;
 };
@@ -131,7 +132,7 @@ export function ToastItem(props: ToastItemProps) {
 			? (options().tone ?? "neutral") !== "neutral"
 			: icon() != null && icon() !== false;
 	const theme = () => {
-		const theme = options().theme ?? "inverted";
+		const theme = options().theme ?? props.theme();
 		if (theme === "page") return undefined;
 		if (theme !== "inverted") return theme;
 		const page = pageScheme();

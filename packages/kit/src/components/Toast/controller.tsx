@@ -13,6 +13,12 @@ export type ToastAction = {
 	onClick: (context: ToastContext) => void;
 };
 
+/**
+ * `page` follows the theme around the toaster. `inverted` uses its opposite,
+ * as CodeImage does: a light card on a dark page. `light` and `dark` force one.
+ */
+export type ToastTheme = "light" | "dark" | "inverted" | "page";
+
 export type ToastOptions = {
 	title?: ToastContent;
 	description: ToastContent;
@@ -24,12 +30,8 @@ export type ToastOptions = {
 	closeable?: boolean;
 	/** Milliseconds before the toast closes. `Infinity` keeps it open. */
 	duration?: number;
-	/**
-	 * The toast's theme. `inverted` (the default) uses the opposite of the
-	 * theme around the toaster, as CodeImage does: a light card on a dark
-	 * page. `page` follows the page. `light` and `dark` force one.
-	 */
-	theme?: "light" | "dark" | "inverted" | "page";
+	/** Overrides the `Toaster` theme for this toast. */
+	theme?: ToastTheme;
 	class?: string;
 	classes?: T.ToastClasses;
 	style?: JSX.CSSProperties;

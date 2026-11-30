@@ -206,25 +206,40 @@ describe("createToaster", () => {
 		expect(await screen.findByRole("status")).toHaveAttribute("data-cui-theme", "light");
 	});
 
-	it("inverts the page theme by default and follows the page with theme page", async () => {
+	it("follows the page by default and inverts with theme inverted", async () => {
 		const notifications = createToaster();
 		render(() => (
 			<div data-cui-theme="dark">
 				<Toaster toaster={notifications} closeLabel="Close" />
 			</div>
 		));
-		notifications.show({ description: "Copied" });
-		const copied = await screen.findByRole("status");
-		expect(copied).toHaveAttribute("data-cui-theme", "light");
+		notifications.show({ description: "Saved" });
+		const saved = (await screen.findByText("Saved")).closest("[role=status]")!;
+		expect(saved).not.toHaveAttribute("data-cui-theme");
+		notifications.show({ description: "Copied", theme: "inverted" });
+		const copied = (await screen.findByText("Copied")).closest<HTMLElement>("[role=status]")!;
+		await waitFor(() => expect(copied).toHaveAttribute("data-cui-theme", "light"));
 		// The page switches theme while the toast is open.
 		copied
 			.closest("[data-cui-theme=dark]:not([role=status])")!
 			.setAttribute("data-cui-theme", "light");
 		await waitFor(() => expect(copied).toHaveAttribute("data-cui-theme", "dark"));
-		notifications.clear();
-		notifications.show({ description: "Saved", theme: "page" });
-		const saved = await screen.findByText("Saved");
-		expect(saved.closest("[role=status]")).not.toHaveAttribute("data-cui-theme");
+	});
+
+	it("inverts every toast with the Toaster theme, unless a toast overrides it", async () => {
+		const notifications = createToaster();
+		render(() => (
+			<div data-cui-theme="dark">
+				<Toaster toaster={notifications} closeLabel="Close" theme="inverted" />
+			</div>
+		));
+		notifications.show({ description: "Inverted" });
+		notifications.show({ description: "Own", theme: "page" });
+		const inverted = (await screen.findByText("Inverted")).closest("[role=status]")!;
+		await waitFor(() => expect(inverted).toHaveAttribute("data-cui-theme", "light"));
+		expect(screen.getByText("Own").closest("[role=status]")).not.toHaveAttribute(
+			"data-cui-theme",
+		);
 	});
 
 	it("renders content inside the providers around its Toaster", async () => {

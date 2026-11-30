@@ -3,7 +3,7 @@ import type { JSX } from "@solidjs/web";
 import * as styles from "../../components/Toast/Toast.css";
 import { type ToastClasses, type ToastPosition, toastParts, toastStyles } from "../../parts/toast";
 import { mergeClasses } from "../../utils/css";
-import { type ToastController, type ToastId, toastStore } from "./controller";
+import { type ToastController, type ToastId, type ToastTheme, toastStore } from "./controller";
 import type { SwipeSide } from "./swipe";
 import { ToastItem, type ToastPlace } from "./ToastItem";
 
@@ -17,6 +17,7 @@ export type {
 	ToastId,
 	ToastOptions,
 	ToastPromiseOptions,
+	ToastTheme,
 } from "./controller";
 
 export type ToasterProps = Omit<JSX.HTMLAttributes<HTMLElement>, "children"> & {
@@ -34,6 +35,8 @@ export type ToasterProps = Omit<JSX.HTMLAttributes<HTMLElement>, "children"> & {
 	expand?: boolean;
 	/** Keys that move focus to the toasts, as `KeyboardEvent` codes or modifier names. Defaults to alt+T. */
 	hotkey?: string[];
+	/** The theme of its toasts. A toast's own `theme` overrides it. Defaults to `page`. */
+	theme?: ToastTheme;
 	/** Classes for the region and list. Per-toast classes go in the toast options. */
 	classes?: Pick<ToastClasses, "region" | "list">;
 };
@@ -69,6 +72,7 @@ export function Toaster(props: ToasterProps) {
 		"limit",
 		"expand",
 		"hotkey",
+		"theme",
 		"classes",
 		"class",
 		"aria-label",
@@ -164,6 +168,7 @@ export function Toaster(props: ToasterProps) {
 							paused={paused}
 							swipeSides={() => swipeSides(position())}
 							closeLabel={() => props.closeLabel}
+							theme={() => props.theme ?? "page"}
 							onHeight={height => setHeight(toast.id, height)}
 							onInteract={setInteracting}
 						/>

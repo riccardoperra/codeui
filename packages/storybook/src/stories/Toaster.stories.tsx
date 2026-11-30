@@ -19,6 +19,7 @@ function Frame(props: {
 	height: string;
 	position?: ToastPosition;
 	expand?: boolean;
+	theme?: ToastOptions["theme"];
 	toasts?: ToastOptions[];
 	children?: (toaster: ToastController) => JSX.Element;
 }) {
@@ -34,6 +35,7 @@ function Frame(props: {
 				position={props.position}
 				limit={5}
 				expand={props.expand}
+				theme={props.theme}
 				closeLabel="Dismiss"
 				aria-label={`${props.label} notifications`}
 			/>
@@ -115,6 +117,21 @@ export const Stacked: Story = {
 				);
 			}}
 		</Frame>
+	),
+};
+
+/** `theme="inverted"` on the Toaster: light toasts on a dark page, dark toasts on a light one. */
+export const Inverted: Story = {
+	render: () => (
+		<Frame
+			label="Inverted"
+			height="240px"
+			theme="inverted"
+			toasts={[
+				{ description: "Forced dark, whatever the page.", theme: "dark" },
+				{ tone: "success", title: "Snippet exported", description: "Saved to your downloads." },
+			]}
+		/>
 	),
 };
 
