@@ -46,7 +46,7 @@
     position: fixed;
     z-index: 50;
     box-sizing: border-box;
-    width: min(100%, calc(480px + 2 * var(--cui-space-4)));
+    width: min(100%, calc(360px + 2 * var(--cui-space-4)));
     padding: var(--cui-space-4);
     outline: none;
     pointer-events: none;
@@ -154,7 +154,7 @@
     --cui-toast-room: calc(-1 * var(--cui-space-8));
     position: relative;
     width: 100%;
-    max-width: 480px;
+    max-width: 360px;
     height: var(--cui-toast-front-height);
     gap: var(--cui-space-3);
     pointer-events: auto;
