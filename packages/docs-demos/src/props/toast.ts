@@ -2,13 +2,10 @@ import type { CreateToasterOptions, ToasterProps, ToastOptions } from "@codeui/s
 import type { RegionProps, RootProps } from "@codeui/solid/toast/parts";
 import type { PropNotes } from "./notes";
 
-/** Props that Toaster adds on top of the styled toast region. */
-export type Toaster = Pick<ToasterProps, "toaster" | "closeLabel" | "position" | "class" | "classes">;
-
-/** Kobalte toast region options that Toaster passes through. */
-export type ToasterInherited = Pick<
+/** The props of Toaster. */
+export type Toaster = Pick<
 	ToasterProps,
-	"limit" | "hotkey" | "swipeDirection" | "pauseOnInteraction" | "pauseOnPageIdle" | "aria-label" | "translations"
+	"toaster" | "closeLabel" | "position" | "limit" | "expand" | "hotkey" | "theme" | "aria-label" | "class" | "classes"
 >;
 
 /** The options createToaster takes. */
@@ -30,17 +27,14 @@ export const notes = {
 	Toaster: {
 		toaster: { description: "The controller whose toasts this region shows." },
 		closeLabel: { description: "Accessible name of each toast's close button, in the app's language." },
-		position: { default: '"bottom-center"', description: "Viewport edge and alignment of the region." },
+		position: { default: '"bottom-center"', description: "Viewport edge and alignment of the region. Toasts swipe away toward this edge." },
+		limit: { default: "3", description: "Toasts shown in the stack. Older toasts stay open but hidden behind them." },
+		expand: { default: "false", description: "Keeps every toast fanned out instead of stacking them." },
+		hotkey: { default: '["altKey", "KeyT"]', description: "Keys that move focus to the toast list." },
+		theme: { default: '"page"', description: "Theme of every toast. `inverted` renders the opposite of the page theme." },
+		"aria-label": { default: '"Notifications (alt+T)"', description: "Accessible name of the region." },
 		class: { description: "Class merged after the kit styles on the region." },
 		classes: { description: "Classes for the region and list parts. Per-toast classes go in the toast options." },
-	},
-	ToasterInherited: {
-		limit: { default: "3", description: "Most toasts shown at once. Later toasts wait in the queue." },
-		hotkey: { default: '["altKey", "KeyT"]', description: "Keys that move focus to the toast list." },
-		swipeDirection: { default: '"right"', description: "Direction of the swipe that dismisses a toast." },
-		pauseOnInteraction: { default: "true", description: "Pauses every timer while the pointer is over the list or focus is inside it." },
-		pauseOnPageIdle: { default: "true", description: "Pauses every timer while the window is not focused." },
-		"aria-label": { default: '"Notifications (alt+T)"', description: "Accessible name of the region." },
 	},
 	CreateToaster: {
 		duration: { default: "5000", description: "Milliseconds before a toast closes, when the toast sets no duration." },
@@ -53,7 +47,7 @@ export const notes = {
 		action: { description: "An inline text button. Its `onClick` receives the toast context. The toast stays open." },
 		closeable: { default: "true", description: "Shows the close button." },
 		duration: { default: "createToaster duration", description: "Milliseconds before the toast closes. `Infinity` keeps it open." },
-		theme: { description: "Renders the toast in this theme, whatever the page theme." },
+		theme: { default: "Toaster theme", description: "Overrides the Toaster theme for this toast." },
 		class: { description: "Class merged after the kit styles on the toast root." },
 		classes: { description: "Classes for the parts of this toast, keyed by part name." },
 	},

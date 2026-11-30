@@ -10,4 +10,5 @@ export type {
 	ToastId,
 	ToastOptions,
 	ToastPromiseOptions,
+	ToastTheme,
 } from "../components/Toast/Toaster";

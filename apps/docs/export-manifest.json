@@ -278,7 +278,8 @@
 			"TooltipDefaults": "components/tooltip#defaults-for-a-whole-app",
 			"TooltipProvider": "components/tooltip#defaults-for-a-whole-app",
 			"HoverCardGroup": "components/hover-card#hovercardgroup",
-			"HoverCardGroupProps": "components/hover-card#hovercardgroup"
+			"HoverCardGroupProps": "components/hover-card#hovercardgroup",
+			"ToastTheme": "components/toast#toaster"
 		},
 		"@codeui/solid/accordion/parts": {
 			"AccordionClasses": "components/accordion#anatomy",
@@ -985,7 +986,8 @@
 			"ToasterProps": "components/toast#toaster",
 			"ToastId": "components/toast#createtoaster",
 			"ToastOptions": "components/toast#createtoaster",
-			"ToastPromiseOptions": "components/toast#createtoaster"
+			"ToastPromiseOptions": "components/toast#createtoaster",
+			"ToastTheme": "components/toast#toaster"
 		},
 		"@codeui/solid/checkbox": {
 			"Checkbox": "components/checkbox#checkbox",

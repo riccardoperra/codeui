@@ -10,7 +10,7 @@ Tooltip shows a short label next to its trigger on hover and should also show on
 - `tooltip-variants` renders primary, secondary, disabled and custom JSX content.
 - `tooltip-motion` pops on hover; keyboard focus opens it with `data-motion="none"`, and the focused child (not the wrapper) carries `aria-describedby`.
 - `tooltip-empty` never opens when `content` is `undefined`, `null` or `""`, on hover or focus, and the focused trigger gets no `aria-describedby`.
-- `toast-rise` (Toaster) renders in the inverted theme (`data-cui-theme` opposite the page) and sits 80px above the bottom of its region's container.
+- `toast-rise` (Toaster) follows the page theme (no `data-cui-theme` of its own) and sits 80px above the bottom of its region's container. `designsystem-toaster--inverted` shows `theme="inverted"`.
 
 ## How to get to it (user POV)
 
@@ -28,6 +28,7 @@ Preconditions:
 - **Motion and description.** `drive.mjs designsystem-tooltip--tooltip-story --journey .claude/skills/verify-codeui/journeys/tooltip-motion.mjs`.
 - **Empty content.** `drive.mjs designsystem-tooltip--empty-content --journey .claude/skills/verify-codeui/journeys/tooltip-empty.mjs`.
 - **Toast.** `drive.mjs designsystem-toaster--with-action --journey .claude/skills/verify-codeui/journeys/toast-rise.mjs`.
+- **Toast stack.** `drive.mjs designsystem-toaster--stacked --journey .claude/skills/verify-codeui/journeys/toast-stack.mjs`. Collapsed: the front toast (`data-front`) is lowest and two peek above with hidden content. Hover and Tab both fan the stack out with no overlap, and Escape closes the focused toast. The story's Add notification button adds live toasts. The harness turns transitions off, so record a video with `reducedMotion: "no-preference"` to judge motion. Stories that need every toast in full pass `expand` (Tones).
 - **Dismiss.** After hover, press Escape; expect count 0.
 - **Theme.** Screenshot the open tooltip in both themes (`step('hovered')`).
 
