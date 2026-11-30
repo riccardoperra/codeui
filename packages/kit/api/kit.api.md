@@ -5152,8 +5152,45 @@ export {};
 ## components/Toast/Toaster.d.ts
 
 ```ts
+import type { JSX } from "@solidjs/web";
+import { type ToastClasses, type ToastPosition } from "../../parts/toast.js";
+import { type ToastController, type ToastTheme } from "./controller.js";
+export { createToaster } from "./controller.js";
+export type { CreateToasterOptions, ToastAction, ToastContent, ToastContext, ToastController, ToastId, ToastOptions, ToastPromiseOptions, ToastTheme, } from "./controller.js";
+export type ToasterProps = Omit<JSX.HTMLAttributes<HTMLElement>, "children"> & {
+    toaster: ToastController;
+    /** Defaults to bottom center. */
+    position?: ToastPosition;
+    /** The close button's accessible name, in the app's language. */
+    closeLabel: string;
+    /** How many toasts show in the stack. Older ones wait hidden. Defaults to 3. */
+    limit?: number;
+    /**
+     * Keeps every toast fanned out. By default the toasts stack like a deck,
+     * newest in front, and fan out while the pointer or focus is on them.
+     */
+    expand?: boolean;
+    /** Keys that move focus to the toasts, as `KeyboardEvent` codes or modifier names. Defaults to alt+T. */
+    hotkey?: string[];
+    /** The theme of its toasts. A toast's own `theme` overrides it. Defaults to `page`. */
+    theme?: ToastTheme;
+    /** Classes for the region and list. Per-toast classes go in the toast options. */
+    classes?: Pick<ToastClasses, "region" | "list">;
+};
+/**
+ * The region that shows one controller's toasts. Place it inside the app's
+ * providers: toast content renders here and can read their context.
+ * Motion follows Sonner (emilkowalski/sonner, src/index.tsx and styles.css).
+ */
+export declare function Toaster(props: ToasterProps): JSX.Element;
+```
+
+## components/Toast/controller.d.ts
+
+```ts
+import { type Accessor, type Setter } from "solid-js";
 import { type JSX } from "@solidjs/web";
-import * as T from "../../parts/toast.js";
+import type * as T from "../../parts/toast.js";
 /** Scoped to the controller that returned it. Two controllers can return the same id. */
 export type ToastId = number;
 export type ToastContext = {
@@ -5166,6 +5203,11 @@ export type ToastAction = {
     /** The toast stays open. Call `context.dismiss()` to close it. */
     onClick: (context: ToastContext) => void;
 };
+/**
+ * `page` follows the theme around the toaster. `inverted` uses its opposite,
+ * as CodeImage does: a light card on a dark page. `light` and `dark` force one.
+ */
+export type ToastTheme = "light" | "dark" | "inverted" | "page";
 export type ToastOptions = {
     title?: ToastContent;
     description: ToastContent;
@@ -5177,12 +5219,8 @@ export type ToastOptions = {
     closeable?: boolean;
     /** Milliseconds before the toast closes. `Infinity` keeps it open. */
     duration?: number;
-    /**
-     * The toast's theme. `inverted` (the default) uses the opposite of the
-     * theme around the toaster, as CodeImage does: a light card on a dark
-     * page. `page` follows the page. `light` and `dark` force one.
-     */
-    theme?: "light" | "dark" | "inverted" | "page";
+    /** Overrides the `Toaster` theme for this toast. */
+    theme?: ToastTheme;
     class?: string;
     classes?: T.ToastClasses;
     style?: JSX.CSSProperties;
@@ -5213,26 +5251,31 @@ export type CreateToasterOptions = {
     /** Default milliseconds before a toast closes. Defaults to 5000. */
     duration?: number;
 };
+export type ToastEntry = {
+    id: ToastId;
+    context: ToastContext;
+    options: Accessor<ToastOptions>;
+    setOptions: Setter<ToastOptions>;
+    duration: Accessor<number>;
+    /** Changes when the close timer must restart. */
+    timer: Accessor<number>;
+    setTimer: Setter<number>;
+    closing: Accessor<boolean>;
+    setClosing: Setter<boolean>;
+    /** Set while a `<Toaster />` renders the toast, so dismiss can wait for its exit. */
+    rendered: boolean;
+};
+export type ToastStore = {
+    toasts: Accessor<ToastEntry[]>;
+    remove(id: ToastId): void;
+};
+export declare function toastStore(controller: ToastController): ToastStore;
 /**
  * Creates a toast controller for one `<Toaster />`. Each controller has its own
  * toasts, so create one per app or per region. On the server it shows nothing.
  * Created inside a component, it clears its toasts when that owner is disposed.
  */
 export declare function createToaster(options?: CreateToasterOptions): ToastController;
-export type ToasterProps = Omit<T.RegionProps, "regionId" | "duration" | "children" | "position"> & {
-    toaster: ToastController;
-    /** Defaults to bottom center. */
-    position?: T.ToastPosition;
-    /** The close button's accessible name, in the app's language. */
-    closeLabel: string;
-    /** Classes for the region and list. Per-toast classes go in the toast options. */
-    classes?: Pick<T.ToastClasses, "region" | "list">;
-};
-/**
- * The region that shows one controller's toasts. Place it inside the app's
- * providers: toast content renders here and can read their context.
- */
-export declare function Toaster(props: ToasterProps): JSX.Element;
 ```
 
 ## components/Tooltip/Tooltip.css.d.ts
@@ -6704,7 +6747,7 @@ export * from "../components/Text/Text.js";
 
 ```ts
 export { Toaster, createToaster } from "../components/Toast/Toaster.js";
-export type { CreateToasterOptions, ToastAction, ToastContent, ToastContext, ToastController, ToasterProps, ToastId, ToastOptions, ToastPromiseOptions, } from "../components/Toast/Toaster.js";
+export type { CreateToasterOptions, ToastAction, ToastContent, ToastContext, ToastController, ToasterProps, ToastId, ToastOptions, ToastPromiseOptions, ToastTheme, } from "../components/Toast/Toaster.js";
 ```
 
 ## ready/tooltip.d.ts
