@@ -154,12 +154,19 @@
     --cui-toast-room: calc(-1 * var(--cui-space-8));
     position: relative;
     width: 100%;
+    max-width: 480px;
     height: var(--cui-toast-front-height);
     gap: var(--cui-space-3);
     pointer-events: auto;
   }
   [data-position^=top] .cui-toast-list[data-cui-stack] {
     --cui-toast-lift: 1;
+  }
+  :where(.cui-toast-region):is(:not([data-position]), [data-position="bottom-center"], [data-position="top-center"]) .cui-toast-list[data-cui-stack] {
+    margin-inline: auto;
+  }
+  [data-position$=right] .cui-toast-list[data-cui-stack] {
+    margin-inline-start: auto;
   }
   .cui-toast-list[data-cui-stack][data-expanded] {
     height: var(--cui-toast-stack-height);
