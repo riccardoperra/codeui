@@ -7,7 +7,7 @@
 	"author": "riccardoperra",
 	"contributors": [],
 	"scripts": {
-		"dev": "pnpm build:kit && turbo run dev --parallel",
+		"dev": "pnpm build:kit && turbo run dev --parallel --ui=stream",
 		"build": "turbo run build",
 		"api:update": "node tools/api-snapshot.mjs --update",
 		"api:check": "node tools/api-snapshot.mjs",
