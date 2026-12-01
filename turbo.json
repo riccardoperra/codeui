@@ -22,7 +22,9 @@
 			"dependsOn": ["^build"]
 		},
 		"dev": {
-			"cache": false
+			"cache": false,
+			"persistent": true,
+			"interactive": true
 		},
 		"@codeui/docs#build": {
 			"dependsOn": [

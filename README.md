@@ -109,6 +109,8 @@ Before the docs server starts, `apps/docs` also generates its props tables, copi
 
 If a port is in use, Vite and Storybook move to the next free port. Check the terminal output for the URL in use.
 
+Open the docs and the examples at `localhost`, not `127.0.0.1`. Vite listens on the address that `localhost` resolves to, which can be the IPv6 address `::1` only.
+
 To start one service only, filter by package name:
 
 ```bash
