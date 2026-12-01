@@ -72,3 +72,46 @@ pnpm run update-deps
 # Updates all dependencies in the repository
 # taze -w -r && pnpm i
 ```
+
+## Local development
+
+### Quickstart
+
+1. Install Node.js `^24.11.0` or `>=26.0.0`. Install pnpm `10.x`. The exact version is in the `packageManager` field of `package.json`.
+2. Install dependencies from the repository root:
+
+   ```bash
+   pnpm i
+   ```
+
+3. Start the development environment:
+
+   ```bash
+   pnpm run dev
+   ```
+
+4. Open the docs at http://localhost:6150 or Storybook at http://localhost:6006.
+
+### What `pnpm run dev` starts
+
+`pnpm run dev` first runs `pnpm build:kit`. This builds `@codeui/solid` and the packages it depends on (`@codeui/styles`, `@codeui/inkstone`). The docs need this build to generate their props tables. Then `turbo run dev --parallel` starts every workspace package that has a `dev` script:
+
+| Package                        | Path                 | Service                                   | URL                   |
+| ------------------------------ | -------------------- | ----------------------------------------- | --------------------- |
+| `@codeui/solid`                | `packages/kit`       | Rollup in watch mode. Rebuilds `dist/`.   | No server             |
+| `@codeui/docs`                 | `apps/docs`          | Documentation site (Vite, TanStack Start) | http://localhost:6150 |
+| `@codeui/examples`             | `apps/examples`      | Example apps (Vite)                       | http://localhost:6160 |
+| `@codeui/storybook-playground` | `packages/storybook` | Storybook                                 | http://localhost:6006 |
+
+Before the docs server starts, `apps/docs` also generates its props tables, copies the examples and generates the palette CSS.
+
+`@codeui/styles`, `@codeui/inkstone` and `@codeui/docs-demos` have no `dev` script. After you change one of them, run `pnpm build:kit` or `pnpm build` again.
+
+If a port is in use, Vite and Storybook move to the next free port. Check the terminal output for the URL in use.
+
+To start one service only, filter by package name:
+
+```bash
+pnpm build:kit
+pnpm --filter @codeui/docs dev
+```
