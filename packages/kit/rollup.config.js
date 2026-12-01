@@ -13,7 +13,9 @@ const entries = Object.values(manifest.exports)
 		entry.solid.default.replace("./dist/source/", "src/").replace(/\.js(x?)$/, ".ts$1"),
 	);
 
-rmSync("dist", { recursive: true, force: true });
+// A watch run keeps the existing dist, so tools that read it (the docs props generator) never see it empty.
+const watching = process.argv.some(arg => arg === "-w" || arg === "--watch");
+if (!watching) rmSync("dist", { recursive: true, force: true });
 
 function tsTypes() {
 	return {
