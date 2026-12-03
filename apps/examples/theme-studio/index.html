@@ -8,13 +8,17 @@
 			// Before first paint. The docs site stores its theme under the same key.
 			(() => {
 				let theme = null;
+				let palette = null;
 				try {
 					theme = localStorage.getItem("theme");
+					palette = localStorage.getItem("palette");
 				} catch {}
 				if (theme !== "light" && theme !== "dark") {
 					theme = theme === "system" && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 				}
 				document.documentElement.setAttribute("data-cui-theme", theme);
+				// The dark palette: Inkstone by default, Obsidian when picked from the example menu.
+				if (palette === "obsidian") document.documentElement.setAttribute("data-cui-palette", "obsidian");
 			})();
 		</script>
 		<!-- The reset layer comes before the kit's, so kit rules win over it and app CSS wins over both. -->

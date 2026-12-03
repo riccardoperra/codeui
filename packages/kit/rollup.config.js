@@ -142,6 +142,17 @@ export default {
 			},
 		},
 		tsTypes(),
+		{
+			// The optional Obsidian palette, so apps that install only the kit can load it.
+			name: "obsidian-css",
+			buildEnd() {
+				mkdirSync("dist", { recursive: true });
+				writeFileSync(
+					"dist/obsidian.css",
+					readFileSync(new URL(import.meta.resolve("@codeui/styles/obsidian.css"))),
+				);
+			},
+		},
 	],
 	output: [
 		{ format: "esm", preserveModules: true, preserveModulesRoot: "src", dir: "dist/esm" },

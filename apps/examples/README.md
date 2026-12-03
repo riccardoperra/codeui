@@ -23,8 +23,8 @@ The build is one HTML page per app, with a relative base, so the same files run 
 ## Layout
 
 - `examples.json`: the list of apps. The docs gallery and the standalone index both read it.
-- `<slug>/index.html`: the page of one app. It sets the theme before first paint, from the `theme` key the docs site also uses.
-- `src/shared/`: what every app uses. The Inkstone page layout (`base.css`), the header menu with the theme and the links back (`ExampleMenu.tsx`), the SVG charts, and small helpers.
+- `<slug>/index.html`: the page of one app. It sets the theme before first paint, from the `theme` key the docs site also uses, and the dark palette from the `palette` key (`inkstone` or `obsidian`).
+- `src/shared/`: what every app uses. The Inkstone page layout (`base.css`, which also loads the Obsidian palette), the header menu with the theme, the dark palette and the links back (`ExampleMenu.tsx`), the SVG charts, and small helpers.
 - `src/<slug>/`: one app. Nothing imports across apps.
 
 ## Add an example
@@ -32,7 +32,7 @@ The build is one HTML page per app, with a relative base, so the same files run 
 1. Add `src/<slug>/main.tsx` and `<slug>/index.html` (copy an existing page).
 2. Add the slug to `pages` in `vite.config.ts` and an entry to `examples.json`.
 3. Render `<ExampleMenu slug="<slug>" />` as the last header control, and `<MadeWith />` once.
-4. Run the review checklist in `DESIGN.md` §12: both themes at 1440×900, 1024×768 and 390×844.
+4. Run the review checklist in `DESIGN.md` §12: both themes at 1440×900, 1024×768 and 390×844, and dark mode in both palettes. Islands draw `--cui-border-island`, which only Obsidian shows.
 5. Build, then run `pnpm --filter @codeui/examples screenshots` to capture the gallery images in `public/screenshots/`. It uses the Playwright in `tools/baseline` (`npm ci` there once).
 
 ## Workarounds for the kit

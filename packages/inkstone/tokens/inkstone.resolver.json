@@ -22,6 +22,14 @@
           {
             "$ref": "./dark.tokens.json"
           }
+        ],
+        "obsidian": [
+          {
+            "$ref": "./dark.tokens.json"
+          },
+          {
+            "$ref": "./obsidian.tokens.json"
+          }
         ]
       }
     }

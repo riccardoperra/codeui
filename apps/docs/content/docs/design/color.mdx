@@ -92,6 +92,27 @@ The page and an island differ by about 1.1:1. On a dim or cheap screen an island
 
 The kit's tokens were named before the carved layout existed. `--cui-surface-canvas` is the island, and `--cui-surface-panel` is the page. Until they are renamed, go by the table in `DESIGN.md` §2.1, not by the token names. The proposed names are `surface-page`, `surface-island`, `surface-field` and `surface-floating`.
 
+## Obsidian, the black palette
+
+Obsidian is a second dark palette for apps that want a black interface. It lives next to Inkstone: an app loads it once and the user picks it, as [Theming](/docs/css/theming#obsidian) shows. It keeps every Inkstone rule except two, and it keeps the Inkstone text colours.
+
+| Level    | Inkstone dark | Obsidian  |
+| -------- | ------------- | --------- |
+| Page     | `#1c1c1c`     | `#000000` |
+| Island   | `#111111`     | `#0c0c0c` and a `#1c1c1c` edge |
+| Inset    | `#1c1c1c`     | `#000000` |
+| Field    | `#292929`     | `#1c1c1c` |
+| Hover    | `#373737`     | `#252525` |
+| Floating | `#252525`     | `#111111` and its ring |
+
+**Islands are raised.** A black page leaves no room to carve an island darker than it, so Obsidian islands sit one step above the page. The open section inside an island goes back down to the page black, so the inset is still carved.
+
+**Islands have an edge.** Between `#000` and `#0c0c0c` a fill change is not enough to see an island, so a 1px `--cui-border-island` traces it. Fields, rows and cards stay borderless.
+
+On these surfaces, primary text reaches 15–19:1 and secondary text 7–9:1. Obsidian came out of a comparison of four black palettes in the kit Storybook: a Vercel-like palette with hairlines everywhere, a raised palette with no lines, a carved palette with black islands, and this mix. The maintainer liked all three and asked for one theme that mixes them.
+
+Neutrals come from the shared grey ramp. The page and island blacks sit below its darkest step, `gray.950`, which Gosfuig cannot extend, so they are raw values in `tokens/obsidian.tokens.json`.
+
 ## Text has two working tones
 
 Descriptions, summaries, hints and unselected navigation use `--cui-text-muted`. Use `--cui-text-default` for titles, values the user set and selected items.
@@ -178,5 +199,6 @@ A line is allowed only where a fill would disappear:
 1. **The inner ring of a floating surface in dark mode.** A shadow does not show on a near-black page, so a 1px ring traces the edge instead.
 2. **Focus and selection rings.**
 3. **A ring around a colour swatch, orb or avatar** whose colour could match the background. Use a neutral grey at 16–35% opacity.
+4. **The edge of an island in Obsidian.** On a black page, an island one step lighter is hard to see without it. Use `--cui-border-island`, which is transparent in Inkstone.
 
 A split button such as Export is still a single control. Its two parts are separated by a 2px gap and 4px inner corners, not by a border.

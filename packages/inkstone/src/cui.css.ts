@@ -16,7 +16,8 @@ const values = {
 		"divider": "var(--cui-border-divider)",
 		"menu": "var(--cui-border-menu)",
 		"width": "var(--cui-border-width)",
-		"widthStrong": "var(--cui-border-width-strong)"
+		"widthStrong": "var(--cui-border-width-strong)",
+		"island": "var(--cui-border-island)"
 	},
 	"space": {
 		"0": "var(--cui-space-0)",

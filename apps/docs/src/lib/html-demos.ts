@@ -1,4 +1,5 @@
 import allCssUrl from '@codeui/styles/all.css?url';
+import obsidianCssUrl from '@codeui/styles/obsidian.css?url';
 
 /**
  * The CSS-only demos in `apps/docs/html-demos/`, keyed by name (`button/themes`).
@@ -34,8 +35,8 @@ body {
 `;
 
 /**
- * A complete HTML document for an `<iframe srcdoc>`. It links `@codeui/styles/all.css` and nothing
- * else, so a demo proves the markup works without the kit or any framework.
+ * A complete HTML document for an `<iframe srcdoc>`. It links `@codeui/styles/all.css` and the
+ * opt-in Obsidian palette and nothing else, so a demo proves the markup works without the kit or any framework.
  */
 export function frameDocument(body: string, options: { theme: FrameTheme; density?: FrameDensity }) {
   const density = options.density && options.density !== 'comfortable' ? ` data-cui-density="${options.density}"` : '';
@@ -45,6 +46,7 @@ export function frameDocument(body: string, options: { theme: FrameTheme; densit
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="${new URL(allCssUrl, location.href).href}" />
+<link rel="stylesheet" href="${new URL(obsidianCssUrl, location.href).href}" />
 <style>${frameStyles}</style>
 </head>
 <body>

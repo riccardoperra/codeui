@@ -12,7 +12,7 @@ import { ExampleMenu, MadeWith } from "../shared/ExampleMenu";
 import { modKey, onModK } from "../shared/hotkey";
 import { createIsPhone } from "../shared/media";
 import { createControlSize } from "../shared/size";
-import { setTheme, theme, type Theme } from "../shared/theme";
+import { palette, setPalette, setTheme, theme, type Palette, type Theme } from "../shared/theme";
 import { Customers } from "./Customers";
 import { CustomerSheet } from "./CustomerSheet";
 import { type RangeId, ranges } from "./data";
@@ -122,6 +122,16 @@ export function App() {
 			preview: () => setTheme(value),
 			run: () => setTheme(value),
 		})),
+		// Obsidian changes only dark mode, so picking a palette also turns dark mode on.
+		...(["inkstone", "obsidian"] as Palette[]).map<Command>(value => ({
+			id: `palette-${value}`,
+			textValue: `${value} dark palette`,
+			label: value === "obsidian" ? "Obsidian palette" : "Inkstone palette",
+			group: "Theme",
+			current: theme() === "dark" && palette() === value,
+			preview: () => (setTheme("dark"), setPalette(value)),
+			run: () => (setTheme("dark"), setPalette(value)),
+		})),
 		...sections.map<Command>(section => ({
 			id: `settings-${section.id}`,
 			textValue: `${section.name} settings ${section.terms}`,
@@ -132,15 +142,16 @@ export function App() {
 		})),
 	];
 
-	let saved: { view: ViewId; range: RangeId; theme: Theme } | undefined;
+	let saved: { view: ViewId; range: RangeId; theme: Theme; palette: Palette } | undefined;
 	const restore = () => {
 		if (!saved) return;
 		pulse.setView(saved.view);
 		pulse.setRange(saved.range);
 		setTheme(saved.theme);
+		setPalette(saved.palette);
 	};
 	const openCommands = () => {
-		saved = { view: pulse.view(), range: pulse.range(), theme: theme() };
+		saved = { view: pulse.view(), range: pulse.range(), theme: theme(), palette: palette() };
 		setCommandsOpen(true);
 	};
 	onModK(openCommands);

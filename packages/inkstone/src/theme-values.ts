@@ -30,7 +30,11 @@ export const themeValues = {
 			"light": "#dcdcdc"
 		},
 		"width": "1px",
-		"widthStrong": "2px"
+		"widthStrong": "2px",
+		"island": {
+			"dark": "#0000",
+			"light": "#0000"
+		}
 	},
 	"space": {
 		"0": "0",
