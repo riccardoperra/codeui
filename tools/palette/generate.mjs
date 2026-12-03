@@ -14,15 +14,14 @@ import {
 
 const [output = "palette", outputFile] = process.argv.slice(2);
 assert(
-	["palette", "docs-css", "reference"].includes(output) ||
-		Object.hasOwn(themes, output),
+	["palette", "docs-css", "reference", "light", "dark"].includes(output),
 	"Usage: pnpm palette:generate [palette|light|dark|docs-css|reference] [output-file]",
 );
 
 function docsCss() {
 	return colourCss(
 		Object.entries(themes).map(([theme, roles]) => {
-			const dark = theme === "dark";
+			const dark = theme !== "light";
 			const text = roles["text.default"];
 			const link = ["blue", dark ? "300" : "700"];
 			const onLink = ["gray", dark ? "950" : "50"];
@@ -42,7 +41,12 @@ function docsCss() {
 			);
 
 			return [
-				dark ? ":root.dark" : ":root:not(.dark)",
+				{
+					light: ":root:not(.dark)",
+					dark: ":root.dark",
+					// Picked in the sidebar next to the theme switch; see palette-switch.tsx.
+					obsidian: ":root.dark[data-cui-palette=obsidian]",
+				}[theme],
 				{
 					"--color-fd-background": roles["surface.page"],
 					"--color-fd-foreground": text,

@@ -38,6 +38,14 @@ export function CssFrame({ html, theme, density, minHeight = 96, title, classNam
     return observeDocsTheme(setDocsTheme);
   }, []);
 
+  // The frame follows the docs dark palette (Obsidian or Inkstone) without reloading.
+  useEffect(() => {
+    const sync = () => copyPalette(ref.current?.contentDocument);
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-cui-palette'] });
+    return () => observer.disconnect();
+  }, []);
+
   // The document is written once per markup or density change. A theme change only flips the
   // attribute on the live document, so the frame does not reload and flash.
   const [srcDoc, setSrcDoc] = useState<string | null>(null);
@@ -59,6 +67,7 @@ export function CssFrame({ html, theme, density, minHeight = 96, title, classNam
     if (!doc?.body) return;
     const current = readTheme();
     if (current) doc.documentElement.setAttribute('data-cui-theme', current);
+    copyPalette(doc);
     const measure = () => setHeight(Math.max(minHeight, Math.ceil(doc.documentElement.getBoundingClientRect().height)));
     observer.current?.disconnect();
     observer.current = new ResizeObserver(measure);
@@ -77,6 +86,13 @@ export function CssFrame({ html, theme, density, minHeight = 96, title, classNam
       style={{ display: 'block', width: '100%', height, border: 0, colorScheme: 'normal' }}
     />
   );
+}
+
+function copyPalette(doc: Document | null | undefined) {
+  if (!doc?.documentElement) return;
+  const palette = document.documentElement.getAttribute('data-cui-palette');
+  if (palette) doc.documentElement.setAttribute('data-cui-palette', palette);
+  else doc.documentElement.removeAttribute('data-cui-palette');
 }
 
 /**
