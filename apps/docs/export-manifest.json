@@ -457,6 +457,7 @@
 			"DialogStyles": "components/dialog#dialogstyles",
 			"Footer": "components/dialog#footer",
 			"Header": "components/dialog#header",
+			"HeaderProps": "components/dialog#header",
 			"Overlay": "components/dialog#overlay",
 			"Portal": "components/dialog#portal",
 			"Positioner": "components/dialog#positioner",

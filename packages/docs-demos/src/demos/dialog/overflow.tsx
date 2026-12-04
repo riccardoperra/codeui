@@ -17,11 +17,9 @@ export default function DialogOverflow() {
 					</ul>
 				</DialogPanelContent>
 				<DialogPanelFooter>
-					<div style={{ display: "flex", "justify-content": "flex-end" }}>
-						<Button variant="primary" onClick={() => setOpen(false)}>
-							Done
-						</Button>
-					</div>
+					<Button variant="primary" onClick={() => setOpen(false)}>
+						Done
+					</Button>
 				</DialogPanelFooter>
 			</Dialog>
 		</>
