@@ -86,8 +86,8 @@ When CSS supports a named default, the helper emits that value and bare markup r
 | `@codeui/styles/checkbox` | `checkboxStyleProps()` (root) | `fieldSize` `xs`, `sm`, `md`, `lg`, `xl` (default `md`) |
 | `@codeui/styles/checkbox` | `checkboxStyleProps.control()` | `size` `xs`, `sm`, `md`, `lg`, `xl` (default `md`) · `variant` `filled` |
 | `@codeui/styles/combobox` | `comboboxStyleProps()` | `size` `sm`, `md` (default `sm`) |
-| `@codeui/styles/dialog` | `dialogStyleProps()` (panel) | `size` `auto`, `xs`, `sm`, `md`, `lg`, `xl`, `full`, `settings`, `export` (default `auto`) · `chrome` `inset` |
-| `@codeui/styles/dialog` | `dialogStyleProps.positioner()` | `panelSize` `auto`, `export`, `full` (default `auto`) · `chrome` `inset` |
+| `@codeui/styles/dialog` | `dialogStyleProps()` (panel) | `size` `auto`, `xs`, `sm`, `md`, `lg`, `xl`, `full`, `settings`, `export` (default `auto`) · `chrome` `inline`, `inset` |
+| `@codeui/styles/dialog` | `dialogStyleProps.positioner()` | `panelSize` `auto`, `export`, `full` (default `auto`) · `chrome` `inline`, `inset` |
 | `@codeui/styles/dialog` | `dialogStyleProps.body()` | `layout` `default`, `split` (default `default`) |
 | `@codeui/styles/dialog` | `dialogStyleProps.section()` | `variant` `group`, `well` (default `group`) · `columns` `2` |
 | `@codeui/styles/field` | `fieldStyleProps()` | `size` `xs`, `sm`, `md`, `lg` (default `sm`) · `variant` `filled`, `inline` (default `filled`) |

@@ -750,6 +750,7 @@
       "positioner": "dialog-positioner",
       "panel": "dialog-panel",
       "header": "dialog-panel-title",
+      "icon": "dialog-icon",
       "title": "dialog-title",
       "description": "dialog-description",
       "closeButton": "dialog-close-button",
@@ -816,6 +817,9 @@
       "header": {
         "default": "cui-dialog-title"
       },
+      "icon": {
+        "default": "cui-dialog-icon"
+      },
       "title": {
         "default": ""
       },
@@ -878,6 +882,7 @@
       "islandBackground": "var(--cui-dialog-island-background)",
       "splitColumns": "var(--cui-dialog-split-columns)"
     },
+    "icon": "cui-dialog-icon",
     "main": "cui-dialog-main",
     "nav": "cui-dialog-nav",
     "navIcon": "cui-dialog-nav-icon",
@@ -2436,6 +2441,7 @@
         "chrome": {
           "kind": "enum",
           "values": [
+            "inline",
             "inset"
           ]
         },

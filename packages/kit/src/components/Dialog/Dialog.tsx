@@ -18,20 +18,24 @@ export type DialogProps = KDialogRootOptions &
 		| "onInteractOutside"
 	> & {
 		size?: D.DialogSize;
-		/** How the header sits in the panel. Defaults to `bar`. */
+		/** How the header sits in the panel. Defaults to `inline`. */
 		chrome?: D.DialogChrome;
 		/** `auto` animates pointer opens and closes; `none` never animates. Defaults to `auto`. */
 		motion?: D.DialogMotion;
 		title?: JSX.Element;
+		/** A decorative icon before the title. */
+		icon?: JSX.Element;
 		description?: JSX.Element;
 		/** Accessible name of the close button. Defaults to "close". */
 		closeLabel?: string;
 		/** Node the dialog is portaled into. Defaults to `document.body`. */
 		mount?: globalThis.Element;
+		/** Density of the panel. Defaults to the density where it is mounted. */
+		"data-cui-density"?: "compact" | "comfortable" | "touch";
 		/** Classes for the parts this component renders, keyed by part name. */
 		classes?: Pick<
 			D.DialogClasses,
-			"overlay" | "positioner" | "panel" | "header" | "title" | "description" | "closeButton"
+			"overlay" | "positioner" | "panel" | "header" | "icon" | "title" | "description" | "closeButton"
 		>;
 		"aria-label"?: string;
 	};
@@ -42,8 +46,8 @@ export const DialogPanelFooter = D.Footer;
 
 export function Dialog(props: ParentProps<DialogProps>) {
 	const local = props;
-	const content = pickProps(props, "aria-label", "onOpenAutoFocus", "onCloseAutoFocus", "onEscapeKeyDown", "onPointerDownOutside", "onFocusOutside", "onInteractOutside");
-	const others = omit(props, "size", "chrome", "children", "title", "description", "closeLabel", "mount", "classes", "aria-label", "onOpenAutoFocus", "onCloseAutoFocus", "onEscapeKeyDown", "onPointerDownOutside", "onFocusOutside", "onInteractOutside");
+	const content = pickProps(props, "aria-label", "data-cui-density", "onOpenAutoFocus", "onCloseAutoFocus", "onEscapeKeyDown", "onPointerDownOutside", "onFocusOutside", "onInteractOutside");
+	const others = omit(props, "size", "chrome", "children", "title", "icon", "description", "closeLabel", "mount", "classes", "aria-label", "data-cui-density", "onOpenAutoFocus", "onCloseAutoFocus", "onEscapeKeyDown", "onPointerDownOutside", "onFocusOutside", "onInteractOutside");
 	return (
 		<D.Root {...others}>
 			<D.Portal mount={local.mount}>
@@ -52,7 +56,7 @@ export function Dialog(props: ParentProps<DialogProps>) {
 					<D.Content {...content} size={local.size} chrome={local.chrome} class={local.classes?.panel}>
 						<Show when={local.title}>
 							{title => (
-							<D.Header class={local.classes?.header}>
+							<D.Header icon={local.icon} class={local.classes?.header} classes={local.classes}>
 								<D.Title class={local.classes?.title}>{title()}</D.Title>
 								<D.CloseButton aria-label={local.closeLabel} class={local.classes?.closeButton} />
 							</D.Header>

@@ -42,6 +42,11 @@ describe("published appearance helpers", () => {
 			"data-tone": "info",
 			"data-variant": "soft",
 		});
+		expect(dialogStyleProps({ size: "xs", chrome: "inline" })).toMatchObject({
+			"data-cui": "dialog-panel",
+			"data-size": "xs",
+			"data-chrome": "inline",
+		});
 		expect(dialogStyleProps.section({ variant: "well", columns: "2" })).toMatchObject({
 			"data-cui": "dialog-section",
 			"data-variant": "well",

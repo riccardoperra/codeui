@@ -3,6 +3,7 @@ import type {
 	BodyProps,
 	CloseButtonProps,
 	ContentProps,
+	HeaderProps,
 	NavItemProps,
 	NavProps,
 	PositionerProps,
@@ -15,7 +16,7 @@ import type { PropNotes } from "./notes";
 /** Props that Dialog adds on top of Kobalte's dialog root. */
 export type Dialog = Pick<
 	DialogProps,
-	"title" | "description" | "size" | "chrome" | "motion" | "closeLabel" | "mount" | "classes"
+	"title" | "icon" | "description" | "size" | "chrome" | "motion" | "closeLabel" | "mount" | "classes" | "data-cui-density"
 >;
 
 /** Kobalte dialog root and content options that Dialog passes through. */
@@ -44,6 +45,9 @@ export type DialogPositionerPart = Pick<PositionerProps, "size" | "class">;
 /** Props that the Content part adds to Kobalte's Dialog.Content. */
 export type DialogContentPart = Pick<ContentProps, "size" | "chrome" | "class" | "onCloseAutoFocus">;
 
+/** Props that the Header part adds to a div. */
+export type DialogHeaderPart = Pick<HeaderProps, "icon" | "classes" | "class">;
+
 /** Props that the Body part adds to a div. */
 export type DialogBodyPart = Pick<BodyProps, "layout" | "class">;
 
@@ -65,15 +69,17 @@ export type DialogCloseButtonPart = Pick<CloseButtonProps, "aria-label" | "child
 export const notes = {
 	Dialog: {
 		title: { description: "Heading of the panel. Takes JSX. The header and its close button render only when it is set." },
+		icon: { description: "Decorative icon beside the title. Takes JSX." },
 		description: { description: "Text under the header. Takes JSX. Linked as the accessible description." },
 		size: {
 			description: "Width of the panel. settings is 1000×680 and export 800 wide, both capped by the viewport. full covers the viewport.",
 		},
-		chrome: { default: '"bar"', description: "bar puts the title in a bar with a divider. inset puts it in the panel padding, with a ghost close button and 24px corners." },
+		chrome: { default: '"inline"', description: "inline arranges the icon, title and close button in one row. bar uses a divider. inset provides padding for custom layouts." },
+		"data-cui-density": { description: "Sets compact, comfortable or touch on the portaled panel. Defaults to the density of its mount." },
 		motion: { default: '"auto"', description: "auto animates opens and closes that start with a pointer. none never animates." },
 		closeLabel: { default: '"close"', description: "Accessible name of the close button." },
 		mount: { default: "document.body", description: "Node the dialog is portaled into." },
-		classes: { type: "Pick<DialogClasses, …>", description: "Classes for the overlay, positioner, panel, header, title, description, and close button." },
+		classes: { type: "Pick<DialogClasses, …>", description: "Classes for the overlay, positioner, panel, header, icon, title, description, and close button." },
 	},
 	DialogInherited: {
 		open: { description: "Controlled open state." },
@@ -90,7 +96,7 @@ export const notes = {
 	},
 	DialogPanel: {
 		size: { description: "Width of the panel. Pass the same value to the Positioner." },
-		chrome: { default: '"bar"', description: "How the header sits in the panel." },
+		chrome: { default: '"inline"', description: "How the header sits in the panel." },
 		class: { description: "Class merged after the kit styles." },
 	},
 	DialogPositionerPart: {
@@ -102,11 +108,16 @@ export const notes = {
 	},
 	DialogContentPart: {
 		size: { description: "Width of the panel." },
-		chrome: { default: '"bar"', description: "bar or inset. inset also sets the defaults of CloseButton, Footer and Body." },
+		chrome: { default: '"inline"', description: "inline, bar, or inset. Affects the header, body, footer, and close button." },
 		class: { description: "Class merged after the kit styles." },
 		onCloseAutoFocus: {
 			description: "Called on close. Without a Trigger part, focus returns to the element that had it when the dialog opened.",
 		},
+	},
+	DialogHeaderPart: {
+		icon: { description: "Decorative icon before the title. Takes JSX." },
+		classes: { description: "Class for the icon wrapper." },
+		class: { description: "Class merged after the kit styles." },
 	},
 	DialogBodyPart: {
 		layout: { description: "split puts the first child beside the second, 1.1fr to 1fr. One column at 768px and below." },

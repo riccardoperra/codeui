@@ -10,6 +10,7 @@ export const dialogParts = {
 	positioner: "dialog-positioner",
 	panel: "dialog-panel",
 	header: "dialog-panel-title",
+	icon: "dialog-icon",
 	title: "dialog-title",
 	description: "dialog-description",
 	closeButton: "dialog-close-button",
@@ -62,8 +63,10 @@ export type DialogClasses = Partial<Record<DialogPart, string>>;
  */
 export type DialogSize = NonNullable<DialogStyleOptions["size"]>;
 /**
- * `bar` puts the title in a bar with a divider. `inset` puts it in the panel
- * padding with no divider, a ghost close button and 24px corners.
+ * `inline` puts an optional icon, the title and a ghost close button in one
+ * row, with 16px corners and insets that follow density. `bar` puts the title
+ * in a bar with a divider. `inset` puts it in the panel padding with no
+ * divider, a ghost close button and 24px corners.
  */
 export type DialogChrome = NonNullable<DialogStyleOptions["chrome"]> | "bar";
 /** `auto` animates pointer opens and closes. `none` never animates. */
@@ -80,6 +83,7 @@ export const dialogStyles: DialogStyles = {
 	positioner: () => styles.positioner,
 	panel: () => styles.panel(),
 	header: () => styles.title,
+	icon: () => styles.icon,
 	title: () => "",
 	description: () => styles.description,
 	closeButton: () => "",
