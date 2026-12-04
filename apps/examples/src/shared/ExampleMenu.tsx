@@ -14,17 +14,18 @@ import Code from "@lucide/solid/icons/code";
 import Ellipsis from "@lucide/solid/icons/ellipsis";
 import LayoutGrid from "@lucide/solid/icons/layout-grid";
 import Moon from "@lucide/solid/icons/moon";
+import Palette from "@lucide/solid/icons/palette";
 import Sun from "@lucide/solid/icons/sun";
 import { Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { docsUrl, sourceUrl } from "./examples";
 import { createControlSize } from "./size";
-import { theme, toggleTheme } from "./theme";
+import { palette, theme, togglePalette, toggleTheme } from "./theme";
 
 const open = (url: string) => window.location.assign(url);
 
 /**
- * The header's last control in every example: the theme, and the way back to the docs, the other
+ * The header's last control in every example: the theme and its dark palette, and the way back to the docs, the other
  * examples and this example's source. `children` adds app rows above them.
  */
 export function ExampleMenu(props: { slug: string; children?: JSX.Element }) {
@@ -51,6 +52,15 @@ export function ExampleMenu(props: { slug: string; children?: JSX.Element }) {
 						</span>
 						{theme() === "dark" ? "Light theme" : "Dark theme"}
 					</DropdownMenuItem>
+					{/* Obsidian changes only dark mode, so the switch shows only there. */}
+					<Show when={theme() === "dark"}>
+						<DropdownMenuItem onSelect={togglePalette}>
+							<span class="ex-menu-icon">
+								<Palette size={16} />
+							</span>
+							{palette() === "obsidian" ? "Inkstone palette" : "Obsidian palette"}
+						</DropdownMenuItem>
+					</Show>
 					<DropdownMenuSeparator />
 					<DropdownMenuItem onSelect={() => open("../")}>
 						<span class="ex-menu-icon">

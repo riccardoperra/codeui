@@ -37,6 +37,7 @@
 			}
 		},
 		"./theme.css": "./dist/theme.css",
+		"./obsidian.css": "./dist/obsidian.css",
 		"./layers.css": "./dist/layers.css",
 		"./custom-media.css": "./dist/custom-media.css",
 		"./light.json": "./dist/light.json",

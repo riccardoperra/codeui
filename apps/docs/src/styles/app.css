@@ -4,6 +4,8 @@
 @import 'fumadocs-ui/css/preset.css';
 @import '@codeui/docs-demos/style.css';
 @import '@codeui/styles/table.css';
+/* Obsidian, the second dark palette. It applies under data-cui-palette="obsidian". */
+@import '@codeui/styles/obsidian.css';
 @import '../../.generated/inkstone-docs.css';
 @import './inkstone.css';
 @import './anatomy.css';
@@ -30,6 +32,8 @@ html > body[data-scroll-locked] {
 #nd-sidebar {
   background-color: var(--color-fd-card);
   border-color: transparent;
+  /* Transparent in Inkstone; Obsidian traces islands on its black page. */
+  box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
 }
 
 .dark #nd-sidebar {

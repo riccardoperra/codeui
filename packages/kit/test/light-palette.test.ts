@@ -26,6 +26,7 @@ const NOT_NEUTRAL = new Set([
 	"surface.scrim", // translucent black over content
 	"text.danger", // status colour
 	"border.input", // transparent
+	"border.island", // transparent; drawn by the Obsidian palette
 	"border.width",
 	"border.widthStrong",
 ]);

@@ -34,7 +34,37 @@ for (const mode of ["light", "dark"]) {
 	assert.equal(values.component, undefined);
 	assert.equal(values.palette, undefined);
 }
+// Obsidian: an optional dark palette over the theme, built from tokens/obsidian.tokens.json.
+const obsidian = await read("@codeui/inkstone/obsidian.css");
+assert(obsidian.startsWith(await read("@codeui/inkstone/layers.css")));
+assert.match(obsidian, /@layer cui\.overrides \{/);
+for (const [, selectors] of obsidian.matchAll(/^([^@{}\n][^{}]*)\{/gm))
+	for (const selector of selectors.split(",").map(part => part.trim()))
+		assert.match(selector, /\[data-cui-palette=obsidian\]/, `Obsidian is opt-in: ${selector}`);
+const obsidianVars = Object.fromEntries(
+	[...obsidian.matchAll(/(--cui-[\w-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]),
+);
+for (const name of Object.keys(obsidianVars)) assert.match(theme, new RegExp(`${name}:`), `${name} is a theme token`);
+const obsidianSource = JSON.parse(await readFile(new URL("../tokens/obsidian.tokens.json", import.meta.url), "utf8"));
+const grayFloor = palette.gray[950].$value.hex;
+for (const [group, roles] of Object.entries(obsidianSource).filter(([key]) => !key.startsWith("$")))
+	for (const [role, token] of Object.entries(roles).flatMap(([key, value]) =>
+		"$value" in value ? [[key, value]] : Object.entries(value).map(([sub, leaf]) => [`${key}.${sub}`, leaf]),
+	)) {
+		if (typeof token.$value === "string") assert.match(token.$value, /^\{palette\.gray\.\d+\}$/, `${group}.${role} uses the grey ramp`);
+		else assert(token.$value.hex < grayFloor, `${group}.${role} is raw only below gray.950`);
+	}
+const dark = name => obsidianVars[`--cui-${name}`] ?? themeValues.surface[name.replace(/^surface-/, "").replace(/-(\w)/g, (_, c) => c.toUpperCase())]?.dark;
+const surfaces = { page: "surface-panel", island: "surface-canvas", field: "surface-input", floating: "surface-dialog", hover: "surface-field-hover" };
+for (const [surface, token] of Object.entries(surfaces)) {
+	const background = dark(token);
+	assert(wcag(themeValues.text.default.dark, background) >= 4.5, `Obsidian primary text on ${surface}`);
+	assert(wcag(themeValues.text.muted.dark, background) >= 4.5, `Obsidian secondary text on ${surface}`);
+	if (surface !== "hover" && surface !== "floating")
+		assert(wcag(themeValues.text.tertiary.dark, background) >= 4.5, `Obsidian tertiary text on ${surface}`);
+}
+
 const pkg = JSON.parse(await read("@codeui/inkstone/package.json"));
 assert.equal(pkg.dependencies, undefined);
 assert.equal(pkg.peerDependencies, undefined);
-console.log("Verified Inkstone theme CSS, standalone token data, and ESM/CJS exports.");
+console.log("Verified Inkstone theme CSS, the Obsidian palette, standalone token data, and ESM/CJS exports.");

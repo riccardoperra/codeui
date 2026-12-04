@@ -250,6 +250,14 @@
       "source": "measured preview, semanticTokens.input-borderColor"
     },
     {
+      "group": "borders/hairlines",
+      "token": "border.island",
+      "css": "--cui-border-island",
+      "dark": "#0000",
+      "light": "#0000",
+      "source": "Obsidian palette: transparent in Inkstone, drawn by obsidian.css"
+    },
+    {
       "group": "text",
       "token": "text.label",
       "css": "--cui-text-label",

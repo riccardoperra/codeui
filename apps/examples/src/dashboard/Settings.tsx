@@ -25,7 +25,7 @@ import Users from "@lucide/solid/icons/users";
 import { createMemo, createSignal, For, Match, Show, Switch as SwitchMatch } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { createIsPhone } from "../shared/media";
-import { setTheme, theme, type Theme } from "../shared/theme";
+import { palette, setPalette, setTheme, theme, type Palette as DarkPalette, type Theme } from "../shared/theme";
 import type { Role, WeekStart } from "./data";
 import { type SectionId, usePulse } from "./pulse";
 
@@ -171,13 +171,13 @@ function General() {
  * A schematic of the layout in the theme's own surfaces (DESIGN.md §9.4). The hex values are the
  * page, island and field of that theme: tokens would draw both cards in the theme that is on.
  */
-function ThemePreview(props: { page: string; island: string; field: string }) {
+function ThemePreview(props: { page: string; island: string; field: string; edge?: string }) {
 	return (
 		<svg width="96" height="52" viewBox="0 0 96 52" aria-hidden="true">
 			{/* A light page on a light well would vanish without a ring (DESIGN.md §2.5). */}
 			<rect x="0.5" y="0.5" width="95" height="51" rx="6" fill={props.page} stroke="currentColor" stroke-opacity="0.2" />
-			<rect x="5" y="10" width="22" height="37" rx="4" fill={props.island} />
-			<rect x="31" y="10" width="60" height="37" rx="4" fill={props.island} />
+			<rect x="5" y="10" width="22" height="37" rx="4" fill={props.island} stroke={props.edge ?? "none"} />
+			<rect x="31" y="10" width="60" height="37" rx="4" fill={props.island} stroke={props.edge ?? "none"} />
 			<rect x="9" y="15" width="14" height="4" rx="2" fill={props.field} />
 			<rect x="36" y="15" width="23" height="12" rx="3" fill={props.field} />
 			<rect x="63" y="15" width="23" height="12" rx="3" fill={props.field} />
@@ -196,12 +196,28 @@ function Appearance() {
 						value={theme()}
 						onChange={(value: Theme) => setTheme(value)}
 						items={[
-							{ value: "dark", label: "Dark", description: "Dark surfaces, easy on the eyes", preview: <ThemePreview page="#151516" island="#0f0f10" field="#232323" /> },
-							{ value: "light", label: "Light", description: "Bright surfaces for daylight", preview: <ThemePreview page="#ffffff" island="#f7f9fb" field="#eceff1" /> },
+							{ value: "dark", label: "Dark", description: "Dark surfaces, easy on the eyes", preview: <ThemePreview page="#1c1c1c" island="#111111" field="#292929" /> },
+							{ value: "light", label: "Light", description: "Bright surfaces for daylight", preview: <ThemePreview page="#fafafa" island="#f1f1f1" field="#e6e6e6" /> },
 						]}
 					/>
 				)}
 			</SettingsRow>
+			{/* Obsidian changes only dark mode, so the choice shows only there. */}
+			<Show when={theme() === "dark"}>
+				<SettingsRow label="Dark palette" description="Inkstone is matte grey. Obsidian is black, with islands traced by an edge." layout="wide">
+					{control => (
+						<OptionCardGroup
+							{...control}
+							value={palette()}
+							onChange={(value: DarkPalette) => setPalette(value)}
+							items={[
+								{ value: "inkstone", label: "Inkstone", description: "Matte grey, islands carved in", badge: "Default", preview: <ThemePreview page="#1c1c1c" island="#111111" field="#292929" /> },
+								{ value: "obsidian", label: "Obsidian", description: "Black, islands raised with an edge", preview: <ThemePreview page="#000000" island="#0c0c0c" field="#1c1c1c" edge="#1c1c1c" /> },
+							]}
+						/>
+					)}
+				</SettingsRow>
+			</Show>
 		</SettingsGroup>
 	);
 }
