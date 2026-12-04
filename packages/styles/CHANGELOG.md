@@ -1,5 +1,11 @@
 # @codeui/styles
 
+## 0.4.1
+
+### Patch Changes
+
+- 0ba83ba: Reset native button appearance on tab headers so both variants use a transparent background, no border, and the surrounding font family without a page reset.
+
 ## 0.4.0
 
 ### Minor Changes
