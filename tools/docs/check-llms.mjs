@@ -4,7 +4,7 @@
 //   node tools/docs/check-llms.mjs http://localhost:6150
 //   node tools/docs/check-llms.mjs "$DOCS_URL" --page components/badge
 //
-// Build and serve first: pnpm --filter @codeui/docs build, then
+// Build and serve first: pnpm build:docs, then
 // PORT=6150 node apps/docs/.output/server/index.mjs
 const [base = process.env.DOCS_URL] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const page = process.argv.includes('--page') ? process.argv[process.argv.indexOf('--page') + 1] : null;

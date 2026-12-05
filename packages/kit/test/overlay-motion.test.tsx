@@ -218,8 +218,7 @@ describe("Select", () => {
 		const option = await screen.findByRole("option", { name: "Mono" });
 		const panel = option.closest<HTMLElement>('[data-cui="select-content"]')!;
 		expect(getComputedStyle(panel).animationName).toBe("cui-motion-pop-in");
-		await userEvent.click(option);
-		await expectPopExit(panel);
+		await Promise.all([expectPopExit(panel), userEvent.click(option)]);
 	});
 
 	it("reveals the selected option without scrolling the ancestor that contains the popup", async () => {

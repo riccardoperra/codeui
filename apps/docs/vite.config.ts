@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
 import { nitro } from 'nitro/vite';
-import { remarkKit } from './src/lib/remark-kit';
+import { remarkKit } from './src/lib/remark-kit.ts';
 import { docsUrls, staticFiles } from './scripts/docs-urls.mjs';
 
 // Crawling from `/` finds the HTML pages. The Markdown routes are not linked as `<a>`, so they are listed.

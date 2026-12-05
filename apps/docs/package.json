@@ -29,15 +29,15 @@
 	"devDependencies": {
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/mdx": "^2.0.14",
-		"@types/node": "^26.6.6",
+		"@types/node": "catalog:",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",
-		"@vitejs/plugin-react": "^6.3.0",
-		"fumadocs-typescript": "5.6.2",
+		"@vitejs/plugin-react": "^6.3.1",
+		"fumadocs-typescript": "5.6.5",
 		"nitro": "3.0.261103-rc",
 		"tailwindcss": "^4.3.5",
-		"typescript": "^7.0.2",
-		"vite": "^8.3.8",
-		"wrangler": "4.156.2"
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"wrangler": "4.171.0"
 	}
 }

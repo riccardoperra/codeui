@@ -16,6 +16,7 @@ export default defineConfig({
 				plugins: [solid()],
 				test: {
 					name: "browser",
+					fileParallelism: false,
 					globals: true,
 					include: ["test/**/*.test.{ts,tsx}"],
 					exclude: ["test/**/*.ssr.test.tsx", "test/**/*.hydration.test.tsx"],

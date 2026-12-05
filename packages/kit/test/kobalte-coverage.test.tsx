@@ -54,6 +54,7 @@ it("pops a context menu in and out from a pointer click", async () => {
 	const menu = await screen.findByRole("menu");
 	await expectTransition(menu, "opacity", "entering");
 	expect(transitions.get(menu)?.entering.has("transform")).toBe(!reducedMotion);
+	await Promise.all(menu.getAnimations().map(animation => animation.finished));
 	const item = screen.getByRole("menuitem", { name: "Copy name" });
 	fireEvent.pointerDown(item, { pointerType: "mouse", button: 0 });
 	fireEvent.pointerUp(item, { pointerType: "mouse", button: 0 });

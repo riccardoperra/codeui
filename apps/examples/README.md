@@ -14,7 +14,7 @@ Each app is a real consumer of the kit: Vite and `@solidjs/vite-plugin`, as [Ins
 ## Develop
 
 ```bash
-pnpm turbo run build --filter=@codeui/solid
+pnpm build:kit
 pnpm --filter @codeui/examples dev        # http://localhost:6160
 ```
 
