@@ -1,0 +1,107 @@
+---
+title: "Search"
+description: "Enter a query and choose from search suggestions."
+---
+
+## When to use
+
+Use Search to show query-dependent results in a field popover, such as projects that match a name.
+
+## When to choose another component
+
+Use [Combobox](/docs/components/combobox) for selecting from a field's known options and [CommandMenu](/docs/components/command-menu) for a shortcut-driven command palette.
+
+## Live demo
+
+<SolidDemo name="search/basic" />
+
+## Anatomy
+
+<Anatomy demo="search/anatomy" />
+
+| Export      | Renders | `classes` key | `data-cui`         | Role       |
+| ----------- | ------- | ------------- | ------------------ | ---------- |
+| `Root`      | `div`   | `root`        | `search`           | `group`    |
+| `Label`     | `label` | `label`       | `combobox-label`   | —          |
+| `Indicator` | `span`  | `indicator`   | `search-indicator` | —          |
+| `Input`     | `input` | `input`       | `combobox-input`   | `combobox` |
+
+## Variants and states
+
+Use `debounceOptionsMillisecond` to delay suggestion updates. The default `Indicator` changes to a spinner during the debounce interval.
+
+## Ready API
+
+### `Search`
+
+Import `Search` from `@codeui/solid/search` or `@codeui/solid`.
+
+Update `options` from `onInputChange`. Search displays the suggestions it receives. Use `noResult` for an empty list and handle stale responses in the application if results come from a server.
+
+<PropsTable name="Search" />
+
+#### Behavior props
+
+<PropsTable name="SearchBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/search) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Search` from `@codeui/solid/search` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                                              | Purpose                                                                                                             |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `Search.Root`                                                     | Starts the component context and owns the state used by its descendants.                                            |
+| `Search.Label`                                                    | Provides the visible label.                                                                                         |
+| `Search.Control`                                                  | Groups the visible input controls.                                                                                  |
+| `Search.Indicator`                                                | Shows the default magnifier or a spinner during the debounce interval. Customize the spinner with loadingComponent. |
+| `Search.Portal`                                                   | Moves overlay content to a separate DOM container.                                                                  |
+| `Search.Content`                                                  | Contains the component’s body.                                                                                      |
+| `Search.Arrow`                                                    | Draws the pointer on an anchored panel.                                                                             |
+| `Search.ItemLabel`                                                | Provides the item’s accessible label.                                                                               |
+| `Search.ItemDescription`                                          | Adds supporting text to an item.                                                                                    |
+| `Search.HiddenSelect`                                             | Connects a custom application of the search parts to form submission.                                               |
+| `Search.NoResult`                                                 | Displays the supplied empty-list content.                                                                           |
+| `Search.Description`                                              | Associates supplementary information with the control.                                                              |
+| `Search.ErrorMessage`                                             | Shows validation feedback for an invalid field.                                                                     |
+| `Search.Input`, `Search.Listbox`, `Search.Section`, `Search.Item` | Supporting parts for the visible layout.                                                                            |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/search.css`. The `@codeui/styles/search` subpath exports class names such as `root`, `control`, `indicator`.
+
+## Accessibility
+
+### Keyboard
+
+| Key        | Action                                       |
+| ---------- | -------------------------------------------- |
+| Down       | Moves from the input into available results. |
+| Up or Down | Changes the active suggestion.               |
+| Enter      | Selects the active suggestion.               |
+| Escape     | Dismisses the list.                          |
+
+### ARIA and focus
+
+Give the input a label and keep result row names distinct. When replacing the default row, keep the Item and ItemLabel parts so the list can expose active suggestions.
+
+## SSR notes
+
+Render the same initial query and suggestions on the server and client. The list mounts in a portal when opened.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-muted`, `--cui-font-line-height-normal`, `--cui-space-3`, `--cui-space-4`, `--cui-space-2`, `--cui-font-size-caption`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Debounce suggestion updates while keeping the query separate from the selected option.
+
+<SolidDemo name="search/composition" />
+
+## Related
+
+[Combobox](/docs/components/combobox) · [CommandMenu](/docs/components/command-menu)

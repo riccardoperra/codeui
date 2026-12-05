@@ -1,0 +1,31 @@
+@layer cui.components {
+	.cui-search-control {
+		position: relative;
+	}
+	.cui-search-control .cui-combobox-input {
+		padding-left: calc(var(--cui-space-3) + var(--cui-space-4) + var(--cui-space-2));
+	}
+	.cui-search-indicator {
+		position: absolute;
+		left: var(--cui-space-3);
+		top: 50%;
+		transform: translateY(-50%);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--cui-space-4);
+		height: var(--cui-space-4);
+		color: var(--cui-text-muted);
+		pointer-events: none;
+	}
+	.cui-search-indicator > svg {
+		width: 100%;
+		height: 100%;
+	}
+	.cui-search-no-result {
+		padding: var(--cui-space-2) var(--cui-space-3);
+		color: var(--cui-text-muted);
+		font-size: var(--cui-font-size-caption);
+		line-height: var(--cui-font-line-height-normal);
+	}
+}

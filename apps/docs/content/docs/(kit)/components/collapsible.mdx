@@ -1,0 +1,91 @@
+---
+title: "Collapsible"
+description: "Show and hide a single region on demand."
+---
+
+## When to use
+
+Use Collapsible for one disclosure such as export details or advanced settings.
+
+## When to choose another component
+
+Use [Accordion](/docs/components/accordion) when several related sections need their own headers.
+
+## Live demo
+
+<SolidDemo name="collapsible/basic" />
+
+## Anatomy
+
+<Anatomy demo="collapsible/anatomy" />
+
+| Export    | Renders  | `classes` key | `data-cui`            | Role   |
+| --------- | -------- | ------------- | --------------------- | ------ |
+| `Root`    | `div`    | —             | `collapsible`         | —      |
+| `Trigger` | `button` | —             | `collapsible-trigger` | Button |
+
+## Variants and states
+
+The closed state hides Content. Set defaultOpen to show it initially, or use open and onOpenChange to coordinate it with another control.
+
+## Ready API
+
+### `Collapsible`
+
+Import `Collapsible` from `@codeui/solid/collapsible` or `@codeui/solid`.
+
+The trigger shows or hides Content. Use defaultOpen for the initial state, or pair open with onOpenChange when another control also changes it.
+
+<PropsTable name="Collapsible" />
+
+#### Behavior props
+
+<PropsTable name="CollapsibleBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/collapsible) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Collapsible` from `@codeui/solid/collapsible` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                  | Purpose                                                                  |
+| --------------------- | ------------------------------------------------------------------------ |
+| `Collapsible.Root`    | Starts the component context and owns the state used by its descendants. |
+| `Collapsible.Content` | Contains the material shown while the disclosure is open.                |
+| `Collapsible.Trigger` | Opens or toggles the associated content.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/collapsible.css`. The `@codeui/styles/collapsible` subpath exports class names such as `content`, `root`, `trigger`.
+
+## Accessibility
+
+### Keyboard
+
+| Key            | Action                                              |
+| -------------- | --------------------------------------------------- |
+| Enter or Space | Toggles the disclosure while the trigger has focus. |
+
+### ARIA and focus
+
+The trigger announces its expanded state. Keep its label meaningful while Content is hidden. Toggling with the button leaves focus on it.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-focus-color`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Set defaultOpen when readers should see the details on their first visit.
+
+<SolidDemo name="collapsible/composition" />
+
+## Related
+
+[Accordion](/docs/components/accordion)

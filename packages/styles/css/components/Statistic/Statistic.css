@@ -1,0 +1,26 @@
+@layer cui.components {
+	.cui-statistic {
+		display: grid;
+		justify-items: start;
+		gap: var(--cui-space-1);
+		color: var(--cui-text-default);
+		font-size: var(--cui-font-size-caption);
+		line-height: var(--cui-font-line-height-normal);
+		font-variant-numeric: tabular-nums;
+	}
+	.cui-statistic-label,
+	.cui-statistic-description,
+	.cui-statistic-trend {
+		color: var(--cui-text-muted);
+	}
+	.cui-statistic-value {
+		font-size: var(--cui-font-size-lg);
+		line-height: var(--cui-font-line-height-snug);
+		font-weight: var(--cui-font-weight-semibold);
+	}
+	.cui-statistic-trend {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--cui-space-1);
+	}
+}

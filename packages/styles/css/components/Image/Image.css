@@ -1,0 +1,21 @@
+@layer cui.components {
+	.cui-image {
+		display: inline-grid;
+		place-items: center;
+		max-inline-size: 100%;
+		overflow: hidden;
+		border-radius: var(--cui-radius-card);
+		background: var(--cui-surface-input);
+		color: var(--cui-text-muted);
+	}
+	.cui-image-img {
+		display: block;
+		max-inline-size: 100%;
+		block-size: auto;
+	}
+	.cui-image-fallback {
+		padding: var(--cui-space-3);
+		font-size: var(--cui-font-size-caption);
+		line-height: var(--cui-font-line-height-normal);
+	}
+}

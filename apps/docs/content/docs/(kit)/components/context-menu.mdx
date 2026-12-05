@@ -1,0 +1,103 @@
+---
+title: "ContextMenu"
+description: "Offer actions for the item under the pointer or focus."
+---
+
+## When to use
+
+Use ContextMenu for commands scoped to an object, such as duplicating the current preview.
+
+## When to choose another component
+
+Use [DropdownMenu](/docs/components/dropdown-menu) when the commands should be discoverable through a visible button.
+
+## Live demo
+
+<SolidDemo name="context-menu/basic" />
+
+## Anatomy
+
+<Anatomy demo="context-menu/anatomy" />
+
+| Export    | Renders | `classes` key | `data-cui`             | Role |
+| --------- | ------- | ------------- | ---------------------- | ---- |
+| `Trigger` | `div`   | —             | `context-menu-trigger` | —    |
+
+## Variants and states
+
+Disabled items stay in the list and cannot be selected. Use Separator between independent groups of commands.
+
+## Ready API
+
+### `ContextMenu`
+
+Import `ContextMenu` from `@codeui/solid/context-menu` or `@codeui/solid`. Compose the root with its attached parts.
+
+Wrap the target with Trigger and place the command list in Content. Use Item for commands, CheckboxItem for independent toggles, and RadioGroup with RadioItem for one mutually exclusive choice.
+
+<PropsTable name="ContextMenu" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/context-menu) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ContextMenu` from `@codeui/solid/context-menu` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                                        | Purpose                                                                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `ContextMenu.Root`                                          | Starts the component context and owns the state used by its descendants.        |
+| `ContextMenu.Arrow`                                         | Draws the pointer on an anchored panel.                                         |
+| `ContextMenu.CheckboxItem`                                  | Toggles an independent item state.                                              |
+| `ContextMenu.Content`                                       | Contains the component’s body.                                                  |
+| `ContextMenu.GroupLabel`                                    | Names a group of related items.                                                 |
+| `ContextMenu.ItemDescription`                               | Adds supporting text to an item.                                                |
+| `ContextMenu.ItemIndicator`                                 | Shows the selection state inside an item.                                       |
+| `ContextMenu.ItemLabel`                                     | Provides the item’s accessible label.                                           |
+| `ContextMenu.Portal`                                        | Moves overlay content to a separate DOM container.                              |
+| `ContextMenu.RadioGroup`                                    | Coordinates a set of mutually exclusive items.                                  |
+| `ContextMenu.RadioItem`                                     | Selects one value in its radio group.                                           |
+| `ContextMenu.Separator`                                     | Separates adjacent groups.                                                      |
+| `ContextMenu.Sub`                                           | Provides the state for a submenu.                                               |
+| `ContextMenu.SubContent`                                    | Contains the submenu’s items.                                                   |
+| `ContextMenu.SubTrigger`                                    | Opens the submenu from its parent menu.                                         |
+| `ContextMenu.Trigger`                                       | Defines the right-click target and is focusable by default for keyboard access. |
+| `ContextMenu.Group`, `ContextMenu.Icon`, `ContextMenu.Item` | Supporting parts for the visible layout.                                        |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/context-menu.css`. The `@codeui/styles/context-menu` subpath exports class names such as `arrow`, `content`, `group`.
+
+## Accessibility
+
+### Keyboard
+
+| Key                       | Action                                  |
+| ------------------------- | --------------------------------------- |
+| Shift+F10 or Context Menu | Opens the menu on the focused trigger.  |
+| Up or Down                | Moves between items in a vertical menu. |
+| Enter or Space            | Activates the focused item.             |
+| Escape                    | Closes the menu.                        |
+
+### ARIA and focus
+
+Trigger is focusable by default. Keep normal content navigation available and provide visible entry points for essential commands. Use GroupLabel, ItemLabel, or ItemDescription when the visible row needs additional structure.
+
+## SSR notes
+
+The trigger renders inline. The portal mounts when a right-click or the keyboard opens the menu.
+
+## Theming hooks
+
+The stylesheet uses `--cui-radius-md`, `--cui-popper-content-available-height`, `--cui-text-muted`, `--cui-surface-dialog`, `--cui-focus-color`, `--cui-action-brand-soft-text`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Name the command group and use a separator before an unavailable action. Attach application commands with onSelect.
+
+<SolidDemo name="context-menu/composition" />
+
+## Related
+
+[DropdownMenu](/docs/components/dropdown-menu) · [Menubar](/docs/components/menubar)

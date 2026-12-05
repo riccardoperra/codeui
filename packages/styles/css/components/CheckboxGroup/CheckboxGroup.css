@@ -1,0 +1,21 @@
+@layer cui.components {
+	.cui-checkbox-group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--cui-space-2);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+	.cui-checkbox-group-items {
+		display: flex;
+		flex-direction: column;
+		gap: var(--cui-space-2);
+	}
+	.cui-checkbox-group[data-orientation="horizontal"] .cui-checkbox-group-items {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--cui-space-2) var(--cui-space-4);
+	}
+}

@@ -1,0 +1,61 @@
+@layer cui.components {
+	.cui-otp-field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--cui-space-3);
+	}
+	.cui-otp-field-group {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: var(--cui-space-2);
+		width: max-content;
+	}
+	.cui-otp-field-input:disabled {
+		cursor: not-allowed;
+	}
+	.cui-otp-field-group > .cui-otp-field-slot {
+		position: relative;
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--cui-field-input-height);
+		padding: 0;
+		font-family: var(--cui-font-family-mono);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+		pointer-events: none;
+	}
+	.cui-otp-field-slot[data-active] {
+		border-color: var(--cui-focus-color);
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: var(--cui-focus-offset);
+	}
+	.cui-otp-field-caret {
+		width: 1px;
+		height: 1.2em;
+		background-color: currentColor;
+		animation: cui-otp-field-caret-blink 1.2s steps(1, end) infinite;
+	}
+	.cui-otp-field-separator {
+		width: var(--cui-space-2);
+		height: 2px;
+		border-radius: var(--cui-radius-full);
+		background-color: var(--cui-text-hint);
+	}
+	@keyframes cui-otp-field-caret-blink {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0;
+		}
+	}
+	@media (--cui-reduced-motion) {
+		.cui-otp-field-caret {
+			animation: none;
+		}
+	}
+}

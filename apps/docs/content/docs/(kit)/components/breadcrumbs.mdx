@@ -1,0 +1,80 @@
+---
+title: "Breadcrumbs"
+description: "Show the path to the current page."
+---
+
+## When to use
+
+Use Breadcrumbs to show the current location and link back to its ancestors in a hierarchy.
+
+## When to choose another component
+
+Use [Tabs](/docs/components/tabs) to switch between peer views in the same context.
+
+## Live demo
+
+<SolidDemo name="breadcrumbs/basic" />
+
+## Anatomy
+
+<Anatomy demo="breadcrumbs/anatomy" />
+
+| Export      | Renders | `classes` key | `data-cui`              | Role             |
+| ----------- | ------- | ------------- | ----------------------- | ---------------- |
+| `Root`      | `nav`   | —             | `breadcrumbs`           | Navigation       |
+| `Link`      | `a`     | —             | `breadcrumbs-link`      | Link when linked |
+| `Separator` | `span`  | —             | `breadcrumbs-separator` | —                |
+
+## Ready API
+
+### `Breadcrumbs`
+
+Import `Breadcrumbs` from `@codeui/solid/breadcrumbs` or `@codeui/solid`.
+
+Pass items in ancestor-to-current order. The ready component marks the last item as current. Omit its href to render it as text.
+
+<PropsTable name="Breadcrumbs" />
+
+#### Behavior props
+
+<PropsTable name="BreadcrumbsBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/breadcrumbs) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Breadcrumbs` from `@codeui/solid/breadcrumbs` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                    | Purpose                                                                  |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `Breadcrumbs.Root`      | Starts the component context and owns the state used by its descendants. |
+| `Breadcrumbs.Separator` | Separates adjacent groups.                                               |
+| `Breadcrumbs.Link`      | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/breadcrumbs.css`. The `@codeui/styles/breadcrumbs` subpath exports class names such as `link`, `root`, `separator`.
+
+## Accessibility
+
+Tab reaches ancestor links. Enter follows the focused link. The navigation landmark has a breadcrumb label and the current page is marked with aria-current.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-font-line-height-snug`, `--cui-control-height-sm`, `--cui-text-muted`, `--cui-text-default`, `--cui-focus-color`, `--cui-space-2`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Give a second breadcrumb landmark a distinct name and choose the separator at the root.
+
+<SolidDemo name="breadcrumbs/composition" />
+
+## Related
+
+[Tabs](/docs/components/tabs) · [Link](/docs/components/link)

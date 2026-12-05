@@ -1,0 +1,106 @@
+---
+title: "DatePicker"
+description: "Choose a date in an anchored calendar."
+---
+
+## When to use
+
+Use DatePicker when a date field should open an anchored calendar to help the user choose.
+
+## When to choose another component
+
+Use [Calendar](/docs/components/calendar) for an inline date grid and [DateField](/docs/components/date-field) for direct segmented entry.
+
+## Live demo
+
+<SolidDemo name="date-picker/basic" />
+
+## Anatomy
+
+<Anatomy demo="date-picker/anatomy" />
+
+The figure shows the panel open and inline. The live example uses Portal.
+
+| Export     | Renders  | `classes` key   | `data-cui`            | Role    |
+| ---------- | -------- | --------------- | --------------------- | ------- |
+| `Root`     | `div`    | `root`          | `date-picker`         | `group` |
+| `Label`    | `label`  | `label`         | `date-picker-label`   | —       |
+| `Trigger`  | `button` | `trigger`       | `date-picker-trigger` | Button  |
+| `Value`    | `span`   | `value`         | `date-picker-value`   | —       |
+| `Icon`     | `svg`    | `icon`          | `date-picker-icon`    | —       |
+| `Content`  | `div`    | `content`       | `date-picker-content` | Dialog  |
+| `Calendar` | `div`    | `calendar.root` | `calendar`            | Group   |
+
+## Variants
+
+Use `variant="filled"` for the default field surface or `variant="inline"` for a bottom rule. Keep `size` consistent with adjacent fields.
+
+## Ready API
+
+### `DatePicker`
+
+Import `DatePicker` from `@codeui/solid/date-picker` or `@codeui/solid`.
+
+The trigger shows `placeholder` until there is a selection. Pass a `Date` for `selectionMode="single"`, an array for `"multiple"`, or `{ start: Date, end: Date }` for `"range"`. Use `closeOnSelect` to control when a selection dismisses the calendar.
+
+<PropsTable name="DatePicker" />
+
+#### Behavior props
+
+<PropsTable name="DatePickerBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/date-picker) for inherited props and behavior.
+
+## Styled parts API
+
+Import `DatePicker` from `@codeui/solid/date-picker` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                  | Purpose                                                                                 |
+| ------------------------------------- | --------------------------------------------------------------------------------------- |
+| `DatePicker.Root`                     | Starts the component context and owns the state used by its descendants.                |
+| `DatePicker.Label`                    | Provides the visible label.                                                             |
+| `DatePicker.Trigger`                  | Opens or toggles the associated content.                                                |
+| `DatePicker.Portal`                   | Moves overlay content to a separate DOM container.                                      |
+| `DatePicker.Content`                  | Contains the component’s body.                                                          |
+| `DatePicker.Calendar`                 | Binds the Calendar parts to the picker selection. Compose its grid with Calendar.Month. |
+| `DatePicker.Description`              | Associates supplementary information with the control.                                  |
+| `DatePicker.ErrorMessage`             | Shows validation feedback for an invalid field.                                         |
+| `DatePicker.Value`, `DatePicker.Icon` | Supporting parts for the visible layout.                                                |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/date-picker.css`. The `@codeui/styles/date-picker` subpath exports class names such as `root`, `trigger`, `value`.
+
+## Accessibility
+
+### Keyboard
+
+| Key            | Action                                             |
+| -------------- | -------------------------------------------------- |
+| Enter or Space | Opens the calendar when the trigger has focus.     |
+| Arrow keys     | Moves between dates when the calendar has focus.   |
+| Escape         | Closes the panel and returns focus to the trigger. |
+
+### ARIA and focus
+
+When the panel opens, the ready component focuses the calendar’s tabbable day. Supply a field label and use the Calendar parts to preserve date labels and keyboard navigation.
+
+## SSR notes
+
+If your page keeps the field open initially, use the same open state during hydration. Keep autofocus enabled for ordinary interactive use and override it only when the page already controls initial focus.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-hint`, `--cui-text-muted`, `--cui-space-3`, `--cui-space-2`, `--cui-space-4`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use a minimum date and start with a valid selection.
+
+<SolidDemo name="date-picker/composition" />
+
+## Related
+
+[Calendar](/docs/components/calendar) · [DateField](/docs/components/date-field)

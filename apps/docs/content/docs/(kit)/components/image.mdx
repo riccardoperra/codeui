@@ -1,0 +1,79 @@
+---
+title: "Image"
+description: "Render an image with a fallback while the source loads or if it fails."
+---
+
+## When to use
+
+Use Image when a preview needs a visible fallback while its source is unavailable.
+
+## When to choose another component
+
+Use [Avatar](/docs/components/avatar) for a person or workspace identity.
+
+## Live demo
+
+<SolidDemo name="image/basic" />
+
+## Anatomy
+
+<Anatomy demo="image/anatomy" />
+
+| Export     | Renders | `classes` key | `data-cui`       | Role |
+| ---------- | ------- | ------------- | ---------------- | ---- |
+| `Root`     | `span`  | —             | `image`          | —    |
+| `Fallback` | `span`  | —             | `image-fallback` | —    |
+
+## Variants and states
+
+Fallback covers an unavailable source. The image replaces it when its source loads successfully.
+
+## Ready API
+
+### `Image`
+
+Import `Image` from `@codeui/solid/image` or `@codeui/solid`. Compose the root with its attached parts.
+
+Compose Img and Fallback inside Image. fallbackDelay defers the fallback so a quickly loaded image does not flash placeholder content.
+
+<PropsTable name="Image" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/image) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Image` from `@codeui/solid/image` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part             | Purpose                                                                  |
+| ---------------- | ------------------------------------------------------------------------ |
+| `Image.Root`     | Starts the component context and owns the state used by its descendants. |
+| `Image.Fallback` | Displays alternate content until the image is available.                 |
+| `Image.Img`      | Supplies the image source and alternative text.                          |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/image.css`. The `@codeui/styles/image` subpath exports class names such as `fallback`, `img`, `root`.
+
+## Accessibility
+
+Give Img an alt that describes meaningful content. Use an empty alt for a decorative image. Keep fallback text understandable when the image fails.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client. Image loading status resolves in the browser.
+
+## Theming hooks
+
+The stylesheet uses `--cui-radius-card`, `--cui-surface-input`, `--cui-text-muted`, `--cui-font-line-height-normal`, `--cui-space-3`, `--cui-font-size-caption`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use the same fallback with a real source. The image replaces it after the browser loads the source.
+
+<SolidDemo name="image/composition" />
+
+## Related
+
+[Avatar](/docs/components/avatar) · [Skeleton](/docs/components/skeleton)

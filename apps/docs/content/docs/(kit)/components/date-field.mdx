@@ -1,0 +1,98 @@
+---
+title: "DateField"
+description: "Enter a date by editing its day, month, and year segments."
+---
+
+## When to use
+
+Use DateField for direct entry of a date or date and time through locale-aware segments.
+
+## When to choose another component
+
+Use [DatePicker](/docs/components/date-picker) when the choice depends on seeing a calendar and [TimeField](/docs/components/time-field) for a time without a date.
+
+## Live demo
+
+<SolidDemo name="date-field/basic" />
+
+## Anatomy
+
+<Anatomy demo="date-field/anatomy" />
+
+| Export    | Renders | `classes` key | `data-cui`           | Role           |
+| --------- | ------- | ------------- | -------------------- | -------------- |
+| `Root`    | `div`   | `root`        | `date-field`         | `group`        |
+| `Label`   | `span`  | `label`       | `date-field-label`   | —              |
+| `Input`   | `div`   | `input`       | `date-field-input`   | `presentation` |
+| `Segment` | `div`   | `segment`     | `date-field-segment` | `spinbutton`   |
+
+## Variants
+
+Use `variant="filled"` for the default field surface or `variant="inline"` for a bottom rule. Keep `size` consistent with adjacent fields.
+
+## Ready API
+
+### `DateField`
+
+Import `DateField` from `@codeui/solid/date-field` or `@codeui/solid`.
+
+Use granularity to choose the finest segment. Provide minValue and maxValue for domain bounds. Set `name` to submit the value through a hidden input. The field serializes the date in local time without a UTC offset. The granularity determines whether the string includes a time.
+
+<PropsTable name="DateField" />
+
+#### Behavior props
+
+<PropsTable name="DateFieldBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/date-field) for inherited props and behavior.
+
+## Styled parts API
+
+Import `DateField` from `@codeui/solid/date-field` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                     | Purpose                                                                  |
+| ------------------------ | ------------------------------------------------------------------------ |
+| `DateField.Root`         | Starts the component context and owns the state used by its descendants. |
+| `DateField.Label`        | Provides the visible label.                                              |
+| `DateField.Segment`      | Renders one editable date or time segment.                               |
+| `DateField.HiddenInput`  | Connects the value to native form submission.                            |
+| `DateField.Description`  | Associates supplementary information with the control.                   |
+| `DateField.ErrorMessage` | Shows validation feedback for an invalid field.                          |
+| `DateField.Input`        | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/date-field.css`. The `@codeui/styles/date-field` subpath exports class names such as `root`, `input`, `segment`.
+
+## Accessibility
+
+### Keyboard
+
+| Key        | Action                                 |
+| ---------- | -------------------------------------- |
+| Up or Down | Adjusts the active date segment.       |
+| Digits     | Enter a value into the active segment. |
+
+### ARIA and focus
+
+Label the segmented field as a whole. Supply Description for a constraint that applies to the complete date and ErrorMessage for a validation error.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client. Provide the same initial date and locale when the rendered text depends on them.
+
+## Theming hooks
+
+The stylesheet uses `--cui-focus-color`, `--cui-radius-badge`, `--cui-text-hint`, `--cui-text-muted`, `--cui-action-brand-soft-base`, `--cui-action-brand-soft-text`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Give the field an initial date and use the underlined appearance.
+
+<SolidDemo name="date-field/composition" />
+
+## Related
+
+[DatePicker](/docs/components/date-picker) · [TimeField](/docs/components/time-field)

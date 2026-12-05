@@ -1,0 +1,100 @@
+---
+title: "OTPField"
+description: "Enter a one-time verification code."
+---
+
+## When to use
+
+Use OTPField for fixed-length verification codes pasted or typed into a single input.
+
+## When to choose another component
+
+Use [PasswordInput](/docs/components/password-input) for a reusable secret and [TextField](/docs/components/text-field) for token strings without fixed slots.
+
+## Live demo
+
+<SolidDemo name="otp-field/basic" />
+
+## Anatomy
+
+<Anatomy demo="otp-field/anatomy" />
+
+| Export      | Renders | `classes` key | `data-cui`            | Role    |
+| ----------- | ------- | ------------- | --------------------- | ------- |
+| `Root`      | `div`   | `root`        | `otp-field`           | `group` |
+| `Label`     | `label` | `label`       | `otp-field-label`     | —       |
+| `Group`     | `div`   | `group`       | `otp-field-group`     | —       |
+| `Input`     | `input` | `input`       | `otp-field-input`     | —       |
+| `Slot`      | `div`   | `slot`        | `otp-field-slot`      | —       |
+| `Separator` | `div`   | `separator`   | `otp-field-separator` | —       |
+
+## Variants
+
+Use `variant="filled"` for the default field surface or `variant="inline"` for a bottom rule. Keep `size` consistent with adjacent fields.
+
+## Ready API
+
+### `OTPField`
+
+Import `OTPField` from `@codeui/solid/otp-field` or `@codeui/solid`.
+
+Set maxLength to the expected code length. groupSize inserts visual separators. Choose pattern to match the issued code, such as ASCII digits.
+
+<PropsTable name="OTPField" />
+
+#### Behavior props
+
+<PropsTable name="OTPFieldBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/otp-field) for inherited props and behavior.
+
+## Styled parts API
+
+Import `OTPField` from `@codeui/solid/otp-field` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                               | Purpose                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| `OTPField.Root`                    | Starts the component context and owns the state used by its descendants. |
+| `OTPField.Label`                   | Provides the visible label.                                              |
+| `OTPField.Slot`                    | Displays one character or insertion point in the code.                   |
+| `OTPField.Separator`               | Separates adjacent groups.                                               |
+| `OTPField.Description`             | Associates supplementary information with the control.                   |
+| `OTPField.ErrorMessage`            | Shows validation feedback for an invalid field.                          |
+| `OTPField.Group`, `OTPField.Input` | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/otp-field.css`. The `@codeui/styles/otp-field` subpath exports class names such as `root`, `group`, `input`.
+
+## Accessibility
+
+### Keyboard
+
+| Key             | Action                                  |
+| --------------- | --------------------------------------- |
+| Tab             | Enters or leaves the single code input. |
+| Digits or paste | Fills the code up to maxLength.         |
+
+### ARIA and focus
+
+The visual slots represent a single focusable input. Label the field with the purpose of the code and include its expected length in the instructions.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-field-input-height`, `--cui-focus-color`, `--cui-radius-full`, `--cui-text-hint`, `--cui-space-3`, `--cui-space-2`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Group an eight-digit code into two groups of four.
+
+<SolidDemo name="otp-field/composition" />
+
+## Related
+
+[PasswordInput](/docs/components/password-input) · [TextField](/docs/components/text-field)

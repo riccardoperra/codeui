@@ -34,7 +34,7 @@
 	},
 	"dependencies": {
 		"@codeui/solid": "workspace:^",
-		"@kobalte/core": "2.0.0",
+		"@kobalte/core": "2.1.0",
 		"@kobalte/utils": "2.0.0",
 		"solid-js": "2.0.3",
 		"@solidjs/web": "2.0.3",

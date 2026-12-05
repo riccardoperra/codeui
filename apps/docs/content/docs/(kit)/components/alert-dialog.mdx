@@ -1,0 +1,96 @@
+---
+title: "AlertDialog"
+description: "Ask for a decision that blocks the current task."
+---
+
+## When to use
+
+Use AlertDialog when a blocking decision needs a short explanation and explicit actions, such as disconnecting a device that still has active sessions.
+
+## When to choose another component
+
+Use [Dialog](/docs/components/dialog) for an editing task or details the user can dismiss. Use [Toast](/docs/components/toast) for feedback after a reversible action.
+
+## Live demo
+
+<SolidDemo name="alert-dialog/basic" />
+
+## Anatomy
+
+<Anatomy demo="alert-dialog/anatomy" />
+
+The figure shows the panel open and inline. The live example uses Portal.
+
+| Export        | Renders  | `classes` key | `data-cui`                  | Role          |
+| ------------- | -------- | ------------- | --------------------------- | ------------- |
+| `Trigger`     | `button` | —             | `alert-dialog-trigger`      | Button        |
+| `Overlay`     | `div`    | —             | `alert-dialog-overlay`      | —             |
+| `Content`     | `div`    | —             | `alert-dialog-content`      | `alertdialog` |
+| `Title`       | `h2`     | —             | `alert-dialog-title`        | Heading       |
+| `Description` | `p`      | —             | `alert-dialog-description`  | —             |
+| `CloseButton` | `button` | —             | `alert-dialog-close-button` | Button        |
+
+## Ready API
+
+### `AlertDialog`
+
+Import `AlertDialog` from `@codeui/solid/alert-dialog` or `@codeui/solid`. Compose the root with its attached parts.
+
+Compose Trigger, Portal, Overlay, and Content. Title names the alert dialog and Description explains the consequence. Place the least destructive action first and focus it when the dialog opens.
+
+<PropsTable name="AlertDialog" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/alert-dialog) for inherited props and behavior.
+
+## Styled parts API
+
+Import `AlertDialog` from `@codeui/solid/alert-dialog` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                      | Purpose                                                                  |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `AlertDialog.Root`        | Starts the component context and owns the state used by its descendants. |
+| `AlertDialog.CloseButton` | Dismisses the open panel.                                                |
+| `AlertDialog.Content`     | Contains the component’s body.                                           |
+| `AlertDialog.Description` | Associates supplementary information with the control.                   |
+| `AlertDialog.Overlay`     | Draws the scrim behind the open panel.                                   |
+| `AlertDialog.Portal`      | Moves overlay content to a separate DOM container.                       |
+| `AlertDialog.Trigger`     | Opens or toggles the associated content.                                 |
+| `AlertDialog.Title`       | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/alert-dialog.css`. The `@codeui/styles/alert-dialog` subpath exports class names such as `closeButton`, `content`, `description`.
+
+## Accessibility
+
+### Keyboard
+
+| Key              | Action                                                     |
+| ---------------- | ---------------------------------------------------------- |
+| Enter or Space   | Opens the focused trigger or activates the focused action. |
+| Tab or Shift+Tab | Cycles through actions in the modal.                       |
+| Escape           | Closes the dialog and restores focus to the trigger.       |
+
+### ARIA and focus
+
+Content exposes the `alertdialog` role. Supply Title and Description so assistive technology announces the decision and its consequence. Use the open autofocus callback when one action should receive initial focus.
+
+## SSR notes
+
+The trigger renders inline. CodeUI’s Portal supports hydration when the modal starts open. Give the panel and its initial state the same structure on both sides.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-surface-scrim`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Focus Cancel when the dialog opens so pressing Enter immediately does not confirm the destructive action.
+
+<SolidDemo name="alert-dialog/composition" />
+
+## Related
+
+[Dialog](/docs/components/dialog) · [Toast](/docs/components/toast)

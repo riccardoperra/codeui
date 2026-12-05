@@ -1,0 +1,101 @@
+---
+title: "FileField"
+description: "Choose files to attach or upload."
+---
+
+## When to use
+
+Use FileField for local files chosen through the browser or dropped onto a target.
+
+## When to choose another component
+
+Use [Button](/docs/components/button) for an action on files already stored in the application.
+
+## Live demo
+
+<SolidDemo name="file-field/basic" />
+
+## Anatomy
+
+<Anatomy demo="file-field/anatomy" />
+
+| Export        | Renders | `classes` key | `data-cui`               | Role     |
+| ------------- | ------- | ------------- | ------------------------ | -------- |
+| `Root`        | `div`   | `root`        | `file-field`             | `group`  |
+| `Label`       | `label` | `label`       | `file-field-label`       | —        |
+| `Dropzone`    | `div`   | `dropzone`    | `file-field-dropzone`    | `button` |
+| `ItemList`    | `ul`    | `itemList`    | `file-field-item-list`   | List     |
+| `Description` | `div`   | `description` | `file-field-description` | —        |
+
+## Variants and states
+
+Use multiple and maxFiles when more than one file can be selected. Drag over the dropzone to highlight it. Rejections are reported separately from accepted files.
+
+## Ready API
+
+### `FileField`
+
+Import `FileField` from `@codeui/solid/file-field` or `@codeui/solid`.
+
+Set accept for expected file types. Use maxFiles and size limits for client-side feedback. Read the accepted and rejected files from the file callbacks.
+
+<PropsTable name="FileField" />
+
+#### Behavior props
+
+<PropsTable name="FileFieldBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/file-field) for inherited props and behavior.
+
+## Styled parts API
+
+Import `FileField` from `@codeui/solid/file-field` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                                                                                     | Purpose                                                                      |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `FileField.Root`                                                                                         | Starts the component context and owns the state used by its descendants.     |
+| `FileField.Label`                                                                                        | Provides the visible label.                                                  |
+| `FileField.Trigger`                                                                                      | Opens or toggles the associated content.                                     |
+| `FileField.HiddenInput`                                                                                  | Opens the native file chooser and syncs accepted files into form submission. |
+| `FileField.ItemPreview`                                                                                  | Contains a file preview or the file-type icon.                               |
+| `FileField.ItemPreviewImage`                                                                             | Displays a preview for an image file.                                        |
+| `FileField.ItemDeleteTrigger`                                                                            | Removes a file from the accepted list.                                       |
+| `FileField.Description`                                                                                  | Associates supplementary information with the control.                       |
+| `FileField.ErrorMessage`                                                                                 | Shows validation feedback for an invalid field.                              |
+| `FileField.Dropzone`, `FileField.ItemList`, `FileField.Item`, `FileField.ItemName`, `FileField.ItemSize` | Supporting parts for the visible layout.                                     |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/file-field.css`. The `@codeui/styles/file-field` subpath exports class names such as `root`, `dropzone`, `dropzoneIcon`.
+
+## Accessibility
+
+### Keyboard
+
+| Key            | Action                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| Enter or Space | Opens the chooser from the dropzone or trigger. Activates the remove button when focused. |
+
+### ARIA and focus
+
+Use label for the field name and description for upload constraints. The ready list names removal actions with the file name. Keep the chooser available when drag and drop is enabled.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client. The native file chooser and drag events run in the browser. The initial file list is empty.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-text-muted`, `--cui-font-line-height-xs`, `--cui-focus-color`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Restrict the chooser to images and provide visible guidance for a two-file limit.
+
+<SolidDemo name="file-field/composition" />
+
+## Related
+
+[Button](/docs/components/button)

@@ -99,6 +99,7 @@ export function createPopMotion<Args extends unknown[]>(
 	);
 
 	return {
+		open,
 		setTarget,
 		onOpenChange,
 		closing,

@@ -577,6 +577,12 @@ export { accordionParts, type AccordionPart, type AccordionClasses, type Accordi
 export * from "./internal/generated-appearance/accordion.js";
 ```
 
+## @codeui/styles/alert-dialog.d.ts
+
+```ts
+export * from "./internal/components/AlertDialog/AlertDialog.css.js";
+```
+
 ## @codeui/styles/alert.d.ts
 
 ```ts
@@ -601,10 +607,34 @@ export { badgeParts, type BadgePart, type BadgeClasses, type BadgeSize, type Bad
 export * from "./internal/generated-appearance/badge.js";
 ```
 
+## @codeui/styles/breadcrumbs.d.ts
+
+```ts
+export * from "./internal/components/Breadcrumbs/Breadcrumbs.css.js";
+```
+
 ## @codeui/styles/button.d.ts
 
 ```ts
 export * from "./internal/components/Button/Button.css.js";
+```
+
+## @codeui/styles/calendar.d.ts
+
+```ts
+export * from "./internal/components/Calendar/Calendar.css.js";
+```
+
+## @codeui/styles/card.d.ts
+
+```ts
+export * from "./internal/components/Card/Card.css.js";
+```
+
+## @codeui/styles/checkbox-group.d.ts
+
+```ts
+export * from "./internal/components/CheckboxGroup/CheckboxGroup.css.js";
 ```
 
 ## @codeui/styles/checkbox.d.ts
@@ -612,6 +642,60 @@ export * from "./internal/components/Button/Button.css.js";
 ```ts
 export * from "./internal/components/CheckBox/CheckBox.css.js";
 export * from "./internal/generated-appearance/checkbox.js";
+```
+
+## @codeui/styles/collapsible.d.ts
+
+```ts
+export * from "./internal/components/Collapsible/Collapsible.css.js";
+```
+
+## @codeui/styles/color-area.d.ts
+
+```ts
+export * from "./internal/components/ColorArea/ColorArea.css.js";
+```
+
+## @codeui/styles/color-channel-field.d.ts
+
+```ts
+export * from "./internal/components/ColorChannelField/ColorChannelField.css.js";
+```
+
+## @codeui/styles/color-field.d.ts
+
+```ts
+export * from "./internal/components/ColorField/ColorField.css.js";
+```
+
+## @codeui/styles/color-picker.d.ts
+
+```ts
+export * from "./internal/components/ColorPicker/ColorPicker.css.js";
+```
+
+## @codeui/styles/color-slider.d.ts
+
+```ts
+export * from "./internal/components/ColorSlider/ColorSlider.css.js";
+```
+
+## @codeui/styles/color-swatch-picker.d.ts
+
+```ts
+export * from "./internal/components/ColorSwatchPicker/ColorSwatchPicker.css.js";
+```
+
+## @codeui/styles/color-swatch.d.ts
+
+```ts
+export * from "./internal/components/ColorSwatch/ColorSwatch.css.js";
+```
+
+## @codeui/styles/color-wheel.d.ts
+
+```ts
+export * from "./internal/components/ColorWheel/ColorWheel.css.js";
 ```
 
 ## @codeui/styles/combobox.d.ts
@@ -629,12 +713,42 @@ export * from "./internal/components/CommandMenu/CommandMenu.css.js";
 export { commandMenuParts, type CommandMenuPart, type CommandMenuClasses, type CommandMenuStyles, commandMenuStyles } from "./internal/parts/command-menu.js";
 ```
 
+## @codeui/styles/context-menu.d.ts
+
+```ts
+export * from "./internal/components/ContextMenu/ContextMenu.css.js";
+```
+
+## @codeui/styles/date-field.d.ts
+
+```ts
+export * from "./internal/components/DateField/DateField.css.js";
+```
+
+## @codeui/styles/date-picker.d.ts
+
+```ts
+export * from "./internal/components/DatePicker/DatePicker.css.js";
+```
+
 ## @codeui/styles/dialog.d.ts
 
 ```ts
 export * from "./internal/components/Dialog/Dialog.css.js";
 export { dialogParts, type DialogPart, type DialogThemeVar, dialogThemeVars, type DialogClasses, type DialogSize, type DialogChrome, type DialogMotion, type DialogBodyLayout, type DialogSectionVariant, type DialogStyles, dialogStyles } from "./internal/parts/dialog.js";
 export * from "./internal/generated-appearance/dialog.js";
+```
+
+## @codeui/styles/divider.d.ts
+
+```ts
+export * from "./internal/components/Divider/Divider.css.js";
+```
+
+## @codeui/styles/drawer.d.ts
+
+```ts
+export * from "./internal/components/Drawer/Drawer.css.js";
 ```
 
 ## @codeui/styles/dropdownmenu.d.ts
@@ -668,6 +782,12 @@ export * from "./internal/components/Field/FieldLabel/FieldLabel.css.js";
 export * from "./internal/components/Field/FieldMessage/FieldMessage.css.js";
 ```
 
+## @codeui/styles/file-field.d.ts
+
+```ts
+export * from "./internal/components/FileField/FileField.css.js";
+```
+
 ## @codeui/styles/hovercard.d.ts
 
 ```ts
@@ -686,6 +806,12 @@ export * from "./internal/icons/icon.css.js";
 ```ts
 export * from "./internal/components/IconButton/IconButton.css.js";
 export * from "./internal/generated-appearance/iconbutton.js";
+```
+
+## @codeui/styles/image.d.ts
+
+```ts
+export * from "./internal/components/Image/Image.css.js";
 ```
 
 ## @codeui/styles/index.d.ts
@@ -735,6 +861,40 @@ export * as icon from "./icon.js";
 export * as hovercard from "./hovercard.js";
 export * as resizable from "./resizable.js";
 export * as avatar from "./avatar.js";
+export * as alertDialog from "./alert-dialog.js";
+export * as breadcrumbs from "./breadcrumbs.js";
+export * as card from "./card.js";
+export * as collapsible from "./collapsible.js";
+export * as contextMenu from "./context-menu.js";
+export * as divider from "./divider.js";
+export * as drawer from "./drawer.js";
+export * as image from "./image.js";
+export * as menubar from "./menubar.js";
+export * as meter from "./meter.js";
+export * as navigationMenu from "./navigation-menu.js";
+export * as separator from "./separator.js";
+export * as statistic from "./statistic.js";
+export * as steps from "./steps.js";
+export * as toggleButton from "./toggle-button.js";
+export * as toggleGroup from "./toggle-group.js";
+export * as calendar from "./calendar.js";
+export * as dateField from "./date-field.js";
+export * as datePicker from "./date-picker.js";
+export * as timeField from "./time-field.js";
+export * as otpField from "./otp-field.js";
+export * as passwordInput from "./password-input.js";
+export * as fileField from "./file-field.js";
+export * as checkboxGroup from "./checkbox-group.js";
+export * as search from "./search.js";
+export * as rating from "./rating.js";
+export * as colorArea from "./color-area.js";
+export * as colorSlider from "./color-slider.js";
+export * as colorSwatch from "./color-swatch.js";
+export * as colorWheel from "./color-wheel.js";
+export * as colorChannelField from "./color-channel-field.js";
+export * as colorField from "./color-field.js";
+export * as colorSwatchPicker from "./color-swatch-picker.js";
+export * as colorPicker from "./color-picker.js";
 export * from "./tokens.js";
 export { applyStyleProps, type StyleProps } from "./internal/utils/applyStyleProps.js";
 ```
@@ -764,6 +924,17 @@ export declare const root: () => string;
 export declare const title: string;
 ```
 
+## @codeui/styles/internal/components/AlertDialog/AlertDialog.css.d.ts
+
+```ts
+export declare const closeButton: string;
+export declare const content: string;
+export declare const description: string;
+export declare const overlay: string;
+export declare const title: string;
+export declare const trigger: string;
+```
+
 ## @codeui/styles/internal/components/Avatar/Avatar.css.d.ts
 
 ```ts
@@ -789,6 +960,14 @@ export declare const avatarVars: {
 export declare const icon: string;
 export declare const label: string;
 export declare const root: () => string;
+```
+
+## @codeui/styles/internal/components/Breadcrumbs/Breadcrumbs.css.d.ts
+
+```ts
+export declare const link: string;
+export declare const root: string;
+export declare const separator: string;
 ```
 
 ## @codeui/styles/internal/components/Button/Button.css.d.ts
@@ -825,6 +1004,36 @@ export declare const pointerGroup: string;
 export declare const wrapper: string;
 ```
 
+## @codeui/styles/internal/components/Calendar/Calendar.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const header: string;
+export declare const heading: string;
+export declare const navTrigger: string;
+export declare const body: string;
+export declare const grid: string;
+export declare const gridHeader: string;
+export declare const gridHeaderRow: string;
+export declare const gridHeaderCell: string;
+export declare const gridBody: string;
+export declare const gridBodyRow: string;
+export declare const gridBodyCell: string;
+export declare const cellTrigger: string;
+```
+
+## @codeui/styles/internal/components/Card/Card.css.d.ts
+
+```ts
+export declare const content: string;
+export declare const description: string;
+export declare const footer: string;
+export declare const header: string;
+export declare const headerAction: string;
+export declare const root: string;
+export declare const title: string;
+```
+
 ## @codeui/styles/internal/components/CheckBox/CheckBox.css.d.ts
 
 ```ts
@@ -846,6 +1055,125 @@ export declare const icon: string;
 export declare const indicator: string;
 export declare const input: string;
 export declare const label: string;
+```
+
+## @codeui/styles/internal/components/CheckboxGroup/CheckboxGroup.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const label: string;
+export declare const items: string;
+```
+
+## @codeui/styles/internal/components/Collapsible/Collapsible.css.d.ts
+
+```ts
+export declare const content: string;
+export declare const root: string;
+export declare const trigger: string;
+```
+
+## @codeui/styles/internal/components/ColorArea/ColorArea.css.d.ts
+
+```ts
+export declare const background: string;
+export declare const description: string;
+export declare const errorMessage: string;
+export declare const hiddenInputX: string;
+export declare const hiddenInputY: string;
+export declare const label: string;
+export declare const plane: string;
+export declare const root: string;
+export declare const thumb: string;
+```
+
+## @codeui/styles/internal/components/ColorChannelField/ColorChannelField.css.d.ts
+
+```ts
+export declare const controls: string;
+export declare const description: string;
+export declare const errorMessage: string;
+export declare const group: string;
+export declare const hiddenInput: string;
+export declare const input: string;
+export declare const label: string;
+export declare const root: string;
+export declare const step: string;
+export declare const stepIcon: string;
+```
+
+## @codeui/styles/internal/components/ColorField/ColorField.css.d.ts
+
+```ts
+export declare const description: string;
+export declare const errorMessage: string;
+export declare const input: string;
+export declare const label: string;
+export declare const root: string;
+```
+
+## @codeui/styles/internal/components/ColorPicker/ColorPicker.css.d.ts
+
+```ts
+export declare const arrow: string;
+export declare const closeButton: string;
+export declare const content: string;
+export declare const description: string;
+export declare const editor: string;
+export declare const errorMessage: string;
+export declare const eyeDropper: string;
+export declare const eyeDropperIcon: string;
+export declare const formatSelect: string;
+export declare const formatTrigger: string;
+export declare const hiddenInput: string;
+export declare const label: string;
+export declare const root: string;
+export declare const swatchWell: string;
+export declare const trigger: string;
+export declare const valueSwatch: string;
+export declare const valueText: string;
+```
+
+## @codeui/styles/internal/components/ColorSlider/ColorSlider.css.d.ts
+
+```ts
+export declare const description: string;
+export declare const errorMessage: string;
+export declare const input: string;
+export declare const label: string;
+export declare const root: string;
+export declare const thumb: string;
+export declare const track: string;
+export declare const valueLabel: string;
+export declare const well: string;
+```
+
+## @codeui/styles/internal/components/ColorSwatch/ColorSwatch.css.d.ts
+
+```ts
+export declare const root: string;
+```
+
+## @codeui/styles/internal/components/ColorSwatchPicker/ColorSwatchPicker.css.d.ts
+
+```ts
+export declare const check: string;
+export declare const item: string;
+export declare const itemIndicator: string;
+export declare const root: string;
+```
+
+## @codeui/styles/internal/components/ColorWheel/ColorWheel.css.d.ts
+
+```ts
+export declare const description: string;
+export declare const errorMessage: string;
+export declare const input: string;
+export declare const label: string;
+export declare const root: string;
+export declare const thumb: string;
+export declare const track: string;
+export declare const valueLabel: string;
 ```
 
 ## @codeui/styles/internal/components/Combobox/Combobox.css.d.ts
@@ -893,6 +1221,40 @@ export declare const title: string;
 export declare const trigger: string;
 ```
 
+## @codeui/styles/internal/components/ContextMenu/ContextMenu.css.d.ts
+
+```ts
+export declare const arrow: string;
+export declare const content: string;
+export declare const group: string;
+export declare const groupLabel: string;
+export declare const icon: string;
+export declare const itemDescription: string;
+export declare const itemIndicator: string;
+export declare const itemLabel: string;
+export declare const radioGroup: string;
+export declare const trigger: string;
+```
+
+## @codeui/styles/internal/components/DateField/DateField.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const input: string;
+export declare const segment: string;
+export declare const hiddenInput: string;
+```
+
+## @codeui/styles/internal/components/DatePicker/DatePicker.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const trigger: string;
+export declare const value: string;
+export declare const icon: string;
+export declare const content: string;
+```
+
 ## @codeui/styles/internal/components/Dialog/Dialog.css.d.ts
 
 ```ts
@@ -936,6 +1298,23 @@ export declare const title: string;
 export type DialogPanelVariants = (Omit<DialogStyleOptions, "class" | "chrome"> & {
     chrome?: NonNullable<DialogStyleOptions["chrome"]> | "bar";
 }) | undefined;
+```
+
+## @codeui/styles/internal/components/Divider/Divider.css.d.ts
+
+```ts
+export declare const root: string;
+```
+
+## @codeui/styles/internal/components/Drawer/Drawer.css.d.ts
+
+```ts
+export declare const closeButton: string;
+export declare const content: string;
+export declare const description: string;
+export declare const overlay: string;
+export declare const title: string;
+export declare const trigger: string;
 ```
 
 ## @codeui/styles/internal/components/Dropdown/Dropdown.css.d.ts
@@ -1020,6 +1399,23 @@ export declare function styleFieldMessage(sizesMap: Record<BaseComponentSize, Pa
 };
 ```
 
+## @codeui/styles/internal/components/FileField/FileField.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const dropzone: string;
+export declare const dropzoneIcon: string;
+export declare const dropzoneText: string;
+export declare const trigger: string;
+export declare const itemList: string;
+export declare const item: string;
+export declare const itemPreview: string;
+export declare const itemPreviewImage: string;
+export declare const itemName: string;
+export declare const itemSize: string;
+export declare const itemDeleteTrigger: string;
+```
+
 ## @codeui/styles/internal/components/HoverCard/HoverCard.css.d.ts
 
 ```ts
@@ -1048,6 +1444,14 @@ export declare const hoverCardVars: {
 
 ```ts
 export declare const iconButton: string;
+```
+
+## @codeui/styles/internal/components/Image/Image.css.d.ts
+
+```ts
+export declare const fallback: string;
+export declare const img: string;
+export declare const root: string;
 ```
 
 ## @codeui/styles/internal/components/Kbd/Kbd.css.d.ts
@@ -1096,6 +1500,35 @@ export declare const LISTBOX_ITEM_SIZE: Record<ListboxItemSizeKey, number>;
 export type ListboxItemSizeKey = NonNullable<ListboxItemStyleOptions["size"]>;
 ```
 
+## @codeui/styles/internal/components/Menubar/Menubar.css.d.ts
+
+```ts
+export declare const content: string;
+export declare const root: string;
+export declare const trigger: string;
+```
+
+## @codeui/styles/internal/components/Meter/Meter.css.d.ts
+
+```ts
+export declare const fill: string;
+export declare const label: string;
+export declare const root: string;
+export declare const track: string;
+export declare const valueLabel: string;
+```
+
+## @codeui/styles/internal/components/NavigationMenu/NavigationMenu.css.d.ts
+
+```ts
+export declare const content: string;
+export declare const item: string;
+export declare const root: string;
+export declare const trigger: string;
+export declare const viewport: string;
+export declare const arrow: string;
+```
+
 ## @codeui/styles/internal/components/NumberField/NumberField.css.d.ts
 
 ```ts
@@ -1129,6 +1562,17 @@ export declare const preview: string;
 export declare const root: string;
 ```
 
+## @codeui/styles/internal/components/OtpField/OtpField.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const group: string;
+export declare const input: string;
+export declare const slot: string;
+export declare const caret: string;
+export declare const separator: string;
+```
+
 ## @codeui/styles/internal/components/Pagination/Pagination.css.d.ts
 
 ```ts
@@ -1138,6 +1582,17 @@ export declare const paginationItem: string;
 export declare const paginationVars: {
     paginationItemMargin: `var(--${string})`;
 };
+```
+
+## @codeui/styles/internal/components/PasswordInput/PasswordInput.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const group: string;
+export declare const input: string;
+export declare const visibilityTrigger: string;
+export declare const indicator: string;
+export declare const visibilityTooltip: string;
 ```
 
 ## @codeui/styles/internal/components/Popover/Popover.css.d.ts
@@ -1191,6 +1646,17 @@ export declare const radioVars: {
 };
 ```
 
+## @codeui/styles/internal/components/Rating/Rating.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const control: string;
+export declare const item: string;
+export declare const itemControl: string;
+export declare const icon: string;
+export declare const iconFill: string;
+```
+
 ## @codeui/styles/internal/components/Resizable/Resizable.css.d.ts
 
 ```ts
@@ -1202,6 +1668,15 @@ export declare const resizableVars: {
     handleLineDraggingColor: `var(--${string})`;
     handleLineWidth: `var(--${string})`;
 };
+```
+
+## @codeui/styles/internal/components/Search/Search.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const control: string;
+export declare const indicator: string;
+export declare const noResult: string;
 ```
 
 ## @codeui/styles/internal/components/SegmentedControl/SegmentedControl.css.d.ts
@@ -1254,6 +1729,12 @@ export declare const selectThemeVars: {
     itemDisabledOpacity: `var(--${string})`;
     indicatorSize: `var(--${string})`;
 };
+```
+
+## @codeui/styles/internal/components/Separator/Separator.css.d.ts
+
+```ts
+export declare const root: string;
 ```
 
 ## @codeui/styles/internal/components/Settings/Settings.css.d.ts
@@ -1320,6 +1801,33 @@ export declare const track: string;
 export declare const root: () => string;
 ```
 
+## @codeui/styles/internal/components/Statistic/Statistic.css.d.ts
+
+```ts
+export declare const description: string;
+export declare const label: string;
+export declare const root: string;
+export declare const trend: string;
+export declare const value: string;
+```
+
+## @codeui/styles/internal/components/Steps/Steps.css.d.ts
+
+```ts
+export declare const completedContent: string;
+export declare const content: string;
+export declare const indicator: string;
+export declare const item: string;
+export declare const list: string;
+export declare const nextTrigger: string;
+export declare const prevTrigger: string;
+export declare const progress: string;
+export declare const root: string;
+export declare const separator: string;
+export declare const trigger: string;
+export declare const actions: string;
+```
+
 ## @codeui/styles/internal/components/Switch/Switch.css.d.ts
 
 ```ts
@@ -1377,6 +1885,15 @@ export declare const baseFieldContainer: string;
 export declare const textField: string;
 ```
 
+## @codeui/styles/internal/components/TimeField/TimeField.css.d.ts
+
+```ts
+export declare const root: string;
+export declare const input: string;
+export declare const segment: string;
+export declare const hiddenInput: string;
+```
+
 ## @codeui/styles/internal/components/Toast/Toast.css.d.ts
 
 ```ts
@@ -1390,6 +1907,19 @@ export declare const progressTrack: string;
 export declare const region: () => string;
 export declare const root: () => string;
 export declare const title: string;
+```
+
+## @codeui/styles/internal/components/ToggleButton/ToggleButton.css.d.ts
+
+```ts
+export declare const root: string;
+```
+
+## @codeui/styles/internal/components/ToggleGroup/ToggleGroup.css.d.ts
+
+```ts
+export declare const item: string;
+export declare const root: string;
 ```
 
 ## @codeui/styles/internal/components/Tooltip/Tooltip.css.d.ts
@@ -3410,6 +3940,24 @@ export * from "./internal/generated-appearance/listbox.js";
 export * from "./internal/components/Button/Loading.css.js";
 ```
 
+## @codeui/styles/menubar.d.ts
+
+```ts
+export * from "./internal/components/Menubar/Menubar.css.js";
+```
+
+## @codeui/styles/meter.d.ts
+
+```ts
+export * from "./internal/components/Meter/Meter.css.js";
+```
+
+## @codeui/styles/navigation-menu.d.ts
+
+```ts
+export * from "./internal/components/NavigationMenu/NavigationMenu.css.js";
+```
+
 ## @codeui/styles/numberfield.d.ts
 
 ```ts
@@ -3425,10 +3973,22 @@ export { optionCardParts, type OptionCardPart, type OptionCardClasses, type Opti
 export * from "./internal/generated-appearance/optioncard.js";
 ```
 
+## @codeui/styles/otp-field.d.ts
+
+```ts
+export * from "./internal/components/OtpField/OtpField.css.js";
+```
+
 ## @codeui/styles/pagination.d.ts
 
 ```ts
 export * from "./internal/components/Pagination/Pagination.css.js";
+```
+
+## @codeui/styles/password-input.d.ts
+
+```ts
+export * from "./internal/components/PasswordInput/PasswordInput.css.js";
 ```
 
 ## @codeui/styles/popover.d.ts
@@ -3454,12 +4014,24 @@ export * from "./internal/components/RadioList/Radio.css.js";
 export * from "./internal/generated-appearance/radiolist.js";
 ```
 
+## @codeui/styles/rating.d.ts
+
+```ts
+export * from "./internal/components/Rating/Rating.css.js";
+```
+
 ## @codeui/styles/resizable.d.ts
 
 ```ts
 export * from "./internal/components/Resizable/Resizable.css.js";
 export { resizableParts, type ResizablePart, type ResizableClasses, type ResizableOrientation, type ResizableStyles, resizableStyles } from "./internal/parts/resizable.js";
 export * from "./internal/generated-appearance/resizable.js";
+```
+
+## @codeui/styles/search.d.ts
+
+```ts
+export * from "./internal/components/Search/Search.css.js";
 ```
 
 ## @codeui/styles/segmentedcontrol.d.ts
@@ -3474,6 +4046,12 @@ export * from "./internal/generated-appearance/segmentedcontrol.js";
 ```ts
 export * from "./internal/components/Select/Select.css.js";
 export * from "./internal/generated-appearance/select.js";
+```
+
+## @codeui/styles/separator.d.ts
+
+```ts
+export * from "./internal/components/Separator/Separator.css.js";
 ```
 
 ## @codeui/styles/settings.d.ts
@@ -3522,6 +4100,18 @@ export * from "./internal/generated-appearance/spinner.js";
 export * from "./internal/components/Stack/Stack.css.js";
 export { type Gap, type StackVariants, stackParts, type StackPart, type StackClasses, type StackStyles, stackStyles } from "./internal/parts/stack.js";
 export * from "./internal/generated-appearance/stack.js";
+```
+
+## @codeui/styles/statistic.d.ts
+
+```ts
+export * from "./internal/components/Statistic/Statistic.css.js";
+```
+
+## @codeui/styles/steps.d.ts
+
+```ts
+export * from "./internal/components/Steps/Steps.css.js";
 ```
 
 ## @codeui/styles/switch.d.ts
@@ -3575,12 +4165,30 @@ export * from "./internal/generated-appearance/textfield.js";
 export * from "./internal/foundation/index.js";
 ```
 
+## @codeui/styles/time-field.d.ts
+
+```ts
+export * from "./internal/components/TimeField/TimeField.css.js";
+```
+
 ## @codeui/styles/toast.d.ts
 
 ```ts
 export * from "./internal/components/Toast/Toast.css.js";
 export { toastParts, type ToastPart, type ToastClasses, type ToastTone, type ToastPosition, type ToastVariants, type ToastStyles, toastStyles } from "./internal/parts/toast.js";
 export * from "./internal/generated-appearance/toast.js";
+```
+
+## @codeui/styles/toggle-button.d.ts
+
+```ts
+export * from "./internal/components/ToggleButton/ToggleButton.css.js";
+```
+
+## @codeui/styles/toggle-group.d.ts
+
+```ts
+export * from "./internal/components/ToggleGroup/ToggleGroup.css.js";
 ```
 
 ## @codeui/styles/tokens.d.ts
@@ -3655,6 +4263,34 @@ export type AlertProps<T extends ValidComponent = "div"> = A.RootProps<T> & {
 export declare function Alert<T extends ValidComponent = "div">(props: PolymorphicProps<T, AlertProps<T>>): JSX.Element;
 ```
 
+## components/AlertDialog/AlertDialog.d.ts
+
+```ts
+import * as K from "@kobalte/core/dialog";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+import { Portal } from "../../parts/dialog.js";
+declare function CloseButton<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.DialogCloseButtonProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.DialogContentProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Description<T extends ValidComponent = "p">(props: PolymorphicProps<T, K.DialogDescriptionProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Overlay<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.DialogOverlayProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root(props: Parameters<typeof K.Root>[0]): import("@solidjs/web").JSX.Element;
+declare function Title<T extends ValidComponent = "h2">(props: PolymorphicProps<T, K.DialogTitleProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Trigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.DialogTriggerProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const AlertDialog: typeof Root & {
+    Root: typeof Root;
+    CloseButton: typeof CloseButton;
+    Content: typeof Content;
+    Description: typeof Description;
+    Overlay: typeof Overlay;
+    Portal: typeof Portal;
+    Title: typeof Title;
+    Trigger: typeof Trigger;
+};
+export type AlertDialogProps = Parameters<typeof K.Root>[0];
+export {};
+```
+
 ## components/Avatar/Avatar.d.ts
 
 ```ts
@@ -3698,6 +4334,33 @@ export type BadgeProps<T extends ValidComponent = "span"> = B.RootProps<T> & {
 export declare function Badge<T extends ValidComponent = "span">(props: PolymorphicProps<T, BadgeProps<T>>): JSX.Element;
 ```
 
+## components/Breadcrumbs/Breadcrumbs.d.ts
+
+```ts
+import type { JSX } from "@solidjs/web";
+import * as K from "@kobalte/core/breadcrumbs";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function Link<T extends ValidComponent = "a">(props: PolymorphicProps<T, K.BreadcrumbsLinkProps<T>>): JSX.Element;
+declare function Root<T extends ValidComponent = "nav">(props: PolymorphicProps<T, K.BreadcrumbsRootProps<T>>): JSX.Element;
+declare function Separator<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.BreadcrumbsSeparatorProps<T>>): JSX.Element;
+type BreadcrumbsRootProps = PolymorphicProps<"nav", K.BreadcrumbsRootProps<"nav">>;
+export type BreadcrumbsItem = {
+    label: JSX.Element;
+    href?: string;
+};
+export type BreadcrumbsProps = Omit<BreadcrumbsRootProps, "children"> & {
+    items: readonly BreadcrumbsItem[];
+};
+declare function ReadyBreadcrumbs(props: BreadcrumbsProps): JSX.Element;
+export declare const Breadcrumbs: typeof ReadyBreadcrumbs & {
+    Root: typeof Root;
+    Link: typeof Link;
+    Separator: typeof Separator;
+};
+export {};
+```
+
 ## components/Button/Button.css.d.ts
 
 ```ts
@@ -3719,6 +4382,118 @@ export type ButtonProps<T extends ValidComponent = "button"> = KButtonRootProps<
 export declare function Button<T extends ValidComponent = "button">(props: PolymorphicProps<T, ButtonProps<T>>): JSX.Element;
 ```
 
+## components/Calendar/Calendar.d.ts
+
+```ts
+import * as K from "@kobalte/core/calendar";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+import { type IconButtonProps } from "../IconButton/IconButton.js";
+export type CalendarDateValue = K.DateValue;
+export type CalendarSelectionMode = K.CalendarSelectionMode;
+export type CalendarPart = "root" | "header" | "heading" | "prevTrigger" | "nextTrigger" | "body" | "grid" | "gridHeaderCell" | "cellTrigger";
+export type CalendarClasses = Partial<Record<CalendarPart, string>>;
+export type CalendarRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.CalendarRootProps<T>>;
+declare function Root<T extends ValidComponent = "div">(props: CalendarRootProps<T>): JSX.Element;
+export type CalendarHeaderProps<T extends ValidComponent = "header"> = PolymorphicProps<T, K.CalendarHeaderProps<T>>;
+declare function Header<T extends ValidComponent = "header">(props: CalendarHeaderProps<T>): JSX.Element;
+export type CalendarHeadingProps<T extends ValidComponent = "h2"> = PolymorphicProps<T, K.CalendarHeadingProps<T>>;
+declare function Heading<T extends ValidComponent = "h2">(props: CalendarHeadingProps<T>): JSX.Element;
+type NavTriggerProps = Omit<IconButtonProps, "aria-label"> & {
+    /** Accessible name. Defaults to the calendar translation ("Previous" or "Next"). */
+    "aria-label"?: string;
+    children?: JSX.Element;
+};
+export type CalendarPrevTriggerProps = NavTriggerProps & K.CalendarPrevTriggerOptions;
+declare function PrevTrigger(props: CalendarPrevTriggerProps): JSX.Element;
+export type CalendarNextTriggerProps = NavTriggerProps & K.CalendarNextTriggerOptions;
+declare function NextTrigger(props: CalendarNextTriggerProps): JSX.Element;
+export type CalendarBodyProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.CalendarBodyProps<T>>;
+declare function Body<T extends ValidComponent = "div">(props: CalendarBodyProps<T>): JSX.Element;
+export type CalendarGridProps<T extends ValidComponent = "table"> = PolymorphicProps<T, K.CalendarGridProps<T>>;
+declare function Grid<T extends ValidComponent = "table">(props: CalendarGridProps<T>): JSX.Element;
+export type CalendarGridHeaderProps<T extends ValidComponent = "thead"> = PolymorphicProps<T, K.CalendarGridHeaderProps<T>>;
+declare function GridHeader<T extends ValidComponent = "thead">(props: CalendarGridHeaderProps<T>): JSX.Element;
+export type CalendarGridHeaderRowProps<T extends ValidComponent = "tr"> = PolymorphicProps<T, K.CalendarGridHeaderRowProps<T>>;
+declare function GridHeaderRow<T extends ValidComponent = "tr">(props: CalendarGridHeaderRowProps<T>): JSX.Element;
+export type CalendarGridHeaderCellProps<T extends ValidComponent = "th"> = PolymorphicProps<T, K.CalendarGridHeaderCellProps<T>>;
+declare function GridHeaderCell<T extends ValidComponent = "th">(props: CalendarGridHeaderCellProps<T>): JSX.Element;
+export type CalendarGridBodyProps<T extends ValidComponent = "tbody"> = PolymorphicProps<T, K.CalendarGridBodyProps<T>>;
+declare function GridBody<T extends ValidComponent = "tbody">(props: CalendarGridBodyProps<T>): JSX.Element;
+export type CalendarGridBodyRowProps<T extends ValidComponent = "tr"> = PolymorphicProps<T, K.CalendarGridBodyRowProps<T>>;
+declare function GridBodyRow<T extends ValidComponent = "tr">(props: CalendarGridBodyRowProps<T>): JSX.Element;
+export type CalendarGridBodyCellProps<T extends ValidComponent = "td"> = PolymorphicProps<T, K.CalendarGridBodyCellProps<T>>;
+declare function GridBodyCell<T extends ValidComponent = "td">(props: CalendarGridBodyCellProps<T>): JSX.Element;
+export type CalendarGridBodyCellTriggerProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.CalendarGridBodyCellTriggerProps<T>>;
+declare function GridBodyCellTrigger<T extends ValidComponent = "div">(props: CalendarGridBodyCellTriggerProps<T>): JSX.Element;
+/** One month: weekday names over a grid of day cells. `offset` shifts it from the first visible month. */
+export type CalendarMonthProps = {
+    offset?: number;
+    weekDayFormat?: K.CalendarGridOptions["weekDayFormat"];
+    classes?: CalendarClasses;
+};
+declare function Month(props: CalendarMonthProps): JSX.Element;
+export type CalendarProps = K.CalendarRootProps & {
+    class?: string;
+    classes?: CalendarClasses;
+    weekDayFormat?: K.CalendarGridOptions["weekDayFormat"];
+    "aria-label"?: string;
+};
+/** A month grid with a heading and previous and next triggers. Shows one grid per month of `visibleDuration`. */
+declare function CalendarComposite(props: CalendarProps): JSX.Element;
+export declare const Calendar: typeof CalendarComposite & {
+    Root: typeof Root;
+    Header: typeof Header;
+    Heading: typeof Heading;
+    PrevTrigger: typeof PrevTrigger;
+    NextTrigger: typeof NextTrigger;
+    Body: typeof Body;
+    Month: typeof Month;
+    Grid: typeof Grid;
+    GridHeader: typeof GridHeader;
+    GridHeaderRow: typeof GridHeaderRow;
+    GridHeaderCell: typeof GridHeaderCell;
+    GridBody: typeof GridBody;
+    GridBodyRow: typeof GridBodyRow;
+    GridBodyCell: typeof GridBodyCell;
+    GridBodyCellTrigger: typeof GridBodyCellTrigger;
+};
+export {};
+```
+
+## components/Card/Card.d.ts
+
+```ts
+import type { JSX } from "@solidjs/web";
+import * as K from "@kobalte/core/card";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.CardContentProps<T>>): JSX.Element;
+declare function Description<T extends ValidComponent = "p">(props: PolymorphicProps<T, K.CardDescriptionProps<T>>): JSX.Element;
+declare function Footer<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.CardFooterProps<T>>): JSX.Element;
+declare function Header<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.CardHeaderProps<T>>): JSX.Element;
+declare function HeaderAction<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.CardHeaderActionProps<T>>): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.CardRootProps<T>>): JSX.Element;
+declare function Title<T extends ValidComponent = "h3">(props: PolymorphicProps<T, K.CardTitleProps<T>>): JSX.Element;
+export type CardProps = Omit<PolymorphicProps<"div", K.CardRootProps<"div">>, "title"> & {
+    title?: JSX.Element;
+    description?: JSX.Element;
+    headerAction?: JSX.Element;
+    footer?: JSX.Element;
+};
+declare function ReadyCard(props: CardProps): JSX.Element;
+export declare const Card: typeof ReadyCard & {
+    Root: typeof Root;
+    Content: typeof Content;
+    Description: typeof Description;
+    Footer: typeof Footer;
+    Header: typeof Header;
+    HeaderAction: typeof HeaderAction;
+    Title: typeof Title;
+};
+export {};
+```
+
 ## components/CheckBox/CheckBox.d.ts
 
 ```ts
@@ -3736,6 +4511,326 @@ export type CheckBoxProps = CheckboxRootOptions & Pick<P.RootProps, "size" | "va
 };
 export declare function Checkbox(props: CheckBoxProps): JSX.Element;
 export {};
+```
+
+## components/CheckboxGroup/CheckboxGroup.d.ts
+
+```ts
+import * as K from "@kobalte/core/checkbox-group";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ComponentProps, JSX, ValidComponent } from "@solidjs/web";
+import { type CheckBoxProps } from "../CheckBox/CheckBox.js";
+import type { FieldContent } from "../Field/createBaseFieldProps.js";
+export type CheckboxGroupOrientation = "vertical" | "horizontal";
+export type CheckboxGroupPart = "root" | "label" | "items" | "item" | "description" | "errorMessage";
+export type CheckboxGroupClasses = Partial<Record<CheckboxGroupPart, string>>;
+export type CheckboxGroupRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.CheckboxGroupRootProps<T>> & {
+    /** How the items flow. Defaults to `vertical`. */
+    orientation?: CheckboxGroupOrientation;
+};
+declare function Root<T extends ValidComponent = "div">(props: CheckboxGroupRootProps<T>): JSX.Element;
+export type CheckboxGroupLabelProps<T extends ValidComponent = "span"> = PolymorphicProps<T, K.CheckboxGroupLabelProps<T>>;
+declare function Label<T extends ValidComponent = "span">(props: CheckboxGroupLabelProps<T>): JSX.Element;
+export type CheckboxGroupItemsProps = ComponentProps<"div">;
+/** Lays the items out along the group's orientation. */
+declare function Items(props: CheckboxGroupItemsProps): JSX.Element;
+export type CheckboxGroupItemProps = Omit<CheckBoxProps, "value" | "name"> & {
+    /** The value this checkbox adds to the group. */
+    value: string;
+};
+/** The kit `Checkbox`, bound to the group by `value`. Kobalte owns the checked state. */
+declare function Item(props: CheckboxGroupItemProps): JSX.Element;
+export type CheckboxGroupDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.CheckboxGroupDescriptionProps>;
+declare function Description<T extends ValidComponent = "div">(props: CheckboxGroupDescriptionProps<T>): JSX.Element;
+export type CheckboxGroupErrorMessageProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.CheckboxGroupErrorMessageProps>;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: CheckboxGroupErrorMessageProps<T>): JSX.Element;
+export type CheckboxGroupOption = {
+    value: string;
+    label: JSX.Element;
+    description?: string;
+    disabled?: boolean;
+};
+export type CheckboxGroupProps = K.CheckboxGroupRootOptions & FieldContent & {
+    options: CheckboxGroupOption[];
+    orientation?: CheckboxGroupOrientation;
+    size?: CheckBoxProps["size"];
+    class?: string;
+    classes?: CheckboxGroupClasses;
+    "aria-label"?: string;
+};
+declare function CheckboxGroupComposite(props: CheckboxGroupProps): JSX.Element;
+export declare const CheckboxGroup: typeof CheckboxGroupComposite & {
+    Root: typeof Root;
+    Label: typeof Label;
+    Items: typeof Items;
+    Item: typeof Item;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+};
+export {};
+```
+
+## components/Collapsible/Collapsible.d.ts
+
+```ts
+import type { JSX } from "@solidjs/web";
+import * as K from "@kobalte/core/collapsible";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.CollapsibleContentProps<T>>): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.CollapsibleRootProps<T>>): JSX.Element;
+declare function Trigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.CollapsibleTriggerProps<T>>): JSX.Element;
+export type CollapsibleProps = Omit<PolymorphicProps<"div", K.CollapsibleRootProps<"div">>, "as"> & {
+    trigger: JSX.Element;
+    classes?: Partial<Record<"root" | "trigger" | "content", string>>;
+};
+declare function ReadyCollapsible(props: CollapsibleProps): JSX.Element;
+export declare const Collapsible: typeof ReadyCollapsible & {
+    Root: typeof Root;
+    Content: typeof Content;
+    Trigger: typeof Trigger;
+};
+export {};
+```
+
+## components/ColorArea/ColorArea.d.ts
+
+```ts
+import * as K from "@kobalte/core/color-area";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+declare function Background<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorAreaBackgroundProps<T>>): JSX.Element;
+declare function Description(props: PolymorphicProps<"div", K.ColorAreaDescriptionProps>): JSX.Element;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorAreaErrorMessageProps<T>>): JSX.Element;
+declare function HiddenInputX(props: K.ColorAreaHiddenInputXProps): JSX.Element;
+declare function HiddenInputY(props: K.ColorAreaHiddenInputYProps): JSX.Element;
+declare function Label<T extends ValidComponent = "label">(props: PolymorphicProps<T, K.ColorAreaLabelProps<T>>): JSX.Element;
+declare function Thumb<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ColorAreaThumbProps<T>>): JSX.Element;
+declare function Plane(props: {
+    class?: string;
+    children?: JSX.Element;
+}): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorAreaRootProps<T>>): JSX.Element;
+export declare const ColorArea: typeof Root & {
+    Root: typeof Root;
+    Background: typeof Background;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+    HiddenInputX: typeof HiddenInputX;
+    HiddenInputY: typeof HiddenInputY;
+    Label: typeof Label;
+    Plane: typeof Plane;
+    Thumb: typeof Thumb;
+};
+export type ColorAreaProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.ColorAreaRootProps<T>>;
+export { useColorAreaContext } from "@kobalte/core/color-area";
+```
+
+## components/ColorChannelField/ColorChannelField.d.ts
+
+```ts
+import * as K from "@kobalte/core/color-channel-field";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+declare function DecrementTrigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.ColorChannelFieldDecrementTriggerProps<T>>): JSX.Element;
+declare function Description(props: PolymorphicProps<"div", K.ColorChannelFieldDescriptionProps>): JSX.Element;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorChannelFieldErrorMessageProps<T>>): JSX.Element;
+declare function HiddenInput(props: K.ColorChannelFieldHiddenInputProps): JSX.Element;
+declare function IncrementTrigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.ColorChannelFieldIncrementTriggerProps<T>>): JSX.Element;
+declare function Input<T extends ValidComponent = "input">(props: PolymorphicProps<T, K.ColorChannelFieldInputProps<T>>): JSX.Element;
+declare function Label<T extends ValidComponent = "label">(props: PolymorphicProps<T, K.ColorChannelFieldLabelProps<T>>): JSX.Element;
+declare function Group(props: {
+    class?: string;
+    children?: JSX.Element;
+}): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorChannelFieldRootProps<T>>): JSX.Element;
+export declare const ColorChannelField: typeof Root & {
+    Root: typeof Root;
+    DecrementTrigger: typeof DecrementTrigger;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+    Group: typeof Group;
+    HiddenInput: typeof HiddenInput;
+    IncrementTrigger: typeof IncrementTrigger;
+    Input: typeof Input;
+    Label: typeof Label;
+};
+export type ColorChannelFieldProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.ColorChannelFieldRootProps<T>>;
+export {};
+```
+
+## components/ColorField/ColorField.d.ts
+
+```ts
+import * as K from "@kobalte/core/color-field";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function Description(props: PolymorphicProps<"div", K.ColorFieldDescriptionProps>): import("@solidjs/web").JSX.Element;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorFieldErrorMessageProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Input<T extends ValidComponent = "input">(props: PolymorphicProps<T, K.ColorFieldInputProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Label<T extends ValidComponent = "label">(props: PolymorphicProps<T, K.ColorFieldLabelProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorFieldRootProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const ColorField: typeof Root & {
+    Root: typeof Root;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+    Input: typeof Input;
+    Label: typeof Label;
+};
+export type ColorFieldProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.ColorFieldRootProps<T>>;
+export { useColorFieldContext } from "@kobalte/core/color-field";
+```
+
+## components/ColorPicker/ColorPicker.d.ts
+
+```ts
+import * as K from "@kobalte/core/color-picker";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+import { Portal } from "../../parts/popover.js";
+declare function Arrow<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorPickerArrowProps<T>>): JSX.Element;
+declare function CloseButton<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.ColorPickerCloseButtonProps<T>>): JSX.Element;
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorPickerContentProps<T>>): JSX.Element;
+declare function Description(props: PolymorphicProps<"div", K.ColorPickerDescriptionProps>): JSX.Element;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorPickerErrorMessageProps<T>>): JSX.Element;
+declare function EyeDropperTrigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.ColorPickerEyeDropperTriggerProps<T>>): JSX.Element;
+declare function FormatSelect<T extends ValidComponent = "select">(props: PolymorphicProps<T, K.ColorPickerFormatSelectProps<T>>): JSX.Element;
+declare function FormatTrigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.ColorPickerFormatTriggerProps<T>>): JSX.Element;
+declare function HiddenInput<T extends ValidComponent = "input">(props: PolymorphicProps<T, K.ColorPickerHiddenInputProps<T>>): JSX.Element;
+declare function Label<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ColorPickerLabelProps<T>>): JSX.Element;
+declare function Trigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.ColorPickerTriggerProps<T>>): JSX.Element;
+declare function ValueSwatch<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorPickerValueSwatchProps<T>>): JSX.Element;
+declare function ValueText<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ColorPickerValueTextProps<T>>): JSX.Element;
+declare function SwatchWell(props: {
+    class?: string;
+    children?: JSX.Element;
+}): JSX.Element;
+declare function Editor(props: {
+    class?: string;
+    children?: JSX.Element;
+}): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorPickerRootProps<T>>): JSX.Element;
+export type ColorPickerProps = PolymorphicProps<"div", K.ColorPickerRootProps<"div">> & {
+    label?: JSX.Element;
+    description?: JSX.Element;
+    errorMessage?: JSX.Element;
+    classes?: Partial<Record<"root" | "trigger" | "content" | "label" | "description" | "errorMessage", string>>;
+};
+declare function ReadyColorPicker(props: ColorPickerProps): JSX.Element;
+export declare const ColorPicker: typeof ReadyColorPicker & {
+    Root: typeof Root;
+    Arrow: typeof Arrow;
+    CloseButton: typeof CloseButton;
+    Content: typeof Content;
+    Description: typeof Description;
+    Editor: typeof Editor;
+    ErrorMessage: typeof ErrorMessage;
+    EyeDropperTrigger: typeof EyeDropperTrigger;
+    FormatSelect: typeof FormatSelect;
+    FormatTrigger: typeof FormatTrigger;
+    HiddenInput: typeof HiddenInput;
+    Label: typeof Label;
+    Portal: typeof Portal;
+    SwatchWell: typeof SwatchWell;
+    Trigger: typeof Trigger;
+    ValueSwatch: typeof ValueSwatch;
+    ValueText: typeof ValueText;
+};
+export { useColorPickerContext } from "@kobalte/core/color-picker";
+export { parseColor, tryParseColor, type Color, type ColorChannel, type ColorSpace, } from "@kobalte/core/colors";
+```
+
+## components/ColorSlider/ColorSlider.d.ts
+
+```ts
+import * as K from "@kobalte/core/color-slider";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+declare function Description(props: PolymorphicProps<"div", K.ColorSliderDescriptionProps>): JSX.Element;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorSliderErrorMessageProps<T>>): JSX.Element;
+declare function Input(props: K.ColorSliderInputProps): JSX.Element;
+declare function Label<T extends ValidComponent = "label">(props: PolymorphicProps<T, K.ColorSliderLabelProps<T>>): JSX.Element;
+declare function Thumb<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ColorSliderThumbProps<T>>): JSX.Element;
+declare function Track<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorSliderTrackProps<T>>): JSX.Element;
+declare function ValueLabel<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorSliderValueLabelProps<T>>): JSX.Element;
+declare function Well(props: {
+    class?: string;
+    children?: JSX.Element;
+}): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorSliderRootProps<T>>): JSX.Element;
+export declare const ColorSlider: typeof Root & {
+    Root: typeof Root;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+    Input: typeof Input;
+    Label: typeof Label;
+    Thumb: typeof Thumb;
+    Track: typeof Track;
+    ValueLabel: typeof ValueLabel;
+    Well: typeof Well;
+};
+export type ColorSliderProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.ColorSliderRootProps<T>>;
+export { useColorSliderContext } from "@kobalte/core/color-slider";
+```
+
+## components/ColorSwatch/ColorSwatch.d.ts
+
+```ts
+import * as K from "@kobalte/core/color-swatch";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorSwatchRootProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const ColorSwatch: typeof Root & {
+    Root: typeof Root;
+};
+export type ColorSwatchProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.ColorSwatchRootProps<T>>;
+export {};
+```
+
+## components/ColorSwatchPicker/ColorSwatchPicker.d.ts
+
+```ts
+import * as K from "@kobalte/core/color-swatch-picker";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function ItemIndicator<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ColorSwatchPickerItemIndicatorProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Item<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorSwatchPickerItemProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorSwatchPickerRootProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const ColorSwatchPicker: typeof Root & {
+    Root: typeof Root;
+    Item: typeof Item;
+    ItemIndicator: typeof ItemIndicator;
+};
+export type ColorSwatchPickerProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.ColorSwatchPickerRootProps<T>>;
+export { useColorSwatchPickerContext, useColorSwatchPickerItemContext, } from "@kobalte/core/color-swatch-picker";
+```
+
+## components/ColorWheel/ColorWheel.d.ts
+
+```ts
+import * as K from "@kobalte/core/color-wheel";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function Description(props: PolymorphicProps<"div", K.ColorWheelDescriptionProps>): import("@solidjs/web").JSX.Element;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorWheelErrorMessageProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Input(props: K.ColorWheelInputProps): import("@solidjs/web").JSX.Element;
+declare function Label<T extends ValidComponent = "label">(props: PolymorphicProps<T, K.ColorWheelLabelProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Thumb<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ColorWheelThumbProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Track<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorWheelTrackProps<T>>): import("@solidjs/web").JSX.Element;
+declare function ValueLabel<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorWheelValueLabelProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ColorWheelRootProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const ColorWheel: typeof Root & {
+    Root: typeof Root;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+    Input: typeof Input;
+    Label: typeof Label;
+    Thumb: typeof Thumb;
+    Track: typeof Track;
+    ValueLabel: typeof ValueLabel;
+};
+export type ColorWheelProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.ColorWheelRootProps<T>>;
+export { useColorWheelContext } from "@kobalte/core/color-wheel";
 ```
 
 ## components/Combobox/Combobox.d.ts
@@ -3874,6 +4969,161 @@ export { CommandMenuParts, commandMenuStyles } from "../../parts/command-menu.js
 export type { CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../../parts/command-menu.js";
 ```
 
+## components/ContextMenu/ContextMenu.d.ts
+
+```ts
+import type { JSX } from "@solidjs/web";
+import * as K from "@kobalte/core/context-menu";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+import { Arrow, CheckboxItem, Group, GroupLabel, Icon, ItemDescription, ItemIndicator, ItemLabel, RadioGroup, RadioItem, Separator, SubContent, SubTrigger, Item } from "../../parts/menu.js";
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuContentProps<T>>): JSX.Element;
+declare function Root(props: Parameters<typeof K.Root>[0]): JSX.Element;
+declare function Trigger<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuTriggerProps<T>>): JSX.Element;
+export declare const ContextMenu: typeof Root & {
+    Root: typeof Root;
+    Arrow: typeof Arrow;
+    CheckboxItem: typeof CheckboxItem;
+    Content: typeof Content;
+    Group: typeof Group;
+    GroupLabel: typeof GroupLabel;
+    Icon: typeof Icon;
+    Item: typeof Item;
+    ItemDescription: typeof ItemDescription;
+    ItemIndicator: typeof ItemIndicator;
+    ItemLabel: typeof ItemLabel;
+    Portal: typeof K.Portal;
+    RadioGroup: typeof RadioGroup;
+    RadioItem: typeof RadioItem;
+    Separator: typeof Separator;
+    Sub: typeof K.Sub;
+    SubContent: typeof SubContent;
+    SubTrigger: typeof SubTrigger;
+    Trigger: typeof Trigger;
+};
+export type ContextMenuProps = Parameters<typeof K.Root>[0];
+export {};
+```
+
+## components/DateField/DateField.d.ts
+
+```ts
+import * as K from "@kobalte/core/date-field";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+import type { BaseFieldProps, FieldContent } from "../Field/createBaseFieldProps.js";
+type Appearance = NonNullable<BaseFieldProps>;
+export type DateFieldSize = NonNullable<Appearance["size"]>;
+export type DateFieldVariant = NonNullable<Appearance["variant"]>;
+export type DateFieldSegmentValue = K.DateSegment;
+export type DateFieldPart = "root" | "label" | "input" | "segment" | "description" | "errorMessage";
+export type DateFieldClasses = Partial<Record<DateFieldPart, string>>;
+export type DateFieldRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DateFieldRootProps<T>> & Appearance;
+declare function Root<T extends ValidComponent = "div">(props: DateFieldRootProps<T>): JSX.Element;
+export type DateFieldLabelProps<T extends ValidComponent = "label"> = PolymorphicProps<T, K.DateFieldLabelProps<T>>;
+declare function Label<T extends ValidComponent = "label">(props: DateFieldLabelProps<T>): JSX.Element;
+export type DateFieldInputProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DateFieldInputProps<T>> & Appearance;
+/** The box that holds the segments. Without children it renders one `Segment` per date part. */
+declare function Input<T extends ValidComponent = "div">(props: DateFieldInputProps<T>): JSX.Element;
+export type DateFieldSegmentProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DateFieldSegmentProps<T>>;
+declare function Segment<T extends ValidComponent = "div">(props: DateFieldSegmentProps<T>): JSX.Element;
+export type DateFieldHiddenInputProps = K.DateFieldHiddenInputProps;
+declare function HiddenInput(props: DateFieldHiddenInputProps): JSX.Element;
+export type DateFieldDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DateFieldDescriptionProps>;
+declare function Description<T extends ValidComponent = "div">(props: DateFieldDescriptionProps<T>): JSX.Element;
+export type DateFieldErrorMessageProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DateFieldErrorMessageProps>;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: DateFieldErrorMessageProps<T>): JSX.Element;
+export type DateFieldProps = K.DateFieldRootProps & Appearance & FieldContent & {
+    class?: string;
+    classes?: DateFieldClasses;
+    "aria-label"?: string;
+    "aria-labelledby"?: string;
+    "aria-describedby"?: string;
+};
+declare function DateFieldComposite(props: DateFieldProps): JSX.Element;
+export declare const DateField: typeof DateFieldComposite & {
+    Root: typeof Root;
+    Label: typeof Label;
+    Input: typeof Input;
+    Segment: typeof Segment;
+    HiddenInput: typeof HiddenInput;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+};
+export {};
+```
+
+## components/DatePicker/DatePicker.d.ts
+
+```ts
+import * as K from "@kobalte/core/date-picker";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+import type { BaseFieldProps, FieldContent } from "../Field/createBaseFieldProps.js";
+import { type SvgIconProps } from "../../icons/SvgIcon.js";
+import * as Popover from "../../parts/popover.js";
+import { type CalendarClasses } from "../Calendar/Calendar.js";
+type Appearance = NonNullable<BaseFieldProps>;
+export type DatePickerSize = NonNullable<Appearance["size"]>;
+export type DatePickerVariant = NonNullable<Appearance["variant"]>;
+export type DatePickerPart = "root" | "label" | "trigger" | "value" | "icon" | "content" | "description" | "errorMessage";
+export type DatePickerClasses = Partial<Record<DatePickerPart, string>> & {
+    calendar?: CalendarClasses;
+};
+export type DatePickerRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DatePickerRootProps<T>> & Appearance & {
+    class?: string;
+};
+/** Kobalte's date picker with Pop motion on its popover and a default `gutter` of 6. */
+declare function Root<T extends ValidComponent = "div">(props: DatePickerRootProps<T>): JSX.Element;
+export type DatePickerLabelProps<T extends ValidComponent = "label"> = PolymorphicProps<T, K.DatePickerLabelProps<T>>;
+declare function Label<T extends ValidComponent = "label">(props: DatePickerLabelProps<T>): JSX.Element;
+declare function Icon(props: SvgIconProps): JSX.Element;
+export type DatePickerValueProps<T extends ValidComponent = "span"> = PolymorphicProps<T, K.DatePickerValueProps<T>>;
+/** The formatted selection. Its children show while nothing is selected. */
+declare function Value<T extends ValidComponent = "span">(props: DatePickerValueProps<T>): JSX.Element;
+export type DatePickerTriggerProps<T extends ValidComponent = "button"> = PolymorphicProps<T, K.DatePickerTriggerProps> & Appearance & {
+    class?: string;
+    children?: JSX.Element;
+};
+/** The field-shaped button that opens the calendar. Without children it shows the value and a calendar icon. */
+declare function Trigger<T extends ValidComponent = "button">(props: DatePickerTriggerProps<T>): JSX.Element;
+export type DatePickerPortalProps = K.DatePickerPortalProps;
+export type DatePickerContentProps<T extends ValidComponent = "div"> = Popover.ContentProps<T>;
+/** The kit popover surface, anchored to the trigger. */
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, DatePickerContentProps<T>>): JSX.Element;
+export type DatePickerCalendarProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DatePickerCalendarProps> & {
+    class?: string;
+    children?: JSX.Element;
+};
+/** The calendar bound to the picker. Fill it with the `Calendar` parts. */
+declare function DatePickerCalendar<T extends ValidComponent = "div">(props: DatePickerCalendarProps<T>): JSX.Element;
+export type DatePickerDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DatePickerDescriptionProps>;
+declare function Description<T extends ValidComponent = "div">(props: DatePickerDescriptionProps<T>): JSX.Element;
+export type DatePickerErrorMessageProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DatePickerErrorMessageProps>;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: DatePickerErrorMessageProps<T>): JSX.Element;
+export type DatePickerProps = K.DatePickerRootProps & Appearance & FieldContent & {
+    /** Shown in the trigger while nothing is selected. */
+    placeholder?: JSX.Element;
+    weekDayFormat?: "narrow" | "short" | "long";
+    class?: string;
+    classes?: DatePickerClasses;
+};
+declare function DatePickerComposite(props: DatePickerProps): JSX.Element;
+export declare const DatePicker: typeof DatePickerComposite & {
+    Root: typeof Root;
+    Label: typeof Label;
+    Trigger: typeof Trigger;
+    Value: typeof Value;
+    Icon: typeof Icon;
+    Portal: typeof Popover.Portal;
+    Content: typeof Content;
+    Calendar: typeof DatePickerCalendar;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+};
+export {};
+```
+
 ## components/Dialog/Dialog.d.ts
 
 ```ts
@@ -3901,6 +5151,43 @@ export declare const DialogPanel: typeof D.Content;
 export declare const DialogPanelContent: typeof D.Body;
 export declare const DialogPanelFooter: typeof D.Footer;
 export declare function Dialog(props: ParentProps<DialogProps>): JSX.Element;
+```
+
+## components/Divider/Divider.d.ts
+
+```ts
+import * as K from "@kobalte/core/divider";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+export declare function Divider<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.DividerRootProps<T>>): import("@solidjs/web").JSX.Element;
+export type DividerProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.DividerRootProps<T>>;
+```
+
+## components/Drawer/Drawer.d.ts
+
+```ts
+import * as K from "@kobalte/core/drawer";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function CloseButton<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.DrawerCloseButtonProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.DrawerContentProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Description<T extends ValidComponent = "p">(props: PolymorphicProps<T, K.DrawerDescriptionProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Overlay<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.DrawerOverlayProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root(props: Parameters<typeof K.Root>[0]): import("@solidjs/web").JSX.Element;
+declare function Title<T extends ValidComponent = "h2">(props: PolymorphicProps<T, K.DrawerTitleProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Trigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.DrawerTriggerProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const Drawer: typeof Root & {
+    Root: typeof Root;
+    CloseButton: typeof CloseButton;
+    Content: typeof Content;
+    Description: typeof Description;
+    Overlay: typeof Overlay;
+    Portal: typeof K.Portal;
+    Title: typeof Title;
+    Trigger: typeof Trigger;
+};
+export type DrawerProps = Parameters<typeof K.Root>[0];
+export {};
 ```
 
 ## components/Dropdown/Dropdown.css.d.ts
@@ -4059,6 +5346,86 @@ export type FieldInputProps = {
     [Key in (typeof INPUT_KEYS)[number]]?: Key extends "aria-describedby" | "aria-label" | "aria-labelledby" ? string : JSX.InputHTMLAttributes<HTMLInputElement>[Key];
 };
 export type FieldClasses = Partial<Record<"root" | "input" | "label" | "description" | "errorMessage", string>>;
+```
+
+## components/FileField/FileField.d.ts
+
+```ts
+import * as K from "@kobalte/core/file-field";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ComponentProps, JSX, ValidComponent } from "@solidjs/web";
+import type { FieldContent } from "../Field/createBaseFieldProps.js";
+import { type ButtonProps } from "../Button/Button.js";
+import { type IconButtonProps } from "../IconButton/IconButton.js";
+export type FileFieldDetails = K.Details;
+export type FileFieldRejection = K.FileRejection;
+export type FileFieldError = K.FileError;
+export type FileFieldPart = "root" | "label" | "dropzone" | "itemList" | "item" | "itemPreview" | "itemName" | "itemSize" | "itemDeleteTrigger" | "description" | "errorMessage";
+export type FileFieldClasses = Partial<Record<FileFieldPart, string>>;
+export type FileFieldRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.FileFieldRootProps<T>>;
+declare function Root<T extends ValidComponent = "div">(props: FileFieldRootProps<T>): JSX.Element;
+export type FileFieldLabelProps<T extends ValidComponent = "label"> = PolymorphicProps<T, K.FileFieldLabelProps<T>>;
+declare function Label<T extends ValidComponent = "label">(props: FileFieldLabelProps<T>): JSX.Element;
+export type FileFieldDropzoneProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.FileFieldDropzoneProps<T>> & {
+    children?: JSX.Element;
+};
+/** Opens the file picker on click, Enter or Space, and takes dropped files. Without children it shows an icon and a prompt. */
+declare function Dropzone<T extends ValidComponent = "div">(props: FileFieldDropzoneProps<T>): JSX.Element;
+export type FileFieldTriggerProps = ButtonProps & K.FileFieldTriggerOptions;
+/** A button that opens the file picker. */
+declare function Trigger(props: FileFieldTriggerProps): JSX.Element;
+export type FileFieldHiddenInputProps = K.FileFieldHiddenInputProps;
+/** The native file input. Render it once; the dropzone and trigger open it. */
+declare function HiddenInput(props: FileFieldHiddenInputProps): JSX.Element;
+export type FileFieldItemListProps<T extends ValidComponent = "ul"> = PolymorphicProps<T, K.FileFieldItemListProps<T>>;
+/** One child per accepted file. */
+declare function ItemList<T extends ValidComponent = "ul">(props: FileFieldItemListProps<T>): JSX.Element;
+export type FileFieldItemProps<T extends ValidComponent = "li"> = PolymorphicProps<T, K.FileFieldItemRootProps<T>>;
+declare function Item<T extends ValidComponent = "li">(props: FileFieldItemProps<T>): JSX.Element;
+export type FileFieldItemPreviewProps = ComponentProps<"div">;
+/** The leading tile of an item. Put `ItemPreviewImage` or an icon inside it. */
+declare function ItemPreview(props: FileFieldItemPreviewProps): JSX.Element;
+export type FileFieldItemPreviewImageProps<T extends ValidComponent = "img"> = PolymorphicProps<T, K.FileFieldItemPreviewImageProps<T>>;
+/** A thumbnail of an image file. Renders nothing for other types. */
+declare function ItemPreviewImage<T extends ValidComponent = "img">(props: FileFieldItemPreviewImageProps<T>): JSX.Element;
+export type FileFieldItemNameProps<T extends ValidComponent = "span"> = PolymorphicProps<T, K.FileFieldItemNameProps<T>>;
+declare function ItemName<T extends ValidComponent = "span">(props: FileFieldItemNameProps<T>): JSX.Element;
+export type FileFieldItemSizeProps<T extends ValidComponent = "span"> = PolymorphicProps<T, K.FileFieldItemSizeProps<T>>;
+declare function ItemSize<T extends ValidComponent = "span">(props: FileFieldItemSizeProps<T>): JSX.Element;
+export type FileFieldItemDeleteTriggerProps = Omit<IconButtonProps, "aria-label"> & K.FileFieldItemDeleteTriggerOptions & {
+    /** Accessible name. Defaults to "Remove file". */
+    "aria-label"?: string;
+    children?: JSX.Element;
+};
+declare function ItemDeleteTrigger(props: FileFieldItemDeleteTriggerProps): JSX.Element;
+export type FileFieldDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.FileFieldDescriptionProps>;
+declare function Description<T extends ValidComponent = "div">(props: FileFieldDescriptionProps<T>): JSX.Element;
+export type FileFieldErrorMessageProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.FileFieldErrorMessageProps>;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: FileFieldErrorMessageProps<T>): JSX.Element;
+export type FileFieldProps = K.FileFieldRootOptions & FieldContent & {
+    /** Content of the dropzone. Defaults to an upload icon and a prompt. */
+    prompt?: JSX.Element;
+    class?: string;
+    classes?: FileFieldClasses;
+};
+declare function FileFieldComposite(props: FileFieldProps): JSX.Element;
+export declare const FileField: typeof FileFieldComposite & {
+    Root: typeof Root;
+    Label: typeof Label;
+    Dropzone: typeof Dropzone;
+    Trigger: typeof Trigger;
+    HiddenInput: typeof HiddenInput;
+    ItemList: typeof ItemList;
+    Item: typeof Item;
+    ItemPreview: typeof ItemPreview;
+    ItemPreviewImage: typeof ItemPreviewImage;
+    ItemName: typeof ItemName;
+    ItemSize: typeof ItemSize;
+    ItemDeleteTrigger: typeof ItemDeleteTrigger;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+};
+export {};
 ```
 
 ## components/HoverCard/HoverCard.d.ts
@@ -4280,6 +5647,24 @@ export type IconButtonProps<T extends ValidComponent = "button"> = KButtonRootPr
 export declare function IconButton<T extends ValidComponent = "button">(props: PolymorphicProps<T, IconButtonProps<T>>): import("@solidjs/web").JSX.Element;
 ```
 
+## components/Image/Image.d.ts
+
+```ts
+import * as K from "@kobalte/core/image";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function Fallback<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ImageFallbackProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Img<T extends ValidComponent = "img">(props: PolymorphicProps<T, K.ImageImgProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ImageRootProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const Image: typeof Root & {
+    Root: typeof Root;
+    Fallback: typeof Fallback;
+    Img: typeof Img;
+};
+export type ImageProps<T extends ValidComponent = "span"> = PolymorphicProps<T, K.ImageRootProps<T>>;
+export {};
+```
+
 ## components/Kbd/Kbd.d.ts
 
 ```ts
@@ -4354,6 +5739,110 @@ interface Item {
     disabled?: boolean;
 }
 export declare function VirtualizedListbox<OptGroup = never>(props: VirtualizedListboxProps<OptGroup>): import("@solidjs/web").JSX.Element;
+export {};
+```
+
+## components/Menubar/Menubar.d.ts
+
+```ts
+import * as K from "@kobalte/core/menubar";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+import { Arrow, CheckboxItem, Group, GroupLabel, Icon, Item, ItemDescription, ItemIndicator, ItemLabel, RadioGroup, RadioItem, Separator, SubContent, SubTrigger } from "../../parts/menu.js";
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MenubarContentProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MenubarRootProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Trigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.MenubarTriggerProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const Menubar: typeof Root & {
+    Root: typeof Root;
+    Arrow: typeof Arrow;
+    CheckboxItem: typeof CheckboxItem;
+    Content: typeof Content;
+    Group: typeof Group;
+    GroupLabel: typeof GroupLabel;
+    Icon: typeof Icon;
+    Item: typeof Item;
+    ItemDescription: typeof ItemDescription;
+    ItemIndicator: typeof ItemIndicator;
+    ItemLabel: typeof ItemLabel;
+    Menu: typeof K.Menu;
+    Portal: typeof K.Portal;
+    RadioGroup: typeof RadioGroup;
+    RadioItem: typeof RadioItem;
+    Separator: typeof Separator;
+    Sub: typeof K.Sub;
+    SubContent: typeof SubContent;
+    SubTrigger: typeof SubTrigger;
+    Trigger: typeof Trigger;
+};
+export type MenubarProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.MenubarRootProps<T>>;
+export {};
+```
+
+## components/Meter/Meter.d.ts
+
+```ts
+import * as K from "@kobalte/core/meter";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
+declare function Fill<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MeterFillProps<T>>): JSX.Element;
+declare function Label<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.MeterLabelProps<T>>): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MeterRootProps<T>>): JSX.Element;
+declare function Track<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MeterTrackProps<T>>): JSX.Element;
+declare function ValueLabel<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MeterValueLabelProps<T>>): JSX.Element;
+export type MeterProps = Omit<PolymorphicProps<"div", K.MeterRootProps<"div">>, "as" | "children"> & {
+    label?: JSX.Element;
+    showValue?: boolean;
+    classes?: Partial<Record<"fill" | "label" | "root" | "track" | "valueLabel", string>>;
+};
+declare function ReadyMeter(props: MeterProps): JSX.Element;
+export declare const Meter: typeof ReadyMeter & {
+    Root: typeof Root;
+    Fill: typeof Fill;
+    Label: typeof Label;
+    Track: typeof Track;
+    ValueLabel: typeof ValueLabel;
+};
+export {};
+```
+
+## components/NavigationMenu/NavigationMenu.d.ts
+
+```ts
+import * as K from "@kobalte/core/navigation-menu";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+import { CheckboxItem, Group, GroupLabel, Icon, ItemDescription, ItemIndicator, ItemLabel, RadioGroup, RadioItem, Separator, SubContent, SubTrigger } from "../../parts/menu.js";
+declare function Arrow<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.NavigationMenuArrowProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Content<T extends ValidComponent = "ul">(props: PolymorphicProps<T, K.NavigationMenuContentProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Item<T extends ValidComponent = "a">(props: PolymorphicProps<T, K.NavigationMenuItemProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root<T extends ValidComponent = "ul">(props: PolymorphicProps<T, K.NavigationMenuRootProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Trigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.NavigationMenuTriggerProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Viewport<T extends ValidComponent = "li">(props: PolymorphicProps<T, K.NavigationMenuViewportProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const NavigationMenu: typeof Root & {
+    Root: typeof Root;
+    Arrow: typeof Arrow;
+    CheckboxItem: typeof CheckboxItem;
+    Content: typeof Content;
+    Group: typeof Group;
+    GroupLabel: typeof GroupLabel;
+    Icon: typeof Icon;
+    Item: typeof Item;
+    ItemDescription: typeof ItemDescription;
+    ItemIndicator: typeof ItemIndicator;
+    ItemLabel: typeof ItemLabel;
+    Menu: typeof K.Menu;
+    Portal: typeof K.Portal;
+    RadioGroup: typeof RadioGroup;
+    RadioItem: typeof RadioItem;
+    Separator: typeof Separator;
+    Sub: typeof K.Sub;
+    SubContent: typeof SubContent;
+    SubTrigger: typeof SubTrigger;
+    Trigger: typeof Trigger;
+    Viewport: typeof Viewport;
+};
+export type NavigationMenuProps<T extends ValidComponent = "ul"> = PolymorphicProps<T, K.NavigationMenuRootProps<T>>;
 export {};
 ```
 
@@ -4477,6 +5966,63 @@ export declare function createOptionCardItems<T extends string>(items: Accessor<
 export declare function OptionCardGroup<T extends string>(props: OptionCardGroupProps<T>): JSX.Element;
 ```
 
+## components/OtpField/OtpField.d.ts
+
+```ts
+import * as K from "@kobalte/core/otp-field";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ComponentProps, JSX, ValidComponent } from "@solidjs/web";
+import type { BaseFieldProps, FieldContent } from "../Field/createBaseFieldProps.js";
+type Appearance = NonNullable<BaseFieldProps>;
+export type OTPFieldSize = NonNullable<Appearance["size"]>;
+export type OTPFieldVariant = NonNullable<Appearance["variant"]>;
+export type OTPFieldPart = "root" | "label" | "group" | "input" | "slot" | "separator" | "description" | "errorMessage";
+export type OTPFieldClasses = Partial<Record<OTPFieldPart, string>>;
+export type OTPFieldRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.OTPFieldRootProps<T>> & Appearance;
+declare function Root<T extends ValidComponent = "div">(props: OTPFieldRootProps<T>): JSX.Element;
+export type OTPFieldLabelProps<T extends ValidComponent = "label"> = PolymorphicProps<T, K.OTPFieldLabelProps<T>>;
+declare function Label<T extends ValidComponent = "label">(props: OTPFieldLabelProps<T>): JSX.Element;
+export type OTPFieldGroupProps = ComponentProps<"div">;
+/** Positions the hidden input over the slots. Put `Input`, `Slot` and `Separator` inside it. */
+declare function Group(props: OTPFieldGroupProps): JSX.Element;
+export type OTPFieldInputProps<T extends ValidComponent = "input"> = PolymorphicProps<T, K.OTPFieldInputProps<T>>;
+/** The one real input. It is transparent and covers the group; the slots draw its value. */
+declare function Input<T extends ValidComponent = "input">(props: OTPFieldInputProps<T>): JSX.Element;
+export type OTPFieldSlotProps = Omit<ComponentProps<"div">, "children"> & Appearance & {
+    /** Position of the character this slot shows, from 0. */
+    index: number;
+};
+/** One character box. Shows a caret while it is the active, empty slot. */
+declare function Slot(props: OTPFieldSlotProps): JSX.Element;
+export type OTPFieldSeparatorProps = ComponentProps<"div">;
+declare function Separator(props: OTPFieldSeparatorProps): JSX.Element;
+export type OTPFieldDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.OTPFieldDescriptionProps>;
+declare function Description<T extends ValidComponent = "div">(props: OTPFieldDescriptionProps<T>): JSX.Element;
+export type OTPFieldErrorMessageProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.OTPFieldErrorMessageProps<T>>;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: OTPFieldErrorMessageProps<T>): JSX.Element;
+export type OTPFieldProps = K.OTPFieldRootOptions & Appearance & FieldContent & {
+    /** Characters per group. A separator goes between groups. Defaults to one group. */
+    groupSize?: number;
+    /** Regular expression source the whole input must match. Set null to disable filtering. For example, `"^\\d*$"`. */
+    pattern?: string | null;
+    class?: string;
+    classes?: OTPFieldClasses;
+    "aria-label"?: string;
+};
+declare function OTPFieldComposite(props: OTPFieldProps): JSX.Element;
+export declare const OTPField: typeof OTPFieldComposite & {
+    Root: typeof Root;
+    Label: typeof Label;
+    Group: typeof Group;
+    Input: typeof Input;
+    Slot: typeof Slot;
+    Separator: typeof Separator;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+};
+export {};
+```
+
 ## components/Pagination/Pagination.d.ts
 
 ```ts
@@ -4487,6 +6033,66 @@ export interface PaginationProps extends P.PaginationOptions {
     size?: PaginationItemSize;
 }
 export declare function Pagination(props: PaginationProps): import("@solidjs/web").JSX.Element;
+export {};
+```
+
+## components/PasswordInput/PasswordInput.d.ts
+
+```ts
+import * as K from "@kobalte/core/password-input";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ComponentProps, JSX, ValidComponent } from "@solidjs/web";
+import type { BaseFieldProps, FieldContent } from "../Field/createBaseFieldProps.js";
+import { type IconButtonProps } from "../IconButton/IconButton.js";
+import { type SvgIconProps } from "../../icons/SvgIcon.js";
+type Appearance = NonNullable<BaseFieldProps>;
+export type PasswordInputSize = NonNullable<Appearance["size"]>;
+export type PasswordInputVariant = NonNullable<Appearance["variant"]>;
+export type PasswordInputPart = "root" | "label" | "group" | "input" | "visibilityTrigger" | "description" | "errorMessage";
+export type PasswordInputClasses = Partial<Record<PasswordInputPart, string>>;
+export type PasswordInputRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.PasswordInputRootProps<T>> & Appearance;
+declare function Root<T extends ValidComponent = "div">(props: PasswordInputRootProps<T>): JSX.Element;
+export type PasswordInputLabelProps<T extends ValidComponent = "label"> = PolymorphicProps<T, K.PasswordInputLabelProps<T>>;
+declare function Label<T extends ValidComponent = "label">(props: PasswordInputLabelProps<T>): JSX.Element;
+export type PasswordInputGroupProps = ComponentProps<"div">;
+/** Holds the input and the visibility trigger, which sits over the input's end. */
+declare function Group(props: PasswordInputGroupProps): JSX.Element;
+export type PasswordInputInputProps<T extends ValidComponent = "input"> = PolymorphicProps<T, K.PasswordInputInputProps<T>> & Appearance;
+declare function Input<T extends ValidComponent = "input">(props: PasswordInputInputProps<T>): JSX.Element;
+export declare function EyeIcon(props: SvgIconProps): JSX.Element;
+export declare function EyeOffIcon(props: SvgIconProps): JSX.Element;
+export type PasswordInputIndicatorProps<T extends ValidComponent = "span"> = PolymorphicProps<T, K.PasswordInputIndicatorProps<T>>;
+/** Shows its children while the password is visible and `fallback` while it is hidden. */
+declare function Indicator<T extends ValidComponent = "span">(props: PasswordInputIndicatorProps<T>): JSX.Element;
+export type PasswordInputVisibilityTriggerProps = Omit<IconButtonProps, "aria-label"> & K.PasswordInputVisibilityTriggerOptions & {
+    /** Accessible name. Defaults to Kobalte's "Show password". */
+    "aria-label"?: string;
+    children?: JSX.Element;
+};
+/** Toggles visibility. Without children it shows an eye that is crossed out while the password is visible. */
+declare function VisibilityTrigger(props: PasswordInputVisibilityTriggerProps): JSX.Element;
+export type PasswordInputDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.PasswordInputDescriptionProps>;
+declare function Description<T extends ValidComponent = "div">(props: PasswordInputDescriptionProps<T>): JSX.Element;
+export type PasswordInputErrorMessageProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.PasswordInputErrorMessageProps>;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: PasswordInputErrorMessageProps<T>): JSX.Element;
+export type PasswordInputProps = K.PasswordInputRootOptions & Appearance & FieldContent & {
+    placeholder?: string;
+    autocomplete?: "current-password" | "new-password" | "off";
+    class?: string;
+    classes?: PasswordInputClasses;
+    "aria-label"?: string;
+};
+declare function PasswordInputComposite(props: PasswordInputProps): JSX.Element;
+export declare const PasswordInput: typeof PasswordInputComposite & {
+    Root: typeof Root;
+    Label: typeof Label;
+    Group: typeof Group;
+    Input: typeof Input;
+    VisibilityTrigger: typeof VisibilityTrigger;
+    Indicator: typeof Indicator;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+};
 export {};
 ```
 
@@ -4561,6 +6167,68 @@ export declare function RadioListItem<T extends ValidComponent = "div">(props: P
 export declare function RadioList<T extends ValidComponent = "div">(props: PolymorphicProps<T, RadioListProps<T>>): import("@solidjs/web").JSX.Element;
 ```
 
+## components/Rating/Rating.d.ts
+
+```ts
+import * as K from "@kobalte/core/rating";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+import type { FieldContent } from "../Field/createBaseFieldProps.js";
+export type RatingPart = "root" | "label" | "control" | "item" | "itemControl" | "description" | "errorMessage";
+export type RatingClasses = Partial<Record<RatingPart, string>>;
+export type RatingRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.RatingRootProps<T>>;
+declare function Root<T extends ValidComponent = "div">(props: RatingRootProps<T>): JSX.Element;
+export type RatingLabelProps<T extends ValidComponent = "span"> = PolymorphicProps<T, K.RatingLabelProps<T>>;
+declare function Label<T extends ValidComponent = "span">(props: RatingLabelProps<T>): JSX.Element;
+export type RatingControlProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.RatingControlProps<T>>;
+/** Holds the items in a row. */
+declare function Control<T extends ValidComponent = "div">(props: RatingControlProps<T>): JSX.Element;
+export type RatingItemProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.RatingItemProps<T>>;
+/** One radio. Its value is its position in the control, from 1. */
+declare function Item<T extends ValidComponent = "div">(props: RatingItemProps<T>): JSX.Element;
+export type RatingItemControlProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.RatingItemControlProps<T>>;
+/**
+ * The drawn mark. Without children it stacks a track star and a brand star
+ * that the item's `data-highlighted` and `data-half` reveal.
+ */
+declare function ItemControl<T extends ValidComponent = "div">(props: RatingItemControlProps<T>): JSX.Element;
+export type RatingItemLabelProps<T extends ValidComponent = "label"> = PolymorphicProps<T, K.RatingItemLabelProps<T>>;
+/** The item's accessible name. Kobalte hides it visually. */
+declare function ItemLabel<T extends ValidComponent = "label">(props: RatingItemLabelProps<T>): JSX.Element;
+export type RatingItemDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.RatingItemDescriptionProps<T>>;
+declare function ItemDescription<T extends ValidComponent = "div">(props: RatingItemDescriptionProps<T>): JSX.Element;
+export type RatingHiddenInputProps = K.RatingHiddenInputProps;
+declare function HiddenInput(props: RatingHiddenInputProps): JSX.Element;
+export type RatingDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.RatingDescriptionProps>;
+declare function Description<T extends ValidComponent = "div">(props: RatingDescriptionProps<T>): JSX.Element;
+export type RatingErrorMessageProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.RatingErrorMessageProps>;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: RatingErrorMessageProps<T>): JSX.Element;
+export type RatingProps = K.RatingRootOptions & FieldContent & {
+    /** Number of items. Defaults to 5. */
+    count?: number;
+    /** Accessible name of the item with this value. Defaults to "1 star", "2 stars", … */
+    itemLabel?: (value: number) => string;
+    class?: string;
+    classes?: RatingClasses;
+    "aria-label"?: string;
+};
+/** A row of stars that sets a number from 1 to `count`. */
+declare function RatingComposite(props: RatingProps): JSX.Element;
+export declare const Rating: typeof RatingComposite & {
+    Root: typeof Root;
+    Label: typeof Label;
+    Control: typeof Control;
+    Item: typeof Item;
+    ItemControl: typeof ItemControl;
+    ItemLabel: typeof ItemLabel;
+    ItemDescription: typeof ItemDescription;
+    HiddenInput: typeof HiddenInput;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+};
+export {};
+```
+
 ## components/Resizable/Resizable.d.ts
 
 ```ts
@@ -4591,6 +6259,74 @@ export type ResizableHandleProps<T extends ValidComponent = "button"> = KHandleP
 };
 /** The separator between two panels. Drag it, or focus it and use the arrow keys. */
 export declare function ResizableHandle<T extends ValidComponent = "button">(props: PolymorphicProps<T, ResizableHandleProps<T>>): import("@solidjs/web").JSX.Element;
+```
+
+## components/Search/Search.d.ts
+
+```ts
+import * as K from "@kobalte/core/search";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+import * as P from "../../parts/combobox.js";
+export type SearchSize = NonNullable<P.ComboboxVariants>["size"];
+export type SearchPart = "root" | "label" | "control" | "input" | "indicator" | "content" | "listbox" | "item" | "itemLabel" | "itemDescription" | "noResult" | "description" | "errorMessage";
+export type SearchClasses = Partial<Record<SearchPart, string>>;
+export type SearchRootProps<Option, OptGroup = never, T extends ValidComponent = "div"> = PolymorphicProps<T, K.SearchRootProps<Option, OptGroup, T>> & {
+    size?: SearchSize;
+    class?: string;
+};
+/**
+ * Kobalte's search: a combobox whose options come from outside, usually from
+ * `onInputChange`. The kit's combobox parts render its control, popover and rows.
+ */
+declare function Root<Option, OptGroup = never, T extends ValidComponent = "div">(props: SearchRootProps<Option, OptGroup, T>): JSX.Element;
+export type SearchControlProps<Option, T extends ValidComponent = "div"> = P.ControlProps<Option, T>;
+/** The field. Put `Indicator` and `Input` inside it. */
+declare function Control<Option, T extends ValidComponent = "div">(props: PolymorphicProps<T, SearchControlProps<Option, T>>): JSX.Element;
+export type SearchIndicatorProps<T extends ValidComponent = "span"> = PolymorphicProps<T, K.SearchIndicatorProps<T>>;
+/** The leading magnifier. It turns into a spinner while debounced suggestions load. */
+declare function Indicator<T extends ValidComponent = "span">(props: SearchIndicatorProps<T>): JSX.Element;
+export type SearchNoResultProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.SearchNoResultProps<T>>;
+/** Shown inside the content while there are no options. */
+declare function NoResult<T extends ValidComponent = "div">(props: SearchNoResultProps<T>): JSX.Element;
+export type SearchProps<Option, OptGroup = never> = Omit<K.SearchRootProps<Option, OptGroup>, "itemComponent"> & Pick<FieldLike, "label" | "description" | "errorMessage"> & {
+    /** Renders one row. Defaults to the option's text value. */
+    itemComponent?: K.SearchRootOptions<Option, OptGroup>["itemComponent"];
+    placeholder?: string;
+    /** Shown in the popover when `options` is empty. */
+    noResult?: JSX.Element;
+    size?: SearchSize;
+    class?: string;
+    classes?: SearchClasses;
+    "aria-label"?: string;
+};
+type FieldLike = {
+    label?: JSX.Element;
+    description?: JSX.Element;
+    errorMessage?: JSX.Element;
+};
+/** A search field whose suggestions come from `onInputChange`. Kobalte does not filter them. */
+declare function SearchComposite<Option, OptGroup = never>(props: SearchProps<Option, OptGroup>): JSX.Element;
+export declare const Search: typeof SearchComposite & {
+    Root: typeof Root;
+    Label: typeof P.Label;
+    Control: typeof Control;
+    Indicator: typeof Indicator;
+    Input: typeof P.Input;
+    Portal: typeof P.Portal;
+    Content: typeof P.Content;
+    Arrow: typeof P.Arrow;
+    Listbox: typeof P.Listbox;
+    Section: typeof P.Section;
+    Item: typeof P.Item;
+    ItemLabel: typeof P.ItemLabel;
+    ItemDescription: typeof P.ItemDescription;
+    HiddenSelect: typeof P.HiddenSelect;
+    NoResult: typeof NoResult;
+    Description: typeof P.Description;
+    ErrorMessage: typeof P.ErrorMessage;
+};
+export {};
 ```
 
 ## components/SegmentedControl/SegmentedControl.css.d.ts
@@ -4694,6 +6430,16 @@ interface CreateSelectOptionsReturn<T, C extends ConfigFor<T>> {
 }
 export declare function createSelectOptions<T, C extends ConfigFor<T>>(values: readonly T[] | Accessor<readonly T[]>, config?: C): CreateSelectOptionsReturn<T, C>;
 export {};
+```
+
+## components/Separator/Separator.d.ts
+
+```ts
+import * as K from "@kobalte/core/separator";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+export declare function Separator<T extends ValidComponent = "hr">(props: PolymorphicProps<T, K.SeparatorRootProps<T>>): import("@solidjs/web").JSX.Element;
+export type SeparatorProps<T extends ValidComponent = "hr"> = PolymorphicProps<T, K.SeparatorRootProps<T>>;
 ```
 
 ## components/Settings/Settings.d.ts
@@ -4941,6 +6687,82 @@ export type { StackProps, StackVariants, StackPart, StackClasses, StackStyles, G
 export { stackParts, stackStyles } from "../../parts/stack.js";
 ```
 
+## components/Statistic/Statistic.d.ts
+
+```ts
+import * as K from "@kobalte/core/statistic";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
+declare function Description<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.StatisticDescriptionProps<T>>): JSX.Element;
+declare function Label<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.StatisticLabelProps<T>>): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StatisticRootProps<T>>): JSX.Element;
+declare function Trend<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StatisticTrendProps<T>>): JSX.Element;
+declare function Value<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StatisticValueProps<T>>): JSX.Element;
+export type StatisticProps = Omit<PolymorphicProps<"div", K.StatisticRootProps<"div">>, "as" | "children"> & {
+    label?: JSX.Element;
+    value: number;
+    formatOptions?: Intl.NumberFormatOptions;
+    description?: JSX.Element;
+    trend?: PolymorphicProps<"div", K.StatisticTrendProps<"div">>;
+    classes?: Partial<Record<"description" | "label" | "root" | "trend" | "value", string>>;
+};
+declare function ReadyStatistic(props: StatisticProps): JSX.Element;
+export declare const Statistic: typeof ReadyStatistic & {
+    Root: typeof Root;
+    Description: typeof Description;
+    Label: typeof Label;
+    Trend: typeof Trend;
+    Value: typeof Value;
+};
+export {};
+```
+
+## components/Steps/Steps.d.ts
+
+```ts
+import type { JSX } from "@solidjs/web";
+import * as K from "@kobalte/core/steps";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function CompletedContent<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StepsCompletedContentProps<T>>): JSX.Element;
+declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StepsContentProps<T>>): JSX.Element;
+declare function Indicator<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StepsIndicatorProps<T>>): JSX.Element;
+declare function Item<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StepsItemProps<T>>): JSX.Element;
+declare function List<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StepsListProps<T>>): JSX.Element;
+declare function NextTrigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.StepsNextTriggerProps<T>>): JSX.Element;
+declare function PrevTrigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.StepsPrevTriggerProps<T>>): JSX.Element;
+declare function Progress<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StepsProgressProps<T>>): JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StepsRootProps<T>>): JSX.Element;
+declare function Separator<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StepsSeparatorProps<T>>): JSX.Element;
+declare function Trigger<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.StepsTriggerProps<T>>): JSX.Element;
+export type StepsEntry = {
+    title: JSX.Element;
+    content: JSX.Element;
+};
+export type StepsProps = Omit<PolymorphicProps<"div", K.StepsRootProps<"div">>, "count" | "children"> & {
+    items: readonly StepsEntry[];
+    completedContent?: JSX.Element;
+    previousLabel?: JSX.Element;
+    nextLabel?: JSX.Element;
+};
+declare function ReadySteps(props: StepsProps): JSX.Element;
+export declare const Steps: typeof ReadySteps & {
+    Root: typeof Root;
+    CompletedContent: typeof CompletedContent;
+    Content: typeof Content;
+    Indicator: typeof Indicator;
+    Item: typeof Item;
+    List: typeof List;
+    NextTrigger: typeof NextTrigger;
+    PrevTrigger: typeof PrevTrigger;
+    Progress: typeof Progress;
+    Separator: typeof Separator;
+    Trigger: typeof Trigger;
+};
+export {};
+```
+
 ## components/Switch/Switch.d.ts
 
 ```ts
@@ -5149,6 +6971,54 @@ export declare function ErrorMessage(props: ErrorMessageProps): import("@solidjs
 export {};
 ```
 
+## components/TimeField/TimeField.d.ts
+
+```ts
+import * as K from "@kobalte/core/time-field";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { JSX, ValidComponent } from "@solidjs/web";
+import type { BaseFieldProps, FieldContent } from "../Field/createBaseFieldProps.js";
+type Appearance = NonNullable<BaseFieldProps>;
+export type TimeFieldSize = NonNullable<Appearance["size"]>;
+export type TimeFieldVariant = NonNullable<Appearance["variant"]>;
+export type TimeFieldValue = NonNullable<K.TimeFieldRootOptions["value"]>;
+export type TimeFieldPart = "root" | "label" | "input" | "segment" | "description" | "errorMessage";
+export type TimeFieldClasses = Partial<Record<TimeFieldPart, string>>;
+export type TimeFieldRootProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.TimeFieldRootProps<T>> & Appearance;
+declare function Root<T extends ValidComponent = "div">(props: TimeFieldRootProps<T>): JSX.Element;
+export type TimeFieldLabelProps<T extends ValidComponent = "label"> = PolymorphicProps<T, K.TimeFieldLabelProps<T>>;
+declare function Label<T extends ValidComponent = "label">(props: TimeFieldLabelProps<T>): JSX.Element;
+export type TimeFieldInputProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.TimeFieldInputProps<T>> & Appearance;
+/** The box that holds the segments. Without children it renders one `Segment` per time unit. */
+declare function Input<T extends ValidComponent = "div">(props: TimeFieldInputProps<T>): JSX.Element;
+export type TimeFieldSegmentProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.TimeFieldSegmentProps<T>>;
+declare function Segment<T extends ValidComponent = "div">(props: TimeFieldSegmentProps<T>): JSX.Element;
+export type TimeFieldHiddenInputProps = K.TimeFieldHiddenInputProps;
+declare function HiddenInput(props: TimeFieldHiddenInputProps): JSX.Element;
+export type TimeFieldDescriptionProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.TimeFieldDescriptionProps>;
+declare function Description<T extends ValidComponent = "div">(props: TimeFieldDescriptionProps<T>): JSX.Element;
+export type TimeFieldErrorMessageProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.TimeFieldErrorMessageProps>;
+declare function ErrorMessage<T extends ValidComponent = "div">(props: TimeFieldErrorMessageProps<T>): JSX.Element;
+export type TimeFieldProps = K.TimeFieldRootProps & Appearance & FieldContent & {
+    class?: string;
+    classes?: TimeFieldClasses;
+    "aria-label"?: string;
+    "aria-labelledby"?: string;
+    "aria-describedby"?: string;
+};
+declare function TimeFieldComposite(props: TimeFieldProps): JSX.Element;
+export declare const TimeField: typeof TimeFieldComposite & {
+    Root: typeof Root;
+    Label: typeof Label;
+    Input: typeof Input;
+    Segment: typeof Segment;
+    HiddenInput: typeof HiddenInput;
+    Description: typeof Description;
+    ErrorMessage: typeof ErrorMessage;
+};
+export {};
+```
+
 ## components/Toast/Toaster.d.ts
 
 ```ts
@@ -5276,6 +7146,32 @@ export declare function toastStore(controller: ToastController): ToastStore;
  * Created inside a component, it clears its toasts when that owner is disposed.
  */
 export declare function createToaster(options?: CreateToasterOptions): ToastController;
+```
+
+## components/ToggleButton/ToggleButton.d.ts
+
+```ts
+import * as K from "@kobalte/core/toggle-button";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+export declare function ToggleButton<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.ToggleButtonRootProps<T>>): import("@solidjs/web").JSX.Element;
+export type ToggleButtonProps<T extends ValidComponent = "button"> = PolymorphicProps<T, K.ToggleButtonRootProps<T>>;
+```
+
+## components/ToggleGroup/ToggleGroup.d.ts
+
+```ts
+import * as K from "@kobalte/core/toggle-group";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+declare function Item<T extends ValidComponent = "button">(props: PolymorphicProps<T, K.ToggleGroupItemProps<T>>): import("@solidjs/web").JSX.Element;
+declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ToggleGroupRootProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const ToggleGroup: typeof Root & {
+    Root: typeof Root;
+    Item: typeof Item;
+};
+export type ToggleGroupProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.ToggleGroupRootProps<T>>;
+export {};
 ```
 
 ## components/Tooltip/Tooltip.css.d.ts
@@ -5434,6 +7330,40 @@ export * from "./ready/command-menu.js";
 export * from "./ready/option-card.js";
 export * from "./ready/accordion.js";
 export * from "./ready/settings.js";
+export * from "./ready/alert-dialog.js";
+export * from "./ready/breadcrumbs.js";
+export * from "./ready/card.js";
+export * from "./ready/collapsible.js";
+export * from "./ready/context-menu.js";
+export * from "./ready/divider.js";
+export * from "./ready/drawer.js";
+export * from "./ready/image.js";
+export * from "./ready/menubar.js";
+export * from "./ready/meter.js";
+export * from "./ready/navigation-menu.js";
+export * from "./ready/separator.js";
+export * from "./ready/statistic.js";
+export * from "./ready/steps.js";
+export * from "./ready/toggle-button.js";
+export * from "./ready/toggle-group.js";
+export * from "./ready/calendar.js";
+export * from "./ready/date-field.js";
+export * from "./ready/date-picker.js";
+export * from "./ready/otp-field.js";
+export * from "./ready/time-field.js";
+export * from "./ready/password-input.js";
+export * from "./ready/file-field.js";
+export * from "./ready/checkbox-group.js";
+export * from "./ready/search.js";
+export * from "./ready/color-area.js";
+export * from "./ready/color-slider.js";
+export * from "./ready/rating.js";
+export * from "./ready/color-swatch.js";
+export * from "./ready/color-wheel.js";
+export * from "./ready/color-channel-field.js";
+export * from "./ready/color-field.js";
+export * from "./ready/color-swatch-picker.js";
+export * from "./ready/color-picker.js";
 ```
 
 ## parts/accordion.d.ts
@@ -5863,6 +7793,30 @@ export type ItemIndicatorProps<T extends ValidComponent = "div"> = K.ListboxItem
 };
 export declare function ItemIndicator<T extends ValidComponent = "div">(props: PolymorphicProps<T, ItemIndicatorProps<T>>): import("@solidjs/web").JSX.Element;
 export { ItemDescription, Section, type ListboxItemDescriptionProps as ItemDescriptionProps, type ListboxSectionProps as SectionProps, } from "@kobalte/core/listbox";
+```
+
+## parts/menu.d.ts
+
+```ts
+import * as K from "@kobalte/core/context-menu";
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ValidComponent } from "@solidjs/web";
+export declare function Arrow<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuArrowProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function CheckboxItem<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuCheckboxItemProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function Group<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuGroupProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function GroupLabel<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ContextMenuGroupLabelProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function Icon<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.ContextMenuIconProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function Item<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuItemProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function ItemDescription<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuItemDescriptionProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function ItemIndicator<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuItemIndicatorProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function ItemLabel<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuItemLabelProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const Portal: typeof K.Portal;
+export declare function RadioGroup<TValue = string, T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuRadioGroupProps<T, TValue>>): import("@solidjs/web").JSX.Element;
+export declare function RadioItem<TValue = string, T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuRadioItemProps<T, TValue>>): import("@solidjs/web").JSX.Element;
+export declare function Separator<T extends ValidComponent = "hr">(props: PolymorphicProps<T, K.ContextMenuSeparatorProps<T>>): import("@solidjs/web").JSX.Element;
+export declare const Sub: typeof K.Sub;
+export declare function SubContent<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuSubContentProps<T>>): import("@solidjs/web").JSX.Element;
+export declare function SubTrigger<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.ContextMenuSubTriggerProps<T>>): import("@solidjs/web").JSX.Element;
 ```
 
 ## parts/number-field.d.ts
@@ -6488,6 +8442,12 @@ export { Accordion, createAccordionItems, type AccordionProps, type AccordionEnt
 export { accordionParts, accordionStyles, type AccordionPart, type AccordionClasses, type AccordionVariants, type AccordionStyles, } from "../parts/accordion.js";
 ```
 
+## ready/alert-dialog.d.ts
+
+```ts
+export * from "../components/AlertDialog/AlertDialog.js";
+```
+
 ## ready/alert.d.ts
 
 ```ts
@@ -6511,6 +8471,12 @@ export { Badge } from "../components/Badge/Badge.js";
 export type { BadgeProps } from "../components/Badge/Badge.js";
 ```
 
+## ready/breadcrumbs.d.ts
+
+```ts
+export * from "../components/Breadcrumbs/Breadcrumbs.js";
+```
+
 ## ready/button.d.ts
 
 ```ts
@@ -6519,11 +8485,83 @@ export * as buttonStyles from "../components/Button/Button.css.js";
 export type { ButtonProps } from "../components/Button/Button.js";
 ```
 
+## ready/calendar.d.ts
+
+```ts
+export * from "../components/Calendar/Calendar.js";
+```
+
+## ready/card.d.ts
+
+```ts
+export * from "../components/Card/Card.js";
+```
+
+## ready/checkbox-group.d.ts
+
+```ts
+export * from "../components/CheckboxGroup/CheckboxGroup.js";
+```
+
 ## ready/checkbox.d.ts
 
 ```ts
 export { Checkbox } from "../components/CheckBox/CheckBox.js";
 export type { CheckBoxProps } from "../components/CheckBox/CheckBox.js";
+```
+
+## ready/collapsible.d.ts
+
+```ts
+export * from "../components/Collapsible/Collapsible.js";
+```
+
+## ready/color-area.d.ts
+
+```ts
+export * from "../components/ColorArea/ColorArea.js";
+```
+
+## ready/color-channel-field.d.ts
+
+```ts
+export * from "../components/ColorChannelField/ColorChannelField.js";
+```
+
+## ready/color-field.d.ts
+
+```ts
+export * from "../components/ColorField/ColorField.js";
+```
+
+## ready/color-picker.d.ts
+
+```ts
+export * from "../components/ColorPicker/ColorPicker.js";
+```
+
+## ready/color-slider.d.ts
+
+```ts
+export * from "../components/ColorSlider/ColorSlider.js";
+```
+
+## ready/color-swatch-picker.d.ts
+
+```ts
+export * from "../components/ColorSwatchPicker/ColorSwatchPicker.js";
+```
+
+## ready/color-swatch.d.ts
+
+```ts
+export * from "../components/ColorSwatch/ColorSwatch.js";
+```
+
+## ready/color-wheel.d.ts
+
+```ts
+export * from "../components/ColorWheel/ColorWheel.js";
 ```
 
 ## ready/combobox.d.ts
@@ -6540,6 +8578,24 @@ export { CommandMenu, CommandMenuParts, commandMenuStyles, filterCommandItems, }
 export type { CommandItem, CommandMenuProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
 ```
 
+## ready/context-menu.d.ts
+
+```ts
+export * from "../components/ContextMenu/ContextMenu.js";
+```
+
+## ready/date-field.d.ts
+
+```ts
+export * from "../components/DateField/DateField.js";
+```
+
+## ready/date-picker.d.ts
+
+```ts
+export * from "../components/DatePicker/DatePicker.js";
+```
+
 ## ready/dialog.d.ts
 
 ```ts
@@ -6547,11 +8603,29 @@ export { Dialog, DialogPanel, DialogPanelContent, DialogPanelFooter, } from "../
 export type { DialogProps } from "../components/Dialog/Dialog.js";
 ```
 
+## ready/divider.d.ts
+
+```ts
+export * from "../components/Divider/Divider.js";
+```
+
+## ready/drawer.d.ts
+
+```ts
+export * from "../components/Drawer/Drawer.js";
+```
+
 ## ready/dropdown-menu.d.ts
 
 ```ts
 export { DropdownMenu, DropdownMenuContent, DropdownMenuPortal, DropdownMenuItem, DropdownMenuTrigger, DropdownSubMenu, DropdownSubMenuTrigger, DropdownSubMenuContent, DropdownMenuSeparator, } from "../components/Dropdown/Dropdown.js";
 export * as dropdownMenuStyles from "../components/Dropdown/Dropdown.css.js";
+```
+
+## ready/file-field.d.ts
+
+```ts
+export * from "../components/FileField/FileField.js";
 ```
 
 ## ready/hover-card.d.ts
@@ -6564,6 +8638,12 @@ export * from "../components/HoverCard/HoverCard.js";
 
 ```ts
 export { IconButton } from "../components/IconButton/IconButton.js";
+```
+
+## ready/image.d.ts
+
+```ts
+export * from "../components/Image/Image.js";
 ```
 
 ## ready/kbd.d.ts
@@ -6586,6 +8666,24 @@ export { Listbox, ListboxItem } from "../components/Listbox/Listbox.js";
 export type { ListboxProps, ListboxClasses } from "../components/Listbox/Listbox.js";
 ```
 
+## ready/menubar.d.ts
+
+```ts
+export * from "../components/Menubar/Menubar.js";
+```
+
+## ready/meter.d.ts
+
+```ts
+export * from "../components/Meter/Meter.js";
+```
+
+## ready/navigation-menu.d.ts
+
+```ts
+export * from "../components/NavigationMenu/NavigationMenu.js";
+```
+
 ## ready/number-field.d.ts
 
 ```ts
@@ -6602,10 +8700,22 @@ export { optionCardParts, optionCardStyles } from "../parts/option-card.js";
 export type { OptionCardPart, OptionCardClasses, OptionCardStyles, OptionCardVariant, OptionCardVariants, } from "../parts/option-card.js";
 ```
 
+## ready/otp-field.d.ts
+
+```ts
+export * from "../components/OtpField/OtpField.js";
+```
+
 ## ready/pagination.d.ts
 
 ```ts
 export { Pagination, type PaginationProps } from "../components/Pagination/Pagination.js";
+```
+
+## ready/password-input.d.ts
+
+```ts
+export * from "../components/PasswordInput/PasswordInput.js";
 ```
 
 ## ready/popover.d.ts
@@ -6630,10 +8740,22 @@ export { RadioList, RadioListItem } from "../components/RadioList/RadioList.js";
 export type { RadioListProps, RadioListItemProps, RadioListClasses, } from "../components/RadioList/RadioList.js";
 ```
 
+## ready/rating.d.ts
+
+```ts
+export * from "../components/Rating/Rating.js";
+```
+
 ## ready/resizable.d.ts
 
 ```ts
 export * from "../components/Resizable/Resizable.js";
+```
+
+## ready/search.d.ts
+
+```ts
+export * from "../components/Search/Search.js";
 ```
 
 ## ready/segmented-control.d.ts
@@ -6652,6 +8774,12 @@ export type { SegmentedControlClasses } from "../components/SegmentedControl/Seg
 export { Select } from "../components/Select/Select.js";
 export type { SelectClasses, SelectProps } from "../components/Select/Select.js";
 export { createSelectOptions } from "../components/Select/createSelectValue.js";
+```
+
+## ready/separator.d.ts
+
+```ts
+export * from "../components/Separator/Separator.js";
 ```
 
 ## ready/settings.d.ts
@@ -6695,6 +8823,18 @@ export type { SpinnerProps } from "../components/Spinner/Spinner.js";
 
 ```ts
 export * from "../components/Stack/Stack.js";
+```
+
+## ready/statistic.d.ts
+
+```ts
+export * from "../components/Statistic/Statistic.js";
+```
+
+## ready/steps.d.ts
+
+```ts
+export * from "../components/Steps/Steps.js";
 ```
 
 ## ready/svg-icon.d.ts
@@ -6743,11 +8883,29 @@ export type { TextFieldProps } from "../components/TextField/TextField.js";
 export * from "../components/Text/Text.js";
 ```
 
+## ready/time-field.d.ts
+
+```ts
+export * from "../components/TimeField/TimeField.js";
+```
+
 ## ready/toast.d.ts
 
 ```ts
 export { Toaster, createToaster } from "../components/Toast/Toaster.js";
 export type { CreateToasterOptions, ToastAction, ToastContent, ToastContext, ToastController, ToasterProps, ToastId, ToastOptions, ToastPromiseOptions, ToastTheme, } from "../components/Toast/Toaster.js";
+```
+
+## ready/toggle-button.d.ts
+
+```ts
+export * from "../components/ToggleButton/ToggleButton.js";
+```
+
+## ready/toggle-group.d.ts
+
+```ts
+export * from "../components/ToggleGroup/ToggleGroup.js";
 ```
 
 ## ready/tooltip.d.ts

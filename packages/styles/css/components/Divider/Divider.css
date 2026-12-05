@@ -1,0 +1,15 @@
+@layer cui.components {
+	.cui-divider {
+		display: flex;
+		align-items: center;
+		gap: var(--cui-space-2);
+		min-block-size: var(--cui-space-2);
+		color: var(--cui-text-muted);
+		font-size: var(--cui-font-size-xs);
+		line-height: var(--cui-font-line-height-snug);
+	}
+	.cui-divider[aria-orientation="vertical"] {
+		flex-direction: column;
+		min-inline-size: var(--cui-space-2);
+	}
+}

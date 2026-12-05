@@ -1,0 +1,9 @@
+@layer cui.components {
+	.cui-color-swatch {
+		display: block;
+		width: var(--cui-space-6);
+		height: var(--cui-space-6);
+		border-radius: var(--cui-radius-badge);
+		box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-divider);
+	}
+}

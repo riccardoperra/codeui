@@ -219,5 +219,141 @@
   ],
   "icons/icon.css.ts": [
     "icons/icon.css.ts"
+  ],
+  "components/AlertDialog/AlertDialog.css.ts": [
+    "foundation/cui.css.ts",
+    "components/AlertDialog/AlertDialog.css.ts"
+  ],
+  "components/Breadcrumbs/Breadcrumbs.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Breadcrumbs/Breadcrumbs.css.ts"
+  ],
+  "components/Card/Card.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Card/Card.css.ts"
+  ],
+  "components/Collapsible/Collapsible.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Collapsible/Collapsible.css.ts"
+  ],
+  "components/ContextMenu/ContextMenu.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ContextMenu/ContextMenu.css.ts"
+  ],
+  "components/Divider/Divider.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Divider/Divider.css.ts"
+  ],
+  "components/Drawer/Drawer.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Drawer/Drawer.css.ts"
+  ],
+  "components/Image/Image.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Image/Image.css.ts"
+  ],
+  "components/Menubar/Menubar.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Menubar/Menubar.css.ts"
+  ],
+  "components/Meter/Meter.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Meter/Meter.css.ts"
+  ],
+  "components/NavigationMenu/NavigationMenu.css.ts": [
+    "foundation/cui.css.ts",
+    "components/NavigationMenu/NavigationMenu.css.ts"
+  ],
+  "components/Separator/Separator.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Separator/Separator.css.ts"
+  ],
+  "components/Statistic/Statistic.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Statistic/Statistic.css.ts"
+  ],
+  "components/Steps/Steps.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Steps/Steps.css.ts"
+  ],
+  "components/ToggleButton/ToggleButton.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ToggleButton/ToggleButton.css.ts"
+  ],
+  "components/ToggleGroup/ToggleGroup.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ToggleGroup/ToggleGroup.css.ts"
+  ],
+  "components/Calendar/Calendar.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Calendar/Calendar.css.ts"
+  ],
+  "components/DateField/DateField.css.ts": [
+    "foundation/cui.css.ts",
+    "components/DateField/DateField.css.ts"
+  ],
+  "components/DatePicker/DatePicker.css.ts": [
+    "foundation/cui.css.ts",
+    "components/DatePicker/DatePicker.css.ts"
+  ],
+  "components/TimeField/TimeField.css.ts": [
+    "foundation/cui.css.ts",
+    "components/TimeField/TimeField.css.ts"
+  ],
+  "components/PasswordInput/PasswordInput.css.ts": [
+    "foundation/cui.css.ts",
+    "components/PasswordInput/PasswordInput.css.ts"
+  ],
+  "components/FileField/FileField.css.ts": [
+    "foundation/cui.css.ts",
+    "components/FileField/FileField.css.ts"
+  ],
+  "components/CheckboxGroup/CheckboxGroup.css.ts": [
+    "foundation/cui.css.ts",
+    "components/CheckboxGroup/CheckboxGroup.css.ts"
+  ],
+  "components/Search/Search.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Search/Search.css.ts"
+  ],
+  "components/Rating/Rating.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Rating/Rating.css.ts"
+  ],
+  "components/OtpField/OtpField.css.ts": [
+    "foundation/cui.css.ts",
+    "components/OtpField/OtpField.css.ts"
+  ],
+  "components/ColorArea/ColorArea.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ColorArea/ColorArea.css.ts"
+  ],
+  "components/ColorSlider/ColorSlider.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ColorSlider/ColorSlider.css.ts"
+  ],
+  "components/ColorSwatch/ColorSwatch.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ColorSwatch/ColorSwatch.css.ts"
+  ],
+  "components/ColorWheel/ColorWheel.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ColorWheel/ColorWheel.css.ts"
+  ],
+  "components/ColorChannelField/ColorChannelField.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ColorChannelField/ColorChannelField.css.ts"
+  ],
+  "components/ColorField/ColorField.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ColorField/ColorField.css.ts"
+  ],
+  "components/ColorSwatchPicker/ColorSwatchPicker.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ColorSwatchPicker/ColorSwatchPicker.css.ts"
+  ],
+  "components/ColorPicker/ColorPicker.css.ts": [
+    "foundation/cui.css.ts",
+    "components/ColorPicker/ColorPicker.css.ts"
   ]
 }
