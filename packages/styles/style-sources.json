@@ -300,10 +300,6 @@
     "foundation/cui.css.ts",
     "components/TimeField/TimeField.css.ts"
   ],
-  "components/OTPField/OTPField.css.ts": [
-    "foundation/cui.css.ts",
-    "components/OTPField/OTPField.css.ts"
-  ],
   "components/PasswordInput/PasswordInput.css.ts": [
     "foundation/cui.css.ts",
     "components/PasswordInput/PasswordInput.css.ts"
