@@ -222,6 +222,7 @@
   ],
   "components/AlertDialog/AlertDialog.css.ts": [
     "foundation/cui.css.ts",
+    "foundation/motion.css.ts",
     "components/AlertDialog/AlertDialog.css.ts"
   ],
   "components/Breadcrumbs/Breadcrumbs.css.ts": [
@@ -262,6 +263,7 @@
   ],
   "components/NavigationMenu/NavigationMenu.css.ts": [
     "foundation/cui.css.ts",
+    "foundation/motion.css.ts",
     "components/NavigationMenu/NavigationMenu.css.ts"
   ],
   "components/Separator/Separator.css.ts": [

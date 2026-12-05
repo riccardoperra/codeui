@@ -7,26 +7,36 @@ import * as K from "@kobalte/core/collapsible";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
 import type { ValidComponent } from "@solidjs/web";
 import { mergeClasses } from "../../utils/css";
+import { createTransitionMotion, motionRef, PopMotionContext } from "../../utils/pop-motion";
 function Content<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, K.CollapsibleContentProps<T>>,
 ) {
+	const local = props as PolymorphicProps<"div", K.CollapsibleContentProps>;
+	const collapsible = K.useCollapsibleContext();
 	return (
-		<K.Content<T>
-			{...props}
+		<K.Content
+			{...omit(local, "ref")}
+			ref={[motionRef(), local.ref]}
+			inert={!collapsible.isOpen() || undefined}
 			data-cui="collapsible-content"
-			class={mergeClasses(styles.content, props.class)}
+			class={mergeClasses(styles.content, local.class)}
 		/>
 	);
 }
 function Root<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, K.CollapsibleRootProps<T>>,
 ) {
+	const motion = createTransitionMotion(props);
 	return (
-		<K.Root<T>
-			{...props}
-			data-cui="collapsible"
-			class={mergeClasses(styles.root, props.class)}
-		/>
+		<PopMotionContext value={motion.setTarget}>
+			<K.Root<T>
+				{...props}
+				forceMount={motion.forceMount()}
+				onOpenChange={motion.onOpenChange}
+				data-cui="collapsible"
+				class={mergeClasses(styles.root, props.class)}
+			/>
+		</PopMotionContext>
 	);
 }
 function Trigger<T extends ValidComponent = "button">(

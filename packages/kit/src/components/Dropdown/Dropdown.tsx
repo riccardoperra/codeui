@@ -13,19 +13,12 @@ import {
 	DropdownMenuTriggerProps as KDropdownMenuTriggerProps,
 } from "@kobalte/core/dropdown-menu";
 import * as styles from "./Dropdown.css";
-import { createContext, createSignal, Element, onCleanup, Show, omit, useContext } from "solid-js";
+import { Element, Show, omit, useContext } from "solid-js";
 import { ValidComponent } from "@solidjs/web";
 import { PolymorphicProps } from "@kobalte/core/polymorphic";
 import { mergeClasses } from "../../utils/css";
 import { createPopMotion, motionRef, PopMotionContext } from "../../utils/pop-motion";
-
-type MenuMotion = {
-	present: () => boolean | undefined;
-	forced: () => boolean | undefined;
-	registerSubmenu: (closing: () => boolean) => void;
-};
-
-const MenuMotionContext = createContext<MenuMotion | null>(null);
+import { createMenuMotionScope, MenuMotionContext } from "../../utils/menu-motion";
 
 export function DropdownMenuContent<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, KDropdownMenuContentProps<T>>,
@@ -169,15 +162,7 @@ export function DropdownMenu<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, KDropdownMenuRootProps>,
 ) {
 	const motion = createPopMotion(props);
-	const [submenus, setSubmenus] = createSignal<(() => boolean)[]>([], { ownedWrite: true });
-	const scope = {
-		present: motion.present,
-		forced: () => props.forceMount,
-		registerSubmenu(closing: () => boolean) {
-			setSubmenus(previous => [...previous, closing]);
-			onCleanup(() => setSubmenus(previous => previous.filter(submenu => submenu !== closing)));
-		},
-	};
+	const scope = createMenuMotionScope(motion.present, () => props.forceMount);
 	const others = omit(props, "forceMount", "onOpenChange");
 	return (
 		<MenuMotionContext value={scope}>
@@ -185,7 +170,7 @@ export function DropdownMenu<T extends ValidComponent = "div">(
 				<KDropdownMenu
 					gutter={6}
 					{...others}
-					forceMount={motion.forceMount() || submenus().some(closing => closing())}
+					forceMount={motion.forceMount() || scope.submenuClosing()}
 					onOpenChange={motion.onOpenChange}
 				/>
 			</PopMotionContext>

@@ -32,6 +32,7 @@ const adapterAttributes = new Set([
 	"data-invalid",
 	"data-loading",
 	"data-motion",
+	"data-cui-motion",
 	"data-open",
 	"data-opened",
 	"data-placeholder",
@@ -52,7 +53,7 @@ const componentAdapterAttributes = {
 	]),
 	"date-field": dateSegmentAttributes,
 	"time-field": dateSegmentAttributes,
-	drawer: new Set(["data-side"]),
+	drawer: new Set(["data-side", "data-closing", "data-snapping", "data-snap-closed"]),
 	"toggle-group": new Set(["data-orientation"]),
 };
 const sharedAttributes = new Set([

@@ -1,3 +1,4 @@
+import { createMemo, omit } from "solid-js";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/drawer.css";
 import * as styles from "@codeui/styles/drawer";
@@ -26,13 +27,29 @@ function CloseButton<T extends ValidComponent = "button">(
 function Content<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, K.DrawerContentProps<T>>,
 ) {
+	const local = props as PolymorphicProps<"div", K.DrawerContentProps>;
 	const drawer = K.useContext();
+	const offset = createMemo<number>(previous =>
+		drawer.transitionState() === "closing" || drawer.isDragging()
+			? previous ?? 0
+			: drawer.translate(),
+	);
+	const style = () => {
+		const value = `${offset()}px`;
+		return typeof local.style === "string"
+			? `--cui-drawer-resting-offset:${value};${local.style}`
+			: { "--cui-drawer-resting-offset": value, ...local.style };
+	};
 	return (
-		<K.Content<T>
-			{...props}
-			data-motion={drawer.isTransitioning() && pointerInitiated() ? undefined : "none"}
+		<K.Content
+			{...omit(local, "style")}
+			style={style()}
+			data-motion={drawer.isTransitioning() && pointerInitiated({ hover: drawer.transitionState() === "snapping" })
+				? undefined
+				: "none"}
+			data-snap-closed={drawer.activeSnapPoint() === 0 ? "" : undefined}
 			data-cui="drawer-content"
-			class={mergeClasses(styles.content, props.class)}
+			class={mergeClasses(styles.content, local.class)}
 		/>
 	);
 }
@@ -54,7 +71,9 @@ function Overlay<T extends ValidComponent = "div">(
 	return (
 		<K.Overlay<T>
 			{...props}
-			data-motion={drawer.isTransitioning() && pointerInitiated() ? undefined : "none"}
+			data-motion={drawer.isTransitioning() && pointerInitiated({ hover: drawer.transitionState() === "snapping" })
+				? undefined
+				: "none"}
 			data-cui="drawer-overlay"
 			class={mergeClasses(styles.overlay, props.class)}
 		/>
