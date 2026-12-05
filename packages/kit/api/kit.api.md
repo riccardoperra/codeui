@@ -5260,35 +5260,35 @@ export * from "@codeui/styles/internal/components/Field/FieldLabel/FieldLabel.cs
 ```ts
 import { ValidComponent } from "@solidjs/web";
 import { PolymorphicProps } from "@kobalte/core/polymorphic";
-export declare function createFieldLabelProps<TValidComponent extends ValidComponent = "label">(props: PolymorphicProps<TValidComponent>): ((PolymorphicProps<TValidComponent> extends infer T ? T extends PolymorphicProps<TValidComponent> ? T extends any ? {} & { [K in keyof T]: K extends never ? T[K] extends infer T_1 ? T_1 extends T[K] ? T_1 extends undefined ? {}[K] : T_1 : never : never : T[K]; } : {} & T : never : never) extends infer T_2 ? T_2 extends (PolymorphicProps<TValidComponent> extends infer T ? T extends PolymorphicProps<TValidComponent> ? T extends any ? {} & { [K in keyof T]: K extends never ? T[K] extends infer T_1 ? T_1 extends T[K] ? T_1 extends undefined ? {}[K] : T_1 : never : never : T[K]; } : {} & T : never : never) ? T_2 extends any ? { [K_1 in keyof T_2]: K_1 extends "class" ? {
+export declare function createFieldLabelProps<TValidComponent extends ValidComponent = "label">(props: PolymorphicProps<TValidComponent>): ((PolymorphicProps<TValidComponent> extends infer T ? T extends PolymorphicProps<TValidComponent> ? T extends any ? {} & { [K in keyof T]: K extends never ? T[K] extends infer T_1 ? T_1 extends T[K] ? T_1 extends undefined ? {}[K] : T_1 : never : never : T[K]; } : {} & T : never : never) extends infer T_1 ? T_1 extends (PolymorphicProps<TValidComponent> extends infer T_2 ? T_2 extends PolymorphicProps<TValidComponent> ? T_2 extends any ? {} & { [K_2 in keyof T_2]: K_2 extends never ? T_2[K_2] extends infer T_3 ? T_3 extends T_2[K_2] ? T_3 extends undefined ? {}[K_2] : T_3 : never : never : T_2[K_2]; } : {} & T_2 : never : never) ? T_1 extends any ? { [K_1 in keyof T_1]: K_1 extends "class" ? {
     readonly class: string;
-}[K_1] extends infer T_3 ? T_3 extends {
+}[K_1] extends infer T_2 ? T_2 extends {
     readonly class: string;
-}[K_1] ? T_3 extends undefined ? T_2[K_1] : T_3 : never : never : T_2[K_1]; } & {
-    readonly class: "class" extends infer T_4 ? T_4 extends "class" ? T_4 extends keyof T_2 ? {
+}[K_1] ? T_2 extends undefined ? T_1[K_1] : T_2 : never : never : T_1[K_1]; } & {
+    readonly class: "class" extends infer T_2 ? T_2 extends "class" ? T_2 extends keyof T_1 ? {
         readonly class: string;
-    }[T_4] extends infer T_5 ? T_5 extends {
+    }[T_2] extends infer T_3 ? T_3 extends {
         readonly class: string;
-    }[T_4] ? T_5 extends undefined ? T_2[T_4] : T_5 : never : never : {
+    }[T_2] ? T_3 extends undefined ? T_1[T_2] : T_3 : never : never : {
         readonly class: string;
-    }[T_4] : never : never;
-} : T_2 & {
+    }[T_2] : never : never;
+} : T_1 & {
     readonly class: string;
-} : never : never) extends infer T_6 ? T_6 extends ((PolymorphicProps<TValidComponent> extends infer T ? T extends PolymorphicProps<TValidComponent> ? T extends any ? {} & { [K in keyof T]: K extends never ? T[K] extends infer T_1 ? T_1 extends T[K] ? T_1 extends undefined ? {}[K] : T_1 : never : never : T[K]; } : {} & T : never : never) extends infer T_2 ? T_2 extends (PolymorphicProps<TValidComponent> extends infer T ? T extends PolymorphicProps<TValidComponent> ? T extends any ? {} & { [K in keyof T]: K extends never ? T[K] extends infer T_1 ? T_1 extends T[K] ? T_1 extends undefined ? {}[K] : T_1 : never : never : T[K]; } : {} & T : never : never) ? T_2 extends any ? { [K_1 in keyof T_2]: K_1 extends "class" ? {
+} : never : never) extends infer T_3 ? T_3 extends ((PolymorphicProps<TValidComponent> extends infer T_4 ? T_4 extends PolymorphicProps<TValidComponent> ? T_4 extends any ? {} & { [K_4 in keyof T_4]: K_4 extends never ? T_4[K_4] extends infer T_5 ? T_5 extends T_4[K_4] ? T_5 extends undefined ? {}[K_4] : T_5 : never : never : T_4[K_4]; } : {} & T_4 : never : never) extends infer T_5 ? T_5 extends (PolymorphicProps<TValidComponent> extends infer T_6 ? T_6 extends PolymorphicProps<TValidComponent> ? T_6 extends any ? {} & { [K_6 in keyof T_6]: K_6 extends never ? T_6[K_6] extends infer T_7 ? T_7 extends T_6[K_6] ? T_7 extends undefined ? {}[K_6] : T_7 : never : never : T_6[K_6]; } : {} & T_6 : never : never) ? T_5 extends any ? { [K_5 in keyof T_5]: K_5 extends "class" ? {
     readonly class: string;
-}[K_1] extends infer T_3 ? T_3 extends {
+}[K_5] extends infer T_6 ? T_6 extends {
     readonly class: string;
-}[K_1] ? T_3 extends undefined ? T_2[K_1] : T_3 : never : never : T_2[K_1]; } & {
-    readonly class: "class" extends infer T_4 ? T_4 extends "class" ? T_4 extends keyof T_2 ? {
+}[K_5] ? T_6 extends undefined ? T_5[K_5] : T_6 : never : never : T_5[K_5]; } & {
+    readonly class: "class" extends infer T_6 ? T_6 extends "class" ? T_6 extends keyof T_5 ? {
         readonly class: string;
-    }[T_4] extends infer T_5 ? T_5 extends {
+    }[T_6] extends infer T_7 ? T_7 extends {
         readonly class: string;
-    }[T_4] ? T_5 extends undefined ? T_2[T_4] : T_5 : never : never : {
+    }[T_6] ? T_7 extends undefined ? T_5[T_6] : T_7 : never : never : {
         readonly class: string;
-    }[T_4] : never : never;
-} : T_2 & {
+    }[T_6] : never : never;
+} : T_5 & {
     readonly class: string;
-} : never : never) ? T_6 extends any ? { [K_2 in keyof T_6]: T_6[K_2]; } : T_6 : never : never;
+} : never : never) ? T_3 extends any ? { [K_3 in keyof T_3]: T_3[K_3]; } : T_3 : never : never;
 ```
 
 ## components/Field/createBaseFieldProps.d.ts
@@ -6624,14 +6624,14 @@ export declare function createSliderProps(props: Accessor<SliderProps>): {
         defaultValue: number[] | undefined;
         onChange: (values: number[]) => void | undefined;
         onChangeEnd: (values: number[]) => void | undefined;
-        name?: string | undefined;
-        required?: boolean | undefined;
         id?: string | undefined;
-        disabled?: boolean | undefined;
-        orientation?: ("horizontal" | "vertical") | undefined;
-        step?: number | undefined;
         ref?: import("solid-js").Ref<HTMLDivElement>;
+        disabled?: boolean | undefined;
+        name?: string | undefined;
+        step?: number | undefined;
+        orientation?: "horizontal" | "vertical" | undefined;
         readOnly?: boolean | undefined;
+        required?: boolean | undefined;
         validationState?: import("@kobalte/utils").ValidationState | undefined;
         inverted?: boolean | undefined;
         minValue?: number | undefined;

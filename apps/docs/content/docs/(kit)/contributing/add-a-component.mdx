@@ -120,8 +120,7 @@ export function Badge<T extends ValidComponent = "span">(props: PolymorphicProps
 ## Export it
 
 1. Export the ready component and its props type from `packages/kit/src/index.tsx`. Recent components, such as `Switch` and `Slider`, also export their part map and `<name>Styles` there. Do the same.
-2. Add the parts file to `entries` in `packages/kit/rollup.config.js`.
-3. Add the subpath to `exports` and to `typesVersions` in `packages/kit/package.json`. Copy the `./badge` entry and change the paths.
+2. Add the subpath to `exports` and `typesVersions` in `packages/kit/package.json`. Copy the `./badge` entry and change its paths. The kit build reads its entry points from `exports`.
 
 ## Test the behavior
 

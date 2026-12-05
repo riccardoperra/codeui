@@ -1878,8 +1878,8 @@
 		}
 	},
 	"scripts": {
-		"dev": "pnpm run build -w",
-		"build": "rollup -c rollup.config.js",
+		"dev": "tsdown --watch",
+		"build": "tsdown",
 		"test": "pnpm run test:client && pnpm run test:ssr && pnpm run test:hydration && pnpm run test:tokens-consumer",
 		"test:client": "vitest run --project browser",
 		"test:ssr": "vitest run --project ssr",
@@ -1889,30 +1889,28 @@
 		"test:tokens-consumer": "node fixtures/tokens-consumer/check.mjs && node fixtures/tokens-consumer/check.mjs --solid"
 	},
 	"devDependencies": {
-		"@testing-library/jest-dom": "^6.5.0",
+		"@solidjs/compiler": "2.0.3",
+		"@solidjs/testing-library": "1.0.0-rc.2",
+		"@solidjs/vite-plugin": "catalog:",
+		"@solidjs/web": "2.0.3",
+		"@testing-library/jest-dom": "catalog:",
+		"@types/node": "catalog:",
+		"@typescript/typescript6": "catalog:",
 		"@vanilla-extract/css": "^1.15.5",
 		"@vanilla-extract/vite-plugin": "^5.2.6",
-		"@vitest/browser-playwright": "4.1.12",
+		"@vitest/browser-playwright": "catalog:",
 		"motion": "^10.18.0",
-		"playwright": "1.56.1",
-		"@ampproject/remapping": "^2.3.0",
-		"@solidjs/compiler": "2.0.2",
-		"rollup": "^4.21.3",
+		"playwright": "catalog:",
 		"solid-js": "2.0.3",
-		"@solidjs/web": "2.0.3",
-		"@solidjs/testing-library": "1.0.0-rc.2",
-		"typescript": "^5.6.2",
-		"vite": "8.3.8",
-		"@solidjs/vite-plugin": "3.0.1",
-		"vite-tsconfig-paths": "^5.0.1",
-		"vitest": "4.1.12",
-		"@types/node": "^24.19.2"
+		"tsdown": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"solid-js": "^2.0.0",
 		"@solidjs/web": "^2.0.0"
 	},
-	"packageManager": "pnpm@10.34.9",
 	"dependencies": {
 		"@kobalte/core": "2.1.0",
 		"@kobalte/utils": "2.0.0",

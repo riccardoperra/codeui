@@ -7,7 +7,6 @@
 # CodeUI - [CodeImage](https://github.com/riccardoperra/codeimage) UI Kit
 
 [![pnpm](https://img.shields.io/badge/maintained%20with-pnpm-cc00ff.svg?logo=pnpm)](https://pnpm.io/)
-[![turborepo](https://img.shields.io/badge/built%20with-turborepo-cc00ff.svg?logo=turborepo)](https://turborepo.org/)
 
 > **Warning** This is Still WIP
 
@@ -25,63 +24,35 @@ npm install ./.codeui-preview/*.tgz
 
 The run summary includes a GitHub CLI command that downloads the tarballs to that directory. The artifact expires after 14 days. Repository maintainers can enable direct install URLs by installing the [pkg.pr.new GitHub App](https://github.com/apps/pkg-pr-new) for CodeUI.
 
-## Project Commands
+## Project commands
 
-List of cli commands available from a project root.
+Run these commands from the repository root.
 
-To use the commands, first install [pnpm](https://pnpm.io) and install dependencies with `pnpm i`.
-
-```bash
-pnpm run dev
-# Builds all packages in watch mode, and starts all playgrounds
-# turbo run dev --parallel
-
-pnpm run build
-# Builds all the packages in the monorepo
-# turbo run build --filter=!./playgrounds/*
-
-pnpm run test
-# Runs tests for all the packages in the monorepo
-# turbo run test --filter=!./playgrounds/*
-
-pnpm run typecheck
-# Runs TS typecheck for all the packages in the monorepo
-# turbo run typecheck --filter=!./playgrounds/*
-
-pnpm run build-test
-# Runs build, typecheck and test commands for all the packages in the monorepo
-# "turbo run build test typecheck --filter=!./playgrounds/*
-
-pnpm run format
-# Formats the reposotory with prettier
-# prettier -w \"packages/**/*.{js,ts,json,css,tsx,jsx,md}\" \"playgrounds/**/*.{js,ts,json,css,tsx,jsx,md}\"
-
-pnpm run changeset
-# Creates a changeset
-# changeset
-
-pnpm run version-packages
-# Applies changesets to bump package versions and update CHANGELOGs
-# "changeset version && pnpm i
-
-pnpm run release
-# Builds and publishes changed packages to npm
-# pnpm run build-test && changeset publish
-
-pnpm run update-deps
-# Updates all dependencies in the repository
-# taze -w -r && pnpm i
-```
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Builds the docs dependencies and starts workspace development tasks. |
+| `pnpm build` | Builds the whole workspace in dependency order. |
+| `pnpm build:kit` | Builds Inkstone, styles, and the Solid kit. |
+| `pnpm build:docs` | Builds the docs and the packages and apps it reads. |
+| `pnpm test` | Builds the kit and runs package tests and Storybook tests. |
+| `pnpm typecheck` | Builds the kit and checks workspace types. |
+| `pnpm build-test` | Builds, tests, and checks types across the workspace. |
+| `pnpm format` | Formats packages and apps with Prettier. |
+| `pnpm changeset` | Creates a changeset. |
+| `pnpm version-packages` | Applies changesets and refreshes the lockfile. |
+| `pnpm release` | Builds the kit and publishes eligible packages to npm. |
+| `pnpm update-deps` | Updates dependencies within their version ranges. |
 
 ## Local development
 
 ### Quickstart
 
-1. Install Node.js `^24.11.0` or `>=26.0.0`. Install pnpm `10.x`. The exact version is in the `packageManager` field of `package.json`.
-2. Install dependencies from the repository root:
+1. Install Node.js `^24.15.0` or `>=26.0.0` and the pnpm version pinned in `package.json`.
+2. Install dependencies and Chromium from the repository root. Chromium is required for browser tests.
 
    ```bash
-   pnpm i
+   pnpm install
+   pnpm exec playwright install chromium
    ```
 
 3. Start the development environment:
@@ -94,18 +65,18 @@ pnpm run update-deps
 
 ### What `pnpm run dev` starts
 
-`pnpm run dev` first runs `pnpm build:kit`. This builds `@codeui/solid` and the packages it depends on (`@codeui/styles`, `@codeui/inkstone`). The docs need this build to generate their props tables. Then `turbo run dev --parallel` starts every workspace package that has a `dev` script:
+`pnpm dev` builds the packages the docs read, including the Solid kit, the demos, and the example apps. It then runs workspace development tasks in parallel.
 
 | Package                        | Path                 | Service                                   | URL                   |
 | ------------------------------ | -------------------- | ----------------------------------------- | --------------------- |
-| `@codeui/solid`                | `packages/kit`       | Rollup in watch mode. Rebuilds `dist/`.   | No server             |
+| `@codeui/solid`                | `packages/kit`       | tsdown watches and rebuilds `dist/`.     | No server             |
 | `@codeui/docs`                 | `apps/docs`          | Documentation site (Vite, TanStack Start) | http://localhost:6150 |
 | `@codeui/examples`             | `apps/examples`      | Example apps (Vite)                       | http://localhost:6160 |
 | `@codeui/storybook-playground` | `packages/storybook` | Storybook                                 | http://localhost:6006 |
 
 Before the docs server starts, `apps/docs` also generates its props tables, copies the examples and generates the palette CSS.
 
-`@codeui/styles`, `@codeui/inkstone` and `@codeui/docs-demos` have no `dev` script. After you change one of them, run `pnpm build:kit` or `pnpm build` again.
+`@codeui/styles`, `@codeui/inkstone` and `@codeui/docs-demos` have no `dev` script. After changing styles or Inkstone, run `pnpm build:kit`. After changing a demo, run `pnpm --filter "@codeui/docs-demos..." run build`.
 
 If a port is in use, Vite and Storybook move to the next free port. Check the terminal output for the URL in use.
 
@@ -114,6 +85,6 @@ Open the docs and the examples at `localhost`, not `127.0.0.1`. Vite listens on 
 To start one service only, filter by package name:
 
 ```bash
-pnpm build:kit
+pnpm --filter "@codeui/docs^..." run build
 pnpm --filter @codeui/docs dev
 ```

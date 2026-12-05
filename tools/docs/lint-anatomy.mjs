@@ -6,7 +6,7 @@
 // 2. the demo, rendered in jsdom from the built @codeui/docs-demos client, contains every `data-cui`
 //    the section's table lists, inside the demo's own element (an overlay must render open and inline).
 //
-//   node tools/docs/lint-anatomy.mjs            (needs `pnpm --filter @codeui/docs-demos build`)
+//   node tools/docs/lint-anatomy.mjs            (needs `pnpm --filter @codeui/docs-demos... run build`)
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -49,7 +49,7 @@ for (const s of sections) {
 }
 
 if (!existsSync(client)) {
-  problems.push('packages/docs-demos is not built; run `pnpm --filter @codeui/docs-demos build` to check the rendered parts');
+  problems.push('packages/docs-demos is not built; run `pnpm --filter @codeui/docs-demos... run build` to check the rendered parts');
 } else {
   const { JSDOM } = createRequire(import.meta.url)('jsdom');
   const dom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true, url: 'http://localhost/' });

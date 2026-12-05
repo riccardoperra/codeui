@@ -23,12 +23,9 @@ export default defineConfig({
 					],
 				},
 				plugins: [
-					// storybook-solidjs-vite adds the Solid 1 `vite-plugin-solid` when the
-					// config it receives has no plugin named "solid". Under Vitest it never
-					// sees vite.config.ts, so drop it and keep @solidjs/vite-plugin from there.
 					storybookTest({
 						configDir: fileURLToPath(new URL(".storybook", import.meta.url)),
-					}).then((plugins) => plugins.filter((plugin) => plugin?.name !== "solid")),
+					}),
 				],
 				test: {
 					name: "stories",

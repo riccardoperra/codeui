@@ -14,9 +14,6 @@ lerna-debug.log
 .env.test.local
 .env.production.local
 
-# turbo
-.turbo
-
 # solid
 .solid
 
@@ -43,5 +40,6 @@ apps/docs/public/examples
 # Vitest browser failure artifacts
 __screenshots__
 .vitest-attachments
+.vitest/
 
 /packages/styles/src/generated-appearance/

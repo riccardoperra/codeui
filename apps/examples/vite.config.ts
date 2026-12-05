@@ -42,7 +42,7 @@ export default defineConfig({
 	server: { port: 6160 },
 	preview: { port: 6160 },
 	build: {
-		rollupOptions: {
+		rolldownOptions: {
 			input: {
 				index: "index.html",
 				...Object.fromEntries(pages.map(page => [page, `${page}/index.html`])),

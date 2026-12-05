@@ -3,18 +3,16 @@ name: Build and Test
 on: [ push ]
 
 jobs:
-  release:
+  test:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        node-version: [ 24.x ]
+        node-version: [24.x, 26.x]
     steps:
-      - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.34.9
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'pnpm'
@@ -22,14 +20,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm turbo run build --filter=!@codeui/docs
-
-        env:
-          CI: true
-
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
@@ -40,26 +32,24 @@ jobs:
       - name: Test
         run: pnpm test
 
-      - name: Hydration guard
-        run: pnpm test:hydration
+      - name: Build Storybook
+        run: pnpm --filter @codeui/storybook-playground run build
 
       - name: Typecheck
         if: ${{ !cancelled() }}
-        run: pnpm typecheck
+        run: pnpm -r run typecheck
 
       - name: Check public API
         if: ${{ !cancelled() }}
-        run: pnpm api:check
+        run: pnpm api:check --no-build
 
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.34.9
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24.x
           cache: 'pnpm'
@@ -68,7 +58,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build docs
-        run: pnpm turbo run build --filter=@codeui/docs...
+        run: pnpm build:docs
         env:
           CI: true
 
@@ -78,5 +68,6 @@ jobs:
       - name: Check docs Markdown routes
         run: |
           PORT=6150 node apps/docs/.output/server/index.mjs &
-          npx --yes wait-on@8.0.3 --timeout 30000 http://localhost:6150/llms.txt
+          trap 'kill "$!"' EXIT
+          curl --retry 30 --retry-connrefused --retry-delay 1 --retry-max-time 30 -fsS http://localhost:6150/llms.txt -o /dev/null
           node tools/docs/check-llms.mjs http://localhost:6150
