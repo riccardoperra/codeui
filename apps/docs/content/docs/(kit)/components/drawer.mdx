@@ -3,14 +3,98 @@ title: "Drawer"
 description: "Present edge-mounted content with drag dismissal and optional snap points."
 ---
 
-## Drawer
+## When to use
 
-Present edge-mounted content with drag dismissal and optional snap points.
+Use Drawer when an edge panel needs drag dismissal or several snap positions, such as a preview that can expand for details.
+
+## When to choose another component
+
+Use [Sheet](/docs/components/sheet) for a standard edge panel and [Dialog](/docs/components/dialog) for a centered task.
+
+## Live demo
 
 <SolidDemo name="drawer/basic" />
 
-Use a title and a close button. The portal mounts its content on the client. The `side` prop chooses the edge. For a responsive settings panel with CodeUI’s built-in layout, use [Sheet](/docs/components/sheet).
+## Anatomy
 
-Import `Drawer` from `@codeui/solid/drawer` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/drawer.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="drawer/anatomy" />
 
-The [Kobalte Drawer API](https://kobalte.dev/docs/core/components/drawer) describes the underlying behavior and props.
+The figure shows the panel open and inline. The live example uses Portal.
+
+| Export        | Renders  | `classes` key | `data-cui`            | Role     |
+| ------------- | -------- | ------------- | --------------------- | -------- |
+| `Trigger`     | `button` | —             | `drawer-trigger`      | Button   |
+| `Overlay`     | `div`    | —             | `drawer-overlay`      | —        |
+| `Content`     | `div`    | —             | `drawer-content`      | `dialog` |
+| `Title`       | `h2`     | —             | `drawer-title`        | Heading  |
+| `Description` | `p`      | —             | `drawer-description`  | —        |
+| `CloseButton` | `button` | —             | `drawer-close-button` | Button   |
+
+## Variants and states
+
+Use top or bottom for a panel from a horizontal edge, and left or right for a side panel. Use snap points to limit where a dragged panel comes to rest.
+
+## Ready API
+
+### `Drawer`
+
+Import `Drawer` from `@codeui/solid/drawer` or `@codeui/solid`. Compose the root with its attached parts.
+
+Use side to choose the edge. For a panel with snap points, keep the initial and controlled snap positions in the configured set.
+
+<PropsTable name="Drawer" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/drawer) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Drawer` from `@codeui/solid/drawer` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                 | Purpose                                                                  |
+| -------------------- | ------------------------------------------------------------------------ |
+| `Drawer.Root`        | Starts the component context and owns the state used by its descendants. |
+| `Drawer.CloseButton` | Dismisses the open panel.                                                |
+| `Drawer.Content`     | Contains the component’s body.                                           |
+| `Drawer.Description` | Associates supplementary information with the control.                   |
+| `Drawer.Overlay`     | Draws the scrim behind the open panel.                                   |
+| `Drawer.Portal`      | Moves overlay content to a separate DOM container.                       |
+| `Drawer.Trigger`     | Opens or toggles the associated content.                                 |
+| `Drawer.Title`       | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/drawer.css`. The `@codeui/styles/drawer` subpath exports class names such as `closeButton`, `content`, `description`.
+
+## Accessibility
+
+### Keyboard
+
+| Key              | Action                                                  |
+| ---------------- | ------------------------------------------------------- |
+| Enter or Space   | Opens the drawer from Trigger or activates CloseButton. |
+| Tab or Shift+Tab | Cycles through interactive content while modal.         |
+| Escape           | Dismisses the drawer.                                   |
+
+### ARIA and focus
+
+Use Title to name the panel and Description for its purpose or instructions. Initial focus can be set with Content’s open autofocus callback.
+
+## SSR notes
+
+The trigger renders inline on the server. Keep Content and Overlay in Portal in application code. The drawer content attaches browser drag handlers when it mounts. The inline anatomy figure opens after hydration.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-surface-scrim`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Set side to right for details alongside a desktop workspace. Keep a CloseButton visible in the panel.
+
+<SolidDemo name="drawer/composition" />
+
+## Related
+
+[Sheet](/docs/components/sheet) · [Dialog](/docs/components/dialog)

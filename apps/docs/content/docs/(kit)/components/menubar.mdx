@@ -3,14 +3,100 @@ title: "Menubar"
 description: "Group application commands into menus on a persistent row."
 ---
 
-## Menubar
+## When to use
 
-Group application commands into menus on a persistent row.
+Use Menubar for persistent desktop-style command groups, such as File and Edit.
+
+## When to choose another component
+
+Use [DropdownMenu](/docs/components/dropdown-menu) for one command group and [NavigationMenu](/docs/components/navigation-menu) for destinations.
+
+## Live demo
 
 <SolidDemo name="menubar/basic" />
 
-Use one `Menubar.Menu` per top-level group. Arrow keys move between triggers and menu items.
+## Anatomy
 
-Import `Menubar` from `@codeui/solid/menubar` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/menubar.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="menubar/anatomy" />
 
-The [Kobalte Menubar API](https://kobalte.dev/docs/core/components/menubar) describes the underlying behavior and props.
+| Export    | Renders  | `classes` key | `data-cui`        | Role       |
+| --------- | -------- | ------------- | ----------------- | ---------- |
+| `Root`    | `div`    | —             | `menubar`         | `menubar`  |
+| `Trigger` | `button` | —             | `menubar-trigger` | `menuitem` |
+
+## Ready API
+
+### `Menubar`
+
+Import `Menubar` from `@codeui/solid/menubar` or `@codeui/solid`. Compose the root with its attached parts.
+
+Put each top-level Trigger and its Content in a Menu. Use stable menu values when controlling which menu is active.
+
+<PropsTable name="Menubar" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/menubar) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Menubar` from `@codeui/solid/menubar` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                            | Purpose                                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------------ |
+| `Menubar.Root`                                  | Starts the component context and owns the state used by its descendants. |
+| `Menubar.Arrow`                                 | Draws the pointer on an anchored panel.                                  |
+| `Menubar.CheckboxItem`                          | Toggles an independent item state.                                       |
+| `Menubar.Content`                               | Contains the component’s body.                                           |
+| `Menubar.GroupLabel`                            | Names a group of related items.                                          |
+| `Menubar.ItemDescription`                       | Adds supporting text to an item.                                         |
+| `Menubar.ItemIndicator`                         | Shows the selection state inside an item.                                |
+| `Menubar.ItemLabel`                             | Provides the item’s accessible label.                                    |
+| `Menubar.Menu`                                  | Associates one top-level trigger with its list of commands.              |
+| `Menubar.Portal`                                | Moves overlay content to a separate DOM container.                       |
+| `Menubar.RadioGroup`                            | Coordinates a set of mutually exclusive items.                           |
+| `Menubar.RadioItem`                             | Selects one value in its radio group.                                    |
+| `Menubar.Separator`                             | Separates adjacent groups.                                               |
+| `Menubar.Sub`                                   | Provides the state for a submenu.                                        |
+| `Menubar.SubContent`                            | Contains the submenu’s items.                                            |
+| `Menubar.SubTrigger`                            | Opens the submenu from its parent menu.                                  |
+| `Menubar.Trigger`                               | Opens or toggles the associated content.                                 |
+| `Menubar.Group`, `Menubar.Icon`, `Menubar.Item` | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/menubar.css`. The `@codeui/styles/menubar` subpath exports class names such as `content`, `root`, `trigger`.
+
+## Accessibility
+
+### Keyboard
+
+| Key            | Action                                                |
+| -------------- | ----------------------------------------------------- |
+| Tab            | Moves focus into the bar.                             |
+| Left or Right  | Moves among top-level triggers in a horizontal bar.   |
+| Up or Down     | Moves among items in an open menu.                    |
+| Enter or Space | Opens the focused menu or activates the focused item. |
+| Escape         | Closes the open menu.                                 |
+
+### ARIA and focus
+
+Give the bar a name that describes the application or command scope. Keep submenu triggers and menu items within the same menu context.
+
+## SSR notes
+
+Render the same top-level menus on the server and client. Keep controlled active values consistent through hydration.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-popper-content-available-height`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Add a Menu per command group and use separators inside each list.
+
+<SolidDemo name="menubar/composition" />
+
+## Related
+
+[DropdownMenu](/docs/components/dropdown-menu) · [NavigationMenu](/docs/components/navigation-menu)

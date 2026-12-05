@@ -3,14 +3,86 @@ title: "CheckboxGroup"
 description: "Choose any number of options from a labeled group."
 ---
 
-## CheckboxGroup
+## When to use
 
-Choose any number of options from a labeled group.
+Use CheckboxGroup for independent choices submitted as one form field, such as notification preferences.
+
+## When to choose another component
+
+Use [Checkbox](/docs/components/checkbox) for a single boolean and [RadioList](/docs/components/radio-list) for mutually exclusive choices.
+
+## Live demo
 
 <SolidDemo name="checkbox-group/basic" />
 
-Use `value` with `onChange` to control the selected values. Use `defaultValue` to set the initial selection.
+## Anatomy
 
-Import `CheckboxGroup` from `@codeui/solid/checkbox-group` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/checkbox-group.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="checkbox-group/anatomy" />
 
-The [Kobalte CheckboxGroup API](https://kobalte.dev/docs/core/components/checkbox-group) describes the underlying behavior and props.
+| Export  | Renders | `classes` key | `data-cui`             | Role    |
+| ------- | ------- | ------------- | ---------------------- | ------- |
+| `Root`  | `div`   | `root`        | `checkbox-group`       | `group` |
+| `Label` | `span`  | `label`       | `checkbox-group-label` | —       |
+| `Items` | `div`   | `items`       | `checkbox-group-items` | —       |
+| `Item`  | `div`   | `item`        | `checkbox`             | `group` |
+
+## Variants and states
+
+Use a vertical layout for longer labels or a horizontal layout for short options that fit side by side.
+
+## Ready API
+
+### `CheckboxGroup`
+
+Import `CheckboxGroup` from `@codeui/solid/checkbox-group` or `@codeui/solid`.
+
+Each option provides a stable value and a label. The current value is the list of checked option values. Use orientation to choose a row or column.
+
+<PropsTable name="CheckboxGroup" />
+
+#### Behavior props
+
+<PropsTable name="CheckboxGroupBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/checkbox-group) for inherited props and behavior.
+
+## Styled parts API
+
+Import `CheckboxGroup` from `@codeui/solid/checkbox-group` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                         | Purpose                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `CheckboxGroup.Root`         | Starts the component context and owns the state used by its descendants. |
+| `CheckboxGroup.Label`        | Provides the visible label.                                              |
+| `CheckboxGroup.Item`         | Renders a CodeUI Checkbox tied to the group by value.                    |
+| `CheckboxGroup.Description`  | Associates supplementary information with the control.                   |
+| `CheckboxGroup.ErrorMessage` | Shows validation feedback for an invalid field.                          |
+| `CheckboxGroup.Items`        | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/checkbox-group.css`. The `@codeui/styles/checkbox-group` subpath exports class names such as `root`, `label`, `items`.
+
+## Accessibility
+
+Tab reaches each enabled checkbox. Space toggles the focused checkbox. Give the group a label that names the shared question.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-space-2`, `--cui-space-4`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use a horizontal layout for short option labels when the available width allows it.
+
+<SolidDemo name="checkbox-group/composition" />
+
+## Related
+
+[Checkbox](/docs/components/checkbox) · [RadioList](/docs/components/radio-list) · [ToggleGroup](/docs/components/toggle-group)

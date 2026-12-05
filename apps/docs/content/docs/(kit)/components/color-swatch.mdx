@@ -3,14 +3,68 @@ title: "ColorSwatch"
 description: "Show a color sample."
 ---
 
-## ColorSwatch
+## When to use
 
-Show a color sample.
+Use ColorSwatch to display a color sample beside a name or value.
+
+## When to choose another component
+
+Use [ColorSwatchPicker](/docs/components/color-swatch-picker) when users can select a swatch and [ColorPicker](/docs/components/color-picker) when they can edit it.
+
+## Live demo
 
 <SolidDemo name="color-swatch/basic" />
 
-Use a swatch picker when the user can choose the color.
+## Anatomy
 
-Import `ColorSwatch` from `@codeui/solid/color-swatch` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/color-swatch.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="color-swatch/anatomy" />
 
-The [Kobalte ColorSwatch API](https://kobalte.dev/docs/core/components/color-swatch) describes the underlying behavior and props.
+| Export | Renders | `classes` key | `data-cui`     | Role  |
+| ------ | ------- | ------------- | -------------- | ----- |
+| `Root` | `div`   | —             | `color-swatch` | `img` |
+
+## Ready API
+
+### `ColorSwatch`
+
+Import `ColorSwatch` from `@codeui/solid/color-swatch` or `@codeui/solid`.
+
+Pass a Color value or accepted color string. Transparent swatches show the surface behind them. Add a checker background where users need to perceive transparency.
+
+<PropsTable name="ColorSwatch" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/color-swatch) for inherited props and behavior.
+
+## Styled parts API
+
+| Part               | Purpose                                                                  |
+| ------------------ | ------------------------------------------------------------------------ |
+| `ColorSwatch.Root` | Starts the component context and owns the state used by its descendants. |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/color-swatch.css`. The `@codeui/styles/color-swatch` subpath exports class names such as `root`.
+
+## Accessibility
+
+A swatch has no keyboard interaction. Give a meaningful sample a colorName or accessible label and pair color with text where it conveys information.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-radius-badge`, `--cui-space-6`, `--cui-border-width`, `--cui-border-divider`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Pair the visual swatch with a text label and a hex value.
+
+<SolidDemo name="color-swatch/composition" />
+
+## Related
+
+[ColorSwatchPicker](/docs/components/color-swatch-picker) · [ColorPicker](/docs/components/color-picker)

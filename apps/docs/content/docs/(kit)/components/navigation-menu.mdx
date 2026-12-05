@@ -3,14 +3,99 @@ title: "NavigationMenu"
 description: "Group related navigation links under top-level triggers."
 ---
 
-## NavigationMenu
+## When to use
 
-Group related navigation links under top-level triggers.
+Use NavigationMenu when related destinations need a flyout under a site or workspace header.
+
+## When to choose another component
+
+Use [Menubar](/docs/components/menubar) for commands and [Breadcrumbs](/docs/components/breadcrumbs) for the current path.
+
+## Live demo
 
 <SolidDemo name="navigation-menu/basic" />
 
-Render a single viewport for the menus under the root. Place destination links in `NavigationMenu.Item`.
+## Anatomy
 
-Import `NavigationMenu` from `@codeui/solid/navigation-menu` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/navigation-menu.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="navigation-menu/anatomy" />
 
-The [Kobalte NavigationMenu API](https://kobalte.dev/docs/core/components/navigation-menu) describes the underlying behavior and props.
+| Export    | Renders  | `classes` key | `data-cui`                | Role       |
+| --------- | -------- | ------------- | ------------------------- | ---------- |
+| `Root`    | `ul`     | —             | `navigation-menu`         | `menubar`  |
+| `Trigger` | `button` | —             | `navigation-menu-trigger` | `menuitem` |
+
+## Ready API
+
+### `NavigationMenu`
+
+Import `NavigationMenu` from `@codeui/solid/navigation-menu` or `@codeui/solid`. Compose the root with its attached parts.
+
+Group each Trigger and its Content in a Menu. Render destinations with Item and href. Put Viewport in the root when using a shared panel.
+
+<PropsTable name="NavigationMenu" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/navigation-menu) for inherited props and behavior.
+
+## Styled parts API
+
+Import `NavigationMenu` from `@codeui/solid/navigation-menu` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                          | Purpose                                                                      |
+| --------------------------------------------- | ---------------------------------------------------------------------------- |
+| `NavigationMenu.Root`                         | Starts the component context and owns the state used by its descendants.     |
+| `NavigationMenu.Arrow`                        | Draws the pointer on an anchored panel.                                      |
+| `NavigationMenu.CheckboxItem`                 | Toggles an independent item state.                                           |
+| `NavigationMenu.Content`                      | Contains the component’s body.                                               |
+| `NavigationMenu.GroupLabel`                   | Names a group of related items.                                              |
+| `NavigationMenu.Item`                         | Renders a destination link. Pass href to preserve normal browser navigation. |
+| `NavigationMenu.ItemDescription`              | Adds supporting text to an item.                                             |
+| `NavigationMenu.ItemIndicator`                | Shows the selection state inside an item.                                    |
+| `NavigationMenu.ItemLabel`                    | Provides the item’s accessible label.                                        |
+| `NavigationMenu.Menu`                         | Associates a navigation trigger with its panel.                              |
+| `NavigationMenu.Portal`                       | Moves overlay content to a separate DOM container.                           |
+| `NavigationMenu.RadioGroup`                   | Coordinates a set of mutually exclusive items.                               |
+| `NavigationMenu.RadioItem`                    | Selects one value in its radio group.                                        |
+| `NavigationMenu.Separator`                    | Separates adjacent groups.                                                   |
+| `NavigationMenu.Sub`                          | Provides the state for a submenu.                                            |
+| `NavigationMenu.SubContent`                   | Contains the submenu’s items.                                                |
+| `NavigationMenu.SubTrigger`                   | Opens the submenu from its parent menu.                                      |
+| `NavigationMenu.Trigger`                      | Opens or toggles the associated content.                                     |
+| `NavigationMenu.Viewport`                     | Hosts the active navigation panel.                                           |
+| `NavigationMenu.Group`, `NavigationMenu.Icon` | Supporting parts for the visible layout.                                     |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/navigation-menu.css`. The `@codeui/styles/navigation-menu` subpath exports class names such as `content`, `item`, `root`.
+
+## Accessibility
+
+### Keyboard
+
+| Key            | Action                         |
+| -------------- | ------------------------------ |
+| Enter or Space | Activates the focused trigger. |
+| Escape         | Dismisses the active panel.    |
+
+### ARIA and focus
+
+Use an enclosing navigation landmark when the links form a site navigation region. Use href for destination items, including links inside a panel.
+
+## SSR notes
+
+Render top-level triggers inline on the server. Match the menu value on the client when using a controlled active panel.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-surface-dialog`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Place related destinations in one panel and give each item an href.
+
+<SolidDemo name="navigation-menu/composition" />
+
+## Related
+
+[Menubar](/docs/components/menubar) · [Breadcrumbs](/docs/components/breadcrumbs)

@@ -3,14 +3,91 @@ title: "ColorArea"
 description: "Adjust two color channels on a single surface."
 ---
 
-## ColorArea
+## When to use
 
-Adjust two color channels on a single surface.
+Use ColorArea to adjust two channels of the same color in a two-dimensional plane.
+
+## When to choose another component
+
+Use [ColorSlider](/docs/components/color-slider) for one channel and [ColorPicker](/docs/components/color-picker) for a complete editor.
+
+## Live demo
 
 <SolidDemo name="color-area/basic" />
 
-Use a visible label to name the controlled channels. The thumb supports keyboard adjustments.
+## Anatomy
 
-Import `ColorArea` from `@codeui/solid/color-area` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/color-area.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="color-area/anatomy" />
 
-The [Kobalte ColorArea API](https://kobalte.dev/docs/core/components/color-area) describes the underlying behavior and props.
+| Export         | Renders | `classes` key | `data-cui`                  | Role           |
+| -------------- | ------- | ------------- | --------------------------- | -------------- |
+| `Root`         | `div`   | —             | `color-area`                | `group`        |
+| `Plane`        | `div`   | —             | `color-area-plane`          | —              |
+| `Background`   | `div`   | —             | `color-area-background`     | —              |
+| `Thumb`        | `span`  | —             | `color-area-thumb`          | `presentation` |
+| `HiddenInputX` | `input` | —             | `color-area-hidden-input-x` | —              |
+| `HiddenInputY` | `input` | —             | `color-area-hidden-input-y` | —              |
+
+## Variants and states
+
+Use saturation and lightness for an HSL plane or saturation and brightness for an HSB plane. Choose two RGB channels for an RGB plane.
+
+## Ready API
+
+### `ColorArea`
+
+Import `ColorArea` from `@codeui/solid/color-area` or `@codeui/solid`.
+
+Set colorSpace and both axes when the plane has a specific meaning, such as saturation and brightness in HSB. Without explicit axes, the color space determines the default channels.
+
+#### Behavior props
+
+<PropsTable name="ColorAreaBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/color-area) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ColorArea` from `@codeui/solid/color-area` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                     | Purpose                                                                  |
+| ------------------------ | ------------------------------------------------------------------------ |
+| `ColorArea.Root`         | Starts the component context and owns the state used by its descendants. |
+| `ColorArea.Background`   | Draws the two-channel color gradient.                                    |
+| `ColorArea.Description`  | Associates supplementary information with the control.                   |
+| `ColorArea.ErrorMessage` | Shows validation feedback for an invalid field.                          |
+| `ColorArea.HiddenInputX` | Exposes the horizontal axis as an input.                                 |
+| `ColorArea.HiddenInputY` | Exposes the vertical axis as an input.                                   |
+| `ColorArea.Label`        | Provides the visible label.                                              |
+| `ColorArea.Plane`        | Positions the background and thumb together.                             |
+| `ColorArea.Thumb`        | Marks the current value and provides a drag target.                      |
+
+`useColorAreaContext` reads the active component context from a descendant.
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/color-area.css`. The `@codeui/styles/color-area` subpath exports class names such as `background`, `description`, `errorMessage`.
+
+## Accessibility
+
+Tab reaches the visually hidden axis sliders. Use the arrow keys to adjust the active axis. Keep the focus indicator visible around the thumb in a custom plane.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-surface-input`, `--cui-surface-input-accent`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-radius-card`, `--cui-text-label`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use explicit saturation and brightness axes in HSB.
+
+<SolidDemo name="color-area/composition" />
+
+## Related
+
+[ColorSlider](/docs/components/color-slider) · [ColorPicker](/docs/components/color-picker)

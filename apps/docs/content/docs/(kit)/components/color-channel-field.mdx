@@ -3,14 +3,84 @@ title: "ColorChannelField"
 description: "Edit a single numeric color channel."
 ---
 
-## ColorChannelField
+## When to use
 
-Edit a single numeric color channel.
+Use ColorChannelField to edit one precise channel as a number, such as HSL hue or alpha.
+
+## When to choose another component
+
+Use [ColorField](/docs/components/color-field) to enter the full color and [ColorSlider](/docs/components/color-slider) to adjust a channel visually.
+
+## Live demo
 
 <SolidDemo name="color-channel-field/basic" />
 
-Choose a channel supported by the active color space.
+## Anatomy
 
-Import `ColorChannelField` from `@codeui/solid/color-channel-field` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/color-channel-field.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="color-channel-field/anatomy" />
 
-The [Kobalte ColorChannelField API](https://kobalte.dev/docs/core/components/color-channel-field) describes the underlying behavior and props.
+| Export             | Renders  | `classes` key | `data-cui`                         | Role         |
+| ------------------ | -------- | ------------- | ---------------------------------- | ------------ |
+| `Root`             | `div`    | —             | `color-channel-field`              | `group`      |
+| `Group`            | `div`    | —             | `color-channel-field-group`        | —            |
+| `Input`            | `input`  | —             | `color-channel-field-input`        | `spinbutton` |
+| `IncrementTrigger` | `button` | —             | `color-channel-field-increment`    | Button       |
+| `DecrementTrigger` | `button` | —             | `color-channel-field-decrement`    | Button       |
+| `HiddenInput`      | `input`  | —             | `color-channel-field-hidden-input` | —            |
+
+## Ready API
+
+### `ColorChannelField`
+
+Import `ColorChannelField` from `@codeui/solid/color-channel-field` or `@codeui/solid`.
+
+Choose channel and set colorSpace when the incoming color uses a different space. The default composition shows an input and step buttons.
+
+#### Behavior props
+
+<PropsTable name="ColorChannelFieldBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/color-channel-field) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ColorChannelField` from `@codeui/solid/color-channel-field` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                                 | Purpose                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------ |
+| `ColorChannelField.Root`                             | Starts the component context and owns the state used by its descendants. |
+| `ColorChannelField.DecrementTrigger`                 | Steps the channel value down.                                            |
+| `ColorChannelField.Description`                      | Associates supplementary information with the control.                   |
+| `ColorChannelField.ErrorMessage`                     | Shows validation feedback for an invalid field.                          |
+| `ColorChannelField.HiddenInput`                      | Connects the value to native form submission.                            |
+| `ColorChannelField.IncrementTrigger`                 | Steps the channel value up.                                              |
+| `ColorChannelField.Label`                            | Provides the visible label.                                              |
+| `ColorChannelField.Group`, `ColorChannelField.Input` | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/color-channel-field.css`. The `@codeui/styles/color-channel-field` subpath exports class names such as `controls`, `description`, `errorMessage`.
+
+## Accessibility
+
+Type a value into the input or use the increment and decrement controls. Give the channel a name that includes the unit when it matters.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-text-label`, `--cui-font-line-height-sm`, `--cui-text-hint`, `--cui-font-line-height-xs`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use a numeric lightness field with one-unit steps.
+
+<SolidDemo name="color-channel-field/composition" />
+
+## Related
+
+[ColorField](/docs/components/color-field) · [ColorSlider](/docs/components/color-slider)

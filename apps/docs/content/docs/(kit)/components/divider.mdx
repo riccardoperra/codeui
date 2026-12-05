@@ -3,14 +3,72 @@ title: "Divider"
 description: "Separate adjacent regions with space and an optional label."
 ---
 
-## Divider
+## When to use
 
-Separate adjacent regions with space and an optional label.
+Use Divider to label the boundary between two sections, such as basic and advanced options.
+
+## When to choose another component
+
+Use [Separator](/docs/components/separator) for an unlabeled boundary, such as a split between groups of toolbar actions.
+
+## Live demo
 
 <SolidDemo name="divider/basic" />
 
-Set `orientation="vertical"` when the regions sit side by side.
+## Anatomy
 
-Import `Divider` from `@codeui/solid/divider` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/divider.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="divider/anatomy" />
 
-The [Kobalte Divider API](https://kobalte.dev/docs/core/components/divider) describes the underlying behavior and props.
+| Export    | Renders | `classes` key | `data-cui` | Role        |
+| --------- | ------- | ------------- | ---------- | ----------- |
+| `Divider` | `div`   | —             | `divider`  | `separator` |
+
+## Variants and states
+
+Use orientation for the divider direction and inset to add space at each end.
+
+## Ready API
+
+### `Divider`
+
+Import `Divider` from `@codeui/solid/divider` or `@codeui/solid`.
+
+Use the default horizontal orientation between stacked groups. Set orientation to vertical between items in a row. Inset pulls the divider in from its edges.
+
+<PropsTable name="Divider" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/divider) for inherited props and behavior.
+
+## Styled parts API
+
+| Part      | Purpose                              |
+| --------- | ------------------------------------ |
+| `Divider` | Renders the styled element directly. |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/divider.css`. The `@codeui/styles/divider` subpath exports class names such as `root`.
+
+## Accessibility
+
+Divider adds no tab stops. Keep action controls outside it and use a heading when readers need the label in the document outline.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-muted`, `--cui-font-line-height-snug`, `--cui-space-2`, `--cui-font-size-xs`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use an inset to align a labeled boundary with the neighboring content.
+
+<SolidDemo name="divider/composition" />
+
+## Related
+
+[Separator](/docs/components/separator)

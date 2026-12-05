@@ -3,14 +3,83 @@ title: "Card"
 description: "Group related content on one surface."
 ---
 
-## Card
+## When to use
 
-Group related content on one surface.
+Use Card to group the title, content, and actions for one subject, such as workspace settings.
+
+## When to choose another component
+
+Use [OptionCard](/docs/components/option-card) for a selectable option and [Alert](/docs/components/alert) for a message that needs attention.
+
+## Live demo
 
 <SolidDemo name="card/basic" />
 
-Use `Card.HeaderAction` for an action associated with the heading.
+## Anatomy
 
-Import `Card` from `@codeui/solid/card` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/card.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="card/anatomy" />
 
-The [Kobalte Card API](https://kobalte.dev/docs/core/components/card) describes the underlying behavior and props.
+| Export        | Renders | `classes` key | `data-cui`         | Role    |
+| ------------- | ------- | ------------- | ------------------ | ------- |
+| `Root`        | `div`   | —             | `card`             | —       |
+| `Header`      | `div`   | —             | `card-header`      | —       |
+| `Title`       | `h3`    | —             | `card-title`       | Heading |
+| `Description` | `p`     | —             | `card-description` | —       |
+| `Content`     | `div`   | —             | `card-content`     | —       |
+| `Footer`      | `div`   | —             | `card-footer`      | —       |
+
+## Ready API
+
+### `Card`
+
+Import `Card` from `@codeui/solid/card` or `@codeui/solid`.
+
+The ready layout includes a header when given title, description, or headerAction. Put the primary action in footer and compact contextual actions in headerAction.
+
+<PropsTable name="Card" />
+
+#### Behavior props
+
+<PropsTable name="CardBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/card) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Card` from `@codeui/solid/card` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                       | Purpose                                                                  |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| `Card.Root`                                | Starts the component context and owns the state used by its descendants. |
+| `Card.Content`                             | Contains the component’s body.                                           |
+| `Card.Description`                         | Associates supplementary information with the control.                   |
+| `Card.HeaderAction`                        | Places an action beside the card title and description.                  |
+| `Card.Footer`, `Card.Header`, `Card.Title` | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/card.css`. The `@codeui/styles/card` subpath exports class names such as `content`, `description`, `footer`.
+
+## Accessibility
+
+Card adds no tab stop. Its heading defaults to h3. With the parts API, choose the Title element that fits the enclosing heading hierarchy.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-radius-card`, `--cui-surface-canvas`, `--cui-text-default`, `--cui-font-line-height-normal`, `--cui-font-line-height-snug`, `--cui-text-muted`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Put a compact edit action in headerAction and keep the main export action in the footer.
+
+<SolidDemo name="card/composition" />
+
+## Related
+
+[OptionCard](/docs/components/option-card) · [Alert](/docs/components/alert)

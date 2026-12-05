@@ -3,14 +3,95 @@ title: "Steps"
 description: "Show progress through an ordered workflow."
 ---
 
-## Steps
+## When to use
 
-Show progress through an ordered workflow.
+Use Steps for a process with a known sequence, such as entering export details and reviewing the result.
+
+## When to choose another component
+
+Use [Tabs](/docs/components/tabs) for peers the user can visit in any order and [Progress](/docs/components/progress) for a background task.
+
+## Live demo
 
 <SolidDemo name="steps/basic" />
 
-Pass an ordered `items` array with a title and content for each step. Supply `previousLabel` and `nextLabel` to render navigation buttons. For a custom layout, compose the styled parts inside `Steps.Root`.
+## Anatomy
 
-Import `Steps` from `@codeui/solid/steps` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/steps.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="steps/anatomy" />
 
-The [Kobalte Steps API](https://kobalte.dev/docs/core/components/steps) describes the underlying behavior and props.
+| Export        | Renders  | `classes` key | `data-cui`           | Role      |
+| ------------- | -------- | ------------- | -------------------- | --------- |
+| `Root`        | `div`    | —             | `steps`              | —         |
+| `List`        | `div`    | —             | `steps-list`         | `tablist` |
+| `Item`        | `div`    | —             | `steps-item`         | —         |
+| `Trigger`     | `button` | —             | `steps-trigger`      | `tab`     |
+| `Indicator`   | `div`    | —             | `steps-indicator`    | —         |
+| `Content`     | `div`    | —             | `steps-content`      | —         |
+| Action layout | `div`    | —             | `steps-actions`      | —         |
+| `PrevTrigger` | `button` | —             | `steps-prev-trigger` | Button    |
+| `NextTrigger` | `button` | —             | `steps-next-trigger` | Button    |
+
+## Variants and states
+
+Use linear mode for ordered tasks. Supply completedContent when the workflow needs a separate final view.
+
+## Ready API
+
+### `Steps`
+
+Import `Steps` from `@codeui/solid/steps` or `@codeui/solid`.
+
+Each item provides a title and content. Steps derives the count from items. Linear mode gates navigation through the sequence. previousLabel and nextLabel render the corresponding navigation controls.
+
+<PropsTable name="Steps" />
+
+#### Behavior props
+
+<PropsTable name="StepsBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/steps) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Steps` from `@codeui/solid/steps` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                       | Purpose                                                                  |
+| -------------------------- | ------------------------------------------------------------------------ |
+| `Steps.Root`               | Starts the component context and owns the state used by its descendants. |
+| `Steps.CompletedContent`   | Displays the content after completing the workflow.                      |
+| `Steps.Content`            | Shows one step body at the matching index.                               |
+| `Steps.Indicator`          | Shows the current state or decorates the control.                        |
+| `Steps.NextTrigger`        | Moves the component forward.                                             |
+| `Steps.PrevTrigger`        | Moves the component backward.                                            |
+| `Steps.Progress`           | Exposes step completion as a progress measurement.                       |
+| `Steps.Separator`          | Separates adjacent groups.                                               |
+| `Steps.Trigger`            | Navigates to the associated step when it is available.                   |
+| `Steps.Item`, `Steps.List` | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/steps.css`. The `@codeui/styles/steps` subpath exports class names such as `completedContent`, `content`, `indicator`.
+
+## Accessibility
+
+Tab reaches available step and navigation buttons. Enter and Space activate a focused button. Use distinct titles for each step so its purpose is clear when announced.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-default`, `--cui-font-line-height-normal`, `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-font-line-height-snug`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use linear navigation and a completion message announced with role="status".
+
+<SolidDemo name="steps/composition" />
+
+## Related
+
+[Tabs](/docs/components/tabs) · [Progress](/docs/components/progress)

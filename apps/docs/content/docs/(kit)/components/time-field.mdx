@@ -3,14 +3,96 @@ title: "TimeField"
 description: "Enter a time in editable hour and minute segments."
 ---
 
-## TimeField
+## When to use
 
-Enter a time in editable hour and minute segments.
+Use TimeField for a local time of day, such as the start of a shift.
+
+## When to choose another component
+
+Use [DateField](/docs/components/date-field) for an entry that includes a calendar date.
+
+## Live demo
 
 <SolidDemo name="time-field/basic" />
 
-Set `granularity` to show seconds or accept hours only. Pass `name` to include the value in form submission.
+## Anatomy
 
-Import `TimeField` from `@codeui/solid/time-field` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/time-field.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="time-field/anatomy" />
 
-The [Kobalte TimeField API](https://kobalte.dev/docs/core/components/time-field) describes the underlying behavior and props.
+| Export    | Renders | `classes` key | `data-cui`           | Role           |
+| --------- | ------- | ------------- | -------------------- | -------------- |
+| `Root`    | `div`   | `root`        | `time-field`         | `group`        |
+| `Label`   | `span`  | `label`       | `time-field-label`   | —              |
+| `Input`   | `div`   | `input`       | `time-field-input`   | `presentation` |
+| `Segment` | `div`   | `segment`     | `time-field-segment` | `spinbutton`   |
+
+## Variants
+
+Use `variant="filled"` for the default field surface or `variant="inline"` for a bottom rule. Keep `size` consistent with adjacent fields.
+
+## Ready API
+
+### `TimeField`
+
+Import `TimeField` from `@codeui/solid/time-field` or `@codeui/solid`.
+
+Use hourCycle for a fixed 12-hour or 24-hour presentation and granularity to include seconds. min and max constrain the TimeField value.
+
+<PropsTable name="TimeField" />
+
+#### Behavior props
+
+<PropsTable name="TimeFieldBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/time-field) for inherited props and behavior.
+
+## Styled parts API
+
+Import `TimeField` from `@codeui/solid/time-field` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                     | Purpose                                                                  |
+| ------------------------ | ------------------------------------------------------------------------ |
+| `TimeField.Root`         | Starts the component context and owns the state used by its descendants. |
+| `TimeField.Label`        | Provides the visible label.                                              |
+| `TimeField.Segment`      | Renders one editable date or time segment.                               |
+| `TimeField.HiddenInput`  | Connects the value to native form submission.                            |
+| `TimeField.Description`  | Associates supplementary information with the control.                   |
+| `TimeField.ErrorMessage` | Shows validation feedback for an invalid field.                          |
+| `TimeField.Input`        | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/time-field.css`. The `@codeui/styles/time-field` subpath exports class names such as `root`, `input`, `segment`.
+
+## Accessibility
+
+### Keyboard
+
+| Key        | Action                                         |
+| ---------- | ---------------------------------------------- |
+| Up or Down | Adjusts the active time segment.               |
+| Digits     | Enter a value into the active numeric segment. |
+
+### ARIA and focus
+
+Label the complete control with the time being entered. Supply description if users need to know a timezone or scheduling constraint.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client. Provide the same initial date and locale when the rendered text depends on them.
+
+## Theming hooks
+
+The stylesheet uses `--cui-focus-color`, `--cui-radius-badge`, `--cui-text-hint`, `--cui-text-muted`, `--cui-action-brand-soft-base`, `--cui-action-brand-soft-text`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Include seconds and use a 24-hour clock for a scheduled start time.
+
+<SolidDemo name="time-field/composition" />
+
+## Related
+
+[DateField](/docs/components/date-field)

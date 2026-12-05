@@ -3,14 +3,109 @@ title: "Calendar"
 description: "Select dates in an inline month grid."
 ---
 
-## Calendar
+## When to use
 
-Select dates in an inline month grid.
+Use Calendar for inline date selection when users need to see the month as they choose.
+
+## When to choose another component
+
+Use [DatePicker](/docs/components/date-picker) to show the calendar on demand and [DateField](/docs/components/date-field) for typed entry.
+
+## Live demo
 
 <SolidDemo name="calendar/basic" />
 
-Use `selectionMode` to choose a single date, multiple dates, or a range. Arrow keys move between days.
+## Anatomy
 
-Import `Calendar` from `@codeui/solid/calendar` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/calendar.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="calendar/anatomy" />
 
-The [Kobalte Calendar API](https://kobalte.dev/docs/core/components/calendar) describes the underlying behavior and props.
+| Export                | Renders  | `classes` key    | `data-cui`                  | Role       |
+| --------------------- | -------- | ---------------- | --------------------------- | ---------- |
+| `Root`                | `div`    | `root`           | `calendar`                  | `group`    |
+| `Header`              | `header` | `header`         | `calendar-header`           | —          |
+| `PrevTrigger`         | `button` | `prevTrigger`    | `calendar-prev-trigger`     | Button     |
+| `Heading`             | `h2`     | `heading`        | `calendar-heading`          | Heading    |
+| `NextTrigger`         | `button` | `nextTrigger`    | `calendar-next-trigger`     | Button     |
+| `Body`                | `div`    | `body`           | `calendar-body`             | —          |
+| `Grid`                | `table`  | `grid`           | `calendar-grid`             | `grid`     |
+| `GridHeader`          | `thead`  | —                | `calendar-grid-header`      | —          |
+| `GridHeaderRow`       | `tr`     | —                | `calendar-grid-header-row`  | —          |
+| `GridHeaderCell`      | `th`     | `gridHeaderCell` | `calendar-grid-header-cell` | —          |
+| `GridBody`            | `tbody`  | —                | `calendar-grid-body`        | —          |
+| `GridBodyRow`         | `tr`     | —                | `calendar-grid-body-row`    | —          |
+| `GridBodyCell`        | `td`     | —                | `calendar-grid-body-cell`   | `gridcell` |
+| `GridBodyCellTrigger` | `div`    | `cellTrigger`    | `calendar-cell-trigger`     | `button`   |
+
+## Variants and states
+
+Use single, multiple, or range selection. The range example below shows an initial start and end date.
+
+## Ready API
+
+### `Calendar`
+
+Import `Calendar` from `@codeui/solid/calendar` or `@codeui/solid`.
+
+Use `selectionMode="single"` with a `Date`, `"multiple"` with `Date[]`, or `"range"` with `{ start: Date, end: Date }`. Use `visibleDuration={{ months: 2 }}` to show two months at once.
+
+<PropsTable name="Calendar" />
+
+#### Behavior props
+
+<PropsTable name="CalendarBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/calendar) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Calendar` from `@codeui/solid/calendar` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                                                                        | Purpose                                                                  |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `Calendar.Root`                                                                             | Owns selection, visible dates, focus, and date restrictions.             |
+| `Calendar.PrevTrigger`                                                                      | Moves the component backward.                                            |
+| `Calendar.NextTrigger`                                                                      | Moves the component forward.                                             |
+| `Calendar.Month`                                                                            | Builds one month grid from the active calendar context.                  |
+| `Calendar.GridBodyCellTrigger`                                                              | Selects a focusable date within a grid cell.                             |
+| `Calendar.Header`, `Calendar.Heading`, `Calendar.Body`                                      | Lay out the visible range heading, navigation controls, and month grids. |
+| `Calendar.Grid`, `Calendar.GridHeader`, `Calendar.GridHeaderRow`, `Calendar.GridHeaderCell` | Build the month grid and its weekday headings.                           |
+| `Calendar.GridBody`, `Calendar.GridBodyRow`, `Calendar.GridBodyCell`                        | Render weeks and day cells around the focusable day triggers.            |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/calendar.css`. The `@codeui/styles/calendar` subpath exports class names such as `root`, `header`, `heading`.
+
+## Accessibility
+
+### Keyboard
+
+| Key                  | Action                                                     |
+| -------------------- | ---------------------------------------------------------- |
+| Arrow keys           | Moves by day horizontally and by week vertically.          |
+| Home or End          | Moves to the start or end of the current calendar section. |
+| Page Up or Page Down | Moves to the previous or next calendar section.            |
+| Enter or Space       | Selects the focused date.                                  |
+
+### ARIA and focus
+
+The date grid includes the visible range in its accessible label. Each day has a full date label. Name the root by purpose, such as “Export dates”.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client. Provide the same initial date and locale when the rendered text depends on them.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-sm`, `--cui-text-default`, `--cui-font-line-height-normal`, `--cui-font-line-height-snug`, `--cui-control-height-xs`, `--cui-font-line-height-xs`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Pass a range with start and end dates using the range selection mode.
+
+<SolidDemo name="calendar/composition" />
+
+## Related
+
+[DatePicker](/docs/components/date-picker) · [DateField](/docs/components/date-field)

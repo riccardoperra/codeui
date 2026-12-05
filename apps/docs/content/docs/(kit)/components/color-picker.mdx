@@ -3,14 +3,119 @@ title: "ColorPicker"
 description: "Choose and edit a color in an anchored picker."
 ---
 
-## ColorPicker
+## When to use
 
-Choose and edit a color in an anchored picker.
+Use ColorPicker when users need a swatch, a visual editor, and precise text entry in one anchored control.
+
+## When to choose another component
+
+Use [ColorSwatchPicker](/docs/components/color-swatch-picker) to limit choices to a palette and [ColorField](/docs/components/color-field) for direct text entry.
+
+## Live demo
 
 <SolidDemo name="color-picker/basic" />
 
-Pass `label` to name the trigger and the popover. Use `parseColor` from the same entry to create a color value. Set `value` with `onChange` for controlled selection. Pass `name` to submit the color as hex with the containing form.
+## Anatomy
 
-Import `ColorPicker` from `@codeui/solid/color-picker` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/color-picker.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="color-picker/anatomy" />
 
-The [Kobalte ColorPicker API](https://kobalte.dev/docs/core/components/color-picker) describes the underlying behavior and props.
+The figure shows the panel open and inline. The live example uses Portal.
+
+| Export          | Renders  | `classes` key | `data-cui`                    | Role    |
+| --------------- | -------- | ------------- | ----------------------------- | ------- |
+| `Root`          | `div`    | `root`        | `color-picker`                | `group` |
+| `Label`         | `span`   | `label`       | `color-picker-label`          | —       |
+| `Trigger`       | `button` | `trigger`     | `color-picker-trigger`        | Button  |
+| `SwatchWell`    | `span`   | —             | `color-picker-swatch-well`    | —       |
+| `ValueSwatch`   | `div`    | —             | `color-picker-value-swatch`   | `img`   |
+| `ValueText`     | `span`   | —             | `color-picker-value-text`     | —       |
+| `HiddenInput`   | `input`  | —             | `color-picker-hidden-input`   | —       |
+| `Content`       | `div`    | `content`     | `color-picker-content`        | Dialog  |
+| `Editor`        | `div`    | —             | `color-picker-editor`         | —       |
+| `FormatTrigger` | `button` | —             | `color-picker-format-trigger` | Button  |
+
+## Variants and states
+
+Use format or defaultFormat to select the initial text representation. Changing formats keeps the selected color.
+
+## Ready API
+
+### `ColorPicker`
+
+Import `ColorPicker` from `@codeui/solid/color-picker` or `@codeui/solid`.
+
+The default editor has a saturation and brightness plane, hue and alpha sliders, a color field, a format control, and an eyedropper when supported. Use parseColor to create an initial Color.
+
+<PropsTable name="ColorPicker" />
+
+#### Behavior props
+
+<PropsTable name="ColorPickerBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/color-picker) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ColorPicker` from `@codeui/solid/color-picker` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                            | Purpose                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------ |
+| `ColorPicker.Root`              | Starts the component context and owns the state used by its descendants. |
+| `ColorPicker.Arrow`             | Draws the pointer on an anchored panel.                                  |
+| `ColorPicker.CloseButton`       | Dismisses the open panel.                                                |
+| `ColorPicker.Content`           | Contains the component’s body.                                           |
+| `ColorPicker.Description`       | Associates supplementary information with the control.                   |
+| `ColorPicker.Editor`            | Groups the color text field and format controls.                         |
+| `ColorPicker.ErrorMessage`      | Shows validation feedback for an invalid field.                          |
+| `ColorPicker.EyeDropperTrigger` | Starts screen color sampling when the browser supports it.               |
+| `ColorPicker.FormatSelect`      | Offers a native selection control for color format.                      |
+| `ColorPicker.FormatTrigger`     | Cycles through available color formats.                                  |
+| `ColorPicker.HiddenInput`       | Connects the value to native form submission.                            |
+| `ColorPicker.Label`             | Provides the visible label.                                              |
+| `ColorPicker.Portal`            | Moves overlay content to a separate DOM container.                       |
+| `ColorPicker.SwatchWell`        | Displays a checker behind the swatch.                                    |
+| `ColorPicker.Trigger`           | Opens or toggles the associated content.                                 |
+| `ColorPicker.ValueSwatch`       | Shows the current selection as a color sample.                           |
+| `ColorPicker.ValueText`         | Displays the formatted color value.                                      |
+
+`useColorPickerContext` reads the active component context from a descendant.
+
+The subpath also exports `parseColor`, `tryParseColor`, and the `Color`, `ColorChannel`, and `ColorSpace` types. Use `tryParseColor` for text that may be invalid.
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/color-picker.css`. The `@codeui/styles/color-picker` subpath exports class names such as `arrow`, `closeButton`, `content`.
+
+## Accessibility
+
+### Keyboard
+
+| Key            | Action                                     |
+| -------------- | ------------------------------------------ |
+| Enter or Space | Opens the color editor from the trigger.   |
+| Tab            | Moves between controls in the open editor. |
+| Escape         | Dismisses the editor.                      |
+
+### ARIA and focus
+
+Name the trigger by the color’s purpose. In a custom editor, preserve labels for each independent slider or input.
+
+## SSR notes
+
+The default editor mounts in a portal. Keep the initial open state consistent for hydration. The eyedropper is available only in browsers with the EyeDropper API.
+
+## Theming hooks
+
+The stylesheet uses `--cui-surface-input`, `--cui-surface-input-accent`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-text-label`, `--cui-font-line-height-sm`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Start in HSL format and explain where the selected color applies.
+
+<SolidDemo name="color-picker/composition" />
+
+## Related
+
+[ColorSwatchPicker](/docs/components/color-swatch-picker) · [ColorField](/docs/components/color-field) · [ColorArea](/docs/components/color-area)

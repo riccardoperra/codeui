@@ -3,14 +3,72 @@ title: "ToggleButton"
 description: "Toggle a persistent state with a button."
 ---
 
-## ToggleButton
+## When to use
 
-Toggle a persistent state with a button.
+Use ToggleButton for a command with a persistent pressed state, such as showing guides on a canvas.
+
+## When to choose another component
+
+Use [Button](/docs/components/button) for a one-off command and [Switch](/docs/components/switch) for a settings preference.
+
+## Live demo
 
 <SolidDemo name="toggle-button/basic" />
 
-Keep the label stable as the state changes. The button exposes its state through `aria-pressed`.
+## Anatomy
 
-Import `ToggleButton` from `@codeui/solid/toggle-button` or from the package root. The component loads its styles when imported. For custom markup, import `@codeui/styles/toggle-button.css` with `@codeui/styles/theme.css`.
+<Anatomy demo="toggle-button/anatomy" />
 
-The [Kobalte ToggleButton API](https://kobalte.dev/docs/core/components/toggle-button) describes the underlying behavior and props.
+| Export | Renders  | `classes` key | `data-cui`      | Role   |
+| ------ | -------- | ------------- | --------------- | ------ |
+| `Root` | `button` | —             | `toggle-button` | Button |
+
+## Variants and states
+
+The button exposes its current state through aria-pressed. A disabled button cannot be toggled.
+
+## Ready API
+
+### `ToggleButton`
+
+Import `ToggleButton` from `@codeui/solid/toggle-button` or `@codeui/solid`.
+
+Set defaultPressed for an initial state. Pair pressed with onChange if another control observes or changes the same setting.
+
+<PropsTable name="ToggleButton" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/toggle-button) for inherited props and behavior.
+
+## Styled parts API
+
+| Part           | Purpose                              |
+| -------------- | ------------------------------------ |
+| `ToggleButton` | Renders the styled element directly. |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/toggle-button.css`. The `@codeui/styles/toggle-button` subpath exports class names such as `root`.
+
+## Accessibility
+
+Enter and Space toggle the focused button. aria-pressed announces its state. Keep the button name stable across both states.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-action-brand-soft-base`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Start pressed if the feature is already enabled.
+
+<SolidDemo name="toggle-button/composition" />
+
+## Related
+
+[Button](/docs/components/button) · [Switch](/docs/components/switch) · [ToggleGroup](/docs/components/toggle-group)
