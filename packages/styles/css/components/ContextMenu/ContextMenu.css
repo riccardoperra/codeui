@@ -1,0 +1,44 @@
+@layer cui.components {
+	.cui-context-menu-trigger {
+		border-radius: var(--cui-radius-md);
+	}
+	.cui-context-menu-content {
+		max-block-size: var(--cui-popper-content-available-height, 60dvh);
+		overflow: auto;
+	}
+	.cui-menu-group {
+		display: grid;
+	}
+	.cui-menu-group-label {
+		display: block;
+		padding: var(--cui-space-2) var(--cui-space-2) var(--cui-space-1);
+		font-size: var(--cui-font-size-xs);
+		font-weight: var(--cui-font-weight-semibold);
+		color: var(--cui-text-muted);
+	}
+	.cui-menu-item-description {
+		margin-inline-start: auto;
+		color: var(--cui-text-muted);
+	}
+	.cui-menu-item-indicator,
+	.cui-menu-icon {
+		display: inline-grid;
+		place-items: center;
+		min-inline-size: var(--cui-space-5);
+	}
+	.cui-menu-item-label {
+		min-inline-size: 0;
+	}
+	.cui-menu-arrow {
+		color: var(--cui-surface-dialog);
+	}
+}
+@layer cui.components {
+	.cui-context-menu-trigger:focus-visible {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: var(--cui-focus-offset);
+	}
+	.cui-menu-item-indicator {
+		color: var(--cui-action-brand-soft-text);
+	}
+}

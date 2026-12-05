@@ -1,0 +1,12 @@
+export const completedContent: string = "cui-steps-completed-content";
+export const content: string = "cui-steps-content";
+export const indicator: string = "cui-steps-indicator";
+export const item: string = "cui-steps-item";
+export const list: string = "cui-steps-list";
+export const nextTrigger: string = "cui-steps-next-trigger";
+export const prevTrigger: string = "cui-steps-prev-trigger";
+export const progress: string = "cui-steps-progress";
+export const root: string = "cui-steps";
+export const separator: string = "cui-steps-separator";
+export const trigger: string = "cui-steps-trigger";
+export const actions: string = "cui-steps-actions";

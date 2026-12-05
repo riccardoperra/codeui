@@ -1,0 +1,12 @@
+@layer cui.components {
+	.cui-separator {
+		border: 0;
+		margin: 0;
+		block-size: var(--cui-space-2);
+	}
+	.cui-separator[aria-orientation="vertical"] {
+		align-self: stretch;
+		block-size: auto;
+		inline-size: var(--cui-space-2);
+	}
+}

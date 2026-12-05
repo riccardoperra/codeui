@@ -1,0 +1,9 @@
+export const background: string = "cui-color-area-background";
+export const description: string = "cui-color-area-description";
+export const errorMessage: string = "cui-color-area-error-message";
+export const hiddenInputX: string = "cui-color-area-hidden-input-x";
+export const hiddenInputY: string = "cui-color-area-hidden-input-y";
+export const label: string = "cui-color-area-label";
+export const plane: string = "cui-color-area-plane";
+export const root: string = "cui-color-area";
+export const thumb: string = "cui-color-area-thumb";

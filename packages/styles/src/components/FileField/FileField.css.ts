@@ -1,0 +1,12 @@
+export const root: string = "cui-file-field cui-field";
+export const dropzone: string = "cui-file-field-dropzone";
+export const dropzoneIcon: string = "cui-file-field-dropzone-icon";
+export const dropzoneText: string = "cui-file-field-dropzone-text";
+export const trigger: string = "cui-file-field-trigger";
+export const itemList: string = "cui-file-field-item-list";
+export const item: string = "cui-file-field-item";
+export const itemPreview: string = "cui-file-field-item-preview";
+export const itemPreviewImage: string = "cui-file-field-item-preview-image";
+export const itemName: string = "cui-file-field-item-name";
+export const itemSize: string = "cui-file-field-item-size";
+export const itemDeleteTrigger: string = "cui-file-field-item-delete-trigger";

@@ -371,5 +371,287 @@
 			"tooltip"
 		],
 		"helpers": "parts/avatar.ts"
+	},
+	"alert-dialog": {
+		"modules": [
+			"components/AlertDialog/AlertDialog.css.ts"
+		],
+		"dependencies": [
+			"dialog"
+		]
+	},
+	"breadcrumbs": {
+		"modules": [
+			"components/Breadcrumbs/Breadcrumbs.css.ts"
+		],
+		"dependencies": []
+	},
+	"card": {
+		"modules": [
+			"components/Card/Card.css.ts"
+		],
+		"dependencies": []
+	},
+	"collapsible": {
+		"modules": [
+			"components/Collapsible/Collapsible.css.ts"
+		],
+		"dependencies": []
+	},
+	"context-menu": {
+		"modules": [
+			"components/ContextMenu/ContextMenu.css.ts"
+		],
+		"dependencies": [
+			"dropdownmenu"
+		]
+	},
+	"divider": {
+		"modules": [
+			"components/Divider/Divider.css.ts"
+		],
+		"dependencies": []
+	},
+	"drawer": {
+		"modules": [
+			"components/Drawer/Drawer.css.ts"
+		],
+		"dependencies": []
+	},
+	"image": {
+		"modules": [
+			"components/Image/Image.css.ts"
+		],
+		"dependencies": []
+	},
+	"menubar": {
+		"modules": [
+			"components/Menubar/Menubar.css.ts"
+		],
+		"dependencies": [
+			"context-menu"
+		]
+	},
+	"meter": {
+		"modules": [
+			"components/Meter/Meter.css.ts"
+		],
+		"dependencies": []
+	},
+	"navigation-menu": {
+		"modules": [
+			"components/NavigationMenu/NavigationMenu.css.ts"
+		],
+		"dependencies": [
+			"context-menu"
+		]
+	},
+	"separator": {
+		"modules": [
+			"components/Separator/Separator.css.ts"
+		],
+		"dependencies": []
+	},
+	"statistic": {
+		"modules": [
+			"components/Statistic/Statistic.css.ts"
+		],
+		"dependencies": []
+	},
+	"steps": {
+		"modules": [
+			"components/Steps/Steps.css.ts"
+		],
+		"dependencies": []
+	},
+	"toggle-button": {
+		"modules": [
+			"components/ToggleButton/ToggleButton.css.ts"
+		],
+		"dependencies": []
+	},
+	"toggle-group": {
+		"modules": [
+			"components/ToggleGroup/ToggleGroup.css.ts"
+		],
+		"dependencies": []
+	},
+	"calendar": {
+		"modules": [
+			"components/Calendar/Calendar.css.ts"
+		],
+		"dependencies": [
+			"iconbutton",
+			"tooltip"
+		]
+	},
+	"date-field": {
+		"modules": [
+			"components/DateField/DateField.css.ts"
+		],
+		"dependencies": [
+			"field",
+			"fieldlabel",
+			"fieldmessage",
+			"fielderror"
+		]
+	},
+	"date-picker": {
+		"modules": [
+			"components/DatePicker/DatePicker.css.ts"
+		],
+		"dependencies": [
+			"calendar",
+			"popover",
+			"field",
+			"fieldlabel",
+			"fieldmessage",
+			"fielderror"
+		]
+	},
+	"time-field": {
+		"modules": [
+			"components/TimeField/TimeField.css.ts"
+		],
+		"dependencies": [
+			"field",
+			"fieldlabel",
+			"fieldmessage",
+			"fielderror"
+		]
+	},
+	"otp-field": {
+		"modules": [
+			"components/OtpField/OtpField.css.ts"
+		],
+		"dependencies": [
+			"field",
+			"fieldlabel",
+			"fieldmessage",
+			"fielderror"
+		]
+	},
+	"password-input": {
+		"modules": [
+			"components/PasswordInput/PasswordInput.css.ts"
+		],
+		"dependencies": [
+			"field",
+			"fieldlabel",
+			"fieldmessage",
+			"fielderror",
+			"iconbutton",
+			"tooltip"
+		]
+	},
+	"file-field": {
+		"modules": [
+			"components/FileField/FileField.css.ts"
+		],
+		"dependencies": [
+			"button",
+			"icon",
+			"fieldlabel",
+			"fieldmessage",
+			"fielderror",
+			"iconbutton",
+			"tooltip"
+		]
+	},
+	"checkbox-group": {
+		"modules": [
+			"components/CheckboxGroup/CheckboxGroup.css.ts"
+		],
+		"dependencies": [
+			"checkbox",
+			"fieldlabel",
+			"fieldmessage",
+			"fielderror",
+			"field"
+		]
+	},
+	"search": {
+		"modules": [
+			"components/Search/Search.css.ts"
+		],
+		"dependencies": [
+			"combobox",
+			"icon",
+			"spinner"
+		]
+	},
+	"rating": {
+		"modules": [
+			"components/Rating/Rating.css.ts"
+		],
+		"dependencies": [
+			"icon",
+			"fieldlabel",
+			"fieldmessage",
+			"fielderror",
+			"field"
+		]
+	},
+	"color-area": {
+		"modules": [
+			"components/ColorArea/ColorArea.css.ts"
+		],
+		"dependencies": []
+	},
+	"color-slider": {
+		"modules": [
+			"components/ColorSlider/ColorSlider.css.ts"
+		],
+		"dependencies": []
+	},
+	"color-swatch": {
+		"modules": [
+			"components/ColorSwatch/ColorSwatch.css.ts"
+		],
+		"dependencies": []
+	},
+	"color-wheel": {
+		"modules": [
+			"components/ColorWheel/ColorWheel.css.ts"
+		],
+		"dependencies": []
+	},
+	"color-channel-field": {
+		"modules": [
+			"components/ColorChannelField/ColorChannelField.css.ts"
+		],
+		"dependencies": [
+			"field",
+			"icon",
+			"tooltip"
+		]
+	},
+	"color-field": {
+		"modules": [
+			"components/ColorField/ColorField.css.ts"
+		],
+		"dependencies": [
+			"field"
+		]
+	},
+	"color-swatch-picker": {
+		"modules": [
+			"components/ColorSwatchPicker/ColorSwatchPicker.css.ts"
+		],
+		"dependencies": [
+			"color-swatch"
+		]
+	},
+	"color-picker": {
+		"modules": [
+			"components/ColorPicker/ColorPicker.css.ts"
+		],
+		"dependencies": [
+			"color-area",
+			"color-field",
+			"color-slider",
+			"popover",
+			"tooltip"
+		]
 	}
 }

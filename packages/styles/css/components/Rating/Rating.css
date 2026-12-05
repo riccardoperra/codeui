@@ -1,0 +1,61 @@
+@layer cui.components {
+	.cui-rating {
+		--cui-rating-size: var(--cui-space-5);
+		display: flex;
+		flex-direction: column;
+		gap: var(--cui-space-2);
+	}
+	.cui-rating-control {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--cui-space-0-5);
+		width: max-content;
+	}
+	.cui-rating[aria-orientation="vertical"] .cui-rating-control {
+		flex-direction: column;
+	}
+	.cui-rating-item {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--cui-control-height-xs);
+		height: var(--cui-control-height-xs);
+		border-radius: var(--cui-radius-badge);
+		cursor: default;
+		outline: none;
+	}
+	.cui-rating-item:focus-visible {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: calc(var(--cui-focus-width) * -1);
+	}
+	.cui-rating-item[data-disabled] {
+		cursor: not-allowed;
+		opacity: 0.4;
+	}
+	.cui-rating-item-control {
+		position: relative;
+		display: inline-flex;
+		width: var(--cui-rating-size);
+		height: var(--cui-rating-size);
+	}
+	.cui-rating-icon {
+		width: 100%;
+		height: 100%;
+		color: var(--cui-surface-track);
+	}
+	.cui-rating-icon-fill {
+		position: absolute;
+		inset: 0;
+		color: var(--cui-action-brand-base);
+		clip-path: inset(0 100% 0 0);
+	}
+	.cui-rating-item[data-highlighted] .cui-rating-icon-fill {
+		clip-path: inset(0);
+	}
+	.cui-rating-item[data-half] .cui-rating-icon-fill {
+		clip-path: inset(0 50% 0 0);
+	}
+	.cui-rating-item[data-half] .cui-rating-icon-fill:dir(rtl) {
+		clip-path: inset(0 0 0 50%);
+	}
+}

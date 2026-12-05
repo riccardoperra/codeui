@@ -1,0 +1,40 @@
+@layer cui.components {
+	.cui-breadcrumbs {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--cui-space-2);
+		font-size: var(--cui-font-size-sm);
+		line-height: var(--cui-font-line-height-snug);
+	}
+	.cui-breadcrumbs-link {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--cui-control-height-sm);
+		color: var(--cui-text-muted);
+		text-underline-offset: 0.2em;
+	}
+	.cui-breadcrumbs-link[data-current] {
+		color: var(--cui-text-default);
+		text-decoration: none;
+	}
+	.cui-breadcrumbs-link:focus-visible {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: var(--cui-focus-offset);
+	}
+	.cui-breadcrumbs-separator {
+		color: var(--cui-text-muted);
+	}
+}
+@layer cui.components {
+	.cui-breadcrumbs ol,
+	.cui-breadcrumbs li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--cui-space-2);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+}

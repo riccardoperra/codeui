@@ -28,6 +28,8 @@ export const families = [
 	{
 		title: 'Actions',
 		pages: [
+			component('toggle-button', 'ToggleButton', 'Toggle a persistent state with a button.', 'kobalte', ['ToggleButton'], 'toggle-button', ''),
+			component('toggle-group', 'ToggleGroup', 'Toggle related options from one group of controls.', 'kobalte', ['ToggleGroup'], 'toggle-group', ''),
 			component('button', 'Button', 'A clickable action, styled by theme, size, and variant.', '04', ['Button'], null,
 				'Five themes primary, secondary, tertiary, caution, negative. Five field sizes. Ghost, pill, block, leftIcon, loading, disabled, polymorphic usage.'),
 			component('icon-button', 'IconButton', 'A button that shows only an icon and carries an accessible name.', '04', ['IconButton'], null,
@@ -39,6 +41,11 @@ export const families = [
 	{
 		title: 'Layout and text',
 		pages: [
+			component('card', 'Card', 'Group related content on one surface.', 'kobalte', ['Card'], 'card', ''),
+			component('divider', 'Divider', 'Separate adjacent regions with space and an optional label.', 'kobalte', ['Divider'], 'divider', ''),
+			component('image', 'Image', 'Render an image with a fallback while the source loads or if it fails.', 'kobalte', ['Image'], 'image', ''),
+			component('separator', 'Separator', 'Mark a boundary between adjacent controls.', 'kobalte', ['Separator'], 'separator', ''),
+			component('statistic', 'Statistic', 'Display a number with a label, context, and an optional trend.', 'kobalte', ['Statistic'], 'statistic', ''),
 			component('avatar', 'Avatar', 'A person: their picture, or their initials on a colour from their id.', '05', ['Avatar', 'avatarHue', 'avatarInitials'], 'avatar',
 				'Picture, initials, hue from a stable id, neutral without an id, unassigned, sizes and density, tooltip.'),
 			component('kbd', 'Kbd', 'A keycap that shows a key or a keyboard shortcut.', '05', ['Kbd'], 'kbd',
@@ -58,6 +65,17 @@ export const families = [
 	{
 		title: 'Fields and selection',
 		pages: [
+			component('checkbox-group', 'CheckboxGroup', 'Choose any number of options from a labeled group.', 'kobalte', ['CheckboxGroup'], 'checkbox-group', ''),
+			component('color-channel-field', 'ColorChannelField', 'Edit a single numeric color channel.', 'kobalte', ['ColorChannelField'], 'color-channel-field', ''),
+			component('color-field', 'ColorField', 'Type a color value.', 'kobalte', ['ColorField'], 'color-field', ''),
+			component('color-swatch-picker', 'ColorSwatchPicker', 'Choose a color from a predefined palette.', 'kobalte', ['ColorSwatchPicker'], 'color-swatch-picker', ''),
+			component('date-field', 'DateField', 'Enter a date by editing its day, month, and year segments.', 'kobalte', ['DateField'], 'date-field', ''),
+			component('file-field', 'FileField', 'Choose files to attach or upload.', 'kobalte', ['FileField'], 'file-field', ''),
+			component('otp-field', 'OTPField', 'Enter a one-time verification code.', 'kobalte', ['OTPField'], 'otp-field', ''),
+			component('password-input', 'PasswordInput', 'Enter a password with a control to reveal or hide it.', 'kobalte', ['PasswordInput'], 'password-input', ''),
+			component('rating', 'Rating', 'Choose a score from a fixed scale.', 'kobalte', ['Rating'], 'rating', ''),
+			component('search', 'Search', 'Enter a query and choose from search suggestions.', 'kobalte', ['Search'], 'search', ''),
+			component('time-field', 'TimeField', 'Enter a time in editable hour and minute segments.', 'kobalte', ['TimeField'], 'time-field', ''),
 			component('checkbox', 'Checkbox', 'A box that toggles one option on or off.', '07', ['Checkbox'], 'checkbox',
 				'Five field sizes, checked, unchecked, indeterminate where inherited, required, disabled, invalid.'),
 			component('combobox', 'Combobox', 'A text input that filters a list of options as the user types.', '08', ['Combobox'], 'combobox',
@@ -85,6 +103,12 @@ export const families = [
 	{
 		title: 'Navigation and collections',
 		pages: [
+			component('calendar', 'Calendar', 'Select dates in an inline month grid.', 'kobalte', ['Calendar'], 'calendar', ''),
+			component('breadcrumbs', 'Breadcrumbs', 'Show the path to the current page.', 'kobalte', ['Breadcrumbs'], 'breadcrumbs', ''),
+			component('collapsible', 'Collapsible', 'Show and hide a single region on demand.', 'kobalte', ['Collapsible'], 'collapsible', ''),
+			component('menubar', 'Menubar', 'Group application commands into menus on a persistent row.', 'kobalte', ['Menubar'], 'menubar', ''),
+			component('navigation-menu', 'NavigationMenu', 'Group related navigation links under top-level triggers.', 'kobalte', ['NavigationMenu'], 'navigation-menu', ''),
+			component('steps', 'Steps', 'Show progress through an ordered workflow.', 'kobalte', ['Steps'], 'steps', ''),
 			component('accordion', 'Accordion', 'Stacked sections that expand one at a time to show their content.', '11', ['Accordion'], 'accordion',
 				'Ready single-open and collapsible, retained content, disabled entries. Parts compact and comfortable density, multiple selection, motion auto and none. Density and multiple selection belong to parts only.'),
 			component('listbox', 'Listbox', 'A list of selectable options that stays visible on the page.', '09', ['Listbox', 'ListboxItem'], 'listbox',
@@ -100,6 +124,7 @@ export const families = [
 	{
 		title: 'Feedback',
 		pages: [
+			component('meter', 'Meter', 'Show a measured value within a known range.', 'kobalte', ['Meter'], 'meter', ''),
 			component('alert', 'Alert', 'A message inside the page that reports a status.', '12', ['Alert'], 'alert',
 				'All five tones, icon visibility, title and action, fluid true and false.'),
 			component('badge', 'Badge', 'A short, non-interactive status label.', '12', ['Badge'], 'badge',
@@ -115,8 +140,22 @@ export const families = [
 		],
 	},
 	{
+		title: 'Color controls',
+		pages: [
+			component('color-area', 'ColorArea', 'Adjust two color channels on a single surface.', 'kobalte', ['ColorArea'], 'color-area', ''),
+			component('color-slider', 'ColorSlider', 'Adjust one color channel along a slider track.', 'kobalte', ['ColorSlider'], 'color-slider', ''),
+			component('color-swatch', 'ColorSwatch', 'Show a color sample.', 'kobalte', ['ColorSwatch'], 'color-swatch', ''),
+			component('color-wheel', 'ColorWheel', 'Adjust hue on a circular track.', 'kobalte', ['ColorWheel'], 'color-wheel', ''),
+		],
+	},
+	{
 		title: 'Overlays',
 		pages: [
+			component('color-picker', 'ColorPicker', 'Choose and edit a color in an anchored picker.', 'kobalte', ['ColorPicker'], 'color-picker', ''),
+			component('date-picker', 'DatePicker', 'Choose a date in an anchored calendar.', 'kobalte', ['DatePicker'], 'date-picker', ''),
+			component('alert-dialog', 'AlertDialog', 'Ask for a decision that blocks the current task.', 'kobalte', ['AlertDialog'], 'alert-dialog', ''),
+			component('context-menu', 'ContextMenu', 'Offer actions for the item under the pointer or focus.', 'kobalte', ['ContextMenu'], 'context-menu', ''),
+			component('drawer', 'Drawer', 'Present edge-mounted content with drag dismissal and optional snap points.', 'kobalte', ['Drawer'], 'drawer', ''),
 			component('command-menu', 'CommandMenu', 'A searchable palette of commands opened from the keyboard.', '15', ['CommandMenu'], 'command-menu',
 				'Open and closed, empty, grouped items, disabled items, leading, check, description, and shortcut, query filtering, highlighted preview, close lifecycle, parts.'),
 			component('dialog', 'Dialog', 'A modal window over the page, for a decision that blocks the user.', '10', ['Dialog', 'DialogPanel', 'DialogPanelContent', 'DialogPanelFooter'], 'dialog',

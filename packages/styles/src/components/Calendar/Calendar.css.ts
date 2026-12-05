@@ -1,0 +1,13 @@
+export const root: string = "cui-calendar";
+export const header: string = "cui-calendar-header";
+export const heading: string = "cui-calendar-heading";
+export const navTrigger: string = "cui-calendar-nav-trigger";
+export const body: string = "cui-calendar-body";
+export const grid: string = "cui-calendar-grid";
+export const gridHeader: string = "cui-calendar-grid-header";
+export const gridHeaderRow: string = "cui-calendar-grid-header-row";
+export const gridHeaderCell: string = "cui-calendar-grid-header-cell";
+export const gridBody: string = "cui-calendar-grid-body";
+export const gridBodyRow: string = "cui-calendar-grid-body-row";
+export const gridBodyCell: string = "cui-calendar-grid-body-cell";
+export const cellTrigger: string = "cui-calendar-cell-trigger";

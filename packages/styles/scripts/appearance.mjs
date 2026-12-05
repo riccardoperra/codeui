@@ -10,6 +10,7 @@ export const appearance = (await readJson("contract.json")).$appearance;
 const registry = await readJson("entries.json");
 const adapterAttributes = new Set([
 	"data-active",
+	"data-current",
 	"data-checked",
 	"data-closed",
 	"data-contained",
@@ -33,10 +34,27 @@ const adapterAttributes = new Set([
 	"data-motion",
 	"data-open",
 	"data-opened",
+	"data-placeholder",
+	"data-placeholder-shown",
 	"data-selected",
 	"data-swipe",
 	"data-visible",
 ]);
+const dateSegmentAttributes = new Set(["data-separator", "data-type"]);
+const componentAdapterAttributes = {
+	"checkbox-group": new Set(["data-orientation"]),
+	"color-slider": new Set(["data-orientation"]),
+	"color-swatch-picker": new Set(["data-layout"]),
+	rating: new Set(["data-half"]),
+	calendar: new Set([
+		"data-outside-month", "data-outside-visible-range", "data-selection-end",
+		"data-selection-mode", "data-selection-start", "data-today", "data-unavailable",
+	]),
+	"date-field": dateSegmentAttributes,
+	"time-field": dateSegmentAttributes,
+	drawer: new Set(["data-side"]),
+	"toggle-group": new Set(["data-orientation"]),
+};
 const sharedAttributes = new Set([
 	"data-cui",
 	"data-cui-density",
@@ -225,7 +243,11 @@ export async function checkAppearance() {
 							if (node.type === "class") baseClasses.add(node.name);
 					for (const node of data) {
 						const { name, operation } = node;
-						if (adapterAttributes.has(name) || sharedAttributes.has(name)) continue;
+						if (
+							adapterAttributes.has(name) ||
+							sharedAttributes.has(name) ||
+							componentAdapterAttributes[entry]?.has(name)
+						) continue;
 						const values = variants
 							.filter(variant => variant.attribute === name && !variant.adapterOnly)
 							.flatMap(allowedValues);
