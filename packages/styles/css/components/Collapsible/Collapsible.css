@@ -20,7 +20,39 @@
 		line-height: var(--cui-font-line-height-snug);
 	}
 	.cui-collapsible-content {
+		box-sizing: border-box;
 		padding-block-start: var(--cui-space-2);
+		transition: opacity var(--cui-motion-duration-panel) var(--cui-motion-ease-out);
+	}
+	.cui-collapsible-content[data-closed] {
+		opacity: 0;
+		transition-duration: var(--cui-motion-duration-fast);
+	}
+	@starting-style {
+		.cui-collapsible-content[data-expanded] {
+			opacity: 0;
+		}
+	}
+	@supports (interpolate-size: allow-keywords) {
+		@media (prefers-reduced-motion: no-preference) {
+			.cui-collapsible-content {
+				interpolate-size: allow-keywords;
+				height: auto;
+				overflow: clip;
+				transition-property: height, opacity;
+			}
+			.cui-collapsible-content[data-closed] {
+				height: 0;
+			}
+			@starting-style {
+				.cui-collapsible-content[data-expanded] {
+					height: 0;
+				}
+			}
+		}
+	}
+	.cui-collapsible-content[data-motion="none"] {
+		transition: none;
 	}
 	:is(.cui-collapsible-trigger):focus-visible {
 		outline: var(--cui-focus-width) solid var(--cui-focus-color);

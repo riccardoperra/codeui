@@ -122,4 +122,7 @@
       animation-name: cui-motion-fade-in;
     }
   }
+  .cui-dropdownmenu-content[data-cui-motion] {
+    animation: none;
+  }
 }

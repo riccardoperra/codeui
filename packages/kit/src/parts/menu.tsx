@@ -1,3 +1,6 @@
+import { omit, Show, useContext } from "solid-js";
+import { MenuMotionContext } from "../utils/menu-motion";
+import { createTransitionMotion, motionRef, PopMotionContext } from "../utils/pop-motion";
 import * as dropdown from "@codeui/styles/dropdownmenu";
 import { kobalteStyle } from "../utils/kobalte-style";
 import "@codeui/styles/theme.css";
@@ -115,7 +118,10 @@ export function ItemLabel<T extends ValidComponent = "div">(
 	);
 }
 
-export const Portal = K.Portal;
+export const Portal: typeof K.Portal = props => {
+	const motion = useContext(MenuMotionContext);
+	return <Show when={!motion || motion.present()}><K.Portal {...props} /></Show>;
+};
 
 export function RadioGroup<TValue = string, T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, K.ContextMenuRadioGroupProps<T, TValue>>,
@@ -153,19 +159,40 @@ export function Separator<T extends ValidComponent = "hr">(
 	);
 }
 
-export const Sub = K.Sub;
+export const Sub: typeof K.Sub = props => {
+	const parent = useContext(MenuMotionContext);
+	const motion = createTransitionMotion(props);
+	parent?.registerSubmenu(motion.closing);
+	const scope = parent && {
+		...parent,
+		submenu: true,
+		present: () => parent.forced() || motion.present(),
+	};
+	return (
+		<MenuMotionContext value={scope}>
+			<PopMotionContext value={motion.setTarget}>
+				<K.Sub {...props} onOpenChange={motion.onOpenChange} />
+			</PopMotionContext>
+		</MenuMotionContext>
+	);
+};
 
 export function SubContent<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, K.ContextMenuSubContentProps<T>>,
 ) {
+	const local = props as PolymorphicProps<"div", K.ContextMenuSubContentProps>;
+	const motion = useContext(MenuMotionContext);
 	return (
-		<K.SubContent<T>
-			{...props}
-			style={kobalteStyle(props.style)}
-			data-motion="none"
-			data-cui="menu-sub-content"
-			class={mergeClasses(dropdown.subMenuContent, props.class)}
-		/>
+		<Show when={!motion || motion.present()}>
+			<K.SubContent
+				{...omit(local, "ref")}
+				ref={[motionRef({ hover: true }), local.ref]}
+				style={kobalteStyle(local.style)}
+				data-cui-motion="pop"
+				data-cui="menu-sub-content"
+				class={mergeClasses(dropdown.subMenuContent, local.class)}
+			/>
+		</Show>
 	);
 }
 
