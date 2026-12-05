@@ -49,6 +49,7 @@ export default defineConfig({
     nitro({
       // Cloudflare deploys build with NITRO_PRESET=cloudflare-pages; local builds stay on Node.
       preset: process.env.NITRO_PRESET ?? 'node-server',
+      minify: process.env.NITRO_PRESET === 'cloudflare-pages',
       compatibilityDate: '2026-11-01',
       // Pages that moved. Cloudflare reads these from the generated _redirects file.
       routeRules: {
