@@ -1284,6 +1284,7 @@ export declare const dialogThemeVars: {
     islandBackground: `var(--${string})`;
     splitColumns: `var(--${string})`;
 };
+export declare const icon: string;
 export declare const main: string;
 export declare const nav: string;
 export declare const navIcon: string;
@@ -2443,18 +2444,18 @@ export declare const comboboxStyleProps: (options?: ComboboxStyleOptions) => {
 export type DialogStyleOptions = {
     class?: string;
     size?: "auto" | "xs" | "sm" | "md" | "lg" | "xl" | "full" | "settings" | "export";
-    chrome?: "inset";
+    chrome?: "inline" | "inset";
 };
 declare const panel: (options?: DialogStyleOptions) => {
     class: string;
     "data-cui": "dialog-panel";
     "data-size": "xs" | "sm" | "md" | "lg" | "auto" | "xl" | "full" | "settings" | "export";
-    "data-chrome": "inset" | undefined;
+    "data-chrome": "inline" | "inset" | undefined;
 };
 export type DialogPositionerStyleOptions = {
     class?: string;
     panelSize?: "auto" | "export" | "full";
-    chrome?: "inset";
+    chrome?: "inline" | "inset";
 };
 export type DialogBodyStyleOptions = {
     class?: string;
@@ -2469,19 +2470,19 @@ export declare const dialogStyleProps: ((options?: Parameters<typeof panel>[0]) 
     class: string;
     "data-cui": "dialog-panel";
     "data-size": "xs" | "sm" | "md" | "lg" | "auto" | "xl" | "full" | "settings" | "export";
-    "data-chrome": "inset" | undefined;
+    "data-chrome": "inline" | "inset" | undefined;
 }) & {
     panel: (options?: DialogStyleOptions) => {
         class: string;
         "data-cui": "dialog-panel";
         "data-size": "xs" | "sm" | "md" | "lg" | "auto" | "xl" | "full" | "settings" | "export";
-        "data-chrome": "inset" | undefined;
+        "data-chrome": "inline" | "inset" | undefined;
     };
     positioner: (options?: DialogPositionerStyleOptions) => {
         class: string;
         "data-cui": "dialog-positioner";
         "data-panel-size": "auto" | "full" | "export";
-        "data-chrome": "inset" | undefined;
+        "data-chrome": "inline" | "inset" | undefined;
     };
     body: (options?: DialogBodyStyleOptions) => {
         class: string;
@@ -2510,7 +2511,7 @@ export declare const fieldStyleProps: (options?: FieldStyleOptions) => {
     class: string;
     "data-cui": "field";
     "data-size": "xs" | "sm" | "md" | "lg";
-    "data-variant": "filled" | "inline";
+    "data-variant": "inline" | "filled";
 };
 ```
 
@@ -2645,7 +2646,7 @@ export declare const numberFieldStyleProps: ((options?: Parameters<typeof root>[
         class: string;
         "data-cui": "textfield-input";
         "data-size": "xs" | "sm" | "md" | "lg";
-        "data-variant": "filled" | "inline";
+        "data-variant": "inline" | "filled";
     };
 };
 export {};
@@ -2850,7 +2851,7 @@ declare const trigger: (options?: SelectStyleOptions) => {
     class: string;
     "data-cui": "select-trigger";
     "data-size": "xs" | "sm" | "md" | "lg";
-    "data-variant": "filled" | "inline";
+    "data-variant": "inline" | "filled";
 };
 export type SelectRootStyleOptions = {
     class?: string;
@@ -2860,13 +2861,13 @@ export declare const selectStyleProps: ((options?: Parameters<typeof trigger>[0]
     class: string;
     "data-cui": "select-trigger";
     "data-size": "xs" | "sm" | "md" | "lg";
-    "data-variant": "filled" | "inline";
+    "data-variant": "inline" | "filled";
 }) & {
     trigger: (options?: SelectStyleOptions) => {
         class: string;
         "data-cui": "select-trigger";
         "data-size": "xs" | "sm" | "md" | "lg";
-        "data-variant": "filled" | "inline";
+        "data-variant": "inline" | "filled";
     };
     root: (options?: SelectRootStyleOptions) => {
         class: string;
@@ -3102,7 +3103,7 @@ declare const root: (options?: TabsStyleOptions) => {
     class: string;
     "data-cui": "tabs";
     "data-orientation": "horizontal" | "vertical";
-    "data-variant": "default" | "inline";
+    "data-variant": "inline" | "default";
 };
 export type TabsListStyleOptions = {
     class?: string;
@@ -3116,13 +3117,13 @@ export declare const tabsStyleProps: ((options?: Parameters<typeof root>[0]) => 
     class: string;
     "data-cui": "tabs";
     "data-orientation": "horizontal" | "vertical";
-    "data-variant": "default" | "inline";
+    "data-variant": "inline" | "default";
 }) & {
     root: (options?: TabsStyleOptions) => {
         class: string;
         "data-cui": "tabs";
         "data-orientation": "horizontal" | "vertical";
-        "data-variant": "default" | "inline";
+        "data-variant": "inline" | "default";
     };
     list: (options?: TabsListStyleOptions) => {
         class: string;
@@ -3168,7 +3169,7 @@ declare const input: (options?: TextAreaStyleOptions) => {
     class: string;
     "data-cui": "textfield-input";
     "data-size": "xs" | "sm" | "md" | "lg";
-    "data-variant": "filled" | "inline";
+    "data-variant": "inline" | "filled";
 };
 export type TextAreaRootStyleOptions = {
     class?: string;
@@ -3178,13 +3179,13 @@ export declare const textAreaStyleProps: ((options?: Parameters<typeof input>[0]
     class: string;
     "data-cui": "textfield-input";
     "data-size": "xs" | "sm" | "md" | "lg";
-    "data-variant": "filled" | "inline";
+    "data-variant": "inline" | "filled";
 }) & {
     input: (options?: TextAreaStyleOptions) => {
         class: string;
         "data-cui": "textfield-input";
         "data-size": "xs" | "sm" | "md" | "lg";
-        "data-variant": "filled" | "inline";
+        "data-variant": "inline" | "filled";
     };
     root: (options?: TextAreaRootStyleOptions) => {
         class: string;
@@ -3207,7 +3208,7 @@ declare const input: (options?: TextFieldStyleOptions) => {
     class: string;
     "data-cui": "textfield-input";
     "data-size": "xs" | "sm" | "md" | "lg";
-    "data-variant": "filled" | "inline";
+    "data-variant": "inline" | "filled";
 };
 export type TextFieldRootStyleOptions = {
     class?: string;
@@ -3217,13 +3218,13 @@ export declare const textFieldStyleProps: ((options?: Parameters<typeof input>[0
     class: string;
     "data-cui": "textfield-input";
     "data-size": "xs" | "sm" | "md" | "lg";
-    "data-variant": "filled" | "inline";
+    "data-variant": "inline" | "filled";
 }) & {
     input: (options?: TextFieldStyleOptions) => {
         class: string;
         "data-cui": "textfield-input";
         "data-size": "xs" | "sm" | "md" | "lg";
-        "data-variant": "filled" | "inline";
+        "data-variant": "inline" | "filled";
     };
     root: (options?: TextFieldRootStyleOptions) => {
         class: string;
@@ -3455,6 +3456,7 @@ export declare const dialogParts: {
     readonly positioner: "dialog-positioner";
     readonly panel: "dialog-panel";
     readonly header: "dialog-panel-title";
+    readonly icon: "dialog-icon";
     readonly title: "dialog-title";
     readonly description: "dialog-description";
     readonly closeButton: "dialog-close-button";
@@ -3486,8 +3488,10 @@ export type DialogClasses = Partial<Record<DialogPart, string>>;
  */
 export type DialogSize = NonNullable<DialogStyleOptions["size"]>;
 /**
- * `bar` puts the title in a bar with a divider. `inset` puts it in the panel
- * padding with no divider, a ghost close button and 24px corners.
+ * `inline` puts an optional icon, the title and a ghost close button in one
+ * row, with 16px corners and insets that follow density. `bar` puts the title
+ * in a bar with a divider. `inset` puts it in the panel padding with no
+ * divider, a ghost close button and 24px corners.
  */
 export type DialogChrome = NonNullable<DialogStyleOptions["chrome"]> | "bar";
 /** `auto` animates pointer opens and closes. `none` never animates. */
@@ -5138,18 +5142,22 @@ import { type JSX } from "@solidjs/web";
 import * as D from "../../parts/dialog.js";
 export type DialogProps = KDialogRootOptions & Pick<KDialogContentOptions, "onOpenAutoFocus" | "onCloseAutoFocus" | "onEscapeKeyDown" | "onPointerDownOutside" | "onFocusOutside" | "onInteractOutside"> & {
     size?: D.DialogSize;
-    /** How the header sits in the panel. Defaults to `bar`. */
+    /** How the header sits in the panel. Defaults to `inline`. */
     chrome?: D.DialogChrome;
     /** `auto` animates pointer opens and closes; `none` never animates. Defaults to `auto`. */
     motion?: D.DialogMotion;
     title?: JSX.Element;
+    /** A decorative icon before the title. */
+    icon?: JSX.Element;
     description?: JSX.Element;
     /** Accessible name of the close button. Defaults to "close". */
     closeLabel?: string;
     /** Node the dialog is portaled into. Defaults to `document.body`. */
     mount?: globalThis.Element;
+    /** Density of the panel. Defaults to the density where it is mounted. */
+    "data-cui-density"?: "compact" | "comfortable" | "touch";
     /** Classes for the parts this component renders, keyed by part name. */
-    classes?: Pick<D.DialogClasses, "overlay" | "positioner" | "panel" | "header" | "title" | "description" | "closeButton">;
+    classes?: Pick<D.DialogClasses, "overlay" | "positioner" | "panel" | "header" | "icon" | "title" | "description" | "closeButton">;
     "aria-label"?: string;
 };
 export declare const DialogPanel: typeof D.Content;
@@ -7690,7 +7698,7 @@ export type PositionerProps = ComponentProps<"div"> & {
 export declare function Positioner(props: PositionerProps): JSX.Element;
 export type ContentProps<T extends ValidComponent = "div"> = KDialogContentProps<T> & {
     size?: DialogSize;
-    /** How the header sits in the panel. Defaults to `bar`. */
+    /** How the header sits in the panel. Defaults to `inline`. */
     chrome?: DialogChrome;
     class?: string;
 };
@@ -7699,7 +7707,12 @@ export type ContentProps<T extends ValidComponent = "div"> = KDialogContentProps
  * returns focus to the element that had it when the dialog opened.
  */
 export declare function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, ContentProps<T>>): JSX.Element;
-export declare function Header(props: ComponentProps<"div">): JSX.Element;
+export type HeaderProps = ComponentProps<"div"> & {
+    /** A decorative icon before the title. */
+    icon?: JSX.Element;
+    classes?: Pick<DialogClasses, "icon">;
+};
+export declare function Header(props: HeaderProps): JSX.Element;
 export declare function Title<T extends ValidComponent = "h2">(props: PolymorphicProps<T, KDialogTitleProps<T>>): JSX.Element;
 export declare function Description<T extends ValidComponent = "p">(props: PolymorphicProps<T, KDialogDescriptionProps<T>>): JSX.Element;
 export type CloseButtonProps = Omit<PolymorphicProps<"button", IconButtonProps>, "aria-label"> & KDialogCloseButtonProps & {

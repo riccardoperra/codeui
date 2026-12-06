@@ -34,7 +34,7 @@ type MotionContextValue = { moves: Accessor<boolean> };
 const MotionContext = createContext<MotionContextValue | null>(null);
 
 type ChromeContextValue = { chrome: Accessor<DialogChrome> };
-const ChromeContext = createContext<ChromeContextValue>({ chrome: (): DialogChrome => "bar" });
+const ChromeContext = createContext<ChromeContextValue>({ chrome: (): DialogChrome => "inline" });
 
 function MotionScope(props: { motion?: DialogMotion; children?: JSX.Element }) {
 	const dialog = useDialogContext();
@@ -122,7 +122,7 @@ export function Positioner(props: PositionerProps) {
 
 export type ContentProps<T extends ValidComponent = "div"> = KDialogContentProps<T> & {
 	size?: DialogSize;
-	/** How the header sits in the panel. Defaults to `bar`. */
+	/** How the header sits in the panel. Defaults to `inline`. */
 	chrome?: DialogChrome;
 	class?: string;
 };
@@ -137,7 +137,7 @@ export function Content<T extends ValidComponent = "div">(props: PolymorphicProp
 	const others = omit(allProps, "class", "size", "chrome", "onOpenAutoFocus", "onCloseAutoFocus", "onInteractOutside", "onFocusOutside", "onPointerDownOutside");
 	const { layer, props: focus } = createDialogFocus(allProps);
 	const motion = motionAttribute();
-	const chrome = () => local.chrome ?? "bar";
+	const chrome = () => local.chrome ?? "inline";
 
 	return (
 		<ChromeContext value={{ chrome }}>
@@ -156,11 +156,30 @@ export function Content<T extends ValidComponent = "div">(props: PolymorphicProp
 	);
 }
 
-export function Header(props: ComponentProps<"div">) {
+export type HeaderProps = ComponentProps<"div"> & {
+	/** A decorative icon before the title. */
+	icon?: JSX.Element;
+	classes?: Pick<DialogClasses, "icon">;
+};
+
+export function Header(props: HeaderProps) {
 	const local = props;
-	const others = omit(props, "class");
+	const others = omit(props, "class", "classes", "icon", "children");
 	return (
-		<div data-cui={dialogParts.header} class={mergeClasses(dialogStyles.header(), local.class)} {...others} />
+		<div data-cui={dialogParts.header} class={mergeClasses(dialogStyles.header(), local.class)} {...others}>
+			<Show when={local.icon}>
+				{icon => (
+					<span
+						data-cui={dialogParts.icon}
+						aria-hidden="true"
+						class={mergeClasses(dialogStyles.icon(), local.classes?.icon)}
+					>
+						{icon()}
+					</span>
+				)}
+			</Show>
+			{local.children}
+		</div>
 	);
 }
 
@@ -200,12 +219,13 @@ export function CloseButton(props: CloseButtonProps) {
 	const local = pickProps(props, "class", "children", "aria-label");
 	const others = omit(props, "class", "children", "aria-label");
 	const { chrome } = useContext(ChromeContext);
+	const bar = () => chrome() === "bar";
 	return (
 		<KDialog.CloseButton
 			as={IconButton}
-			size={chrome() === "inset" ? "sm" : "xs"}
+			size={bar() ? "xs" : "sm"}
 			variant={"secondary"}
-			ghost={chrome() === "inset"}
+			ghost={!bar()}
 			{...others}
 			data-cui={dialogParts.closeButton}
 			aria-label={local["aria-label"] ?? "close"}

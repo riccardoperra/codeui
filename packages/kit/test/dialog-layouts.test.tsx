@@ -1,15 +1,16 @@
 import { cleanup, fireEvent, render, screen, within } from "@solidjs/testing-library";
 import { createSignal, For } from "solid-js";
+import { page } from "vitest/browser";
+import { Button } from "../src/components/Button/Button";
 import { Dialog } from "../src/components/Dialog/Dialog";
 import * as D from "../src/parts/dialog";
 import { expectDismissed, press, tick } from "./helpers";
 
 afterEach(cleanup);
 
-
 const sections = ["General", "Appearance", "Export", "About"] as const;
 
-it.each(["bar", "inset"] as const)("uses the header typography for a %s dialog title without a reset", chrome => {
+it.each(["inline", "bar", "inset"] as const)("uses the header typography for a %s dialog title without a reset", chrome => {
 	render(() => <Dialog open size="sm" chrome={chrome} title="Rename project" />);
 
 	const dialog = screen.getByRole("dialog", { name: "Rename project" });
@@ -21,6 +22,114 @@ it.each(["bar", "inset"] as const)("uses the header typography for a %s dialog t
 	expect(titleStyle.fontWeight).toBe(headerStyle.fontWeight);
 	expect(titleStyle.marginBlockStart).toBe("0px");
 	expect(titleStyle.marginBlockEnd).toBe("0px");
+});
+
+describe("Inline dialog", () => {
+	it("renders a decorative icon beside the title and retains the accessible description", () => {
+		render(() => (
+			<Dialog
+				open
+				title="Edit snippet"
+				icon={<svg role="img" aria-label="Pencil" />}
+				description="Update the snippet details."
+				data-cui-density="compact"
+			/>
+		));
+
+		const dialog = screen.getByRole("dialog", { name: "Edit snippet" });
+		const title = within(dialog).getByRole("heading", { name: "Edit snippet" });
+		const icon = dialog.querySelector('[data-cui="dialog-icon"]');
+		expect(dialog).toHaveAttribute("data-chrome", "inline");
+		expect(dialog).toHaveAttribute("data-cui-density", "compact");
+		expect(dialog).toHaveAccessibleDescription("Update the snippet details.");
+		expect(icon?.parentElement).toBe(title.parentElement);
+		expect(icon).toHaveAttribute("aria-hidden", "true");
+		expect(within(dialog).queryByRole("img", { name: "Pencil" })).toBeNull();
+	});
+
+	it.each([
+		{ density: "compact", padding: "16px", height: 32 },
+		{ density: "comfortable", padding: "20px", height: 36 },
+		{ density: "touch", padding: "20px", height: 40 },
+	] as const)("uses $density spacing and control heights at the same width", async ({ density, padding, height }) => {
+		await page.viewport(1024, 768);
+		render(() => <Dialog open title="Edit snippet" size="sm" data-cui-density={density} />);
+
+		const dialog = screen.getByRole("dialog", { name: "Edit snippet" });
+		const header = within(dialog).getByRole("heading").parentElement!;
+		expect(dialog.getBoundingClientRect().width).toBe(448);
+		expect(getComputedStyle(header).paddingInlineStart).toBe(padding);
+		expect(within(dialog).getByRole("button", { name: "close" }).getBoundingClientRect().height).toBe(height);
+	});
+
+	it("keeps the header and actions visible while a phone-sized form scrolls", async () => {
+		await page.viewport(390, 844);
+		try {
+			render(() => (
+				<Dialog open title="Edit a snippet with a long title" size="xs" data-cui-density="compact">
+					<form>
+						<D.Body>
+							<D.Section title="Details">
+								<div style={{ height: "900px" }}>Snippet details</div>
+							</D.Section>
+						</D.Body>
+						<D.Footer>
+							<Button variant="secondary">Cancel</Button>
+							<Button variant="primary" type="submit">Save changes</Button>
+						</D.Footer>
+					</form>
+				</Dialog>
+			));
+
+			const dialog = screen.getByRole("dialog");
+			const header = within(dialog).getByRole("heading", { name: "Edit a snippet with a long title" });
+			const close = within(dialog).getByRole("button", { name: "close" });
+			const cancel = within(dialog).getByRole("button", { name: "Cancel" });
+			const save = within(dialog).getByRole("button", { name: "Save changes" });
+			const body = within(dialog).getByRole("heading", { name: "Details" }).closest('[data-cui="dialog-panel-content"]')!;
+			const before = [header, save].map(element => element.getBoundingClientRect().top);
+
+			body.scrollTop = body.scrollHeight;
+			expect(body.scrollTop).toBeGreaterThan(0);
+			expect([header, save].map(element => element.getBoundingClientRect().top)).toEqual(before);
+			expect(dialog.getBoundingClientRect().right).toBeLessThanOrEqual(390);
+			expect(save.getBoundingClientRect().bottom).toBeLessThanOrEqual(844);
+			expect(cancel.getBoundingClientRect().bottom).toBeLessThan(save.getBoundingClientRect().top);
+			expect(close.getBoundingClientRect().height).toBeGreaterThanOrEqual(40);
+			expect(save.getBoundingClientRect().height).toBeGreaterThanOrEqual(40);
+		} finally {
+			await page.viewport(1024, 768);
+		}
+	});
+
+	it("composes independent sections and leaves the icon slot empty when omitted", () => {
+		render(() => (
+			<D.Root defaultOpen>
+				<D.Content>
+					<D.Header>
+						<D.Title>Edit snippet</D.Title>
+						<D.CloseButton />
+					</D.Header>
+					<D.Body>
+						<D.Section title="Details">
+							<input aria-label="Snippet name" />
+						</D.Section>
+						<D.Section title="Preview" variant="well">
+							<p>Release banner</p>
+						</D.Section>
+					</D.Body>
+				</D.Content>
+			</D.Root>
+		));
+
+		const dialog = screen.getByRole("dialog", { name: "Edit snippet" });
+		const details = within(dialog).getByRole("heading", { name: "Details" }).closest("section")!;
+		const preview = within(dialog).getByRole("heading", { name: "Preview" }).closest("section")!;
+		expect(dialog.querySelector('[data-cui="dialog-icon"]')).toBeNull();
+		expect(within(details).getByRole("textbox", { name: "Snippet name" })).toBeInTheDocument();
+		expect(details).toHaveAttribute("data-variant", "group");
+		expect(preview).toHaveAttribute("data-variant", "well");
+	});
 });
 
 function SettingsDialog() {
@@ -128,7 +237,7 @@ describe("Dialog settings layout", () => {
 		const close = screen.getByRole("button", { name: "Close settings" });
 		expect(close.className).not.toBe("");
 		cleanup();
-		render(() => <Dialog open title="Export" />);
+		render(() => <Dialog open title="Export" chrome="bar" />);
 		expect(screen.getByRole("dialog")).toHaveAttribute("data-chrome", "bar");
 	});
 });
