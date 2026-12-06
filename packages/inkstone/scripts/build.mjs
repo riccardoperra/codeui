@@ -40,14 +40,12 @@ await Promise.all([
 		writeFile(path.join(out, `${mode}.json`), JSON.stringify(values, null, 2) + "\n"),
 	),
 ]);
-execFileSync(
-	process.execPath,
-	[require.resolve("typescript/bin/tsc"), "-p", "tsconfig.json"],
-	{
-		cwd: root,
-		stdio: "inherit",
-	},
-);
+const compilerManifest = require.resolve("typescript/package.json");
+const tsc = path.resolve(path.dirname(compilerManifest), require(compilerManifest).bin.tsc);
+execFileSync(process.execPath, [tsc, "-p", "tsconfig.json"], {
+	cwd: root,
+	stdio: "inherit",
+});
 const types = path.join(out, "types");
 const typesCjs = path.join(out, "types-cjs");
 await mkdir(typesCjs, { recursive: true });

@@ -1,0 +1,81 @@
+@layer cui.components {
+	.cui-alert-dialog-trigger,
+	.cui-alert-dialog-close-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--cui-space-2);
+		min-block-size: var(--cui-control-height-sm);
+		padding-inline: var(--cui-space-3);
+		border: 0;
+		border-radius: var(--cui-radius-md);
+		background: var(--cui-surface-input);
+		color: var(--cui-text-default);
+		font: inherit;
+		font-size: var(--cui-font-size-sm);
+		font-weight: var(--cui-font-weight-medium);
+		line-height: var(--cui-font-line-height-snug);
+	}
+	.cui-alert-dialog-overlay,
+	.cui-alert-dialog-content {
+		--cui-pop-duration: var(--cui-motion-duration-panel);
+	}
+	.cui-alert-dialog-overlay {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		background: var(--cui-surface-scrim);
+	}
+	.cui-alert-dialog-content {
+		background: var(--cui-surface-dialog);
+		color: var(--cui-text-dialog);
+		border-radius: var(--cui-radius-card);
+		box-shadow: var(--cui-shadow-dialog);
+		padding: var(--cui-space-4);
+		max-block-size: calc(100dvh - var(--cui-space-4));
+		overflow: auto;
+		font-size: var(--cui-font-size-caption);
+		line-height: var(--cui-font-line-height-normal);
+		position: fixed;
+		z-index: 51;
+		display: grid;
+		gap: var(--cui-space-3);
+		box-sizing: border-box;
+		inset: 50% auto auto 50%;
+		translate: -50% -50%;
+		inline-size: min(28rem, calc(100vw - var(--cui-space-4)));
+	}
+	.cui-alert-dialog-title {
+		margin: 0;
+		font-size: var(--cui-font-size-md);
+		font-weight: var(--cui-font-weight-semibold);
+		line-height: var(--cui-font-line-height-snug);
+	}
+	.cui-alert-dialog-description {
+		margin: 0;
+		color: var(--cui-text-muted);
+	}
+	:is(.cui-alert-dialog-trigger, .cui-alert-dialog-close-button):focus-visible {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: var(--cui-focus-offset);
+	}
+	:is(.cui-alert-dialog-trigger, .cui-alert-dialog-close-button):is(
+			:disabled,
+			[data-disabled],
+			[aria-disabled="true"]
+		) {
+		color: var(--cui-text-disabled);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		:is(.cui-alert-dialog-trigger, .cui-alert-dialog-close-button):hover:not(
+				:disabled,
+				[data-disabled],
+				[aria-disabled="true"],
+				[aria-pressed="true"],
+				[aria-checked="true"],
+				[data-current]
+			) {
+			background: var(--cui-surface-field-hover);
+		}
+	}
+}

@@ -1,6 +1,10 @@
 import type { JSX } from "@solidjs/web";
 
 const variables = {
+	"--cui-color-current": "var(--kb-color-current)",
+	"--cui-color-picker-value": "var(--kb-color-picker-value)",
+	"--cui-color-swatch-picker-item-color": "var(--kb-color-swatch-picker-item-color)",
+	"--cui-meter-fill-width": "var(--kb-meter-fill-width)",
 	"--cui-popper-anchor-width": "var(--kb-popper-anchor-width)",
 	"--cui-popper-content-available-height": "var(--kb-popper-content-available-height)",
 	"--cui-popper-content-transform-origin": "var(--kb-popper-content-transform-origin)",

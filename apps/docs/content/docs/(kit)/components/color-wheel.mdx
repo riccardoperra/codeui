@@ -1,0 +1,85 @@
+---
+title: "ColorWheel"
+description: "Adjust hue on a circular track."
+---
+
+## When to use
+
+Use ColorWheel to choose hue along a continuous circular spectrum.
+
+## When to choose another component
+
+Use [ColorSlider](/docs/components/color-slider) for a linear hue track and [ColorArea](/docs/components/color-area) for two channels.
+
+## Live demo
+
+<SolidDemo name="color-wheel/basic" />
+
+## Anatomy
+
+<Anatomy demo="color-wheel/anatomy" />
+
+| Export  | Renders | `classes` key | `data-cui`          | Role     |
+| ------- | ------- | ------------- | ------------------- | -------- |
+| `Root`  | `div`   | —             | `color-wheel`       | `group`  |
+| `Track` | `div`   | —             | `color-wheel-track` | —        |
+| `Thumb` | `span`  | —             | `color-wheel-thumb` | `slider` |
+| `Input` | `input` | —             | `color-wheel-input` | —        |
+
+## Ready API
+
+### `ColorWheel`
+
+Import `ColorWheel` from `@codeui/solid/color-wheel` or `@codeui/solid`.
+
+The wheel changes hue while preserving the other color channels. thickness controls the ring width.
+
+#### Behavior props
+
+<PropsTable name="ColorWheelBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/color-wheel) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ColorWheel` from `@codeui/solid/color-wheel` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                   | Purpose                                                                  |
+| -------------------------------------- | ------------------------------------------------------------------------ |
+| `ColorWheel.Root`                      | Starts the component context and owns the state used by its descendants. |
+| `ColorWheel.Description`               | Associates supplementary information with the control.                   |
+| `ColorWheel.ErrorMessage`              | Shows validation feedback for an invalid field.                          |
+| `ColorWheel.Label`                     | Provides the visible label.                                              |
+| `ColorWheel.Thumb`                     | Marks the current value and provides a drag target.                      |
+| `ColorWheel.ValueLabel`                | Displays the formatted value.                                            |
+| `ColorWheel.Input`, `ColorWheel.Track` | Supporting parts for the visible layout.                                 |
+
+`useColorWheelContext` reads the active component context from a descendant.
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/color-wheel.css`. The `@codeui/styles/color-wheel` subpath exports class names such as `description`, `errorMessage`, `input`.
+
+## Accessibility
+
+Tab to the hue slider and use arrow keys to adjust it. Provide a value label when the degree value needs extra context.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-text-label`, `--cui-font-line-height-sm`, `--cui-text-hint`, `--cui-font-line-height-xs`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Set the width of the color ring with thickness.
+
+<SolidDemo name="color-wheel/composition" />
+
+## Related
+
+[ColorSlider](/docs/components/color-slider) · [ColorArea](/docs/components/color-area) · [ColorField](/docs/components/color-field)

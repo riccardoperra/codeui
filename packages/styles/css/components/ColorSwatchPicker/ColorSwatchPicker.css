@@ -1,0 +1,84 @@
+@layer cui.components {
+	.cui-color-swatch-picker {
+		--cui-color-checker: repeating-conic-gradient(
+				var(--cui-surface-input) 0% 25%,
+				var(--cui-surface-input-accent) 0% 50%
+			)
+			0 0 / var(--cui-space-2) var(--cui-space-2);
+		display: grid;
+		grid-template-columns: repeat(auto-fill, var(--cui-space-6));
+		gap: var(--cui-space-2);
+		margin: 0;
+		padding: 0;
+		color: var(--cui-text-default);
+	}
+	.cui-color-swatch-picker[data-layout="stack"] {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--cui-space-1);
+	}
+	.cui-color-swatch-picker-item {
+		position: relative;
+		display: grid;
+		width: var(--cui-space-6);
+		height: var(--cui-space-6);
+		padding: 0;
+		border: 0;
+		border-radius: var(--cui-radius-badge);
+		background: var(--cui-color-checker);
+		box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-divider);
+		overflow: hidden;
+		cursor: pointer;
+	}
+	.cui-color-swatch-picker[data-layout="stack"] .cui-color-swatch-picker-item {
+		width: 100%;
+		height: var(--cui-control-height-sm);
+	}
+	.cui-color-swatch-picker-item > .cui-color-swatch {
+		width: 100%;
+		height: 100%;
+		border-radius: inherit;
+		box-shadow: none;
+	}
+	.cui-color-swatch-picker-item[data-selected] {
+		outline: var(--cui-focus-width) solid var(--cui-action-brand-base);
+		outline-offset: calc(var(--cui-focus-width) * -1);
+	}
+	.cui-color-swatch-picker-item[data-highlighted],
+	.cui-color-swatch-picker-item:focus-visible {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: calc(var(--cui-focus-width) * -1);
+	}
+	.cui-color-swatch-picker-item[data-disabled] {
+		cursor: not-allowed;
+		opacity: 0.4;
+	}
+	.cui-color-swatch-picker-item-indicator {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		pointer-events: none;
+	}
+	.cui-color-swatch-picker-check {
+		width: var(--cui-space-4);
+		height: var(--cui-space-4);
+		stroke: var(--cui-surface-dialog);
+		filter: drop-shadow(0 0 1px var(--cui-text-default));
+	}
+	.cui-color-swatch-picker:focus-visible {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: var(--cui-focus-offset);
+	}
+	.cui-color-swatch-picker[data-disabled] {
+		opacity: 0.4;
+	}
+	@media (--cui-coarse-pointer) {
+		.cui-color-swatch-picker {
+			grid-template-columns: repeat(auto-fill, var(--cui-space-10));
+		}
+		.cui-color-swatch-picker-item {
+			width: var(--cui-space-10);
+			height: var(--cui-space-10);
+		}
+	}
+}

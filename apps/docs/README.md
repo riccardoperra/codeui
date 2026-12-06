@@ -12,7 +12,7 @@ The site is React. The kit demos are Solid. They meet only through built files:
 
 ```bash
 pnpm install
-pnpm turbo run build --filter=@codeui/docs-demos...   # kit + demos
+pnpm --filter "@codeui/docs^..." run build             # packages, demos, and examples
 pnpm --filter @codeui/docs dev                         # http://localhost:6150
 ```
 
@@ -23,7 +23,7 @@ The site reads the built demos. After you change a demo or the kit, rebuild the 
 The apps at `/examples/<slug>/` are static Solid pages built by `apps/examples`. `scripts/copy-examples.mjs` copies that build into `public/examples` before `dev` and `build`, and the `/examples` route (`src/routes/examples.tsx`) is the gallery that links to them. They are not part of the router: the prerender skips them, and in `dev` a small Vite plugin serves each folder's `index.html`. After you change an example, rebuild it and restart `dev`:
 
 ```bash
-pnpm turbo run build --filter=@codeui/examples...
+pnpm --filter "@codeui/examples..." run build
 ```
 
 ## Add a demo
@@ -35,11 +35,11 @@ pnpm turbo run build --filter=@codeui/examples...
 ## Build and preview
 
 ```bash
-pnpm turbo run build --filter=@codeui/docs...
+pnpm build:docs
 pnpm --filter @codeui/docs start                       # serves .output on port 6150
 ```
 
-The build needs Node 22.12 or later, which TanStack Start and Nitro require.
+Use the Node.js and pnpm versions supported by the workspace root.
 
 ## Hosting
 
@@ -47,14 +47,14 @@ The site deploys to Cloudflare Pages from `.github/workflows/docs.yml`:
 
 - A push to `main` deploys to production.
 - A pull request from this repository deploys a preview and comments its URL on the pull request.
-- The workflow runs only when the docs, the kit, the demos, the lockfile or `turbo.json` change. Run it by hand with `workflow_dispatch`.
+- The workflow runs on changes to the site, its dependencies, and workspace build configuration. Run it by hand with `workflow_dispatch`.
 
 The Cloudflare build uses Nitro's `cloudflare-pages` preset. It prerenders every docs page into `dist/` and puts the server in `dist/_worker.js`, which Pages runs as an advanced-mode Function. Search, the `.md` routes, `llms.txt` and the TanStack server functions that client-side navigation calls run in that Worker.
 
 Build and preview the Cloudflare output locally:
 
 ```bash
-NITRO_PRESET=cloudflare-pages pnpm turbo run build --filter=@codeui/docs...
+NITRO_PRESET=cloudflare-pages pnpm build:docs
 pnpm --filter @codeui/docs exec wrangler pages dev
 ```
 

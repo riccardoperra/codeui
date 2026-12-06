@@ -1,0 +1,81 @@
+---
+title: "ColorField"
+description: "Type a color value."
+---
+
+## When to use
+
+Use ColorField for typing or pasting a complete color value.
+
+## When to choose another component
+
+Use [ColorChannelField](/docs/components/color-channel-field) to edit a single channel and [ColorPicker](/docs/components/color-picker) to offer visual editing.
+
+## Live demo
+
+<SolidDemo name="color-field/basic" />
+
+## Anatomy
+
+<Anatomy demo="color-field/anatomy" />
+
+| Export  | Renders | `classes` key | `data-cui`          | Role    |
+| ------- | ------- | ------------- | ------------------- | ------- |
+| `Root`  | `div`   | —             | `color-field`       | `group` |
+| `Input` | `input` | —             | `color-field-input` | —       |
+
+## Ready API
+
+### `ColorField`
+
+Import `ColorField` from `@codeui/solid/color-field` or `@codeui/solid`.
+
+The ready component renders a single color text input. Use a label or aria-label that describes the color's purpose. Compose Label, Input, Description, and ErrorMessage when the field needs explicit instructions.
+
+#### Behavior props
+
+<PropsTable name="ColorFieldBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/color-field) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ColorField` from `@codeui/solid/color-field` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                      | Purpose                                                                  |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `ColorField.Root`         | Starts the component context and owns the state used by its descendants. |
+| `ColorField.Description`  | Associates supplementary information with the control.                   |
+| `ColorField.ErrorMessage` | Shows validation feedback for an invalid field.                          |
+| `ColorField.Label`        | Provides the visible label.                                              |
+| `ColorField.Input`        | Supporting parts for the visible layout.                                 |
+
+`useColorFieldContext` reads the active component context from a descendant.
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/color-field.css`. The `@codeui/styles/color-field` subpath exports class names such as `description`, `errorMessage`, `input`.
+
+## Accessibility
+
+The input accepts normal text editing and paste. Keep format hints visible so users can predict which entries will be accepted.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-text-label`, `--cui-font-line-height-sm`, `--cui-text-hint`, `--cui-font-line-height-xs`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Compose a visible label and a text hint around the input.
+
+<SolidDemo name="color-field/composition" />
+
+## Related
+
+[ColorChannelField](/docs/components/color-channel-field) · [ColorPicker](/docs/components/color-picker)

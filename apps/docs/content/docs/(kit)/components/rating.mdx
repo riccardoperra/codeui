@@ -1,0 +1,103 @@
+---
+title: "Rating"
+description: "Choose a score from a fixed scale."
+---
+
+## When to use
+
+Use Rating for a bounded score such as a review from one to five stars.
+
+## When to choose another component
+
+Use [Slider](/docs/components/slider) for a wider numeric range and [Meter](/docs/components/meter) for a readout.
+
+## Live demo
+
+<SolidDemo name="rating/basic" />
+
+## Anatomy
+
+<Anatomy demo="rating/anatomy" />
+
+| Export        | Renders | `classes` key | `data-cui`            | Role           |
+| ------------- | ------- | ------------- | --------------------- | -------------- |
+| `Root`        | `div`   | `root`        | `rating`              | `radiogroup`   |
+| `Label`       | `span`  | `label`       | `rating-label`        | —              |
+| `Control`     | `div`   | `control`     | `rating-control`      | `presentation` |
+| `Item`        | `div`   | `item`        | `rating-item`         | `radio`        |
+| `ItemControl` | `div`   | `itemControl` | `rating-item-control` | `presentation` |
+| `ItemLabel`   | `label` | —             | `rating-item-label`   | —              |
+
+## Variants and states
+
+Use whole-star values by default and enable allowHalf when users need half-star precision.
+
+## Ready API
+
+### `Rating`
+
+Import `Rating` from `@codeui/solid/rating` or `@codeui/solid`.
+
+count defaults to five. Set allowHalf to offer intermediate values. Use itemLabel to describe the meaning of each rating.
+
+<PropsTable name="Rating" />
+
+#### Behavior props
+
+<PropsTable name="RatingBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/rating) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Rating` from `@codeui/solid/rating` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                | Purpose                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| `Rating.Root`                       | Starts the component context and owns the state used by its descendants. |
+| `Rating.Label`                      | Provides the visible label.                                              |
+| `Rating.Control`                    | Groups the visible input controls.                                       |
+| `Rating.ItemLabel`                  | Provides the item’s accessible label.                                    |
+| `Rating.ItemDescription`            | Adds supporting text to an item.                                         |
+| `Rating.HiddenInput`                | Connects the value to native form submission.                            |
+| `Rating.Description`                | Associates supplementary information with the control.                   |
+| `Rating.ErrorMessage`               | Shows validation feedback for an invalid field.                          |
+| `Rating.Item`, `Rating.ItemControl` | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/rating.css`. The `@codeui/styles/rating` subpath exports class names such as `root`, `control`, `item`.
+
+## Accessibility
+
+### Keyboard
+
+| Key         | Action                                   |
+| ----------- | ---------------------------------------- |
+| Arrow keys  | Moves between rating values.             |
+| Home or End | Moves to the first or last rating value. |
+| Space       | Selects the focused rating.              |
+
+### ARIA and focus
+
+The choices form a radio group. Supply the rating subject as the group label, then use itemLabel when the default star labels need more context.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-control-height-xs`, `--cui-radius-badge`, `--cui-focus-color`, `--cui-surface-track`, `--cui-action-brand-base`, `--cui-space-5`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Enable half steps and start at three and a half stars.
+
+<SolidDemo name="rating/composition" />
+
+## Related
+
+[Slider](/docs/components/slider) · [Meter](/docs/components/meter)

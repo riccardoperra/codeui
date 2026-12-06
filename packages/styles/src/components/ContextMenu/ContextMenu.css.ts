@@ -1,0 +1,10 @@
+export const arrow: string = "cui-menu-arrow";
+export const content: string = "cui-context-menu-content";
+export const group: string = "cui-menu-group";
+export const groupLabel: string = "cui-menu-group-label";
+export const icon: string = "cui-menu-icon";
+export const itemDescription: string = "cui-menu-item-description";
+export const itemIndicator: string = "cui-menu-item-indicator";
+export const itemLabel: string = "cui-menu-item-label";
+export const radioGroup: string = "cui-menu-radio-group";
+export const trigger: string = "cui-context-menu-trigger";

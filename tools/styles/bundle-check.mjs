@@ -64,7 +64,7 @@ try {
 						root: scratch,
 						configFile: false,
 						logLevel: "silent",
-						build: { outDir: dist, cssCodeSplit: true, rollupOptions: { input: entry } },
+						build: { outDir: dist, cssCodeSplit: true, rolldownOptions: { input: entry } },
 					});
 				else
 					await new Promise((resolve, reject) => {

@@ -12,7 +12,7 @@ const examples = JSON.parse(readFileSync(path.join(source, 'examples.json'), 'ut
 const missing = examples.filter(({ slug }) => !existsSync(path.join(source, 'dist', slug, 'index.html')));
 if (missing.length) {
   console.error(
-    `copy-examples: no build for ${missing.map((e) => e.slug).join(', ')}. Run \`pnpm turbo run build --filter=@codeui/examples...\` first.`,
+    `copy-examples: no build for ${missing.map((e) => e.slug).join(', ')}. Run \`pnpm --filter "@codeui/examples..." run build\` first.`,
   );
   process.exit(1);
 }

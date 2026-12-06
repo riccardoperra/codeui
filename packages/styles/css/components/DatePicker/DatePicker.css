@@ -1,0 +1,40 @@
+@layer cui.components {
+	.cui-date-picker {
+		display: flex;
+		flex-direction: column;
+		gap: var(--cui-space-3);
+	}
+	.cui-date-picker-trigger {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--cui-space-2);
+		padding: 0 var(--cui-space-3);
+		text-align: start;
+		font-family: inherit;
+		cursor: default;
+	}
+	.cui-date-picker-trigger[data-disabled] {
+		cursor: not-allowed;
+	}
+	.cui-date-picker-value {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+	.cui-date-picker-value[data-placeholder-shown] {
+		color: var(--cui-text-hint);
+	}
+	.cui-date-picker-icon {
+		flex: none;
+		width: var(--cui-space-4);
+		height: var(--cui-space-4);
+		color: var(--cui-text-muted);
+	}
+	.cui-date-picker-content {
+		max-width: none;
+	}
+}

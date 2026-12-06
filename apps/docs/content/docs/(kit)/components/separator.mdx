@@ -1,0 +1,74 @@
+---
+title: "Separator"
+description: "Mark a boundary between adjacent controls."
+---
+
+## When to use
+
+Use Separator to divide groups of controls, such as undo and export actions in a toolbar.
+
+## When to choose another component
+
+Use [Divider](/docs/components/divider) to attach a visible label to the boundary.
+
+## Live demo
+
+<SolidDemo name="separator/basic" />
+
+## Anatomy
+
+<Anatomy demo="separator/anatomy" />
+
+| Export | Renders | `classes` key | `data-cui`  | Role      |
+| ------ | ------- | ------------- | ----------- | --------- |
+| `Root` | `hr`    | —             | `separator` | Separator |
+
+## Variants and states
+
+Use vertical in a row of controls and horizontal between stacked groups.
+
+## Ready API
+
+### `Separator`
+
+Import `Separator` from `@codeui/solid/separator` or `@codeui/solid`.
+
+The default is horizontal. Set orientation to vertical for a row of controls and give the row enough height for the rule to be visible.
+
+<PropsTable name="Separator" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/separator) for inherited props and behavior.
+
+## Styled parts API
+
+| Part        | Purpose                              |
+| ----------- | ------------------------------------ |
+| `Separator` | Renders the styled element directly. |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/separator.css`. The `@codeui/styles/separator` subpath exports class names such as `root`.
+
+## Accessibility
+
+Separator adds no tab stop. Its orientation describes the direction of the rule.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-space-2`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Place a horizontal separator between stacked controls.
+
+<SolidDemo name="separator/composition" />
+
+## Related
+
+[Divider](/docs/components/divider)

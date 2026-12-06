@@ -26,6 +26,8 @@ Load `@codeui/styles/tabs.css`, or `all.css`. The Solid component is documented 
 
 The root class sets the colors. The CSS reads no variant attribute: the inline variant is the indicator element. The helper still emits `data-variant` for adapters.
 
+The header class resets native button chrome and inherits the surrounding font family.
+
 ## Variants
 
 ### Inline indicator
@@ -58,7 +60,6 @@ A header shows the 2px focus ring on `:focus-visible`. The indicator slides in 1
 
 ## What you supply
 
-- A button reset on the headers. The header class sets padding, type and color, but not `background`, `border` or `font-family`. The demos reset them inline; a page-wide reset works too.
 - `role="tablist"` and `aria-orientation` on the list, and an accessible label.
 - `role="tab"`, `aria-selected` and `aria-controls` on headers. `role="tabpanel"` and `aria-labelledby` on panels.
 - Roving focus: only the selected header has `tabindex="0"`. Left and Right Arrow move between horizontal headers, Up and Down Arrow between vertical ones, and Home and End go to the ends.

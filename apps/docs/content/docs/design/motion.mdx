@@ -29,13 +29,15 @@ Naming the movements gives designers, developers and agents a shared vocabulary.
 | **Press** | Buttons, cards | `scale(0.97)` on pointer-down, 120ms ease-out |
 | **Toggle** | Switch | Thumb slides 120ms ease-out; track colour 120ms |
 | **Pop** | Popover, menu, list popover, tooltip opened by pointer | From `scale(0.96)` with a fade, 160–180ms; out 120ms; grows from the trigger. Opened from the keyboard, it does not animate |
-| **Expand** | Accordion | Height and opacity 200ms, reversible mid-way |
+| **Expand** | Accordion, collapsible | Height and opacity 200ms, reversible mid-way |
 | **Morph** | The content after a value changes | The changed property, 150–200ms |
 | **Collapse to origin** | Closing something that lives on elsewhere | Shrinks into where it can be found again, 200ms |
 | **Rise** | Corner card, toast | From the edge 400ms; leaves in 200ms. Several toasts stack as a deck and fan out on hover or focus in 400ms |
 | **Reveal** | A surface growing in place | `clip-path`, 260ms |
-| **Slide** | Phone sheet, side sheet | From its edge in 260ms on the drawer curve; out in 200ms ease-out; turns around if reopened mid-exit; follows the finger when dragged |
+| **Slide** | Phone sheet, side sheet, drawer | From its edge in 260ms on the drawer curve; out in 200ms ease-out; turns around if reopened mid-exit; follows the finger when dragged |
 | **Ring** | Selection ring | From `scale(0.92)` with a fade, 200ms |
+
+Alert Dialog uses the same centered Pop and scrim timing as Dialog. Context Menu and Menubar panels Pop from their anchor. Navigation Menu Pops the shared viewport and swaps menus inside it. Collapsible fades where the browser cannot interpolate intrinsic height. Drawer uses the sheet timings with its own snap points. Under reduced motion, Drawer fades at its resting position.
 
 ### The best example: collapse to origin
 

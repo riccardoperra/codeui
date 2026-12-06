@@ -1,0 +1,10 @@
+export const controls: string = "cui-color-channel-field-controls";
+export const description: string = "cui-color-channel-field-description";
+export const errorMessage: string = "cui-color-channel-field-error-message";
+export const group: string = "cui-color-channel-field-group";
+export const hiddenInput: string = "cui-color-channel-field-hidden-input";
+export const input: string = "cui-color-channel-field-input";
+export const label: string = "cui-color-channel-field-label";
+export const root: string = "cui-color-channel-field";
+export const step: string = "cui-color-channel-field-step";
+export const stepIcon: string = "cui-color-channel-field-step-icon";

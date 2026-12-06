@@ -1,0 +1,87 @@
+---
+title: "Statistic"
+description: "Display a number with a label, context, and an optional trend."
+---
+
+## When to use
+
+Use Statistic to pair one metric with its label, context, and optional trend.
+
+## When to choose another component
+
+Use [Meter](/docs/components/meter) when the meaningful information is where the reading falls within a fixed range.
+
+## Live demo
+
+<SolidDemo name="statistic/basic" />
+
+## Anatomy
+
+<Anatomy demo="statistic/anatomy" />
+
+| Export        | Renders | `classes` key | `data-cui`              | Role |
+| ------------- | ------- | ------------- | ----------------------- | ---- |
+| `Root`        | `div`   | —             | `statistic`             | —    |
+| `Label`       | `span`  | —             | `statistic-label`       | —    |
+| `Value`       | `div`   | —             | `statistic-value`       | —    |
+| `Description` | `span`  | —             | `statistic-description` | —    |
+| `Trend`       | `div`   | —             | `statistic-trend`       | —    |
+
+## Variants and states
+
+Trend can show an increase or decrease alongside the metric. State the comparison period in the description.
+
+## Ready API
+
+### `Statistic`
+
+Import `Statistic` from `@codeui/solid/statistic` or `@codeui/solid`.
+
+Give value the reading, label the quantity, and description the timeframe or unit context. Use trend for the change relative to a comparison period.
+
+<PropsTable name="Statistic" />
+
+#### Behavior props
+
+<PropsTable name="StatisticBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/statistic) for inherited props and behavior.
+
+## Styled parts API
+
+Import `Statistic` from `@codeui/solid/statistic` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                 | Purpose                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------ |
+| `Statistic.Root`                     | Starts the component context and owns the state used by its descendants. |
+| `Statistic.Description`              | Associates supplementary information with the control.                   |
+| `Statistic.Label`                    | Provides the visible label.                                              |
+| `Statistic.Trend`, `Statistic.Value` | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/statistic.css`. The `@codeui/styles/statistic` subpath exports class names such as `description`, `label`, `root`.
+
+## Accessibility
+
+The statistic is read as static content in document order. Describe the comparison period and keep the sign or trend direction available in text.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-default`, `--cui-font-line-height-normal`, `--cui-text-muted`, `--cui-font-line-height-snug`, `--cui-space-1`, `--cui-font-size-caption`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Show a negative trend and explain which period it compares.
+
+<SolidDemo name="statistic/composition" />
+
+## Related
+
+[Meter](/docs/components/meter) · [Card](/docs/components/card)

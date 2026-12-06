@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
 import { nitro } from 'nitro/vite';
-import { remarkKit } from './src/lib/remark-kit';
+import { remarkKit } from './src/lib/remark-kit.ts';
 import { docsUrls, staticFiles } from './scripts/docs-urls.mjs';
 
 // Crawling from `/` finds the HTML pages. The Markdown routes are not linked as `<a>`, so they are listed.
@@ -49,6 +49,7 @@ export default defineConfig({
     nitro({
       // Cloudflare deploys build with NITRO_PRESET=cloudflare-pages; local builds stay on Node.
       preset: process.env.NITRO_PRESET ?? 'node-server',
+      minify: process.env.NITRO_PRESET === 'cloudflare-pages',
       compatibilityDate: '2026-11-01',
       // Pages that moved. Cloudflare reads these from the generated _redirects file.
       routeRules: {

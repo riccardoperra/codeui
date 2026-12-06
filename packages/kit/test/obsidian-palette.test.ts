@@ -29,6 +29,8 @@ it.each([
 	["a dark scope inside an Obsidian subtree", '<div data-cui-palette="obsidian"><div data-cui-theme="dark" id="probe"></div></div>', OBSIDIAN_PAGE],
 	["an Obsidian subtree inside a dark scope", '<div data-cui-theme="dark"><div data-cui-palette="obsidian" id="probe"></div></div>', OBSIDIAN_PAGE],
 	["a light scope inside an Obsidian dark scope", '<div data-cui-theme="dark" data-cui-palette="obsidian"><div data-cui-theme="light" id="probe"></div></div>', LIGHT_PAGE],
+	["an Obsidian subtree inside a nested light scope stays light", '<div data-cui-theme="dark"><div data-cui-theme="light"><div data-cui-palette="obsidian" id="probe"></div></div></div>', LIGHT_PAGE],
+	["an Obsidian subtree inside a nested dark scope turns black", '<div data-cui-theme="light"><div data-cui-theme="dark"><div data-cui-palette="obsidian" id="probe"></div></div></div>', OBSIDIAN_PAGE],
 ])("%s", (_, markup, expected) => {
 	expect(pageSurface(markup)).toBe(expected);
 });

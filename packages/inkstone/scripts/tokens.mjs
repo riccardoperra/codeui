@@ -269,21 +269,18 @@ export function renderTheme(
  */
 export function renderObsidian({ obsidian }) {
 	const palette = "[data-cui-palette=obsidian]";
+	const dark = "[data-cui-theme=dark]";
+	const light = "[data-cui-theme=light]";
 	const body = Object.entries(obsidian)
 		.map(([name, value]) => `  ${name}: ${value};`)
 		.join("\n");
 	const rule = selectors => `${selectors.join(",\n")} {\n${body}\n}`;
+	const withinDark = selector => `@scope (${selector}) to (${light}) {\n${rule([palette])}\n}`;
 	return [
 		"@layer cui.overrides {",
-		`@media (prefers-color-scheme: dark) {\n${rule([
-			`:root${palette}:not([data-cui-theme=light])`,
-			`:root:not([data-cui-theme=light]) ${palette}:not([data-cui-theme=light])`,
-		])}\n}`,
-		rule([
-			`${palette}[data-cui-theme=dark]`,
-			`${palette} [data-cui-theme=dark]`,
-			`[data-cui-theme=dark] ${palette}:not([data-cui-theme=light])`,
-		]),
+		`@media (prefers-color-scheme: dark) {\n${rule([`:root${palette}:not(${light})`])}\n${withinDark(`:root:not(${light})`)}\n}`,
+		rule([`${palette}${dark}`, `${palette} ${dark}`]),
+		withinDark(dark),
 		"}",
 		"",
 	].join("\n");

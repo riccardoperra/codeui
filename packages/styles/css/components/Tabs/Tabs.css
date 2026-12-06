@@ -30,10 +30,15 @@
     }
   }
   .cui-tabs-header {
+    appearance: none;
     display: inline-block;
     position: relative;
+    background: transparent;
+    border: 0;
+    margin: 0;
     outline: none;
     padding: var(--cui-space-2) var(--cui-space-4);
+    font-family: inherit;
     font-size: var(--cui-font-size-sm);
     font-weight: var(--cui-font-weight-semibold);
     line-height: var(--cui-font-line-height-sm);

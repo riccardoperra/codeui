@@ -3,7 +3,7 @@ import { readFile, readdir, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
-import ts from "typescript";
+import ts from "@typescript/typescript6";
 import { collectContracts } from "./contracts.mjs";
 import { checkAppearance, checkAppearanceDocs } from "./appearance.mjs";
 import { checkRenderers } from "./renderers.mjs";
@@ -196,7 +196,7 @@ button({ size: 'md' });
 		strict: true,
 		skipLibCheck: false,
 		target: ts.ScriptTarget.ESNext,
-		moduleResolution: ts.ModuleResolutionKind.NodeJs,
+		moduleResolution: ts.ModuleResolutionKind.Bundler,
 	});
 	const diagnostics = ts.getPreEmitDiagnostics(program);
 	assert.equal(

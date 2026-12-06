@@ -7,7 +7,7 @@
 // `export const notes` adds authored defaults and descriptions.
 //
 // Writes apps/docs/.generated/props.json. Requires `pnpm build:kit` first.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGenerator } from 'fumadocs-typescript';
@@ -92,6 +92,11 @@ for (const file of readdirSync(kitSrc, { recursive: true }).filter(f => /\.tsx?$
 	});
 }
 const aliasLink = (type) => aliases.get(/^(?:keyof )?(\w+)$/.exec(type)?.[1]);
+
+if (!existsSync(path.resolve(docsDir, '../../packages/kit/dist/types'))) {
+	console.error('packages/kit/dist is missing. Run `pnpm build:kit` first.');
+	process.exit(1);
+}
 
 const generator = createGenerator({ tsconfigPath: path.resolve(propsDir, '../../tsconfig.json') });
 const tables = {};

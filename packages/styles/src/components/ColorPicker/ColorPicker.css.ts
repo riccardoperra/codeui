@@ -1,0 +1,17 @@
+export const arrow: string = "cui-color-picker-arrow";
+export const closeButton: string = "cui-color-picker-close-button";
+export const content: string = "cui-color-picker-content";
+export const description: string = "cui-color-picker-description";
+export const editor: string = "cui-color-picker-editor";
+export const errorMessage: string = "cui-color-picker-error-message";
+export const eyeDropper: string = "cui-color-picker-eye-dropper";
+export const eyeDropperIcon: string = "cui-color-picker-eye-dropper-icon";
+export const formatSelect: string = "cui-color-picker-format-select";
+export const formatTrigger: string = "cui-color-picker-format-trigger";
+export const hiddenInput: string = "cui-color-picker-hidden-input";
+export const label: string = "cui-color-picker-label";
+export const root: string = "cui-color-picker";
+export const swatchWell: string = "cui-color-picker-swatch-well";
+export const trigger: string = "cui-color-picker-trigger";
+export const valueSwatch: string = "cui-color-picker-value-swatch";
+export const valueText: string = "cui-color-picker-value-text";

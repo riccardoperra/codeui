@@ -27,3 +27,14 @@ it("server renders portal hydration fixtures", () => {
 	mkdirSync(dirname(portalHtmlFile), { recursive: true });
 	writeFileSync(portalHtmlFile, JSON.stringify(html, null, 1));
 });
+
+import { DefaultOpenDrawer } from "./hydration/default-open-drawer";
+
+it("renders the drawer trigger before its client-only portal mounts", () => {
+	const html = renderToString(DefaultOpenDrawer);
+	expect(html).toContain('aria-expanded="true"');
+	expect(html).not.toContain('role="dialog"');
+	const file = new URL("../.hydration/default-open-drawer.html", import.meta.url);
+	mkdirSync(dirname(file.pathname), { recursive: true });
+	writeFileSync(file, html);
+});

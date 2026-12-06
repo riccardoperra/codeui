@@ -1,6 +1,6 @@
 {
 	"name": "@codeui/solid",
-	"version": "0.4.0",
+	"version": "0.5.1",
 	"description": "Open-Source UI Kit library for CodeImage",
 	"license": "MIT",
 	"author": "riccardoperra",
@@ -1075,6 +1075,482 @@
 				"types": "./dist/types-cjs/parts/segmented-control.d.cts",
 				"default": "./dist/cjs/parts/segmented-control.cjs"
 			}
+		},
+		"./alert-dialog": {
+			"solid": {
+				"types": "./dist/types/ready/alert-dialog.d.ts",
+				"default": "./dist/source/ready/alert-dialog.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/alert-dialog.d.ts",
+				"default": "./dist/esm/ready/alert-dialog.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/alert-dialog.d.cts",
+				"default": "./dist/cjs/ready/alert-dialog.cjs"
+			}
+		},
+		"./breadcrumbs": {
+			"solid": {
+				"types": "./dist/types/ready/breadcrumbs.d.ts",
+				"default": "./dist/source/ready/breadcrumbs.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/breadcrumbs.d.ts",
+				"default": "./dist/esm/ready/breadcrumbs.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/breadcrumbs.d.cts",
+				"default": "./dist/cjs/ready/breadcrumbs.cjs"
+			}
+		},
+		"./card": {
+			"solid": {
+				"types": "./dist/types/ready/card.d.ts",
+				"default": "./dist/source/ready/card.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/card.d.ts",
+				"default": "./dist/esm/ready/card.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/card.d.cts",
+				"default": "./dist/cjs/ready/card.cjs"
+			}
+		},
+		"./collapsible": {
+			"solid": {
+				"types": "./dist/types/ready/collapsible.d.ts",
+				"default": "./dist/source/ready/collapsible.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/collapsible.d.ts",
+				"default": "./dist/esm/ready/collapsible.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/collapsible.d.cts",
+				"default": "./dist/cjs/ready/collapsible.cjs"
+			}
+		},
+		"./context-menu": {
+			"solid": {
+				"types": "./dist/types/ready/context-menu.d.ts",
+				"default": "./dist/source/ready/context-menu.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/context-menu.d.ts",
+				"default": "./dist/esm/ready/context-menu.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/context-menu.d.cts",
+				"default": "./dist/cjs/ready/context-menu.cjs"
+			}
+		},
+		"./divider": {
+			"solid": {
+				"types": "./dist/types/ready/divider.d.ts",
+				"default": "./dist/source/ready/divider.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/divider.d.ts",
+				"default": "./dist/esm/ready/divider.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/divider.d.cts",
+				"default": "./dist/cjs/ready/divider.cjs"
+			}
+		},
+		"./drawer": {
+			"solid": {
+				"types": "./dist/types/ready/drawer.d.ts",
+				"default": "./dist/source/ready/drawer.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/drawer.d.ts",
+				"default": "./dist/esm/ready/drawer.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/drawer.d.cts",
+				"default": "./dist/cjs/ready/drawer.cjs"
+			}
+		},
+		"./image": {
+			"solid": {
+				"types": "./dist/types/ready/image.d.ts",
+				"default": "./dist/source/ready/image.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/image.d.ts",
+				"default": "./dist/esm/ready/image.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/image.d.cts",
+				"default": "./dist/cjs/ready/image.cjs"
+			}
+		},
+		"./menubar": {
+			"solid": {
+				"types": "./dist/types/ready/menubar.d.ts",
+				"default": "./dist/source/ready/menubar.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/menubar.d.ts",
+				"default": "./dist/esm/ready/menubar.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/menubar.d.cts",
+				"default": "./dist/cjs/ready/menubar.cjs"
+			}
+		},
+		"./meter": {
+			"solid": {
+				"types": "./dist/types/ready/meter.d.ts",
+				"default": "./dist/source/ready/meter.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/meter.d.ts",
+				"default": "./dist/esm/ready/meter.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/meter.d.cts",
+				"default": "./dist/cjs/ready/meter.cjs"
+			}
+		},
+		"./navigation-menu": {
+			"solid": {
+				"types": "./dist/types/ready/navigation-menu.d.ts",
+				"default": "./dist/source/ready/navigation-menu.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/navigation-menu.d.ts",
+				"default": "./dist/esm/ready/navigation-menu.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/navigation-menu.d.cts",
+				"default": "./dist/cjs/ready/navigation-menu.cjs"
+			}
+		},
+		"./separator": {
+			"solid": {
+				"types": "./dist/types/ready/separator.d.ts",
+				"default": "./dist/source/ready/separator.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/separator.d.ts",
+				"default": "./dist/esm/ready/separator.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/separator.d.cts",
+				"default": "./dist/cjs/ready/separator.cjs"
+			}
+		},
+		"./statistic": {
+			"solid": {
+				"types": "./dist/types/ready/statistic.d.ts",
+				"default": "./dist/source/ready/statistic.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/statistic.d.ts",
+				"default": "./dist/esm/ready/statistic.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/statistic.d.cts",
+				"default": "./dist/cjs/ready/statistic.cjs"
+			}
+		},
+		"./steps": {
+			"solid": {
+				"types": "./dist/types/ready/steps.d.ts",
+				"default": "./dist/source/ready/steps.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/steps.d.ts",
+				"default": "./dist/esm/ready/steps.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/steps.d.cts",
+				"default": "./dist/cjs/ready/steps.cjs"
+			}
+		},
+		"./toggle-button": {
+			"solid": {
+				"types": "./dist/types/ready/toggle-button.d.ts",
+				"default": "./dist/source/ready/toggle-button.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/toggle-button.d.ts",
+				"default": "./dist/esm/ready/toggle-button.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/toggle-button.d.cts",
+				"default": "./dist/cjs/ready/toggle-button.cjs"
+			}
+		},
+		"./toggle-group": {
+			"solid": {
+				"types": "./dist/types/ready/toggle-group.d.ts",
+				"default": "./dist/source/ready/toggle-group.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/toggle-group.d.ts",
+				"default": "./dist/esm/ready/toggle-group.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/toggle-group.d.cts",
+				"default": "./dist/cjs/ready/toggle-group.cjs"
+			}
+		},
+		"./calendar": {
+			"solid": {
+				"types": "./dist/types/ready/calendar.d.ts",
+				"default": "./dist/source/ready/calendar.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/calendar.d.ts",
+				"default": "./dist/esm/ready/calendar.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/calendar.d.cts",
+				"default": "./dist/cjs/ready/calendar.cjs"
+			}
+		},
+		"./date-field": {
+			"solid": {
+				"types": "./dist/types/ready/date-field.d.ts",
+				"default": "./dist/source/ready/date-field.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/date-field.d.ts",
+				"default": "./dist/esm/ready/date-field.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/date-field.d.cts",
+				"default": "./dist/cjs/ready/date-field.cjs"
+			}
+		},
+		"./date-picker": {
+			"solid": {
+				"types": "./dist/types/ready/date-picker.d.ts",
+				"default": "./dist/source/ready/date-picker.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/date-picker.d.ts",
+				"default": "./dist/esm/ready/date-picker.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/date-picker.d.cts",
+				"default": "./dist/cjs/ready/date-picker.cjs"
+			}
+		},
+		"./otp-field": {
+			"solid": {
+				"types": "./dist/types/ready/otp-field.d.ts",
+				"default": "./dist/source/ready/otp-field.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/otp-field.d.ts",
+				"default": "./dist/esm/ready/otp-field.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/otp-field.d.cts",
+				"default": "./dist/cjs/ready/otp-field.cjs"
+			}
+		},
+		"./time-field": {
+			"solid": {
+				"types": "./dist/types/ready/time-field.d.ts",
+				"default": "./dist/source/ready/time-field.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/time-field.d.ts",
+				"default": "./dist/esm/ready/time-field.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/time-field.d.cts",
+				"default": "./dist/cjs/ready/time-field.cjs"
+			}
+		},
+		"./password-input": {
+			"solid": {
+				"types": "./dist/types/ready/password-input.d.ts",
+				"default": "./dist/source/ready/password-input.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/password-input.d.ts",
+				"default": "./dist/esm/ready/password-input.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/password-input.d.cts",
+				"default": "./dist/cjs/ready/password-input.cjs"
+			}
+		},
+		"./file-field": {
+			"solid": {
+				"types": "./dist/types/ready/file-field.d.ts",
+				"default": "./dist/source/ready/file-field.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/file-field.d.ts",
+				"default": "./dist/esm/ready/file-field.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/file-field.d.cts",
+				"default": "./dist/cjs/ready/file-field.cjs"
+			}
+		},
+		"./checkbox-group": {
+			"solid": {
+				"types": "./dist/types/ready/checkbox-group.d.ts",
+				"default": "./dist/source/ready/checkbox-group.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/checkbox-group.d.ts",
+				"default": "./dist/esm/ready/checkbox-group.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/checkbox-group.d.cts",
+				"default": "./dist/cjs/ready/checkbox-group.cjs"
+			}
+		},
+		"./search": {
+			"solid": {
+				"types": "./dist/types/ready/search.d.ts",
+				"default": "./dist/source/ready/search.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/search.d.ts",
+				"default": "./dist/esm/ready/search.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/search.d.cts",
+				"default": "./dist/cjs/ready/search.cjs"
+			}
+		},
+		"./color-area": {
+			"solid": {
+				"types": "./dist/types/ready/color-area.d.ts",
+				"default": "./dist/source/ready/color-area.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/color-area.d.ts",
+				"default": "./dist/esm/ready/color-area.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/color-area.d.cts",
+				"default": "./dist/cjs/ready/color-area.cjs"
+			}
+		},
+		"./color-slider": {
+			"solid": {
+				"types": "./dist/types/ready/color-slider.d.ts",
+				"default": "./dist/source/ready/color-slider.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/color-slider.d.ts",
+				"default": "./dist/esm/ready/color-slider.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/color-slider.d.cts",
+				"default": "./dist/cjs/ready/color-slider.cjs"
+			}
+		},
+		"./rating": {
+			"solid": {
+				"types": "./dist/types/ready/rating.d.ts",
+				"default": "./dist/source/ready/rating.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/rating.d.ts",
+				"default": "./dist/esm/ready/rating.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/rating.d.cts",
+				"default": "./dist/cjs/ready/rating.cjs"
+			}
+		},
+		"./color-swatch": {
+			"solid": {
+				"types": "./dist/types/ready/color-swatch.d.ts",
+				"default": "./dist/source/ready/color-swatch.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/color-swatch.d.ts",
+				"default": "./dist/esm/ready/color-swatch.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/color-swatch.d.cts",
+				"default": "./dist/cjs/ready/color-swatch.cjs"
+			}
+		},
+		"./color-wheel": {
+			"solid": {
+				"types": "./dist/types/ready/color-wheel.d.ts",
+				"default": "./dist/source/ready/color-wheel.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/color-wheel.d.ts",
+				"default": "./dist/esm/ready/color-wheel.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/color-wheel.d.cts",
+				"default": "./dist/cjs/ready/color-wheel.cjs"
+			}
+		},
+		"./color-channel-field": {
+			"solid": {
+				"types": "./dist/types/ready/color-channel-field.d.ts",
+				"default": "./dist/source/ready/color-channel-field.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/color-channel-field.d.ts",
+				"default": "./dist/esm/ready/color-channel-field.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/color-channel-field.d.cts",
+				"default": "./dist/cjs/ready/color-channel-field.cjs"
+			}
+		},
+		"./color-field": {
+			"solid": {
+				"types": "./dist/types/ready/color-field.d.ts",
+				"default": "./dist/source/ready/color-field.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/color-field.d.ts",
+				"default": "./dist/esm/ready/color-field.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/color-field.d.cts",
+				"default": "./dist/cjs/ready/color-field.cjs"
+			}
+		},
+		"./color-swatch-picker": {
+			"solid": {
+				"types": "./dist/types/ready/color-swatch-picker.d.ts",
+				"default": "./dist/source/ready/color-swatch-picker.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/color-swatch-picker.d.ts",
+				"default": "./dist/esm/ready/color-swatch-picker.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/color-swatch-picker.d.cts",
+				"default": "./dist/cjs/ready/color-swatch-picker.cjs"
+			}
+		},
+		"./color-picker": {
+			"solid": {
+				"types": "./dist/types/ready/color-picker.d.ts",
+				"default": "./dist/source/ready/color-picker.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/color-picker.d.ts",
+				"default": "./dist/esm/ready/color-picker.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/color-picker.d.cts",
+				"default": "./dist/cjs/ready/color-picker.cjs"
+			}
 		}
 	},
 	"typesVersions": {
@@ -1297,12 +1773,114 @@
 			],
 			"segmented-control/parts": [
 				"dist/types/parts/segmented-control.d.ts"
+			],
+			"alert-dialog": [
+				"dist/types/ready/alert-dialog.d.ts"
+			],
+			"breadcrumbs": [
+				"dist/types/ready/breadcrumbs.d.ts"
+			],
+			"card": [
+				"dist/types/ready/card.d.ts"
+			],
+			"collapsible": [
+				"dist/types/ready/collapsible.d.ts"
+			],
+			"context-menu": [
+				"dist/types/ready/context-menu.d.ts"
+			],
+			"divider": [
+				"dist/types/ready/divider.d.ts"
+			],
+			"drawer": [
+				"dist/types/ready/drawer.d.ts"
+			],
+			"image": [
+				"dist/types/ready/image.d.ts"
+			],
+			"menubar": [
+				"dist/types/ready/menubar.d.ts"
+			],
+			"meter": [
+				"dist/types/ready/meter.d.ts"
+			],
+			"navigation-menu": [
+				"dist/types/ready/navigation-menu.d.ts"
+			],
+			"separator": [
+				"dist/types/ready/separator.d.ts"
+			],
+			"statistic": [
+				"dist/types/ready/statistic.d.ts"
+			],
+			"steps": [
+				"dist/types/ready/steps.d.ts"
+			],
+			"toggle-button": [
+				"dist/types/ready/toggle-button.d.ts"
+			],
+			"toggle-group": [
+				"dist/types/ready/toggle-group.d.ts"
+			],
+			"calendar": [
+				"dist/types/ready/calendar.d.ts"
+			],
+			"date-field": [
+				"dist/types/ready/date-field.d.ts"
+			],
+			"date-picker": [
+				"dist/types/ready/date-picker.d.ts"
+			],
+			"otp-field": [
+				"dist/types/ready/otp-field.d.ts"
+			],
+			"time-field": [
+				"dist/types/ready/time-field.d.ts"
+			],
+			"password-input": [
+				"dist/types/ready/password-input.d.ts"
+			],
+			"file-field": [
+				"dist/types/ready/file-field.d.ts"
+			],
+			"checkbox-group": [
+				"dist/types/ready/checkbox-group.d.ts"
+			],
+			"search": [
+				"dist/types/ready/search.d.ts"
+			],
+			"color-area": [
+				"dist/types/ready/color-area.d.ts"
+			],
+			"color-slider": [
+				"dist/types/ready/color-slider.d.ts"
+			],
+			"rating": [
+				"dist/types/ready/rating.d.ts"
+			],
+			"color-swatch": [
+				"dist/types/ready/color-swatch.d.ts"
+			],
+			"color-wheel": [
+				"dist/types/ready/color-wheel.d.ts"
+			],
+			"color-channel-field": [
+				"dist/types/ready/color-channel-field.d.ts"
+			],
+			"color-field": [
+				"dist/types/ready/color-field.d.ts"
+			],
+			"color-swatch-picker": [
+				"dist/types/ready/color-swatch-picker.d.ts"
+			],
+			"color-picker": [
+				"dist/types/ready/color-picker.d.ts"
 			]
 		}
 	},
 	"scripts": {
-		"dev": "pnpm run build -w",
-		"build": "rollup -c rollup.config.js",
+		"dev": "tsdown --watch",
+		"build": "tsdown",
 		"test": "pnpm run test:client && pnpm run test:ssr && pnpm run test:hydration && pnpm run test:tokens-consumer",
 		"test:client": "vitest run --project browser",
 		"test:ssr": "vitest run --project ssr",
@@ -1312,32 +1890,30 @@
 		"test:tokens-consumer": "node fixtures/tokens-consumer/check.mjs && node fixtures/tokens-consumer/check.mjs --solid"
 	},
 	"devDependencies": {
-		"@testing-library/jest-dom": "^6.5.0",
+		"@solidjs/compiler": "2.0.3",
+		"@solidjs/testing-library": "1.0.0-rc.2",
+		"@solidjs/vite-plugin": "catalog:",
+		"@solidjs/web": "2.0.3",
+		"@testing-library/jest-dom": "catalog:",
+		"@types/node": "catalog:",
+		"@typescript/typescript6": "catalog:",
 		"@vanilla-extract/css": "^1.15.5",
 		"@vanilla-extract/vite-plugin": "^5.2.6",
-		"@vitest/browser-playwright": "4.1.12",
+		"@vitest/browser-playwright": "catalog:",
 		"motion": "^10.18.0",
-		"playwright": "1.56.1",
-		"@ampproject/remapping": "^2.3.0",
-		"@solidjs/compiler": "2.0.2",
-		"rollup": "^4.21.3",
+		"playwright": "catalog:",
 		"solid-js": "2.0.3",
-		"@solidjs/web": "2.0.3",
-		"@solidjs/testing-library": "1.0.0-rc.2",
-		"typescript": "^5.6.2",
-		"vite": "8.3.8",
-		"@solidjs/vite-plugin": "3.0.1",
-		"vite-tsconfig-paths": "^5.0.1",
-		"vitest": "4.1.12",
-		"@types/node": "^24.19.2"
+		"tsdown": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"solid-js": "^2.0.0",
 		"@solidjs/web": "^2.0.0"
 	},
-	"packageManager": "pnpm@10.34.9",
 	"dependencies": {
-		"@kobalte/core": "2.0.0",
+		"@kobalte/core": "2.1.0",
 		"@kobalte/utils": "2.0.0",
 		"@solid-primitives/controlled-signal": "^1.0.0",
 		"@solid-primitives/utils": "^7.0.0",

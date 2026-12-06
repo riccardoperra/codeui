@@ -3,7 +3,7 @@ import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { build } from "vite";
-import ts from "typescript";
+import ts from "@typescript/typescript6";
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 
 const kit = fileURLToPath(new URL("../../", import.meta.url));
@@ -27,7 +27,7 @@ for (const format of ["source", "esm"]) {
 					file,
 					{
 						allowJs: true,
-						moduleResolution: ts.ModuleResolutionKind.NodeJs,
+						moduleResolution: ts.ModuleResolutionKind.Bundler,
 					},
 					ts.sys,
 				).resolvedModule;

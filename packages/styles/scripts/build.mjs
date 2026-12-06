@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import ts from "@typescript/typescript6";
 import { build } from "tsdown";
 import { compileStylesheet } from "./component-tokens.mjs";
 import { readInkstoneTheme } from "./tokens.mjs";
@@ -167,7 +167,7 @@ await writeFile(
 const program = ts.createProgram(sourceFiles, {
 	target: ts.ScriptTarget.ESNext,
 	module: ts.ModuleKind.ESNext,
-	moduleResolution: ts.ModuleResolutionKind.NodeJs,
+	moduleResolution: ts.ModuleResolutionKind.Bundler,
 	strict: true,
 	skipLibCheck: true,
 	esModuleInterop: true,

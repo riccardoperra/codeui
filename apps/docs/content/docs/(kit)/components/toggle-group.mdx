@@ -1,0 +1,88 @@
+---
+title: "ToggleGroup"
+description: "Toggle related options from one group of controls."
+---
+
+## When to use
+
+Use ToggleGroup for adjacent pressed controls, such as visible layers or aligned editor tools.
+
+## When to choose another component
+
+Use [SegmentedControl](/docs/components/segmented-control) to switch views and [CheckboxGroup](/docs/components/checkbox-group) for a form checklist.
+
+## Live demo
+
+<SolidDemo name="toggle-group/basic" />
+
+## Anatomy
+
+<Anatomy demo="toggle-group/anatomy" />
+
+| Export | Renders  | `classes` key | `data-cui`          | Role    |
+| ------ | -------- | ------------- | ------------------- | ------- |
+| `Root` | `div`    | —             | `toggle-group`      | `group` |
+| `Item` | `button` | —             | `toggle-group-item` | Button  |
+
+## Variants and states
+
+Use single selection for one active tool or multiple selection for independent tools.
+
+## Ready API
+
+### `ToggleGroup`
+
+Import `ToggleGroup` from `@codeui/solid/toggle-group` or `@codeui/solid`. Compose the root with its attached parts.
+
+Use Item with a unique value for each control. In multiple mode the value is a list of selected item values. In single mode it is one value.
+
+<PropsTable name="ToggleGroup" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/toggle-group) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ToggleGroup` from `@codeui/solid/toggle-group` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part               | Purpose                                                                  |
+| ------------------ | ------------------------------------------------------------------------ |
+| `ToggleGroup.Root` | Starts the component context and owns the state used by its descendants. |
+| `ToggleGroup.Item` | Represents a pressed or unpressed entry. Give it a unique value.         |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/toggle-group.css`. The `@codeui/styles/toggle-group` subpath exports class names such as `item`, `root`.
+
+## Accessibility
+
+### Keyboard
+
+| Key            | Action                                                |
+| -------------- | ----------------------------------------------------- |
+| Tab            | Enters or leaves the group.                           |
+| Arrow keys     | Moves between items along the configured orientation. |
+| Enter or Space | Activates the focused item.                           |
+
+### ARIA and focus
+
+Give the group an accessible name and each item a stable label. Pressed state identifies selected items independently of the visible treatment.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-surface-canvas`, `--cui-radius-card`, `--cui-control-height-sm`, `--cui-radius-md`, `--cui-surface-input`, `--cui-text-default`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use a single value when only one layer can be active.
+
+<SolidDemo name="toggle-group/composition" />
+
+## Related
+
+[ToggleButton](/docs/components/toggle-button) · [SegmentedControl](/docs/components/segmented-control) · [CheckboxGroup](/docs/components/checkbox-group)

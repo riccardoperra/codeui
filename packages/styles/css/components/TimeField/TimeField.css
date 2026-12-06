@@ -1,0 +1,50 @@
+@layer cui.components {
+	.cui-time-field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--cui-space-3);
+	}
+	.cui-time-field-input {
+		display: flex;
+		align-items: center;
+		gap: 0;
+		padding: 0 var(--cui-space-3);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		overflow: hidden;
+		cursor: text;
+	}
+	.cui-time-field-input:focus-within {
+		border-color: var(--cui-focus-color);
+	}
+	.cui-time-field-input:has(:focus-visible) {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: var(--cui-focus-offset);
+	}
+	.cui-time-field-segment {
+		padding: 0 var(--cui-space-0-5);
+		border-radius: var(--cui-radius-badge);
+		color: var(--cui-field-color);
+		caret-color: transparent;
+		outline: none;
+		text-align: end;
+	}
+	.cui-time-field-segment[data-placeholder] {
+		color: var(--cui-text-hint);
+	}
+	.cui-time-field-input > :not(.cui-time-field-segment) {
+		padding: 0;
+		color: var(--cui-text-muted);
+	}
+	.cui-time-field-segment:focus {
+		background-color: var(--cui-action-brand-soft-base);
+		color: var(--cui-action-brand-soft-text);
+	}
+	.cui-time-field-input[data-disabled] .cui-time-field-segment,
+	.cui- .cui-time-field-segment {
+		cursor: not-allowed;
+	}
+	.cui-time-field-input[data-invalid] .cui-time-field-segment:not([data-placeholder]) {
+		color: var(--cui-text-danger);
+	}
+}

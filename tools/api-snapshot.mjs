@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFile, writeFile, mkdir, rm, access } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,8 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(root);
 const declarations = "packages/kit/dist/types";
 if (!process.argv.includes("--no-build")) {
-	await rm(declarations, { recursive: true, force: true });
-	const build = spawnSync("pnpm", ["build:kit", "--force"], { stdio: "inherit" });
+	const build = spawnSync("pnpm", ["build:kit"], { stdio: "inherit" });
 	if (build.status !== 0) process.exit(build.status ?? 1);
 }
 const graph = new Map();

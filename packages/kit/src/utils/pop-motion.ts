@@ -28,6 +28,7 @@ const isPopExit = (animation: Animation) =>
 export function createPopMotion<Args extends unknown[]>(
 	props: OverlayProps<Args>,
 	isExit: (animation: Animation) => boolean = isPopExit,
+	applyOnClose = false,
 ) {
 	const [requested, setRequested] = createSignal(untrack(() => props.defaultOpen ?? false));
 	const [target, setTarget] = createSignal<MotionTarget>();
@@ -46,12 +47,15 @@ export function createPopMotion<Args extends unknown[]>(
 			if (!target) return;
 			const { element, applyMotion } = target;
 			if (open) {
-				setAnimate(applyMotion());
+				const moves = applyMotion();
+				setAnimate(moves || applyOnClose);
 				return;
 			}
+			const moves = !applyOnClose || applyMotion();
 			if (forced) return;
-			if (!untrack(animate)) {
+			if (!untrack(animate) || !moves) {
 				setTarget(undefined);
+				setAnimate(false);
 				return;
 			}
 
@@ -99,12 +103,18 @@ export function createPopMotion<Args extends unknown[]>(
 	);
 
 	return {
+		open,
 		setTarget,
 		onOpenChange,
 		closing,
 		present: () => props.forceMount || open() || closing(),
 		forceMount: () => props.forceMount || closing(),
 	};
+}
+
+export function createTransitionMotion<Args extends unknown[]>(props: OverlayProps<Args>) {
+	return createPopMotion(props, animation => animation instanceof CSSTransition &&
+		["opacity", "transform", "height"].includes(animation.transitionProperty), true);
 }
 
 export function motionRef(options?: { hover?: boolean; still?: () => boolean }) {

@@ -1,0 +1,89 @@
+---
+title: "ColorSwatchPicker"
+description: "Choose a color from a predefined palette."
+---
+
+## When to use
+
+Use ColorSwatchPicker when users choose a single color from a known palette.
+
+## When to choose another component
+
+Use [ColorPicker](/docs/components/color-picker) to edit arbitrary colors and [ColorSwatch](/docs/components/color-swatch) to display a sample.
+
+## Live demo
+
+<SolidDemo name="color-swatch-picker/basic" />
+
+## Anatomy
+
+<Anatomy demo="color-swatch-picker/anatomy" />
+
+| Export          | Renders | `classes` key | `data-cui`                           | Role      |
+| --------------- | ------- | ------------- | ------------------------------------ | --------- |
+| `Root`          | `div`   | —             | `color-swatch-picker`                | `listbox` |
+| `Item`          | `div`   | —             | `color-swatch-picker-item`           | `option`  |
+| `ItemIndicator` | `span`  | —             | `color-swatch-picker-item-indicator` | —         |
+
+## Variants and states
+
+The selected option shows a check. Use disabled to block selection across the palette.
+
+## Ready API
+
+### `ColorSwatchPicker`
+
+Import `ColorSwatchPicker` from `@codeui/solid/color-swatch-picker` or `@codeui/solid`. Compose the root with its attached parts.
+
+Supply Item for each palette color and give it a colorName. A selected item has a check indicator. Layout configures listbox navigation.
+
+<PropsTable name="ColorSwatchPicker" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/color-swatch-picker) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ColorSwatchPicker` from `@codeui/solid/color-swatch-picker` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                              | Purpose                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| `ColorSwatchPicker.Root`          | Starts the component context and owns the state used by its descendants. |
+| `ColorSwatchPicker.ItemIndicator` | Shows the selection state inside an item.                                |
+| `ColorSwatchPicker.Item`          | Supporting parts for the visible layout.                                 |
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/color-swatch-picker.css`. The `@codeui/styles/color-swatch-picker` subpath exports class names such as `check`, `item`, `itemIndicator`.
+
+## Accessibility
+
+### Keyboard
+
+| Key            | Action                         |
+| -------------- | ------------------------------ |
+| Arrow keys     | Moves between palette options. |
+| Enter or Space | Chooses the active swatch.     |
+
+### ARIA and focus
+
+The palette is a listbox and each swatch exposes its selected state as an option. Provide a palette name and a color name for every option.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-surface-input`, `--cui-surface-input-accent`, `--cui-text-default`, `--cui-radius-badge`, `--cui-control-height-sm`, `--cui-action-brand-base`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Name each palette option so a user can identify it before selecting it.
+
+<SolidDemo name="color-swatch-picker/composition" />
+
+## Related
+
+[ColorPicker](/docs/components/color-picker) · [ColorSwatch](/docs/components/color-swatch)

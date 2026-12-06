@@ -2221,6 +2221,274 @@
       "default": "cui-avatar"
     }
   },
+  "alert-dialog": {
+    "closeButton": "cui-alert-dialog-close-button",
+    "content": "cui-alert-dialog-content",
+    "description": "cui-alert-dialog-description",
+    "overlay": "cui-alert-dialog-overlay",
+    "title": "cui-alert-dialog-title",
+    "trigger": "cui-alert-dialog-trigger"
+  },
+  "breadcrumbs": {
+    "link": "cui-breadcrumbs-link",
+    "root": "cui-breadcrumbs",
+    "separator": "cui-breadcrumbs-separator"
+  },
+  "card": {
+    "content": "cui-card-content",
+    "description": "cui-card-description",
+    "footer": "cui-card-footer",
+    "header": "cui-card-header",
+    "headerAction": "cui-card-header-action",
+    "root": "cui-card",
+    "title": "cui-card-title"
+  },
+  "collapsible": {
+    "content": "cui-collapsible-content",
+    "root": "cui-collapsible",
+    "trigger": "cui-collapsible-trigger"
+  },
+  "context-menu": {
+    "arrow": "cui-menu-arrow",
+    "content": "cui-context-menu-content",
+    "group": "cui-menu-group",
+    "groupLabel": "cui-menu-group-label",
+    "icon": "cui-menu-icon",
+    "itemDescription": "cui-menu-item-description",
+    "itemIndicator": "cui-menu-item-indicator",
+    "itemLabel": "cui-menu-item-label",
+    "radioGroup": "cui-menu-radio-group",
+    "trigger": "cui-context-menu-trigger"
+  },
+  "divider": {
+    "root": "cui-divider"
+  },
+  "drawer": {
+    "closeButton": "cui-drawer-close-button",
+    "content": "cui-drawer-content",
+    "description": "cui-drawer-description",
+    "overlay": "cui-drawer-overlay",
+    "title": "cui-drawer-title",
+    "trigger": "cui-drawer-trigger"
+  },
+  "image": {
+    "fallback": "cui-image-fallback",
+    "img": "cui-image-img",
+    "root": "cui-image"
+  },
+  "menubar": {
+    "content": "cui-menubar-content",
+    "root": "cui-menubar",
+    "trigger": "cui-menubar-trigger"
+  },
+  "meter": {
+    "fill": "cui-meter-fill",
+    "label": "cui-meter-label",
+    "root": "cui-meter",
+    "track": "cui-meter-track",
+    "valueLabel": "cui-meter-value-label"
+  },
+  "navigation-menu": {
+    "arrow": "cui-navigation-menu-arrow",
+    "content": "cui-navigation-menu-content",
+    "item": "cui-navigation-menu-item",
+    "root": "cui-navigation-menu",
+    "trigger": "cui-navigation-menu-trigger",
+    "viewport": "cui-navigation-menu-viewport"
+  },
+  "separator": {
+    "root": "cui-separator"
+  },
+  "statistic": {
+    "description": "cui-statistic-description",
+    "label": "cui-statistic-label",
+    "root": "cui-statistic",
+    "trend": "cui-statistic-trend",
+    "value": "cui-statistic-value"
+  },
+  "steps": {
+    "actions": "cui-steps-actions",
+    "completedContent": "cui-steps-completed-content",
+    "content": "cui-steps-content",
+    "indicator": "cui-steps-indicator",
+    "item": "cui-steps-item",
+    "list": "cui-steps-list",
+    "nextTrigger": "cui-steps-next-trigger",
+    "prevTrigger": "cui-steps-prev-trigger",
+    "progress": "cui-steps-progress",
+    "root": "cui-steps",
+    "separator": "cui-steps-separator",
+    "trigger": "cui-steps-trigger"
+  },
+  "toggle-button": {
+    "root": "cui-toggle-button"
+  },
+  "toggle-group": {
+    "item": "cui-toggle-group-item",
+    "root": "cui-toggle-group"
+  },
+  "calendar": {
+    "body": "cui-calendar-body",
+    "cellTrigger": "cui-calendar-cell-trigger",
+    "grid": "cui-calendar-grid",
+    "gridBody": "cui-calendar-grid-body",
+    "gridBodyCell": "cui-calendar-grid-body-cell",
+    "gridBodyRow": "cui-calendar-grid-body-row",
+    "gridHeader": "cui-calendar-grid-header",
+    "gridHeaderCell": "cui-calendar-grid-header-cell",
+    "gridHeaderRow": "cui-calendar-grid-header-row",
+    "header": "cui-calendar-header",
+    "heading": "cui-calendar-heading",
+    "navTrigger": "cui-calendar-nav-trigger",
+    "root": "cui-calendar"
+  },
+  "date-field": {
+    "hiddenInput": "cui-date-field-hidden-input",
+    "input": "cui-date-field-input",
+    "root": "cui-date-field cui-field",
+    "segment": "cui-date-field-segment"
+  },
+  "date-picker": {
+    "content": "cui-date-picker-content",
+    "icon": "cui-date-picker-icon",
+    "root": "cui-date-picker cui-field",
+    "trigger": "cui-date-picker-trigger",
+    "value": "cui-date-picker-value"
+  },
+  "time-field": {
+    "hiddenInput": "cui-time-field-hidden-input",
+    "input": "cui-time-field-input",
+    "root": "cui-time-field cui-field",
+    "segment": "cui-time-field-segment"
+  },
+  "otp-field": {
+    "caret": "cui-otp-field-caret",
+    "group": "cui-otp-field-group",
+    "input": "cui-otp-field-input",
+    "root": "cui-otp-field cui-field",
+    "separator": "cui-otp-field-separator",
+    "slot": "cui-otp-field-slot"
+  },
+  "password-input": {
+    "group": "cui-password-input-group",
+    "indicator": "cui-password-input-indicator",
+    "input": "cui-password-input-input",
+    "root": "cui-password-input cui-field",
+    "visibilityTooltip": "cui-password-input-visibility-tooltip",
+    "visibilityTrigger": "cui-password-input-visibility-trigger"
+  },
+  "file-field": {
+    "dropzone": "cui-file-field-dropzone",
+    "dropzoneIcon": "cui-file-field-dropzone-icon",
+    "dropzoneText": "cui-file-field-dropzone-text",
+    "item": "cui-file-field-item",
+    "itemDeleteTrigger": "cui-file-field-item-delete-trigger",
+    "itemList": "cui-file-field-item-list",
+    "itemName": "cui-file-field-item-name",
+    "itemPreview": "cui-file-field-item-preview",
+    "itemPreviewImage": "cui-file-field-item-preview-image",
+    "itemSize": "cui-file-field-item-size",
+    "root": "cui-file-field cui-field",
+    "trigger": "cui-file-field-trigger"
+  },
+  "checkbox-group": {
+    "items": "cui-checkbox-group-items",
+    "label": "cui-checkbox-group-label",
+    "root": "cui-checkbox-group cui-field"
+  },
+  "search": {
+    "control": "cui-search-control",
+    "indicator": "cui-search-indicator",
+    "noResult": "cui-search-no-result",
+    "root": "cui-search"
+  },
+  "rating": {
+    "control": "cui-rating-control",
+    "icon": "cui-rating-icon",
+    "iconFill": "cui-rating-icon-fill",
+    "item": "cui-rating-item",
+    "itemControl": "cui-rating-item-control",
+    "root": "cui-rating cui-field"
+  },
+  "color-area": {
+    "background": "cui-color-area-background",
+    "description": "cui-color-area-description",
+    "errorMessage": "cui-color-area-error-message",
+    "hiddenInputX": "cui-color-area-hidden-input-x",
+    "hiddenInputY": "cui-color-area-hidden-input-y",
+    "label": "cui-color-area-label",
+    "plane": "cui-color-area-plane",
+    "root": "cui-color-area",
+    "thumb": "cui-color-area-thumb"
+  },
+  "color-slider": {
+    "description": "cui-color-slider-description",
+    "errorMessage": "cui-color-slider-error-message",
+    "input": "cui-color-slider-input",
+    "label": "cui-color-slider-label",
+    "root": "cui-color-slider",
+    "thumb": "cui-color-slider-thumb",
+    "track": "cui-color-slider-track",
+    "valueLabel": "cui-color-slider-value-label",
+    "well": "cui-color-slider-well"
+  },
+  "color-swatch": {
+    "root": "cui-color-swatch"
+  },
+  "color-wheel": {
+    "description": "cui-color-wheel-description",
+    "errorMessage": "cui-color-wheel-error-message",
+    "input": "cui-color-wheel-input",
+    "label": "cui-color-wheel-label",
+    "root": "cui-color-wheel",
+    "thumb": "cui-color-wheel-thumb",
+    "track": "cui-color-wheel-track",
+    "valueLabel": "cui-color-wheel-value-label"
+  },
+  "color-channel-field": {
+    "controls": "cui-color-channel-field-controls",
+    "description": "cui-color-channel-field-description",
+    "errorMessage": "cui-color-channel-field-error-message",
+    "group": "cui-color-channel-field-group",
+    "hiddenInput": "cui-color-channel-field-hidden-input",
+    "input": "cui-color-channel-field-input",
+    "label": "cui-color-channel-field-label",
+    "root": "cui-color-channel-field",
+    "step": "cui-color-channel-field-step",
+    "stepIcon": "cui-color-channel-field-step-icon"
+  },
+  "color-field": {
+    "description": "cui-color-field-description",
+    "errorMessage": "cui-color-field-error-message",
+    "input": "cui-color-field-input",
+    "label": "cui-color-field-label",
+    "root": "cui-color-field"
+  },
+  "color-swatch-picker": {
+    "check": "cui-color-swatch-picker-check",
+    "item": "cui-color-swatch-picker-item",
+    "itemIndicator": "cui-color-swatch-picker-item-indicator",
+    "root": "cui-color-swatch-picker"
+  },
+  "color-picker": {
+    "arrow": "cui-color-picker-arrow",
+    "closeButton": "cui-color-picker-close-button",
+    "content": "cui-color-picker-content",
+    "description": "cui-color-picker-description",
+    "editor": "cui-color-picker-editor",
+    "errorMessage": "cui-color-picker-error-message",
+    "eyeDropper": "cui-color-picker-eye-dropper",
+    "eyeDropperIcon": "cui-color-picker-eye-dropper-icon",
+    "formatSelect": "cui-color-picker-format-select",
+    "formatTrigger": "cui-color-picker-format-trigger",
+    "hiddenInput": "cui-color-picker-hidden-input",
+    "label": "cui-color-picker-label",
+    "root": "cui-color-picker",
+    "swatchWell": "cui-color-picker-swatch-well",
+    "trigger": "cui-color-picker-trigger",
+    "valueSwatch": "cui-color-picker-value-swatch",
+    "valueText": "cui-color-picker-value-text"
+  },
   "$appearance": {
     "alert": {
       "variants": {

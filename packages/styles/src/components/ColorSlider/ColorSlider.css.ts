@@ -1,0 +1,9 @@
+export const description: string = "cui-color-slider-description";
+export const errorMessage: string = "cui-color-slider-error-message";
+export const input: string = "cui-color-slider-input";
+export const label: string = "cui-color-slider-label";
+export const root: string = "cui-color-slider";
+export const thumb: string = "cui-color-slider-thumb";
+export const track: string = "cui-color-slider-track";
+export const valueLabel: string = "cui-color-slider-value-label";
+export const well: string = "cui-color-slider-well";

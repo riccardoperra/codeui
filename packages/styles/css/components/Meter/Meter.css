@@ -1,0 +1,29 @@
+@layer cui.components {
+	.cui-meter {
+		display: grid;
+		gap: var(--cui-space-2);
+		color: var(--cui-text-default);
+		font-size: var(--cui-font-size-caption);
+		line-height: var(--cui-font-line-height-normal);
+	}
+	.cui-meter-label {
+		color: var(--cui-text-label);
+	}
+	.cui-meter-value-label {
+		color: var(--cui-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.cui-meter-track {
+		block-size: var(--cui-space-1);
+		border-radius: var(--cui-radius-full);
+		background: var(--cui-surface-input-accent);
+		overflow: hidden;
+	}
+	.cui-meter-fill {
+		block-size: 100%;
+		inline-size: var(--cui-meter-fill-width);
+		max-inline-size: 100%;
+		background: var(--cui-text-hint);
+		border-radius: inherit;
+	}
+}

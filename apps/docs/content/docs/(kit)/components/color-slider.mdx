@@ -1,0 +1,99 @@
+---
+title: "ColorSlider"
+description: "Adjust one color channel along a slider track."
+---
+
+## When to use
+
+Use ColorSlider to adjust a single channel along a linear track, such as alpha or hue.
+
+## When to choose another component
+
+Use [ColorArea](/docs/components/color-area) for two channels and [ColorWheel](/docs/components/color-wheel) for hue on a circle.
+
+## Live demo
+
+<SolidDemo name="color-slider/basic" />
+
+## Anatomy
+
+<Anatomy demo="color-slider/anatomy" />
+
+| Export  | Renders | `classes` key | `data-cui`           | Role     |
+| ------- | ------- | ------------- | -------------------- | -------- |
+| `Root`  | `div`   | —             | `color-slider`       | `group`  |
+| `Well`  | `div`   | —             | `color-slider-well`  | —        |
+| `Track` | `div`   | —             | `color-slider-track` | —        |
+| `Thumb` | `span`  | —             | `color-slider-thumb` | `slider` |
+| `Input` | `input` | —             | `color-slider-input` | —        |
+
+## Variants and states
+
+Use a horizontal or vertical track. Set channel and colorSpace together when the channel requires conversion.
+
+## Ready API
+
+### `ColorSlider`
+
+Import `ColorSlider` from `@codeui/solid/color-slider` or `@codeui/solid`.
+
+Set colorSpace when channel belongs to a different space from the input Color. Alpha works across color spaces. Use orientation to place the track vertically.
+
+#### Behavior props
+
+<PropsTable name="ColorSliderBehavior" />
+
+See the [Kobalte API reference](https://kobalte.dev/docs/core/components/color-slider) for inherited props and behavior.
+
+## Styled parts API
+
+Import `ColorSlider` from `@codeui/solid/color-slider` and use the attached parts when you need custom markup. Styled elements accept `class`.
+
+| Part                                                         | Purpose                                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `ColorSlider.Root`                                           | Starts the component context and owns the state used by its descendants. |
+| `ColorSlider.Description`                                    | Associates supplementary information with the control.                   |
+| `ColorSlider.ErrorMessage`                                   | Shows validation feedback for an invalid field.                          |
+| `ColorSlider.Label`                                          | Provides the visible label.                                              |
+| `ColorSlider.Thumb`                                          | Marks the current value and provides a drag target.                      |
+| `ColorSlider.ValueLabel`                                     | Displays the formatted value.                                            |
+| `ColorSlider.Input`, `ColorSlider.Track`, `ColorSlider.Well` | Supporting parts for the visible layout.                                 |
+
+`useColorSliderContext` reads the active component context from a descendant.
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/color-slider.css`. The `@codeui/styles/color-slider` subpath exports class names such as `description`, `errorMessage`, `input`.
+
+## Accessibility
+
+### Keyboard
+
+| Key         | Action                                   |
+| ----------- | ---------------------------------------- |
+| Arrow keys  | Adjusts the channel value.               |
+| Home or End | Moves to the channel minimum or maximum. |
+
+### ARIA and focus
+
+The slider exposes its current channel value and range. Supply getValueLabel when the numeric value needs units or a domain-specific name.
+
+## SSR notes
+
+Keep the initial value and component tree stable between the server and client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-surface-input`, `--cui-surface-input-accent`, `--cui-text-default`, `--cui-font-line-height-snug`, `--cui-text-label`, `--cui-font-line-height-sm`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Use an alpha track to adjust transparency while keeping the current hue.
+
+<SolidDemo name="color-slider/composition" />
+
+## Related
+
+[ColorArea](/docs/components/color-area) · [ColorWheel](/docs/components/color-wheel) · [ColorChannelField](/docs/components/color-channel-field)

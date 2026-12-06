@@ -1,0 +1,79 @@
+@layer cui.components {
+	.cui-color-wheel {
+		position: relative;
+		display: grid;
+		gap: var(--cui-space-2);
+		width: var(--cui-space-40);
+		color: var(--cui-text-default);
+		font-size: var(--cui-font-size-caption);
+		line-height: var(--cui-font-line-height-snug);
+		user-select: none;
+	}
+	.cui-color-wheel-label {
+		color: var(--cui-text-label);
+		font-size: var(--cui-font-size-sm);
+		font-weight: var(--cui-font-weight-medium);
+		line-height: var(--cui-font-line-height-sm);
+	}
+	.cui-color-wheel-description,
+	.cui-color-wheel-value-label {
+		color: var(--cui-text-hint);
+		font-size: var(--cui-font-size-xs);
+		line-height: var(--cui-font-line-height-xs);
+	}
+	.cui-color-wheel-value-label {
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+	}
+	.cui-color-wheel-error-message {
+		color: var(--cui-text-danger);
+		font-size: var(--cui-font-size-xs);
+		line-height: var(--cui-font-line-height-xs);
+	}
+	.cui-color-wheel-track {
+		position: relative;
+		width: var(--cui-space-40);
+		height: var(--cui-space-40);
+		border-radius: var(--cui-radius-full);
+		touch-action: none;
+	}
+	.cui-color-wheel-thumb {
+		display: grid;
+		place-items: center;
+		width: var(--cui-control-height-xs);
+		height: var(--cui-control-height-xs);
+		border-radius: var(--cui-radius-full);
+		cursor: pointer;
+		touch-action: none;
+	}
+	.cui-color-wheel-thumb::before {
+		content: "";
+		width: var(--cui-space-4);
+		height: var(--cui-space-4);
+		border-radius: inherit;
+		box-shadow:
+			var(--cui-shadow-lg),
+			inset 0 0 0 var(--cui-border-width) var(--cui-surface-dialog);
+		background: var(--cui-color-current, transparent);
+	}
+	.cui-color-wheel-thumb:focus-visible {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: var(--cui-focus-offset);
+	}
+	.cui-color-wheel[data-invalid] .cui-color-wheel-track {
+		outline: var(--cui-focus-width) solid var(--cui-text-danger);
+		outline-offset: var(--cui-focus-offset);
+	}
+	.cui-color-wheel[data-disabled] {
+		opacity: 0.4;
+	}
+	.cui-color-wheel[data-disabled] .cui-color-wheel-thumb {
+		cursor: not-allowed;
+	}
+	@media (--cui-coarse-pointer) {
+		.cui-color-wheel-thumb {
+			width: var(--cui-space-10);
+			height: var(--cui-space-10);
+		}
+	}
+}

@@ -280,12 +280,12 @@ If you cannot name the purpose (feedback, origin, state change, avoiding a jump,
 | **Press**          | Buttons, cards                               | `scale(0.97)` (cards `0.98`), 120ms ease-out, on pointer-down                  |
 | **Toggle**         | Switch                                       | Thumb `transform` 120ms ease-out; track colour 120ms                           |
 | **Pop**            | Popover, menu, list popover, tooltip opened by pointer | In from `scale(0.96)` + fade, 160–180ms; out to `scale(0.98)`, 120ms; `transform-origin` at the trigger. The kit: 160ms (`normal`) in, 120ms (`fast`) out; opened from the keyboard, `data-motion="none"` |
-| **Expand**         | Accordion                                    | `height` + `opacity` 200ms ease-out, retargets mid-way; chevron rotates in step |
+| **Expand**         | Accordion, Collapsible                       | `height` + `opacity` 200ms ease-out, retargets mid-way; chevron rotates in step |
 | **Morph**          | The content after a value changes            | The changed property (radius, colour, theme) 150–200ms                         |
 | **Collapse to origin** | Closing something that lives on elsewhere | Scale and move into where it can be found again, 200ms ease-out (What's new → nudge) |
 | **Rise**           | Corner card, toast                           | From the edge, 400ms (`--cui-motion-duration-rise`); leave 200ms. The kit uses its ease-out |
 | **Reveal**         | A surface growing in place                   | `clip-path`, 260ms ease-out                                                     |
-| **Slide**          | Sheet: phone sheet, side sheet               | From its edge to 0, 260ms (`slow`) drawer curve; out 200ms (`panel`) ease-out; reverses if reopened mid-exit; tracks the finger 1:1 when dragged; reduced motion fades in place |
+| **Slide**          | Phone sheet, side sheet, drawer              | From its edge to 0, 260ms (`slow`) drawer curve; out 200ms (`panel`) ease-out; reverses if reopened mid-exit; tracks the finger 1:1 when dragged; reduced motion fades in place |
 | **Ring**           | Selection ring                               | `scale(0.92)` → 1 with fade, 200ms                                              |
 
 Rules for every movement:
@@ -306,11 +306,13 @@ Rules for every movement:
 - Hover styles only under `@media (hover: hover) and (pointer: fine)`.
 - **No materials.** Unlike Apple's design language, Inkstone has no translucency or `backdrop-filter` on the interface. Matte is a trait.
 
-The kit's popover, hover card, menu, list popovers and tooltip follow Pop, and its toast follows Rise. Several toasts stack like a deck, after Sonner: the newest in front, up to two older ones peeking 12px behind it at 95% and 90% scale with their content hidden, each a step closer to the page colour (`filter: brightness()`) so the cards read apart. A toast is a floating surface: `--cui-shadow-dialog`, with its inner ring in dark mode. A toast enters with a transition from its edge, so the stack moves back while it rises. Hover or focus fans them out with `transform` and `clip-path` over 400ms ease-out; a toast leaves toward its edge in 200ms; `expand` keeps them fanned out. Pop uses CSS keyframes. The kit keeps each closing surface mounted until its exit finishes. The rest of the kit's motion is slower than these rules today: buttons press in 200ms `ease`, and the focus ring transitions with `ease-in`. **Proposed:** move them to Press and a 120ms colour change.
+The kit's popover, hover card, dropdown menu, list popovers and tooltip follow Pop, and its toast follows Rise. Several toasts stack like a deck, after Sonner: the newest in front, up to two older ones peeking 12px behind it at 95% and 90% scale with their content hidden, each a step closer to the page colour (`filter: brightness()`) so the cards read apart. A toast is a floating surface: `--cui-shadow-dialog`, with its inner ring in dark mode. A toast enters with a transition from its edge, so the stack moves back while it rises. Hover or focus fans them out with `transform` and `clip-path` over 400ms ease-out; a toast leaves toward its edge in 200ms; `expand` keeps them fanned out. The original Pop overlays use CSS keyframes. The kit keeps each closing surface mounted until its exit finishes. The rest of the kit's motion is slower than these rules today: buttons press in 200ms `ease`, and the focus ring transitions with `ease-in`. **Proposed:** move them to Press and a 120ms colour change.
 
 The kit sheet follows Slide with transitions, and its scrim fades with it. It stays mounted until its exit ends, and the page under it takes clicks during that exit. Opened or closed from the keyboard, it does not move.
 
 The kit dialog follows Pop with keyframes: in from `scale(0.96)` over 200ms, out toward `scale(0.98)` over 120ms, and its scrim fades with it. Opened or closed from the keyboard, it does not move. Moving it to transitions is still proposed.
+
+Alert Dialog follows the same centered Pop and scrim timing with reversible transitions. Context Menu and Menubar panels and their submenus Pop from the anchor. Navigation Menu Pops its shared viewport once, then swaps menus inside it. Collapsible uses Expand on pointer input, with an opacity-only transition when the browser cannot interpolate intrinsic height. Drawer follows Slide using its snap points. Under reduced motion, Drawer fades at its resting position.
 
 ## 8. Layout
 

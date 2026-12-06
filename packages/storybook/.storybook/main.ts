@@ -21,7 +21,7 @@ const config: StorybookConfig = {
 	addons: [
 		getAbsolutePath("@storybook/addon-links"),
 		getAbsolutePath("@storybook/addon-docs"),
-		getAbsolutePath("storybook-dark-mode"),
+		getAbsolutePath("@storybook-community/storybook-dark-mode"),
 		getAbsolutePath("@storybook/addon-a11y"),
 	],
 
@@ -38,7 +38,7 @@ const config: StorybookConfig = {
 				// @codeui/solid resolves to JSX source under the "solid" condition, so
 				// pre-bundle its plain JS dependencies instead of the kit itself.
 				include: [
-					"storybook-dark-mode",
+					"@storybook-community/storybook-dark-mode",
 					"@kobalte/utils",
 					"@codeui/solid > clsx",
 					"@codeui/solid > @maskito/core",

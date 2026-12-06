@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import ts from "typescript";
+import ts from "@typescript/typescript6";
 
 export function checkRenderers(root, registry, manifest) {
 	const kit = path.resolve(root, "../kit/src");

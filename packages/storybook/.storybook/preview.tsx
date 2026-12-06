@@ -1,6 +1,6 @@
 import { Preview } from "storybook-solidjs-vite";
 import { themes, ThemeVars } from "storybook/theming";
-import { DARK_MODE_EVENT_NAME } from "storybook-dark-mode";
+import { DARK_MODE_EVENT_NAME } from "@storybook-community/storybook-dark-mode";
 import "./reset.css";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/obsidian.css";

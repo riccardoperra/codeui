@@ -49,6 +49,8 @@ document.documentElement.removeAttribute("data-cui-palette");
 
 Obsidian changes only dark mode. Under the attribute it applies wherever dark mode applies: in a `data-cui-theme="dark"` scope, and on the root when the system is dark and no theme is set. Light mode and light scopes keep their values, so offer the palette choice only in dark mode. Set the attribute before first paint, as you do for the theme, so the page does not flash grey.
 
+If you activate Obsidian below a theme scope, the browser needs [CSS `@scope` support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40scope). For older browsers, set both attributes on the same element.
+
 The file sets only `--cui-*` tokens, in the `cui.overrides` layer, so it loads in any order and your own unlayered overrides still win.
 
 Draw island edges with `--cui-border-island`. It is transparent in Inkstone, so the same CSS works with both palettes:
