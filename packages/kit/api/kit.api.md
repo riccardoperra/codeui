@@ -40,6 +40,7 @@ declare const values: {
         readonly menu: "var(--cui-border-menu)";
         readonly width: "var(--cui-border-width)";
         readonly widthStrong: "var(--cui-border-width-strong)";
+        readonly island: "var(--cui-border-island)";
     };
     readonly space: {
         readonly "0": "var(--cui-space-0)";
@@ -279,6 +280,10 @@ export declare const themeValues: {
         };
         readonly width: "1px";
         readonly widthStrong: "2px";
+        readonly island: {
+            readonly dark: "#0000";
+            readonly light: "#0000";
+        };
     };
     readonly space: {
         readonly "0": "0";

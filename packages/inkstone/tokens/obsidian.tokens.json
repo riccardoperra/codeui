@@ -1,0 +1,105 @@
+{
+  "$description": "Obsidian: an optional dark palette. Applied over the Inkstone dark theme; only the values listed here change.",
+  "surface": {
+    "panel": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hex": "#000000"
+      },
+      "$description": "The page: pure black. Below the darkest step of the shared grey ramp (950), which Gosfuig cannot extend."
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.047058823529411764,
+          0.047058823529411764,
+          0.047058823529411764
+        ],
+        "hex": "#0c0c0c"
+      },
+      "$description": "Islands: one step above the page. Below the darkest step of the shared grey ramp (950), which Gosfuig cannot extend."
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.gray.900}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{palette.gray.900}"
+    },
+    "fieldHover": {
+      "$type": "color",
+      "$value": "{palette.gray.850}"
+    },
+    "menuHover": {
+      "$type": "color",
+      "$value": "{palette.gray.850}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{palette.gray.850}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.gray.950}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": "{palette.gray.950}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{palette.gray.950}"
+    },
+    "scrollThumb": {
+      "$type": "color",
+      "$value": "{palette.gray.700}"
+    },
+    "scrollThumbHover": {
+      "$type": "color",
+      "$value": "{palette.gray.650}"
+    }
+  },
+  "action": {
+    "neutral": {
+      "base": {
+        "$type": "color",
+        "$value": "{palette.gray.900}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.gray.850}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{palette.gray.750}"
+      }
+    }
+  },
+  "border": {
+    "island": {
+      "$type": "color",
+      "$value": "{palette.gray.900}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{palette.gray.900}"
+    },
+    "dialogTitle": {
+      "$type": "color",
+      "$value": "{palette.gray.900}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.gray.850}"
+    }
+  }
+}

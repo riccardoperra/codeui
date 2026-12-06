@@ -1,4 +1,6 @@
 @import "@fontsource-variable/jetbrains-mono/wght.css";
+/* Obsidian, the optional black palette. It applies only under data-cui-palette="obsidian". */
+@import "@codeui/solid/obsidian.css";
 
 /* The kit's family name is "Inter var", so the face is declared under that name. */
 @font-face {
@@ -110,6 +112,8 @@ body {
 	min-width: 0;
 	border-radius: var(--cui-radius-command);
 	background: var(--cui-surface-canvas);
+	/* Transparent in Inkstone; Obsidian traces islands on its black page. */
+	box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
 }
 
 .ex-scroll {

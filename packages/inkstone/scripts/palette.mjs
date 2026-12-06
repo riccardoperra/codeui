@@ -26,24 +26,32 @@ const rolePaths = {
 
 const readTokenFile = async file =>
 	JSON.parse(await readFile(new URL(`../tokens/${file}`, import.meta.url), "utf8"));
-const [foundation, dark, config] = await Promise.all([
+const [foundation, dark, obsidian, config] = await Promise.all([
 	readTokenFile("foundation.tokens.json"),
 	readTokenFile("dark.tokens.json"),
+	readTokenFile("obsidian.tokens.json"),
 	readTokenFile("inkstone.palette.json"),
 ]);
 const valueAt = (tree, path) => path.split(".").reduce((value, key) => value?.[key], tree);
+/**
+ * Each theme's roles, as `[family, step]` of a ramp. Obsidian layers over dark, and its page and
+ * island blacks sit below the grey ramp, so those two roles hold their colour value instead.
+ */
 export const themes = Object.fromEntries(
-	Object.entries({ light: foundation, dark }).map(([mode, source]) => [
-		mode,
-		Object.fromEntries(
-			Object.entries(rolePaths).map(([role, path]) => {
-				const value = (valueAt(source, path) ?? valueAt(foundation, path)).$value;
-				const ref = /^\{palette\.(\w+)\.(\w+)\}$/.exec(value);
-				assert(ref, `Expected a palette alias for ${mode} ${path}`);
-				return [role, ref.slice(1)];
-			}),
-		),
-	]),
+	Object.entries({ light: [foundation], dark: [dark, foundation], obsidian: [obsidian, dark, foundation] }).map(
+		([mode, sources]) => [
+			mode,
+			Object.fromEntries(
+				Object.entries(rolePaths).map(([role, path]) => {
+					const value = sources.map(source => valueAt(source, path)).find(Boolean).$value;
+					if (mode === "obsidian" && typeof value === "object") return [role, value];
+					const ref = /^\{palette\.(\w+)\.(\w+)\}$/.exec(value);
+					assert(ref, `Expected a palette alias for ${mode} ${path}`);
+					return [role, ref.slice(1)];
+				}),
+			),
+		],
+	),
 );
 
 export const surfaceRoles = Object.keys(rolePaths).filter(role => role.startsWith("surface."));
@@ -69,10 +77,11 @@ for (const family of palette.families) {
 	assert(family.monotone, `Lightness must decrease through ${family.name}`);
 }
 
-export const colorAt = ([family, step]) => tokens.palette[family][step].$value;
+export const colorAt = role => (Array.isArray(role) ? tokens.palette[role[0]][role[1]].$value : role);
 const cssToken = path =>
 	`--cui-${path.replaceAll(".", "-").replace(/([A-Z])/g, "-$1").toLowerCase()}`;
-const oklch = ({ components }) => `oklch(${components.join(" ")})`;
+const oklch = ({ colorSpace, components, hex }) =>
+	colorSpace === "oklch" ? `oklch(${components.join(" ")})` : hex;
 
 export function checkContrast(context, foreground, background, minimum) {
 	const ratio = wcag(foreground, background);

@@ -926,6 +926,7 @@
       }
     },
     "./all.css": "./dist/all.css",
+    "./obsidian.css": "./dist/obsidian.css",
     "./internal/components/Accordion/Accordion.css": {
       "import": {
         "types": "./dist/types/internal/components/Accordion/Accordion.css.d.ts",

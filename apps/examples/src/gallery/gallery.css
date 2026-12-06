@@ -24,6 +24,7 @@
 	padding: var(--cui-space-4);
 	border-radius: var(--cui-radius-command);
 	background: var(--cui-surface-canvas);
+	box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
 	color: inherit;
 	text-decoration: none;
 	transition: transform var(--cui-motion-duration-fast) var(--cui-motion-ease-out);

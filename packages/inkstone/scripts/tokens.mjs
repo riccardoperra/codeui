@@ -118,6 +118,8 @@ export async function generateTokens(root) {
 	const references = {};
 	const breakpoints = {};
 	const resolved = { light: {}, dark: {} };
+	/** Obsidian declarations: only the tokens whose value differs from Inkstone dark. */
+	const obsidian = {};
 	for (const name of collection.getAllPaths()) {
 		if (name.startsWith("palette.")) continue;
 		const keys = name.split(".");
@@ -159,6 +161,8 @@ export async function generateTokens(root) {
 		const scoped = dark !== light || resolver.dependsOn(name).direct.includes("theme");
 		const publicKeys = keys[0] === "space" ? [keys[0], keys[1].replace("-", ".")] : keys;
 		assign(values, publicKeys, scoped ? { dark, light } : light);
+		const inObsidian = valueIn("obsidian");
+		if (inObsidian !== dark) obsidian[`--${cssName(publicKeys)}`] = inObsidian;
 	}
 	const entries = leaves(values);
 	const names = new Set();
@@ -185,7 +189,7 @@ export async function generateTokens(root) {
 			`export const breakpoints = ${object(breakpoints)} as const;\nexport type Breakpoint = keyof typeof breakpoints;`,
 		),
 	]);
-	return { entries, breakpoints, resolved };
+	return { entries, breakpoints, resolved, obsidian };
 }
 
 export function renderTheme(
@@ -255,4 +259,29 @@ export function renderTheme(
 			.map(([name, width]) => `@custom-media --cui-${name} (min-width: ${width}px);`),
 	].join("\n");
 	return { css: `@layer cui.components {\n${css}\n}\n`, media };
+}
+
+/**
+ * Obsidian is an optional dark palette next to Inkstone: loading it changes nothing until
+ * `data-cui-palette="obsidian"` is set on the root or on a subtree. It then applies wherever
+ * dark mode applies, with only the values that differ from Inkstone dark. It sits in
+ * `cui.overrides`, so it wins over `theme.css` whichever stylesheet loads first.
+ */
+export function renderObsidian({ obsidian }) {
+	const palette = "[data-cui-palette=obsidian]";
+	const dark = "[data-cui-theme=dark]";
+	const light = "[data-cui-theme=light]";
+	const body = Object.entries(obsidian)
+		.map(([name, value]) => `  ${name}: ${value};`)
+		.join("\n");
+	const rule = selectors => `${selectors.join(",\n")} {\n${body}\n}`;
+	const withinDark = selector => `@scope (${selector}) to (${light}) {\n${rule([palette])}\n}`;
+	return [
+		"@layer cui.overrides {",
+		`@media (prefers-color-scheme: dark) {\n${rule([`:root${palette}:not(${light})`])}\n${withinDark(`:root:not(${light})`)}\n}`,
+		rule([`${palette}${dark}`, `${palette} ${dark}`]),
+		withinDark(dark),
+		"}",
+		"",
+	].join("\n");
 }

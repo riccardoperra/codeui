@@ -81,6 +81,7 @@
 			}
 		},
 		"./package.json": "./package.json",
+		"./obsidian.css": "./dist/obsidian.css",
 		"./tokens": {
 			"solid": {
 				"types": "./dist/types/tokens.d.ts",

@@ -2,7 +2,8 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-r
 import appCss from '@/styles/app.css?url';
 import { RootProvider } from 'fumadocs-ui/provider/tanstack';
 
-const themeBridge = `(()=>{const r=document.documentElement,s=()=>r.setAttribute('data-cui-theme',r.classList.contains('dark')?'dark':'light');new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']});s()})()`;
+// Mirrors the Fumadocs theme onto data-cui-theme, and applies the dark palette before first paint.
+const themeBridge = `(()=>{const r=document.documentElement,s=()=>r.setAttribute('data-cui-theme',r.classList.contains('dark')?'dark':'light');new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']});s();try{if(localStorage.getItem('palette')==='obsidian')r.setAttribute('data-cui-palette','obsidian')}catch{}})()`;
 
 export const Route = createRootRoute({
   head: () => ({

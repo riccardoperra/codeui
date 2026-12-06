@@ -1,5 +1,6 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { appName, gitConfig } from './shared';
+import { ThemeAndPaletteSwitch } from '@/components/palette-switch';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -7,6 +8,8 @@ export function baseOptions(): BaseLayoutProps {
     // On every layout, so the examples are one click from the home page and from any docs page.
     links: [{ text: 'Examples', url: '/examples', active: 'nested-url' }],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
+    // The theme switch plus the dark palette (Inkstone or Obsidian).
+    slots: { themeSwitch: ThemeAndPaletteSwitch },
   };
 }
 

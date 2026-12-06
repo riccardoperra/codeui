@@ -62,6 +62,21 @@ The page is the lighter surface. Islands are carved into it.
 
 Why: a bordered, compact build was rejected for "un layout più unito e a isole". Fill steps group content without drawing lines that compete with it.
 
+**Obsidian** is a second dark palette for a black interface. An app loads `@codeui/solid/obsidian.css` and picks it with `data-cui-palette="obsidian"`; without the attribute the kit stays Inkstone. It changes only dark-mode tokens and keeps the Inkstone text colours. Offer the choice only in dark mode.
+
+| Level    | Obsidian                       |
+| -------- | ------------------------------ |
+| Page     | `#000000`                      |
+| Island   | `#0c0c0c`, edge `#1c1c1c`      |
+| Inset    | `#000000`                      |
+| Field    | `#1c1c1c`                      |
+| Floating | `#111111` + ring               |
+
+- Islands are raised one step above the page instead of carved, because nothing is darker than black. The inset is still carved: it returns to the page black.
+- Islands draw `--cui-border-island` (§2.5). It is transparent in Inkstone, so draw it on every island and both palettes work.
+- Other neutrals come from the grey ramp. Only the page and island blacks are raw values, because they sit below `gray.950`.
+  <!-- 2026-12-03: "mi piacciono molto tutti e 3 [...] facciamo un unico nuovo tema" -->
+
 ### 2.2 Text
 
 | Tone      | Use                                                             | Dark      | Light     | Token                                    |
@@ -119,9 +134,10 @@ A line is allowed only where a fill would vanish:
 
 1. the 1px inner ring of a floating surface in dark mode;
 2. a focus or selection ring;
-3. a ring around a colour fill that could match its background (swatch, orb, avatar), neutral at 16–35% alpha.
+3. a ring around a colour fill that could match its background (swatch, orb, avatar), neutral at 16–35% alpha;
+4. the edge of an island, `--cui-border-island`. It is transparent in Inkstone and visible in Obsidian, where an island one step above a black page needs it.
 
-No line between islands, around a field, between rows or around an unselected card. A split button is two parts with a 2px gap and 4px inner corners.
+No other line between islands, around a field, between rows or around an unselected card. A split button is two parts with a 2px gap and 4px inner corners.
 
 ### 2.6 Shared grey ramp
 

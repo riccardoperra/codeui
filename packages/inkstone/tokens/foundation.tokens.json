@@ -306,6 +306,19 @@
         "value": 2,
         "unit": "px"
       }
+    },
+    "island": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0
+      },
+      "$description": "The edge of an island. Transparent in Inkstone; Obsidian draws it."
     }
   },
   "accent": {

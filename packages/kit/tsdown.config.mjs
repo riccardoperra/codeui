@@ -3,6 +3,7 @@ import { transform } from "@solidjs/compiler";
 import ts from "@typescript/typescript6";
 import path from "node:path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const manifest = JSON.parse(
 	readFileSync(new URL("./package.json", import.meta.url), "utf8"),
@@ -100,6 +101,10 @@ export default defineConfig(({ watch }) => ({
 	unbundle: true,
 	dts: false,
 	clean: watch ? false : ["dist"],
+	copy: {
+		from: fileURLToPath(import.meta.resolve("@codeui/styles/obsidian.css")),
+		to: "dist",
+	},
 	report: false,
 	deps: { neverBundle: true },
 	plugins: [

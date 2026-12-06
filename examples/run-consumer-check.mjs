@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createServer } from "node:http";
+import { createRequire } from "node:module";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const scratch = mkdtempSync(join(tmpdir(), "kit-consumer-"));
@@ -109,6 +110,16 @@ assert.equal(require("@codeui/inkstone/package.json").dependencies, undefined);
 			fixtures[name] = { cwd, error: error.message };
 		}
 	}
+	const resolvePacked = createRequire(join(fixtures.vite.cwd, "package.json")).resolve;
+	const palettes = Object.keys(tarballs).map(name =>
+		readFileSync(resolvePacked(`${name}/obsidian.css`), "utf8"),
+	);
+	report(
+		"Packed Obsidian exports",
+		palettes[0].includes("[data-cui-palette=obsidian]") &&
+			palettes.every(css => css === palettes[0]),
+		"all three package exports resolve to the same opt-in stylesheet",
+	);
 	try {
 		if (fixtures.ssr.error) throw new Error("blocked by SSR build failure above");
 		const html = run("node", ["dist/entry.mjs"], fixtures.ssr.cwd);
