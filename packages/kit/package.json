@@ -32,6 +32,7 @@
 	},
 	"files": [
 		"dist",
+		"docs",
 		"DESIGN.md"
 	],
 	"type": "module",
@@ -81,6 +82,7 @@
 			}
 		},
 		"./package.json": "./package.json",
+		"./docs/*": "./docs/*",
 		"./obsidian.css": "./dist/obsidian.css",
 		"./tokens": {
 			"solid": {
@@ -1887,6 +1889,7 @@
 		"test:hydration": "vitest run --project ssr test/hydration.ssr && vitest run --project hydration",
 		"typecheck": "tsc --noEmit",
 		"prepublish": "pnpm build",
+		"prepack": "pnpm --dir ../../apps/docs run export:kit",
 		"test:tokens-consumer": "node fixtures/tokens-consumer/check.mjs && node fixtures/tokens-consumer/check.mjs --solid"
 	},
 	"devDependencies": {
