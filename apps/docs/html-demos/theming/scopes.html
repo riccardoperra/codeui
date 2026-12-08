@@ -1,16 +1,44 @@
-<div class="cui-stack" data-direction="row" data-gap="3" data-wrap="true">
-  <div data-cui-theme="light" class="cui-stack" data-gap="3" style="flex: 1; min-width: 220px; padding: 20px; border-radius: 12px; background: var(--cui-surface-panel); color: var(--cui-text-default)">
+<style>
+  .theme-scopes {
+    & > [data-cui-theme] {
+      flex: 1 1 200px;
+      max-inline-size: 240px;
+      min-inline-size: 0;
+      padding: var(--cui-space-5);
+      border-radius: var(--cui-radius-md);
+      background: var(--cui-surface-panel);
+      color: var(--cui-text-default);
+    }
+  }
+</style>
+
+<div
+  class="cui-stack theme-scopes"
+  data-direction="row"
+  data-gap="3"
+  data-wrap="true"
+  data-justify="center"
+>
+  <div data-cui-theme="light" class="cui-stack" data-gap="3">
     <span class="cui-text" data-weight="medium">Light scope</span>
-    <div class="cui-stack" data-direction="row" data-gap="2">
-      <button type="button" class="cui-button" data-cui="button" data-variant="primary">Export</button>
-      <button type="button" class="cui-button" data-cui="button" data-variant="secondary">Copy</button>
+    <div class="cui-stack" data-direction="row" data-gap="2" data-wrap="true">
+      <button type="button" class="cui-button" data-cui="button" data-variant="primary">
+        Export
+      </button>
+      <button type="button" class="cui-button" data-cui="button" data-variant="secondary">
+        Copy
+      </button>
     </div>
   </div>
-  <div data-cui-theme="dark" class="cui-stack" data-gap="3" style="flex: 1; min-width: 220px; padding: 20px; border-radius: 12px; background: var(--cui-surface-panel); color: var(--cui-text-default)">
+  <div data-cui-theme="dark" class="cui-stack" data-gap="3">
     <span class="cui-text" data-weight="medium">Dark scope</span>
-    <div class="cui-stack" data-direction="row" data-gap="2">
-      <button type="button" class="cui-button" data-cui="button" data-variant="primary">Export</button>
-      <button type="button" class="cui-button" data-cui="button" data-variant="secondary">Copy</button>
+    <div class="cui-stack" data-direction="row" data-gap="2" data-wrap="true">
+      <button type="button" class="cui-button" data-cui="button" data-variant="primary">
+        Export
+      </button>
+      <button type="button" class="cui-button" data-cui="button" data-variant="secondary">
+        Copy
+      </button>
     </div>
   </div>
 </div>

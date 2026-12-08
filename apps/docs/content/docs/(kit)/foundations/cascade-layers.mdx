@@ -19,6 +19,8 @@ The second button gets its shape from one class. The kit sets the button's radiu
 
 ## How the layer works
 
+<TokenFlow name="cascade" />
+
 The component CSS lives in `packages/styles/css` and uses native cascade layers. Each distributed stylesheet declares the order `cui.base`, `cui.components`, `cui.overrides` before its rules. Base field labels and component overrides have fixed internal priorities, so exchanging their stylesheet order preserves their composition.
 
 The browser resolves a conflict in this order, from weakest to strongest:
@@ -26,7 +28,7 @@ The browser resolves a conflict in this order, from weakest to strongest:
 1. Layered rules, in the order their layers were first declared. `cui` is one of them.
 2. Unlayered rules.
 
-Specificity only decides between rules in the same layer, or between two unlayered rules. The kit button hover rule, a hashed class followed by `:not([data-disabled]):hover`, still loses to a plain unlayered `.export-pill`.
+Specificity only decides between rules in the same layer, or between two unlayered rules. The kit’s layered hover rule still loses to an unlayered `.export-pill`.
 
 Two cases do not follow this order:
 
@@ -54,9 +56,11 @@ Unlayered CSS wins over the kit, and that includes a CSS reset. A reset written 
  * An unlayered reset, scoped to the demo. Unlayered rules beat @layer cui,
  * so this reset also strips the kit button.
  */
-.unlayered-reset button {
-	background: none;
-	border: 0;
+.unlayered-reset {
+	& button {
+		background: none;
+		border: 0;
+	}
 }
 ```
 

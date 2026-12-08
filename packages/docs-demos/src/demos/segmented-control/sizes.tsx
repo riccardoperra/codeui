@@ -1,7 +1,7 @@
-import { SegmentedControl, SegmentedControlItem } from "@codeui/solid";
+import { Stack, SegmentedControl, SegmentedControlItem } from "@codeui/solid";
 export default function Demo() {
 	return (
-		<div style={{ display: "grid", gap: "var(--cui-space-4)" }}>
+		<Stack gap="4">
 			<SegmentedControl aria-label="Editor theme (xs)" size="xs" defaultValue="dark">
 				<SegmentedControlItem value="light">Light</SegmentedControlItem>
 				<SegmentedControlItem value="dark">Dark</SegmentedControlItem>
@@ -30,6 +30,6 @@ export default function Demo() {
 					System
 				</SegmentedControlItem>
 			</SegmentedControl>
-		</div>
+		</Stack>
 	);
 }

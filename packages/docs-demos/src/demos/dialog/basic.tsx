@@ -1,5 +1,11 @@
 import { createSignal } from "solid-js";
-import { Button, Dialog, DialogPanelContent, DialogPanelFooter } from "@codeui/solid";
+import {
+	Stack,
+	Button,
+	Dialog,
+	DialogPanelContent,
+	DialogPanelFooter,
+} from "@codeui/solid";
 
 export default function DialogBasic() {
 	const [open, setOpen] = createSignal(false);
@@ -13,14 +19,14 @@ export default function DialogBasic() {
 					The snippet and its export history are removed. This cannot be undone.
 				</DialogPanelContent>
 				<DialogPanelFooter>
-					<div style={{ display: "flex", gap: "8px", "justify-content": "flex-end" }}>
+					<Stack direction="row" gap="2" justify="end">
 						<Button variant="secondary" onClick={() => setOpen(false)}>
 							Cancel
 						</Button>
 						<Button variant="negative" onClick={() => setOpen(false)}>
 							Delete
 						</Button>
-					</div>
+					</Stack>
 				</DialogPanelFooter>
 			</Dialog>
 		</>

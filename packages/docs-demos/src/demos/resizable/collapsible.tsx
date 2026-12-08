@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Resizable, ResizableHandle, ResizablePanel, Text } from "@codeui/solid";
+import { Stack, Resizable, ResizableHandle, ResizablePanel, Text } from "@codeui/solid";
 
 /** Padding goes on a child: on the panel it would add to the size Kobalte sets. */
 const pane = { padding: "var(--cui-space-4)" };
@@ -7,7 +7,7 @@ const pane = { padding: "var(--cui-space-4)" };
 export default function ResizableCollapsible() {
 	const [collapsed, setCollapsed] = createSignal(false);
 	return (
-		<div style={{ display: "grid", gap: "var(--cui-space-2)" }}>
+		<Stack gap="2">
 			<Resizable
 				style={{
 					height: "240px",
@@ -33,7 +33,9 @@ export default function ResizableCollapsible() {
 					</Text>
 				</ResizablePanel>
 			</Resizable>
-			<Text tone="muted">{collapsed() ? "Settings is collapsed." : "Settings is open."}</Text>
-		</div>
+			<Text tone="muted">
+				{collapsed() ? "Settings is collapsed." : "Settings is open."}
+			</Text>
+		</Stack>
 	);
 }

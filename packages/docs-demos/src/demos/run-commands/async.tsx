@@ -1,5 +1,5 @@
 import { createEffect, createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
+import { Stack, Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
 const library = [
 	"hello-world.ts",
@@ -38,26 +38,29 @@ export default function AsyncDemo() {
 	const [loading, setLoading] = createSignal(false);
 	const [opened, setOpened] = createSignal("");
 
-	createEffect(() => open() ? query() : undefined, current => {
-		if (current === undefined) return;
-		let stale = false;
-		setLoading(true);
-		// Wait for a pause in typing before the request.
-		const timer = setTimeout(() => {
-			searchSnippets(current).then(items => {
-				if (stale) return;
-				setResults(items);
-				setLoading(false);
-			});
-		}, 150);
-		return () => {
-			stale = true;
-			clearTimeout(timer);
-		};
-	});
+	createEffect(
+		() => (open() ? query() : undefined),
+		current => {
+			if (current === undefined) return;
+			let stale = false;
+			setLoading(true);
+			// Wait for a pause in typing before the request.
+			const timer = setTimeout(() => {
+				searchSnippets(current).then(items => {
+					if (stale) return;
+					setResults(items);
+					setLoading(false);
+				});
+			}, 150);
+			return () => {
+				stale = true;
+				clearTimeout(timer);
+			};
+		},
+	);
 
 	return (
-		<div style={{ display: "grid", gap: "var(--cui-space-3)", "justify-items": "start" }}>
+		<Stack gap="3" align="start">
 			<Button variant="secondary" onClick={() => setOpen(true)}>
 				Open snippet
 			</Button>
@@ -77,6 +80,6 @@ export default function AsyncDemo() {
 				emptyContent={loading() ? "Searching…" : "No snippet matches"}
 				onSelect={item => setOpened(`Opened ${item.textValue}`)}
 			/>
-		</div>
+		</Stack>
 	);
 }

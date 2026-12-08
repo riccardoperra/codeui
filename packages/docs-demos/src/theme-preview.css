@@ -1,0 +1,19 @@
+.docs-theme-preview {
+	& .docs-theme-scope {
+		flex: 1 1 210px;
+		max-inline-size: 260px;
+		min-inline-size: 0;
+		padding: var(--cui-space-4);
+		border-radius: var(--cui-radius-card);
+		background: var(--cui-surface-panel);
+		color: var(--cui-text-default);
+
+		& > strong {
+			font-size: var(--cui-font-size-sm);
+		}
+	}
+
+	&.docs-brand .docs-theme-scope {
+		background: var(--cui-surface-canvas);
+	}
+}

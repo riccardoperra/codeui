@@ -1,0 +1,77 @@
+---
+title: "Reading typography"
+description: "Set up Atkinson Hyperlegible for long-form text and keep it scoped to the reading area."
+---
+
+Try [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible?preview.script=Latn) for articles, guides, and other long-form text. The Braille Institute designed it to help low-vision readers distinguish similar characters such as `I`, `l`, and `1`. Try it with your content and readers. [Braille Institute font project](https://github.com/googlefonts/atkinson-hyperlegible)
+
+## Load the font
+
+Choose one of these sources. The examples use the original Atkinson Hyperlegible, which has regular and bold weights with italics for each.
+
+### Google Fonts
+
+Add the stylesheet to your page's `<head>`.
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap"
+/>
+```
+
+### Fontsource package
+
+Install the [Fontsource package](https://fontsource.org/fonts/atkinson-hyperlegible/use) and import the styles your content uses in your app entry.
+
+```npm
+npm install @fontsource/atkinson-hyperlegible
+```
+
+```ts
+import "@fontsource/atkinson-hyperlegible/400.css";
+import "@fontsource/atkinson-hyperlegible/400-italic.css";
+import "@fontsource/atkinson-hyperlegible/700.css";
+import "@fontsource/atkinson-hyperlegible/700-italic.css";
+```
+
+### Self-host the files
+
+Download the original font from [Google Fonts](https://fonts.google.com/specimen/Atkinson+Hyperlegible) or use the WOFF2 files from the Fontsource package. Serve the files with your static assets and include the [SIL Open Font License](https://github.com/googlefonts/atkinson-hyperlegible/blob/main/OFL.txt) with redistributed copies.
+
+Declare a face for each weight and style you use. This example registers an upright WOFF2 file renamed in the app's public directory.
+
+```css
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	src: url("/fonts/atkinson-hyperlegible-regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+```
+
+If you serve a TTF from the download, use its filename and `format("truetype")`.
+
+## Apply it to the reading area
+
+Put a class on the article or prose wrapper. Keep the Inkstone type scale for toolbars, menus, and form controls. Keep the app's monospace family for code.
+
+```css
+.reading-copy {
+	font-family: "Atkinson Hyperlegible", var(--cui-font-family-sans, system-ui);
+	font-feature-settings: normal;
+	font-size: 1.125rem;
+	line-height: 1.6;
+	max-inline-size: 65ch;
+	overflow-wrap: anywhere;
+
+	& :where(code, kbd, pre, samp) {
+		font-family: var(--cui-font-family-mono, monospace);
+	}
+}
+```
+
+Use a readable line length and let text wrap as the viewport narrows. Check the result at 200% zoom and in both color modes. [W3C guidance on visual presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)

@@ -9,8 +9,10 @@
 	margin-inline-start: auto;
 }
 
-.editor-toolbar__line-numbers [data-cui="switch-control"] {
-	margin-inline-end: var(--cui-space-1);
+.editor-toolbar__line-numbers {
+	& [data-cui="switch-control"] {
+		margin-inline-end: var(--cui-space-1);
+	}
 }
 
 .editor-toolbar__status {

@@ -11,11 +11,11 @@ export default function MotionDurations() {
 		<div style={{ display: "grid", gap: "var(--cui-space-3)", width: "100%", "max-width": "420px" }}>
 			<For each={durations}>
 				{name => (
-					<div style={{ display: "flex", "align-items": "center", gap: "var(--cui-space-3)" }}>
-						<code style={{ width: "220px", "font-size": "var(--cui-font-size-xs)" }}>
+					<div style={{ display: "flex", "flex-wrap": "wrap", "align-items": "center", gap: "var(--cui-space-2) var(--cui-space-3)" }}>
+						<code style={{ flex: "0 1 220px", "font-size": "var(--cui-font-size-xs)" }}>
 							--cui-motion-duration-{name}
 						</code>
-						<div style={{ flex: 1, height: "12px", position: "relative" }}>
+						<div style={{ flex: "1 0 152px", height: "12px", position: "relative" }}>
 							<span
 								style={{
 									position: "absolute",

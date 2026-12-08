@@ -78,16 +78,14 @@ Write durations and the curve as tokens, so an app-wide change reaches your styl
 ```css title="own-transition.css"
 .snippet-row {
 	transition: background-color var(--cui-motion-duration-fast) var(--cui-motion-ease-out);
-}
 
-@media (hover: hover) and (pointer: fine) {
-	.snippet-row:hover {
-		background: var(--cui-surface-menu-hover);
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			background: var(--cui-surface-menu-hover);
+		}
 	}
-}
 
-@media (prefers-reduced-motion: reduce) {
-	.snippet-row {
+	@media (prefers-reduced-motion: reduce) {
 		transition: none;
 	}
 }

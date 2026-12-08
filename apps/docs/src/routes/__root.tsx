@@ -11,9 +11,9 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: 'CodeUI' },
-      { name: 'description', content: 'Documentation for @codeui/solid, the Solid UI kit behind CodeImage.' },
+      { name: 'description', content: 'The design system behind CodeImage. Inkstone design tokens, plain CSS, and a Solid component kit.' },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [{ rel: 'icon', href: '/codeui.svg', type: 'image/svg+xml' }, { rel: 'stylesheet', href: appCss }],
   }),
   component: RootComponent,
 });

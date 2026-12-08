@@ -9,7 +9,9 @@
 @import '../../.generated/inkstone-docs.css';
 @import './inkstone.css';
 @import './anatomy.css';
+@import './token-flow.css';
 @import './home.css';
+@import './landing.css';
 
 :root {
   --color-fd-overlay: var(--cui-surface-scrim);
@@ -17,6 +19,12 @@
 
 body {
   font-family: var(--cui-font-family-sans);
+}
+
+.codeui-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cui-space-2);
 }
 
 html {
@@ -51,6 +59,34 @@ html > body[data-scroll-locked] {
 /* A heading that is one long API name, such as `createFieldErrorMessageProps`, wraps at phone width. */
 .prose :is(h1, h2, h3, h4) {
   overflow-wrap: anywhere;
+}
+
+@layer components {
+  .solid-demo-preview:not([data-width='wide']), .html-demo-preview[data-width='compact'] {
+    max-inline-size: 40rem;
+    margin-inline: auto;
+  }
+
+  .solid-demo-stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cui-space-3);
+    min-height: 10rem;
+    padding: clamp(var(--cui-space-4), 4vw, var(--cui-space-8));
+  }
+
+  /* Block examples need a width for percentage children, but small controls stay content-sized. */
+  .solid-demo-stage > :is(div, section, form, nav, ul, ol, dl, table, fieldset, article, header, footer, aside, figure) {
+    width: 100%;
+    max-width: var(--solid-demo-content-width, 36rem);
+    min-width: 0;
+  }
+
+  .solid-demo-preview[data-width='wide'] {
+    --solid-demo-content-width: 100%;
+  }
 }
 
 .package-version {

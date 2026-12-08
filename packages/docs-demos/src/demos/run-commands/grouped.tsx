@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
+import { Stack, Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
 type Action = { id: string; name: string; shortcut?: string };
 type AppCommand = CommandItem & { run: () => void };
@@ -36,7 +36,7 @@ export default function GroupedDemo() {
 	}));
 
 	return (
-		<div style={{ display: "grid", gap: "var(--cui-space-3)", "justify-items": "start" }}>
+		<Stack gap="3" align="start">
 			<Button variant="secondary" onClick={() => setOpen(true)}>
 				Open commands
 			</Button>
@@ -53,6 +53,6 @@ export default function GroupedDemo() {
 				emptyContent="No command matches"
 				onSelect={item => item.run()}
 			/>
-		</div>
+		</Stack>
 	);
 }

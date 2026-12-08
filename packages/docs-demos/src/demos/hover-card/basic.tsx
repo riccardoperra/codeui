@@ -1,4 +1,12 @@
-import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Link, Text } from "@codeui/solid";
+import {
+	Stack,
+	Badge,
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
+	Link,
+	Text,
+} from "@codeui/solid";
 
 export default function HoverCardBasic() {
 	return (
@@ -9,10 +17,10 @@ export default function HoverCardBasic() {
 					fetch-retry.ts
 				</HoverCardTrigger>
 				<HoverCardContent>
-					<div style={{ display: "flex", "align-items": "center", gap: "var(--cui-space-2)" }}>
+					<Stack direction="row" gap="2" align="center">
 						<Text weight="semibold">fetch-retry.ts</Text>
 						<Badge tone="info">Shared</Badge>
-					</div>
+					</Stack>
 					<Text tone="muted">TypeScript · Vitesse Dark · JetBrains Mono</Text>
 					<Text>Retries a failed request three times with exponential backoff.</Text>
 					<Text size="xs" tone="hint">

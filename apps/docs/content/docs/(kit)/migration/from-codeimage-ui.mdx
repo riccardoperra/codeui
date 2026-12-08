@@ -127,17 +127,17 @@ A choice with no preview can stay compact. Use [RadioList](/docs/components/radi
 	padding: var(--cui-space-3);
 	border-radius: var(--cui-radius-md);
 	font-size: var(--cui-font-size-xs);
-}
 
-/* Artwork colors belong to the app, not to the kit tokens. */
-.frame[data-codeimage-frame-mode="light"] {
-	background: #ffffff;
-	color: #1e1e1e;
-}
+	/* Artwork colors belong to the app. */
+	&[data-codeimage-frame-mode="light"] {
+		background: #ffffff;
+		color: #1e1e1e;
+	}
 
-.frame[data-codeimage-frame-mode="dark"] {
-	background: #1e1e1e;
-	color: #ffffff;
+	&[data-codeimage-frame-mode="dark"] {
+		background: #1e1e1e;
+		color: #ffffff;
+	}
 }
 ```
 

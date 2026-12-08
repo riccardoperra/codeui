@@ -8,6 +8,7 @@ import { SolidDemo } from './solid-demo';
 import { HtmlDemo } from './html-demo';
 import { CssPlayground } from './css-playground';
 import { Anatomy } from './anatomy';
+import { TokenFlow } from './token-flow';
 import { Do, DoDont, Dont, Figure } from './inkstone/frame';
 import * as InkArt from './inkstone/art';
 import * as InkFigures from './inkstone/figures';
@@ -41,6 +42,7 @@ export function getMDXComponents(components?: MDXComponents) {
     HtmlDemo,
     CssPlayground,
     Anatomy,
+    TokenFlow,
     Figure,
     DoDont,
     Do,

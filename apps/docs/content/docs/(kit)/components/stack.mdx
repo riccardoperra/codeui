@@ -77,17 +77,26 @@ Inkstone keeps space inside a group smaller than space between groups. Use `0.5`
 
 ## How Stack styles its props
 
-The stylesheet for `Stack` is fixed. Vanilla Extract compiles it at build time into a base class and one class per prop value, from the gap keys of the space scale to each alignment. The props pick classes; nothing generates or injects CSS at runtime.
+`Stack` renders `.cui-stack` and maps its props to the data attributes shown in [Anatomy](#anatomy). Solid updates those attributes when reactive props change. The browser applies the corresponding flexbox rules from the prebuilt `stack.css` stylesheet. The component generates no CSS at runtime.
 
-This design has three results that matter in an app:
+When a production bundle includes `Stack`, it includes the Solid wrapper and its stylesheet, with every layout variant. Instances share that stylesheet. A bundle using `Button` alone can omit the Stack code and styles through tree shaking. See [Automatic styles](/docs/installation#automatic-styles).
 
-- `Stack` works next to any styling engine. Tailwind, CSS Modules, plain CSS and Vanilla Extract all see a normal element with a few classes and attributes.
-- The server renders the same markup the client renders. There is no style tag to hydrate and no class that depends on render order.
-- `stackStyles.root()` gives custom markup the base class for layout controlled by attributes.
+### Use your own flexbox class
 
-`Stack` also writes `data-gap`, `data-align`, `data-justify`, `data-direction` and `data-wrap`, so you can target any state with an attribute selector, such as `[data-cui="stack"][data-direction="row"]`. The kit rules sit in the `cui` cascade layer, so your unlayered CSS wins. To change the gap from CSS, set `gap` in your own class.
+Use a regular element with a class if your layout needs only one arrangement. You can still use the spacing tokens from the theme without loading the `Stack` component or its stylesheet. This class matches `direction="row"`, `gap="3"`, `align="center"`, and `wrap`.
 
-## Ready API
+```css title="actions.css"
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--cui-space-3);
+}
+```
+
+If you want the kit's layout variants in your own markup, use [`cui-stack` with data attributes](/docs/css/components/stack). It uses the same stylesheet, which is also included in `@codeui/styles/all.css`. To override a kit layout rule, set the property in your own unlayered CSS.
+
+## API reference [#ready-api]
 
 ### `Stack`
 

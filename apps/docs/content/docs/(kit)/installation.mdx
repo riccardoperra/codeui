@@ -37,6 +37,8 @@ import { Button } from "@codeui/solid";
 
 No manual CSS import is required. With production tree shaking, unused component modules and their CSS can be removed. All variants and runtime states of an included component remain available. The library does not purge individual selectors.
 
+Layout helpers follow the same rule. Using [Stack](/docs/components/stack#how-stack-styles-its-props) adds its wrapper and layout stylesheet to a bundle that needs them. Use [your own flexbox class](/docs/components/stack#use-your-own-flexbox-class) if the layout needs only one arrangement.
+
 ## Use a component
 
 <SolidDemo name="first-component/export-screen" />

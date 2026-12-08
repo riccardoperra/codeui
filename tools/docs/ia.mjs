@@ -201,6 +201,8 @@ export const groups = [
 				'The layer order, how to override from app CSS, and the verified override example.'),
 			guide('foundations/typography-and-spacing', 'Typography and spacing', 'The type scale and the spacing scale the components use.', '03',
 				'Font size and weight tokens, regenerated from keyof tokens.font.size and tokens.font.weight. The Gap scale.'),
+			guide('foundations/reading-typography', 'Reading typography', 'Set up Atkinson Hyperlegible for long-form text.', '03',
+				'How to load the font from Google Fonts, Fontsource, or static files, and scope it to prose.'),
 			guide('foundations/motion', 'Motion', 'The durations and easings the kit uses, and how it respects reduced motion.', '03',
 				'Motion tokens, which components animate, and the prefers-reduced-motion behavior.'),
 			guide('foundations/accessibility', 'Accessibility', 'What the kit guarantees for keyboard, screen readers, and focus, and what stays your job.', '03',

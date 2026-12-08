@@ -1,7 +1,7 @@
-import { Checkbox } from "@codeui/solid";
+import { Stack, Checkbox } from "@codeui/solid";
 export default function Demo() {
 	return (
-		<div style={{ display: "grid", gap: "var(--cui-space-4)" }}>
+		<Stack gap="4">
 			<Checkbox
 				size="xs"
 				label="Export options (xs)"
@@ -32,6 +32,6 @@ export default function Demo() {
 				validationState="invalid"
 				errorMessage="Choose an export option."
 			/>
-		</div>
+		</Stack>
 	);
 }

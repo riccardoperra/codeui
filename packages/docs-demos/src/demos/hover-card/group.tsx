@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import {
+	Stack,
 	HoverCard,
 	HoverCardContent,
 	HoverCardGroup,
@@ -15,18 +16,11 @@ const columns = [
 
 export default function HoverCardGroups() {
 	return (
-		<div style={{ display: "flex", gap: "var(--cui-space-8)" }}>
+		<Stack direction="row" gap="8">
 			<For each={columns}>
 				{column => (
 					<HoverCardGroup>
-						<div
-							style={{
-								display: "flex",
-								"flex-direction": "column",
-								"align-items": "flex-start",
-								gap: "var(--cui-space-2)",
-							}}
-						>
+						<Stack gap="2" align="start">
 							<Text weight="semibold">{column.name}</Text>
 							<For each={column.items}>
 								{item => (
@@ -42,10 +36,10 @@ export default function HoverCardGroups() {
 									</HoverCard>
 								)}
 							</For>
-						</div>
+						</Stack>
 					</HoverCardGroup>
 				)}
 			</For>
-		</div>
+		</Stack>
 	);
 }

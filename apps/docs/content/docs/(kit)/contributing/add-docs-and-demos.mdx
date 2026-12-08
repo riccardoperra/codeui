@@ -3,7 +3,7 @@ title: "Add docs and demos"
 description: "Write a component page and its Solid demos."
 ---
 
-The docs site lives in `apps/docs` and uses Fumadocs. Pages are MDX files under `apps/docs/content/docs/(kit)/`. Live examples are Solid components in `packages/docs-demos`. The build renders each demo on the page, prints its source under it, and puts the same source in the page's Markdown route for agents.
+The docs site lives in `apps/docs` and uses Fumadocs. Pages are MDX files under `apps/docs/content/docs/(kit)/`. Live examples are Solid components in `packages/docs-demos`. The build renders each demo, formats its source with Prettier, and includes the same snippet on the page and in its Markdown route.
 
 ## Start from the page template
 
@@ -22,7 +22,7 @@ A component page has these sections, in this order:
 4. Anatomy
 5. Variants
 6. States
-7. Ready API
+7. API reference
 8. Styled parts API
 9. Styles export
 10. Accessibility
@@ -64,8 +64,9 @@ There is no registry. The client and server bundles find demos with `import.meta
 - Write one demo per variant axis and one per distinct state. Add composition demos that show the component in a real screen.
 - Use CodeImage content, such as snippet names, export formats, and editor settings. Do not use "foo" and "bar".
 - Import ready components from `@codeui/solid` and parts as a namespace from `@codeui/solid/<name>`. Copy what an app would write.
+- Use a small CSS class or `Stack` to arrange examples. `Stack` demonstrates reusable layout props and adds a component stylesheet, so prefer a CSS class when the arrangement is specific to the preview. Keep styles that demonstrate the feature in the example.
 - Follow the same rules as kit code. Read values from `--cui-*` tokens. Give every control an accessible name.
-- A demo can import a plain `.css` file next to it. The page does not print imported CSS, so paste it under the demo in a `css` code block with a `title`.
+- A demo can import a plain `.css` file next to it. Paste the stylesheet under the demo in a `css` code block with a `title`. Use native nesting for related selectors and media queries.
 - Add `source="hidden"` to `SolidDemo` only for a demo whose code teaches nothing, such as a token swatch grid.
 - Never write a literal `SolidDemo` or `PropsTable` tag in a code block or in inline code. The build expands only real elements, and the Markdown route check fails on a tag left in the text.
 

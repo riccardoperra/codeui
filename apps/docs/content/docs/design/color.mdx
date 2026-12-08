@@ -29,19 +29,21 @@ This example uses a neutral selection for an export format and a single filled e
 	color: var(--cui-text-default);
 }
 
-.export-format[aria-selected="true"] {
-	background-color: var(--cui-surface-field-hover);
-	color: var(--cui-text-default);
+.export-format {
+	&[aria-selected="true"] {
+		background-color: var(--cui-surface-field-hover);
+		color: var(--cui-text-default);
+	}
 }
 
 .export-action {
 	background-color: var(--cui-action-brand-base);
 	color: var(--cui-action-brand-text);
-}
 
-.export-action:focus-visible {
-	outline: var(--cui-focus-width) solid var(--cui-focus-color);
-	outline-offset: var(--cui-focus-offset);
+	&:focus-visible {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: var(--cui-focus-offset);
+	}
 }
 ```
 
@@ -95,6 +97,8 @@ The kit's tokens were named before the carved layout existed. `--cui-surface-can
 ## Obsidian, the black palette
 
 Obsidian is a second dark palette for apps that want a black interface. It lives next to Inkstone: an app loads it once and the user picks it, as [Theming](/docs/css/theming#obsidian) shows. It keeps every Inkstone rule except two, and it keeps the Inkstone text colours.
+
+Offer Obsidian in dark mode when choosing a palette separately. A full-page theme preview can switch to dark mode when you select Obsidian.
 
 | Level    | Inkstone dark | Obsidian  |
 | -------- | ------------- | --------- |
