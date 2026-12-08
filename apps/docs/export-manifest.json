@@ -2,7 +2,8 @@
 	"$comment": "Docs anchor for every public @codeui/solid export, as page#anchor under apps/docs/content/docs/(kit). Checked by node tools/docs/coverage.mjs. Coordinator-owned: lanes do not edit it.",
 	"ignore": {
 		"@codeui/solid/package.json": "Package metadata, not a user utility.",
-		"@codeui/solid/obsidian.css": "Stylesheet documented in CSS Theming under Obsidian."
+		"@codeui/solid/obsidian.css": "Stylesheet documented in CSS Theming under Obsidian.",
+		"@codeui/solid/docs/*": "The kit docs as Markdown, described in the kit README."
 	},
 	"review": {
 		"@codeui/solid/accordion/parts:useAccordionContext": "Exported through the public accordion entry. Document its provider scope or hide it in a breaking release.",
