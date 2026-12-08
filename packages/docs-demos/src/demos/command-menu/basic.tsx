@@ -1,13 +1,37 @@
 import { createMemo, createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
+import { Stack, Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
-type Theme = { id: string; name: string; background: string; text: string; accent: string };
+type Theme = {
+	id: string;
+	name: string;
+	background: string;
+	text: string;
+	accent: string;
+};
 
 const themes: Theme[] = [
-	{ id: "vercel", name: "Vercel", background: "#0a0a0a", text: "#ededed", accent: "#52a8ff" },
-	{ id: "dracula", name: "Dracula", background: "#282a36", text: "#f8f8f2", accent: "#ff79c6" },
+	{
+		id: "vercel",
+		name: "Vercel",
+		background: "#0a0a0a",
+		text: "#ededed",
+		accent: "#52a8ff",
+	},
+	{
+		id: "dracula",
+		name: "Dracula",
+		background: "#282a36",
+		text: "#f8f8f2",
+		accent: "#ff79c6",
+	},
 	{ id: "nord", name: "Nord", background: "#2e3440", text: "#d8dee9", accent: "#88c0d0" },
-	{ id: "solarized", name: "Solarized light", background: "#fdf6e3", text: "#586e75", accent: "#b58900" },
+	{
+		id: "solarized",
+		name: "Solarized light",
+		background: "#fdf6e3",
+		text: "#586e75",
+		accent: "#b58900",
+	},
 ];
 
 type ThemeItem = CommandItem & { theme: Theme };
@@ -46,7 +70,7 @@ export default function ThemePicker() {
 	);
 
 	return (
-		<div style={{ display: "grid", gap: "var(--cui-space-3)", "justify-items": "start" }}>
+		<Stack gap="3" align="start">
 			<pre
 				style={{
 					margin: 0,
@@ -60,7 +84,8 @@ export default function ThemePicker() {
 				<span style={{ color: shown().accent }}>export function</span> greet(name) {"{"}
 				{"\n"}
 				{"  "}
-				<span style={{ color: shown().accent }}>return</span> `Hello, ${"{"}name{"}"}`;{"\n"}
+				<span style={{ color: shown().accent }}>return</span> `Hello, ${"{"}name{"}"}`;
+				{"\n"}
 				{"}"}
 			</pre>
 			<Button variant="secondary" onClick={() => setOpen(true)}>
@@ -85,6 +110,6 @@ export default function ThemePicker() {
 					setStatus(`Applied ${item.theme.name}`);
 				}}
 			/>
-		</div>
+		</Stack>
 	);
 }

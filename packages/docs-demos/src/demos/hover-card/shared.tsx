@@ -1,5 +1,12 @@
 import { For } from "solid-js";
-import { HoverCard, HoverCardContent, HoverCardTrigger, Link, Text } from "@codeui/solid";
+import {
+	Stack,
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
+	Link,
+	Text,
+} from "@codeui/solid";
 
 const threads = [
 	{
@@ -18,14 +25,7 @@ const threads = [
 
 export default function HoverCardShared() {
 	return (
-		<div
-			style={{
-				display: "flex",
-				"flex-direction": "column",
-				"align-items": "flex-start",
-				gap: "var(--cui-space-2)",
-			}}
-		>
+		<Stack gap="2" align="start">
 			<For each={threads}>
 				{thread => (
 					<HoverCard>
@@ -39,6 +39,6 @@ export default function HoverCardShared() {
 					</HoverCard>
 				)}
 			</For>
-		</div>
+		</Stack>
 	);
 }

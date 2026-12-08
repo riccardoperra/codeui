@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button } from "@codeui/solid";
+import { Stack, Button } from "@codeui/solid";
 import * as D from "@codeui/solid/dialog/parts";
 
 export default function DialogParts() {
@@ -20,11 +20,11 @@ export default function DialogParts() {
 						<D.Description>Pick a format and a frame rate.</D.Description>
 						<D.Body>The export runs in the background. You can keep editing.</D.Body>
 						<D.Footer>
-							<div style={{ display: "flex", "justify-content": "flex-end" }}>
+							<Stack direction="row" gap="0" justify="end">
 								<Button variant="primary" onClick={() => setOpen(false)}>
 									Start export
 								</Button>
-							</div>
+							</Stack>
 						</D.Footer>
 					</D.Content>
 				</D.Positioner>

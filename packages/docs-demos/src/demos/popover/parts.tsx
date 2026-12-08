@@ -1,4 +1,4 @@
-import { Button } from "@codeui/solid";
+import { Stack, Button } from "@codeui/solid";
 import * as P from "@codeui/solid/popover/parts";
 
 export default function PopoverParts() {
@@ -10,10 +10,10 @@ export default function PopoverParts() {
 			<P.Portal>
 				<P.Content variant="bordered">
 					<P.Arrow />
-					<div style={{ display: "flex", "align-items": "center", "justify-content": "space-between" }}>
+					<Stack direction="row" gap="0" align="center" justify="between">
 						<P.Title>New export panel</P.Title>
 						<P.CloseButton aria-label="Close what's new" />
-					</div>
+					</Stack>
 					<P.Description>Export styles now live next to the preview.</P.Description>
 				</P.Content>
 			</P.Portal>

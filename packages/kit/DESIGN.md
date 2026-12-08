@@ -62,7 +62,7 @@ The page is the lighter surface. Islands are carved into it.
 
 Why: a bordered, compact build was rejected for "un layout più unito e a isole". Fill steps group content without drawing lines that compete with it.
 
-**Obsidian** is a second dark palette for a black interface. An app loads `@codeui/solid/obsidian.css` and picks it with `data-cui-palette="obsidian"`; without the attribute the kit stays Inkstone. It changes only dark-mode tokens and keeps the Inkstone text colours. Offer the choice only in dark mode.
+**Obsidian** is a second dark palette for a black interface. An app loads `@codeui/solid/obsidian.css` and picks it with `data-cui-palette="obsidian"`; without the attribute the kit stays Inkstone. It changes only dark-mode tokens and keeps the Inkstone text colours. Offer Obsidian in dark mode when the palette is a separate setting. A full-page theme preview can select dark mode and Obsidian together.
 
 | Level    | Obsidian                       |
 | -------- | ------------------------------ |
@@ -147,7 +147,7 @@ Gosfuig generates one achromatic OKLCH ramp for both modes from `packages/inksto
 
 ## 3. Typography
 
-- **Interface font:** Inter, with `font-feature-settings: "cv02", "cv03", "cv04", "cv11"`. The app loads it with `font-display: swap`. One family name everywhere (`--cui-font-family-sans`).
+- **Interface font:** Inter, with `font-feature-settings: "cv02", "cv03", "cv04", "cv11"`. The app loads it with `font-display: swap`. Use `--cui-font-family-sans` throughout the interface. An article or long-form reading area can set its own font. See [Reading typography](/docs/foundations/reading-typography).
 - **Code:** the user's chosen monospace; JetBrains Mono by default. Chrome uses `--cui-font-family-mono` only for code, paths and hex values.
 - **Base:** 13px, line height 1.5.
 

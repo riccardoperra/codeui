@@ -7,7 +7,7 @@ description: Light and dark scopes, token overrides, density, and cascade layers
 
 Set `data-cui-theme="light"` or `data-cui-theme="dark"` on any element. The theme applies to its subtree, so one page can hold both.
 
-<HtmlDemo name="theming/scopes" />
+<HtmlDemo name="theming/scopes" width="compact" />
 
 With no attribute on the root, the page follows the system `prefers-color-scheme`. Set the attribute on `<html>` to force a theme, and switch it at run time to follow a user setting.
 
@@ -24,36 +24,36 @@ Components read semantic `--cui-*` custom properties. Override them on a theme s
 }
 ```
 
-<HtmlDemo name="theming/tokens" />
+<HtmlDemo name="theming/tokens" width="compact" />
 
 The [Inkstone colour](/docs/design/color) page lists the semantic roles. Each component page in the [kit docs](/docs) lists the tokens it reads under "Theming hooks".
 
-## Obsidian
+## Compose a palette
 
-Obsidian is a second dark palette next to Inkstone: a black page, islands one step above it with a faint edge, and floating surfaces traced by a ring. Load it once; it changes nothing until you pick it.
+Choose a mode as your base. Add a selector for your palette and override the semantic roles you want to change. Components inside the selector inherit those values. Use your own attribute to make the palette opt in.
 
-<HtmlDemo name="theming/palettes" />
+This example uses Obsidian’s page, island, and field values as a starting point for a custom dark palette. It keeps Inkstone’s text and brand values.
 
-```ts
-import "@codeui/solid/obsidian.css";
+```css title="app.css"
+[data-cui-theme="dark"] {
+  &[data-app-palette="black"] {
+    --cui-surface-panel: #000000;
+    --cui-surface-canvas: #0c0c0c;
+    --cui-surface-input: #1c1c1c;
+    --cui-border-island: #1c1c1c;
+  }
+}
 ```
 
-Without the Solid kit, import `@codeui/styles/obsidian.css`, or `@codeui/inkstone/obsidian.css` with the tokens alone. All three are the same file.
+Set both attributes on the same element. Use `<html>` for the whole page or a wrapper for one preview.
 
-Pick it with `data-cui-palette="obsidian"`, on `<html>` or on any element. Remove the attribute, or set any other value, to go back to Inkstone. Switch it at run time like the theme:
-
-```ts
-document.documentElement.setAttribute("data-cui-palette", "obsidian");
-document.documentElement.removeAttribute("data-cui-palette");
+```html
+<section data-cui-theme="dark" data-app-palette="black">
+  <!-- Render your components here. -->
+</section>
 ```
 
-Obsidian changes only dark mode. Under the attribute it applies wherever dark mode applies: in a `data-cui-theme="dark"` scope, and on the root when the system is dark and no theme is set. Light mode and light scopes keep their values, so offer the palette choice only in dark mode. Set the attribute before first paint, as you do for the theme, so the page does not flash grey.
-
-If you activate Obsidian below a theme scope, the browser needs [CSS `@scope` support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40scope). For older browsers, set both attributes on the same element.
-
-The file sets only `--cui-*` tokens, in the `cui.overrides` layer, so it loads in any order and your own unlayered overrides still win.
-
-Draw island edges with `--cui-border-island`. It is transparent in Inkstone, so the same CSS works with both palettes:
+Draw an island's edge with `--cui-border-island`. The same rule works with the base theme and with your palette.
 
 ```css
 .island {
@@ -62,11 +62,36 @@ Draw island edges with `--cui-border-island`. It is transparent in Inkstone, so 
 }
 ```
 
+### Obsidian
+
+CodeUI ships the full Obsidian example as a stylesheet. It applies the same approach to menus, floating surfaces, and neutral controls.
+
+<HtmlDemo name="theming/palettes" width="compact" />
+
+```ts
+import "@codeui/solid/obsidian.css";
+```
+
+Without the Solid kit, import `@codeui/styles/obsidian.css`, or `@codeui/inkstone/obsidian.css` with the tokens alone. All three are the same file.
+
+Set `data-cui-palette="obsidian"` to apply the palette. Remove the attribute to restore Inkstone.
+
+```ts
+document.documentElement.setAttribute("data-cui-palette", "obsidian");
+document.documentElement.removeAttribute("data-cui-palette");
+```
+
+Obsidian applies in a dark scope and on the root when it follows the system’s dark preference. Set the attribute before first paint. If your app has a separate palette picker, offer Obsidian in dark mode. A full-page preview can set the theme to dark and apply Obsidian together.
+
+If you activate Obsidian below a theme scope, the browser needs [CSS `@scope` support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40scope). For older browsers, set both attributes on the same element.
+
+The file sets only `--cui-*` tokens, in the `cui.overrides` layer, so it loads in any order and your own unlayered overrides still win.
+
 ## Density
 
 `data-cui-density` sets control heights for a subtree: `compact`, `comfortable` (the default), or `touch`. A coarse pointer selects touch automatically. Font sizes stay the same.
 
-<HtmlDemo name="theming/density" />
+<HtmlDemo name="theming/density" width="compact" />
 
 ## Cascade layers
 

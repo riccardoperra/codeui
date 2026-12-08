@@ -1,34 +1,32 @@
-import { Button, Switch } from "@codeui/solid";
+import { Button, Stack, Switch } from "@codeui/solid";
 import { For } from "solid-js";
 import "./brand-override.css";
 
-const scope = {
-	display: "flex",
-	"flex-direction": "column",
-	gap: "var(--cui-space-3)",
-	padding: "var(--cui-space-4)",
-	"border-radius": "var(--cui-radius-card)",
-	background: "var(--cui-surface-canvas)",
-	color: "var(--cui-text-default)",
-	"min-width": "220px",
-} as const;
-
 export default function ThemingBrandOverride() {
 	return (
-		<div class="docs-brand" style={{ display: "flex", "flex-wrap": "wrap", gap: "var(--cui-space-3)" }}>
+		<Stack
+			class="docs-theme-preview docs-brand"
+			direction="row"
+			justify="center"
+			gap="3"
+			wrap
+		>
 			<For each={["dark", "light"] as const}>
 				{mode => (
-					<div data-cui-theme={mode} style={scope}>
+					<Stack class="docs-theme-scope" data-cui-theme={mode} gap="3">
+						<strong>{mode === "dark" ? "Dark mode" : "Light mode"}</strong>
 						<Switch label="Show line numbers" defaultChecked />
-						<Button variant="primary" size="sm">
-							Export PNG
-						</Button>
-						<Button variant="negative" size="sm" class="delete-snippet">
-							Delete snippet
-						</Button>
-					</div>
+						<Stack direction="row" wrap>
+							<Button variant="primary" size="sm">
+								Export PNG
+							</Button>
+							<Button variant="negative" size="sm" class="delete-snippet">
+								Delete snippet
+							</Button>
+						</Stack>
+					</Stack>
 				)}
 			</For>
-		</div>
+		</Stack>
 	);
 }

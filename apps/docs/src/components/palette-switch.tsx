@@ -17,7 +17,8 @@ const subscribe = (onChange: () => void) => {
   return () => observer.disconnect();
 };
 
-function setPalette(next: Palette) {
+export function setPalette(next: Palette) {
+  if (read() === next) return;
   if (next === 'obsidian') root().setAttribute('data-cui-palette', 'obsidian');
   else root().removeAttribute('data-cui-palette');
   try {
@@ -36,8 +37,12 @@ const palettes: { value: Palette; label: string; swatch: string }[] = [
  * The sidebar's theme switch, with the dark palette beside it. Obsidian changes only dark mode,
  * so the palette choice shows only there.
  */
+export function usePalette() {
+  return useSyncExternalStore(subscribe, read, (): Palette => 'inkstone');
+}
+
 export function ThemeAndPaletteSwitch(props: ThemeSwitchProps) {
-  const palette = useSyncExternalStore(subscribe, read, () => 'inkstone' as Palette);
+  const palette = usePalette();
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
   return (

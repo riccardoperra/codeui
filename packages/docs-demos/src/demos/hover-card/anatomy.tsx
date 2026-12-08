@@ -1,5 +1,6 @@
 import { createSignal } from "solid-js";
 import {
+	Stack,
 	HoverCard,
 	HoverCardContent,
 	HoverCardItem,
@@ -13,9 +14,7 @@ import {
 export default function HoverCardAnatomy() {
 	const [content, setContent] = createSignal<HTMLElement>();
 	return (
-		<div
-			style={{ display: "grid", gap: "var(--cui-space-2)", "justify-items": "center" }}
-		>
+		<Stack gap="2" align="center">
 			<HoverCard open>
 				<HoverCardTrigger as={Link} href="#fetch-retry">
 					fetch-retry.ts
@@ -34,6 +33,6 @@ export default function HoverCardAnatomy() {
 				</HoverCardContent>
 			</HoverCard>
 			<div ref={setContent} />
-		</div>
+		</Stack>
 	);
 }

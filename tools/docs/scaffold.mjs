@@ -37,7 +37,7 @@ const componentSections = [
 	['Anatomy', 'Table with columns Export, Renders, `classes` key, `data-cui`, Role. Root and Portal without DOM get none. Copy data-cui names from the source, never derive them from export names.'],
 	['Variants', 'One named demo per variant axis or distinct mode, each a SolidDemo named PAGE/AXIS. Use a size gallery, not every combination.'],
 	['States', 'Only the states this component supports: disabled, readOnly, required, invalid, empty, loading, selected, open, controlled. Never invent states for presentational components.'],
-	['Ready API', null],
+	['API reference', null],
 	['Styled parts API', null],
 	['Styles export', null],
 	['Accessibility', 'H3 Keyboard, ARIA, and Focus where relevant. For layout and text, state the semantic element instead of an empty keyboard map.'],
@@ -66,7 +66,7 @@ function componentStub(page) {
 		if (title === 'Styled parts API' && !parts.length) continue;
 		if (title === 'Styles export' && !styles.length) continue;
 		out.push(`## ${title}`, '');
-		if (title === 'Ready API') {
+		if (title === 'API reference') {
 			out.push(todo('One H3 per ready export below. Under each, one sentence on what it renders, then a PropsTable of a projection exported from packages/docs-demos/src/props/PAGE.ts. Add a short inherited-props table and link the Kobalte contract for the rest.'), '');
 			for (const anchor of ready) out.push(h3(anchor), '', todo(`Props of ${display(anchors.get(anchor), anchor)}, and the types listed in export-manifest.json for this anchor.`), '');
 		} else if (title === 'Styled parts API') {

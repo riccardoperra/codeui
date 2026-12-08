@@ -59,7 +59,9 @@ const scope = {
 	"border-radius": "var(--cui-radius-card)",
 	background: "var(--cui-surface-canvas)",
 	color: "var(--cui-text-default)",
-	flex: "1 1 260px",
+	flex: "1 1 210px",
+	"max-width": "270px",
+	"min-width": "0",
 } as const;
 
 const code = {
@@ -106,6 +108,7 @@ export default function ThemingPresets() {
 		>
 			<SegmentedControl
 				aria-label="Theme preset"
+				size="sm"
 				value={preset()}
 				onChange={value => value in presets && pick(value as PresetId)}
 			>
@@ -114,9 +117,6 @@ export default function ThemingPresets() {
 						<SegmentedControlItem value={value}>{label}</SegmentedControlItem>
 					)}
 				</For>
-				<SegmentedControlItem value="custom" disabled>
-					Custom
-				</SegmentedControlItem>
 			</SegmentedControl>
 			<div style={{ ...row, "flex-wrap": "wrap", gap: "var(--cui-space-4)" }}>
 				<div style={{ flex: "1 1 240px" }}>
@@ -139,18 +139,21 @@ export default function ThemingPresets() {
 					Brand color
 				</label>
 			</div>
-			<div style={{ ...row, "flex-wrap": "wrap", "align-items": "stretch" }}>
+			<div style={{ ...row, "flex-wrap": "wrap", "align-items": "stretch", "justify-content": "center" }}>
 				<For each={["dark", "light"] as const}>
 					{mode => (
 						<div data-cui-theme={mode} style={{ ...scope, ...overrides(theme()) }}>
+							<strong style={{ "font-size": "var(--cui-font-size-sm)" }}>
+								{mode === "dark" ? "Dark mode" : "Light mode"}
+							</strong>
 							<TextField size="sm" label="Snippet name" placeholder="Untitled" />
 							<Switch label="Show line numbers" defaultChecked />
 							<Checkbox label="Transparent background" defaultChecked />
-							<div style={row}>
+							<div style={{ ...row, "flex-wrap": "wrap" }}>
 								<Badge tone="success">Exported</Badge>
 								<Badge>Draft</Badge>
 							</div>
-							<div style={row}>
+							<div style={{ ...row, "flex-wrap": "wrap" }}>
 								<Button variant="primary" size="sm">
 									Export PNG
 								</Button>

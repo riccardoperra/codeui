@@ -1,8 +1,8 @@
-import { IconButton, icons, Tooltip } from "@codeui/solid";
+import { Stack, IconButton, icons, Tooltip } from "@codeui/solid";
 
 export default function TooltipIconButton() {
 	return (
-		<div style={{ display: "flex", gap: "4px" }}>
+		<Stack direction="row" gap="1">
 			<Tooltip content="Previous snippet" variant="secondary">
 				<IconButton variant="secondary" aria-label="Previous snippet">
 					<icons.PreviousIcon />
@@ -13,6 +13,6 @@ export default function TooltipIconButton() {
 					<icons.NextIcon />
 				</IconButton>
 			</Tooltip>
-		</div>
+		</Stack>
 	);
 }

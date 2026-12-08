@@ -99,12 +99,16 @@ function copyPalette(doc: Document | null | undefined) {
  * A CSS-only demo from `apps/docs/html-demos/<name>.html`, followed by its HTML source. The Markdown
  * route gets the same source as a code block (see `remark-kit.ts`).
  */
-export function HtmlDemo({ name, minHeight }: { name: string; minHeight?: number }) {
+export function HtmlDemo({
+  name,
+  minHeight,
+  width,
+}: { name: string; minHeight?: number; width?: 'compact' }) {
   const html = htmlDemos[name];
   if (html === undefined) throw new Error(`Unknown HTML demo: ${name}`);
   return (
     <>
-      <div className="not-prose my-6 overflow-hidden rounded-2xl bg-fd-card">
+      <div className="html-demo-preview not-prose my-6 overflow-hidden rounded-2xl bg-fd-card" data-width={width}>
         <CssFrame html={html} minHeight={minHeight} title={`${name} demo`} />
       </div>
       <HtmlSource name={name} source={html} />

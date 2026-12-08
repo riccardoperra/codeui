@@ -1,5 +1,6 @@
 import type { Component } from "solid-js";
 import { hydrate, render } from "@solidjs/web";
+import "./theme-preview.css";
 
 const demos = import.meta.glob<{ default: Component }>([
 	"./demos/*.tsx",

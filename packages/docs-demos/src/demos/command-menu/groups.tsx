@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, type CommandItem, CommandMenu } from "@codeui/solid";
+import { Stack, Button, type CommandItem, CommandMenu } from "@codeui/solid";
 
 function Swatch(props: { colors: [string, string] }) {
 	return (
@@ -17,9 +17,26 @@ function Swatch(props: { colors: [string, string] }) {
 
 // Consecutive items with the same group and section share one heading.
 const items: CommandItem[] = [
-	{ id: "export-png", textValue: "Export as PNG", label: "Export as PNG", group: "Export", shortcut: "⌘ E" },
-	{ id: "export-svg", textValue: "Export as SVG", label: "Export as SVG", group: "Export" },
-	{ id: "copy-link", textValue: "Copy share link", label: "Copy share link", group: "Export", shortcut: "⌘ ⇧ C" },
+	{
+		id: "export-png",
+		textValue: "Export as PNG",
+		label: "Export as PNG",
+		group: "Export",
+		shortcut: "⌘ E",
+	},
+	{
+		id: "export-svg",
+		textValue: "Export as SVG",
+		label: "Export as SVG",
+		group: "Export",
+	},
+	{
+		id: "copy-link",
+		textValue: "Copy share link",
+		label: "Copy share link",
+		group: "Export",
+		shortcut: "⌘ ⇧ C",
+	},
 	{
 		id: "vercel",
 		textValue: "Vercel",
@@ -28,7 +45,13 @@ const items: CommandItem[] = [
 		leading: <Swatch colors={["#0a0a0a", "#52a8ff"]} />,
 		current: true,
 	},
-	{ id: "dracula", textValue: "Dracula", label: "Dracula", group: "Themes", leading: <Swatch colors={["#282a36", "#ff79c6"]} /> },
+	{
+		id: "dracula",
+		textValue: "Dracula",
+		label: "Dracula",
+		group: "Themes",
+		leading: <Swatch colors={["#282a36", "#ff79c6"]} />,
+	},
 	{
 		id: "legacy",
 		textValue: "Legacy light",
@@ -60,7 +83,7 @@ export default function GroupsDemo() {
 	const [open, setOpen] = createSignal(false);
 	const [last, setLast] = createSignal("");
 	return (
-		<div style={{ display: "grid", gap: "var(--cui-space-3)", "justify-items": "start" }}>
+		<Stack gap="3" align="start">
 			<Button variant="secondary" onClick={() => setOpen(true)}>
 				Open commands
 			</Button>
@@ -77,6 +100,6 @@ export default function GroupsDemo() {
 				emptyContent="No command matches"
 				onSelect={item => setLast(`Ran ${item.textValue}`)}
 			/>
-		</div>
+		</Stack>
 	);
 }

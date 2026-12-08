@@ -1,0 +1,84 @@
+@layer components {
+  .token-flow {
+    container-type: inline-size;
+    margin-block: var(--cui-space-6);
+    padding: var(--cui-space-4);
+    border-radius: var(--cui-radius-command);
+    background: var(--cui-surface-canvas);
+    color: var(--cui-text-default);
+    box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
+  }
+
+  .token-flow figcaption {
+    margin-bottom: var(--cui-space-3);
+    font-size: var(--cui-font-size-sm);
+    font-weight: 600;
+  }
+
+  .token-flow-stages {
+    display: grid;
+    gap: var(--cui-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .token-flow-stages > li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--cui-space-2);
+    min-width: 0;
+    padding: var(--cui-space-3);
+    border-radius: max(4px, calc(var(--cui-radius-command) - var(--cui-space-4)));
+    background: var(--cui-surface-input);
+    font-size: var(--cui-font-size-caption);
+    line-height: var(--cui-font-line-height-normal);
+  }
+
+  .token-flow-stages > li:not(:last-child)::after {
+    content: '↓' / '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    height: var(--cui-space-6);
+    color: var(--cui-text-tertiary);
+  }
+
+  .token-flow-stages strong,
+  .token-flow-stages dt {
+    font-weight: 600;
+  }
+  .token-flow-stages p,
+  .token-flow-stages dd {
+    color: var(--cui-text-muted);
+  }
+
+  .token-flow-stages dl {
+    display: grid;
+    gap: var(--cui-space-2);
+  }
+
+  .token-flow-stages code {
+    color: var(--cui-text-muted);
+    font-family: var(--cui-font-family-mono);
+    font-size: var(--cui-font-size-xs);
+    overflow-wrap: anywhere;
+  }
+
+  @container (min-width: 38rem) {
+    .token-flow-stages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .token-flow-stages > li:not(:last-child)::after {
+      content: '→' / '';
+      top: 50%;
+      left: 100%;
+      width: var(--cui-space-6);
+      transform: translateY(-50%);
+    }
+  }
+}

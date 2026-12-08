@@ -1,5 +1,5 @@
 import { AlertDialog } from "@codeui/solid/alert-dialog";
-import { Button } from "@codeui/solid";
+import { Stack, Button } from "@codeui/solid";
 
 export default function Demo() {
 	return (
@@ -12,18 +12,12 @@ export default function Demo() {
 					<AlertDialog.Description>
 						Active sessions on the device will end.
 					</AlertDialog.Description>
-					<div
-						style={{
-							display: "flex",
-							"justify-content": "flex-end",
-							gap: "var(--cui-space-2)",
-						}}
-					>
+					<Stack direction="row" gap="2" justify="end">
 						<AlertDialog.CloseButton>Cancel</AlertDialog.CloseButton>
 						<AlertDialog.CloseButton as={Button} theme="negative">
 							Disconnect
 						</AlertDialog.CloseButton>
-					</div>
+					</Stack>
 				</AlertDialog.Content>
 			</AlertDialog.Portal>
 		</AlertDialog>

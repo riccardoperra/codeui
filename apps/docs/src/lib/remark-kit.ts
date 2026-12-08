@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
+import { format } from 'prettier';
 import type { PropRow } from '../components/props-table';
 import type { ColourPaletteData } from '../components/inkstone/colour-palette';
 
@@ -156,18 +157,18 @@ const attribute = (node: Node, name: string) => {
 };
 
 export function remarkKit() {
-	return (tree: Node, file: VFile) => {
+	return async (tree: Node, file: VFile) => {
 		const where = path.relative(docsDir, file.path ?? 'unknown file');
 		let tables: Record<string, { rows: Row[] }> | undefined;
 		const demos = new Set<string>();
-		const visit = (parent: Node) => {
+		const visit = async (parent: Node) => {
 			const children = parent.children;
 			if (!children) return;
 			for (let i = 0; i < children.length; i++) {
 				const node = children[i];
 				// MDX wraps a tag that shares a line with text in a <p>. Both render <div>s, and a <div>
 				// inside a <p> makes the server HTML and React's tree differ (hydration error #418).
-				if (node.type === 'mdxJsxTextElement' && ['SolidDemo', 'HtmlDemo', 'CssPlayground', 'PropsTable', 'Anatomy'].includes(node.name ?? '')) {
+				if (node.type === 'mdxJsxTextElement' && ['SolidDemo', 'HtmlDemo', 'CssPlayground', 'PropsTable', 'Anatomy', 'TokenFlow'].includes(node.name ?? '')) {
 					const line = (node.position as { start?: { line: number } } | undefined)?.start?.line;
 					throw new Error(`${where}:${line}: <${node.name}> sits inside a paragraph. Put it on its own line with a blank line around it.`);
 				}
@@ -189,7 +190,7 @@ export function remarkKit() {
 					children[i] = { ...node, position: undefined, attributes: [matrix ? expressionAttribute('ramps', data.ramps) : expressionAttribute('data', data)] };
 					continue;
 				}
-				if (node.type === 'mdxJsxFlowElement' && node.name === 'PaletteComparison') {
+				if (node.type === 'mdxJsxFlowElement' && ['PaletteComparison', 'TokenFlow'].includes(node.name ?? '')) {
 					replaceSource(file, node as never, '');
 					children[i] = { ...node, position: undefined };
 					continue;
@@ -232,21 +233,23 @@ export function remarkKit() {
 					if (!name || !existsSync(demo)) throw new Error(`${where}: <SolidDemo name="${name}" /> has no file at packages/docs-demos/src/demos/${name}.tsx.`);
 					if (demos.has(name)) throw new Error(`${where}: <SolidDemo name="${name}" /> appears twice. Hydration needs one name per page.`);
 					demos.add(name);
-					const source = readFileSync(demo, 'utf8').trimEnd();
 					// A node without a position reaches the Markdown route only through replaceSource.
 					children[i] = { ...node, position: undefined };
 					if (attribute(node, 'source') === 'hidden') {
 						replaceSource(file, node as never, '');
 					} else {
+						const source = (await format(readFileSync(demo, 'utf8'), {
+							parser: 'typescript', printWidth: 80, arrowParens: 'avoid',
+						})).trimEnd();
 						replaceSource(file, node as never, fence(name, source));
 						children.splice(i + 1, 0, { type: 'code', lang: 'tsx', meta: `title="${name}.tsx"`, value: source });
 						i++;
 					}
 					continue;
 				}
-				visit(node);
+				if (node.children?.length) await visit(node);
 			}
 		};
-		visit(tree);
+		await visit(tree);
 	};
 }

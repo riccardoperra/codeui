@@ -3,25 +3,42 @@ title: "How the build generates tokens"
 description: "Follow Inkstone design tokens from DTCG JSON to the theme and component stylesheets."
 ---
 
-Inkstone stores shared design values in DTCG JSON. Toghen resolves the token files and their references during the library build. CSS custom properties carry the resolved design to the browser and let an application change the theme at runtime.
+Inkstone starts with DTCG token files. The build resolves them into theme CSS for browsers, token references for TypeScript, and JSON for design tools.
 
-## The resolver combines token sources
+<TokenFlow name="build" />
 
-Gosfuig reads `packages/inkstone/tokens/inkstone.palette.json` and writes the five ramps to `palette.tokens.json`. The ramp tokens carry OKLCH components and sRGB hex values. Foundation and dark tokens reference those steps by their DTCG names, such as `{palette.blue.500}` for the brand base and `{palette.red.500}` for the danger base.
+## How the resolver builds each theme [#the-resolver-combines-token-sources]
 
-`packages/inkstone/tokens/inkstone.resolver.json` lists the foundation files and a `theme` modifier. The light context uses the foundation values. The dark context applies `dark.tokens.json` afterwards, so a dark value can replace its foundation value.
+Gosfuig reads `packages/inkstone/tokens/inkstone.palette.json` and generates five ramps in `palette.tokens.json`. Each ramp step carries OKLCH coordinates and an sRGB hex value. The foundation and dark tokens refer to those steps by name. For example, the brand base uses `{palette.blue.500}`.
 
-A resolver's `version` identifies its DTCG format. CodeUI stores `2025.10` and adapts the loaded document in memory for Toghen 0.1.1. The JSON files on disk keep the [DTCG resolver format](https://www.designtokens.org/tr/2025.10/resolver/).
+`packages/inkstone/tokens/inkstone.resolver.json` applies the palette and foundation first. It then applies each context’s overrides in order.
 
-## The theme stylesheet defines shared values
+| Context | Sources |
+| --- | --- |
+| Light | Palette and foundation |
+| Dark | Palette and foundation, then `dark.tokens.json` |
+| Obsidian | Dark sources, then `obsidian.tokens.json` |
 
-`@codeui/inkstone/theme.css` is the standalone theme. The styles build includes it in the existing `@codeui/styles/theme.css` entry alongside its shared styles. Shared values live at `:root`. Mode-specific values are set again inside each light or dark theme scope. The stylesheet also uses `prefers-color-scheme` for the default theme and retains the CSS formulas for brand colors and radius scaling.
+Toghen resolves the references for each context. The source files use the [DTCG 2025.10 resolver format](https://www.designtokens.org/tr/2025.10/resolver/). The build adapts the version string in memory for Toghen.
 
-Inkstone also publishes `light.json` and `dark.json` with the resolved DTCG values for design tools. The package entry exports the TypeScript token references, web theme values, and breakpoint values. A TypeScript reference such as `tokens.control.height.md` is a string containing `var(--cui-control-height-md)`. Breakpoints also feed the build-time aliases used in custom media queries.
+## What Inkstone publishes [#the-theme-stylesheet-defines-shared-values]
 
-## Components define local aliases
+| Published entry | Use it to |
+| --- | --- |
+| `@codeui/inkstone/theme.css` | Load CSS variables on `:root` and in explicit light or dark scopes. The default follows the system preference. |
+| `@codeui/inkstone/obsidian.css` | Add the token values that differ from Inkstone dark. |
+| `@codeui/inkstone/light.json` and `dark.json` | Read resolved DTCG values for light or dark. |
+| `@codeui/inkstone/resolver.json` | Resolve the original token sources, including Obsidian. |
+| `@codeui/inkstone` | Read `tokens`, `themeValues`, and `breakpoints` in TypeScript. |
+| `@codeui/inkstone/custom-media.css` | Use the shared breakpoint aliases in a build that supports custom media. |
 
-A component token says which design value the component uses. Give a value a component token when the design system needs to name or change that choice independently. A declaration that always follows the shared design system can read the shared variable directly. Button's medium height is an alias for the shared medium control height. This is the token at `component.button.size.md.buttonHeight` in `packages/styles/tokens/button.tokens.json`.
+`@codeui/styles/theme.css` includes the Inkstone theme alongside CodeUI’s shared styles. A TypeScript reference such as `tokens.control.height.md` holds the same `var(--cui-control-height-md)` string you can write in CSS. The browser resolves formulas for brand colors and radius scaling at runtime.
+
+## How a component reads a shared token [#components-define-local-aliases]
+
+<TokenFlow name="button" />
+
+A component token says which design value the component uses. Declare a component token when a component needs its own name or value. Read the shared variable directly when the declaration always follows it. Button's medium height is an alias for the shared medium control height. This is the token at `component.button.size.md.buttonHeight` in `packages/styles/tokens/button.tokens.json`.
 
 ```json
 {

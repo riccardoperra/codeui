@@ -1,7 +1,7 @@
-import { RadioList, RadioListItem } from "@codeui/solid";
+import { Stack, RadioList, RadioListItem } from "@codeui/solid";
 export default function Demo() {
 	return (
-		<div style={{ display: "grid", gap: "var(--cui-space-4)" }}>
+		<Stack gap="4">
 			<RadioList label="Export format (xs)" size="xs" defaultValue="png">
 				<RadioListItem value="png" label="PNG" />
 				<RadioListItem value="svg" label="SVG" />
@@ -27,6 +27,6 @@ export default function Demo() {
 				<RadioListItem value="svg" label="SVG" />
 				<RadioListItem value="jpeg" label="JPEG" disabled />
 			</RadioList>
-		</div>
+		</Stack>
 	);
 }

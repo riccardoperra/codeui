@@ -4,7 +4,14 @@ import { ThemeAndPaletteSwitch } from '@/components/palette-switch';
 
 export function baseOptions(): BaseLayoutProps {
   return {
-    nav: { title: appName },
+    nav: {
+      title: (
+        <span className="codeui-wordmark">
+          <img src="/codeui.svg" alt="" width={24} height={24} />
+          {appName}
+        </span>
+      ),
+    },
     // On every layout, so the examples are one click from the home page and from any docs page.
     links: [{ text: 'Examples', url: '/examples', active: 'nested-url' }],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,

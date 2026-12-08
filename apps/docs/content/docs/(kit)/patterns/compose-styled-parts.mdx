@@ -128,8 +128,10 @@ The toolbar sets the layout and chooses the variants of the controls it renders.
 	margin-inline-start: auto;
 }
 
-.editor-toolbar__line-numbers [data-cui="switch-control"] {
-	margin-inline-end: var(--cui-space-1);
+.editor-toolbar__line-numbers {
+	& [data-cui="switch-control"] {
+		margin-inline-end: var(--cui-space-1);
+	}
 }
 
 .editor-toolbar__status {

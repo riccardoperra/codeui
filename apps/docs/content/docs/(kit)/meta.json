@@ -15,6 +15,7 @@
     "foundations/theming",
     "foundations/cascade-layers",
     "foundations/typography-and-spacing",
+    "foundations/reading-typography",
     "foundations/motion",
     "foundations/accessibility",
     "---Components---",

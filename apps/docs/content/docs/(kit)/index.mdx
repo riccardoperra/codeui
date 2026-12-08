@@ -1,14 +1,21 @@
 ---
 title: "Introduction"
-description: "CodeImage’s design system for Solid apps."
+description: "The design system behind CodeImage, with Inkstone tokens, plain CSS, and a Solid component kit."
 ---
 
 ## What the kit is
 
-`@codeui/solid` is CodeImage's design system. It combines Solid components, Kobalte behavior, and the Inkstone visual specification.
-It is for CodeImage contributors and other Solid app authors who want the same controls and theme contract.
+CodeUI is the design system behind CodeImage. Inkstone defines the theme, and CodeUI ships the tokens and component CSS as standalone packages. Solid is the first framework with a component kit built on those packages.
 
-## Three layers
+| Package | Use it for |
+| --- | --- |
+| [`@codeui/inkstone`](/docs/foundations/tokens) | Design tokens in CSS, TypeScript, and DTCG JSON. |
+| [`@codeui/styles`](/docs/css) | Component styles for semantic HTML and your own framework markup. |
+| [`@codeui/solid`](/docs/components) | Styled Solid components built on Kobalte for keyboard interaction, focus management, and ARIA. |
+
+The styles use CSS custom properties for themes and cascade layers for overrides. Selectors match browser states like `:focus-visible`, component states like `[data-selected]`, and variants like `[data-variant]`. Use semantic HTML elements for native behavior. Add a behavior layer for custom widgets such as a combobox or command menu. See [Markup](/docs/css/markup) and [Cascade layers](/docs/foundations/cascade-layers).
+
+## Inside the Solid kit [#three-layers]
 
 | Layer | Import | Responsibility |
 | --- | --- | --- |
@@ -21,7 +28,7 @@ Start with ready components. Use parts when you need to change the composition. 
 
 ## Next steps
 
-- [Installation](/docs/installation) configures the required build plugin and theme.
+- [Installation](/docs/installation) explains how to load the CSS and set up Solid.
 - [First component](/docs/first-component) builds a snippet export screen.
 - [Components](/docs/components) lists every component by purpose.
 - [Theming](/docs/foundations/theming) describes the CSS custom properties.

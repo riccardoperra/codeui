@@ -1,5 +1,5 @@
 import { AlertDialog } from "@codeui/solid/alert-dialog";
-import { Button } from "@codeui/solid";
+import { Stack, Button } from "@codeui/solid";
 
 export default function Demo() {
 	let cancel: HTMLButtonElement | undefined;
@@ -18,18 +18,12 @@ export default function Demo() {
 					<AlertDialog.Description>
 						This collaborator will lose access to the project.
 					</AlertDialog.Description>
-					<div
-						style={{
-							display: "flex",
-							"justify-content": "flex-end",
-							gap: "var(--cui-space-2)",
-						}}
-					>
+					<Stack direction="row" gap="2" justify="end">
 						<AlertDialog.CloseButton ref={cancel}>Cancel</AlertDialog.CloseButton>
 						<AlertDialog.CloseButton as={Button} theme="negative">
 							Remove access
 						</AlertDialog.CloseButton>
-					</div>
+					</Stack>
 				</AlertDialog.Content>
 			</AlertDialog.Portal>
 		</AlertDialog>

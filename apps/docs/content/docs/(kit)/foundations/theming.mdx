@@ -1,17 +1,17 @@
 ---
 title: Theming
-description: Every kit value is a --cui-* CSS custom property. Change them with plain CSS, per app, per mode or per subtree.
+description: Set light and dark scopes, override Inkstone tokens in CSS, and compose a palette.
 ---
 
-The CodeImage look is the default. Every color, radius, space, shadow and motion value is a `--cui-*` custom property, and every component reads only those properties. You change the theme with plain CSS. Your own stylesheets need no vanilla-extract.
+CodeUI uses Inkstone for its default appearance. Set a theme mode with `data-cui-theme` and change colors, shape, spacing, and motion with `--cui-*` custom properties.
 
 <SolidDemo name="theming/modes" />
 
-Both groups render the same components. The first sets `data-cui-theme="dark"`, the second `data-cui-theme="light"`.
+Both previews use the same components. Each reads the tokens of its light or dark scope.
 
 ## Pick dark, light or system
 
-`data-cui-theme` is the only theme attribute. It takes two values.
+`data-cui-theme` selects the mode.
 
 | Attribute | Result |
 | --- | --- |
@@ -38,27 +38,28 @@ A toast has its own `theme` option. Pass `theme: "light"` to `toaster.show()` to
 The demo scopes its overrides to `.docs-brand`, so it does not change this site. Here is its stylesheet:
 
 ```css title="brand-override.css"
-/* Every mode, including nested data-cui-theme scopes. */
-.docs-brand,
-.docs-brand [data-cui-theme] {
-	--cui-action-brand-base: #7c3aed;
-	--cui-radius-scale: 0.5;
-}
+.docs-brand {
+	/* Every mode, including nested theme scopes. */
+	&,
+	& [data-cui-theme] {
+		--cui-action-brand-base: #7c3aed;
+		--cui-radius-scale: 0.5;
+	}
 
-/* One mode only. */
-.docs-brand [data-cui-theme="light"] {
-	--cui-surface-canvas: #faf5ff;
-	--cui-accent-focus: #7c3aed;
-}
+	& [data-cui-theme="light"] {
+		--cui-surface-canvas: #faf5ff;
+		--cui-accent-focus: #7c3aed;
+	}
 
-.docs-brand [data-cui-theme="dark"] {
-	--cui-surface-canvas: #120d1c;
-}
+	& [data-cui-theme="dark"] {
+		--cui-surface-canvas: #120d1c;
+	}
 
-/* One instance, with a class on the component. */
-.docs-brand .delete-snippet {
-	--cui-action-danger-base: #9b2c2c;
-	border-radius: 0;
+	/* One instance, with a class on the component. */
+	& .delete-snippet {
+		--cui-action-danger-base: #9b2c2c;
+		border-radius: 0;
+	}
 }
 ```
 
@@ -73,21 +74,23 @@ In an app, the same stylesheet targets the page instead of a class. This is the 
 	--cui-font-family-sans: "IBM Plex Sans", system-ui, sans-serif;
 }
 
-/* Light only: an explicit light scope, or the system default. */
-:root:not([data-cui-theme]),
-[data-cui-theme="light"] {
+:root:not([data-cui-theme]) {
 	--cui-surface-canvas: #faf5ff;
 	--cui-accent-focus: #7c3aed;
+
+	@media (prefers-color-scheme: dark) {
+		--cui-surface-canvas: #120d1c;
+		--cui-accent-focus: #a78bfa;
+	}
 }
 
-/* Dark only: an explicit dark scope, or the system preference. */
-[data-cui-theme="dark"] {
-	--cui-surface-canvas: #120d1c;
-	--cui-accent-focus: #a78bfa;
-}
+[data-cui-theme] {
+	&[data-cui-theme="light"] {
+		--cui-surface-canvas: #faf5ff;
+		--cui-accent-focus: #7c3aed;
+	}
 
-@media (prefers-color-scheme: dark) {
-	:root:not([data-cui-theme]) {
+	&[data-cui-theme="dark"] {
 		--cui-surface-canvas: #120d1c;
 		--cui-accent-focus: #a78bfa;
 	}
@@ -112,9 +115,15 @@ A token with a dark and a light value, such as `--cui-surface-canvas` or `--cui-
 
 Set a token on a class, as `.delete-snippet` does above. The component resolves `var(--cui-…)` on its own element, so the new value applies to that instance and its children. A plain property such as `border-radius` on the same class also wins, for the same cascade layer reason.
 
-### Compiled styles
+## Compiled styles
 
-Solid components automatically load the theme and their styles. CSS-only consumers load `@codeui/styles/theme.css` and the component styles described in [Installation](/docs/installation). The library generates the theme from DTCG token JSON before publishing. Neither its styles nor your plain CSS overrides require a vanilla-extract plugin in your app.
+Solid components load their styles and the theme automatically. For HTML, import `@codeui/styles/theme.css` and the component styles you use. The [token build](/docs/foundations/token-generation) explains how CodeUI publishes the theme as CSS.
+
+## Compose a palette
+
+Start with a mode and override the token roles you want to change. Obsidian is a worked example. It starts with Inkstone dark, gives the page and islands different fills, and keeps the existing text and brand colors.
+
+Follow [Compose a palette](/docs/css/theming#compose-a-palette) to build your own scoped override. The [Obsidian example](/docs/css/theming#obsidian) shows the packaged result beside Inkstone dark.
 
 ## Change the shape and the brand with two tokens
 

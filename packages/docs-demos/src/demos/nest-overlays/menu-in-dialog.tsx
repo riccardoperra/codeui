@@ -1,5 +1,6 @@
 import { createSignal } from "solid-js";
 import {
+	Stack,
 	Button,
 	Dialog,
 	DialogPanelContent,
@@ -21,7 +22,7 @@ export default function MenuInDialog() {
 			</Button>
 			<Dialog open={open()} onOpenChange={setOpen} size="sm" title="Export snippet">
 				<DialogPanelContent>
-					<div style={{ display: "flex", gap: "8px", "align-items": "center" }}>
+					<Stack direction="row" gap="2" align="center">
 						<DropdownMenu>
 							<DropdownMenuTrigger as={Button} variant="secondary">
 								Scale: {scale()}
@@ -34,10 +35,13 @@ export default function MenuInDialog() {
 								</DropdownMenuContent>
 							</DropdownMenuPortal>
 						</DropdownMenu>
-						<Tooltip content="Higher scales make sharper, larger files" variant="secondary">
+						<Tooltip
+							content="Higher scales make sharper, larger files"
+							variant="secondary"
+						>
 							<Button variant="secondary">Why scale?</Button>
 						</Tooltip>
-					</div>
+					</Stack>
 				</DialogPanelContent>
 			</Dialog>
 		</>
