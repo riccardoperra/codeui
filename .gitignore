@@ -43,3 +43,6 @@ __screenshots__
 .vitest/
 
 /packages/styles/src/generated-appearance/
+
+# kit docs as Markdown, written by apps/docs/scripts/export-kit-docs.mjs on prepack
+/packages/kit/docs/

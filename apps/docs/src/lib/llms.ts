@@ -4,6 +4,13 @@ import { docsLlms, source } from './source';
 
 // The curated /llms.txt index and the /llms-full.txt bundle for @codeui/solid.
 // Both walk the kit sidebar. The full bundle also includes the Inkstone colour rules.
+// scripts/export-kit-docs.mjs writes the same index, with relative links, into packages/kit/docs.
+
+/** Where the index links a page and the full bundle. The site serves `/docs/<page>.md` and `/llms-full.txt`. */
+export interface IndexLinks {
+	page: (url: string) => string;
+	full: string;
+}
 
 const subpaths = Object.keys(kit.exports)
 	.filter(key => key !== '.' && key !== './package.json' && key !== './tokens')
@@ -12,21 +19,23 @@ const subpaths = Object.keys(kit.exports)
 const markdownUrl = (url: string) => `${url.replace(/\/$/, '')}.md`;
 const colourGuide = source.getPage(['design', 'color']);
 
-function pageLine(node: Node) {
+const siteLinks: IndexLinks = { page: markdownUrl, full: '/llms-full.txt' };
+
+function pageLine(node: Node, links: IndexLinks) {
 	if (node.type !== 'page') return [];
 	const page = source.getNodePage(node);
 	if (!page) return [];
 	const description = page.data.description ? `: ${page.data.description}` : '';
-	return [`- [${page.data.title}](${markdownUrl(page.url)})${description}`];
+	return [`- [${page.data.title}](${links.page(page.url)})${description}`];
 }
 
 /** Lines of one sidebar root: separators become headings, pages become links. */
-function section(nodes: Node[], depth: number): string[] {
+function section(nodes: Node[], depth: number, links: IndexLinks): string[] {
 	const out: string[] = [];
 	for (const node of nodes) {
 		if (node.type === 'separator') out.push('', `${'#'.repeat(depth)} ${node.name}`, '');
-		else if (node.type === 'folder') out.push(...(node.index ? pageLine(node.index) : []), ...section(node.children, depth + 1));
-		else out.push(...pageLine(node));
+		else if (node.type === 'folder') out.push(...(node.index ? pageLine(node.index, links) : []), ...section(node.children, depth + 1, links));
+		else out.push(...pageLine(node, links));
 	}
 	return out;
 }
@@ -37,7 +46,7 @@ function roots(tree: Root) {
 	return { kitRoot: folders.find(n => !isDesign(n)), designRoot: folders.find(isDesign) };
 }
 
-export function kitIndex() {
+export function kitIndex(links: IndexLinks = siteLinks) {
 	const { kitRoot, designRoot } = roots(source.getPageTree());
 	return [
 		`# CodeUI kit (@codeui/solid ${kit.version})`,
@@ -48,17 +57,17 @@ export function kitIndex() {
 		'- Ready components import from `@codeui/solid` or a component entry such as `@codeui/solid/combobox`.',
 		`- Styled parts for custom layouts: ${subpaths.filter(s => s.endsWith('/parts')).map(s => `\`${s}\``).join(', ')}.`,
 		'- Token objects import from `@codeui/solid` or `@codeui/solid/tokens`.',
-		...(colourGuide ? [`- Use the [Inkstone colour rules](${markdownUrl(colourGuide.url)}) when styling an interface.`] : []),
-		'- Each link below is the Markdown of one page. [All kit pages in one file](/llms-full.txt).',
-		...(kitRoot?.type === 'folder' ? section(kitRoot.children, 2) : []),
+		...(colourGuide ? [`- Use the [Inkstone colour rules](${links.page(colourGuide.url)}) when styling an interface.`] : []),
+		`- Each link below is the Markdown of one page. [All kit pages in one file](${links.full}).`,
+		...(kitRoot?.type === 'folder' ? section(kitRoot.children, 2, links) : []),
 		'',
 		'## Optional',
 		'',
 		'The Inkstone design language behind the kit. Read it before changing a visual rule.',
 		'',
 		...(designRoot?.type === 'folder' ? [
-			...(designRoot.index ? pageLine(designRoot.index) : []),
-			...designRoot.children.filter(node => node.type !== 'page' || node.url !== colourGuide?.url).flatMap(pageLine),
+			...(designRoot.index ? pageLine(designRoot.index, links) : []),
+			...designRoot.children.filter(node => node.type !== 'page' || node.url !== colourGuide?.url).flatMap(node => pageLine(node, links)),
 		] : []),
 		'',
 	].join('\n');

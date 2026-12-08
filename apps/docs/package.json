@@ -9,6 +9,7 @@
 		"start": "vite preview",
 		"typecheck": "tsc --noEmit",
 		"props": "node scripts/generate-props.mjs",
+		"export:kit": "node scripts/generate-props.mjs && pnpm palette && node scripts/export-kit-docs.mjs",
 		"palette": "node ../../tools/palette/generate.mjs docs-css .generated/inkstone-docs.css && node ../../tools/palette/generate.mjs reference .generated/inkstone-palette.json"
 	},
 	"dependencies": {

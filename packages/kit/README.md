@@ -70,6 +70,16 @@ Set `data-cui-theme="dark"` or `data-cui-theme="light"` on `<html>` or on any su
 
 The names follow `--cui-<role>-<name>`. The roles are `surface`, `text`, `action`, `accent`, `border`, `focus`, `shadow`, `radius`, `space`, `control`, `font` and `motion`. [`k5-token-map.json`](../../docs/kit-2026/design/k5-token-map.json) lists every name with its dark and light value. In TypeScript, `tokens` from `@codeui/solid` holds the same names as `var(--cui-…)` strings.
 
+## Docs in the package
+
+The package ships the kit docs as Markdown, built from the same source as the docs site and matching this version. Read them from `node_modules/@codeui/solid/docs/`, or import them through `@codeui/solid/docs/*`.
+
+- `docs/llms.txt`: the index, with the version and one relative link per page.
+- `docs/llms-full.txt`: every kit page and the colour rules in one file.
+- `docs/<page>.md`: one page. The site page `/docs/<page>` is `docs/<page>.md`, for example `docs/components/button.md`, `docs/foundations/theming.md`, `docs/design/color.md`. The introduction is `docs/index.md`.
+
+Demos appear as their source code. Links between these pages are relative. Links to the CSS-only docs keep their site path.
+
 ## Changelog
 
 See [CHANGELOG.md](./CHANGELOG.md).
