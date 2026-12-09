@@ -9,6 +9,10 @@ import { DocsContainer, DocsContainerProps } from "@storybook/addon-docs/blocks"
 import { createEffect, createRoot, createSignal, type FlowProps, onSettled } from "solid-js";
 import { addons } from "storybook/preview-api";
 import { useEffect, useState } from "react";
+import { attribution } from "solid-js/attribution";
+
+// Solid reports the attribution-only diagnostics, such as EFFECT_RELAY_TEAR, only while attribution is on.
+if (import.meta.env.DEV && new URLSearchParams(location.search).has("attribution")) attribution.enable();
 
 const channel = addons.getChannel();
 
