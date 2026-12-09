@@ -75,18 +75,19 @@ function createPageScheme(element: () => HTMLElement | undefined) {
 }
 
 function createCloseTimer(props: ToastItemProps) {
-	let remaining = props.entry.duration();
+	let remaining = 0;
 	let lastTimer = -1;
 	createEffect(
 		() => ({
 			paused: props.paused(),
 			timer: props.entry.timer(),
 			closing: props.entry.closing(),
+			duration: props.entry.duration(),
 		}),
-		({ paused, timer, closing }) => {
+		({ paused, timer, closing, duration }) => {
 			if (timer !== lastTimer) {
 				lastTimer = timer;
-				remaining = props.entry.duration();
+				remaining = duration;
 			}
 			if (paused || closing || !Number.isFinite(remaining)) return;
 			const startedAt = Date.now();

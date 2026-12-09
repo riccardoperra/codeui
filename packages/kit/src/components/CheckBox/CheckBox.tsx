@@ -35,7 +35,7 @@ export function Checkbox(props: CheckBoxProps) {
 			class={props.slotClasses?.root}
 			{...others}
 		>
-			<P.Input class={props.slotClasses?.input} ref={props.ref} />
+			<P.Input class={props.slotClasses?.input} ref={[props.ref]} />
 			<P.Control
 				size={props.size}
 				variant={props.variant}

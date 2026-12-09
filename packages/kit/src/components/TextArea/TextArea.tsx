@@ -65,7 +65,7 @@ export function TextArea(props: TextAreaProps) {
 				{...props.options}
 				class={mergeClasses(props.slotClasses?.input, props.classes?.input)}
 				placeholder={props.placeholder}
-				ref={props.ref}
+				ref={[props.ref]}
 			/>
 			<Show when={props.description} keyed={false}>
 				{description => (

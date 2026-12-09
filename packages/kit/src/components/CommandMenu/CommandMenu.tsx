@@ -212,7 +212,7 @@ export function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>) {
 												node.section.rawValue.section
 											}
 										>
-											{section => `${section()} / `}
+											{section => <>{section()} / </>}
 										</Show>
 										{group()}
 									</P.GroupLabel>

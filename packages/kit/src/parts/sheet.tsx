@@ -43,7 +43,7 @@ type SheetContextValue = {
 const SheetContext = createContext<SheetContextValue | null>(null);
 
 /** True inside a Portal mounted somewhere other than `document.body`. */
-const ContainedContext = createContext(false);
+const ContainedContext = createContext<() => boolean>(() => false);
 
 /** The exit is a transition on the content's transform or opacity. */
 const isSheetExit = (animation: Animation) =>
@@ -111,7 +111,7 @@ export function Portal(props: KDialogPortalProps) {
 	return (
 		<Show when={context.contentPresent() || context.overlayPresent()}>
 			<HydratablePortal {...others}>
-				<ContainedContext value={contained()}>{props.children}</ContainedContext>
+				<ContainedContext value={contained}>{props.children}</ContainedContext>
 			</HydratablePortal>
 		</Show>
 	);
@@ -146,7 +146,7 @@ export function Overlay<T extends ValidComponent = "div">(
 			ref={[local.ref, (element: HTMLElement) => context?.setOverlay(element)]}
 			data-cui={sheetParts.overlay}
 			data-motion={motion()}
-			data-contained={contained ? "" : undefined}
+			data-contained={contained() ? "" : undefined}
 			// A closing scrim lets clicks through to the page.
 			inert={!dialog.isOpen() || undefined}
 			class={mergeClasses(sheetStyles.overlay(), local.class)}
@@ -183,7 +183,7 @@ export function Content<T extends ValidComponent = "div">(props: PolymorphicProp
 				data-cui={sheetParts.content}
 				data-side={local.side ?? "bottom"}
 				data-motion={motion()}
-				data-contained={contained ? "" : undefined}
+				data-contained={contained() ? "" : undefined}
 				// The scrim catches outside clicks. Kobalte's body lock would outlive the
 				// close and swallow clicks for the whole exit.
 				disableOutsidePointerEvents={false}

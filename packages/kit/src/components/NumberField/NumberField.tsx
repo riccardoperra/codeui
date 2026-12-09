@@ -68,7 +68,7 @@ export function NumberField(props: NumberFieldProps) {
 					{...inputProps}
 					class={mergeClasses(props.slotClasses?.input, props.classes?.input)}
 					placeholder={props.placeholder}
-					ref={props.ref}
+					ref={[props.ref]}
 				/>
 				<P.Controls />
 			</P.Field>
