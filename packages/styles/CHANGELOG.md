@@ -1,5 +1,20 @@
 # @codeui/styles
 
+## 0.7.0
+
+### Minor Changes
+
+- Solid Dialog and Dialog.Content now default to an inline header with an optional decorative icon, density-aware spacing and a scrolling body. Set `chrome="bar"` to keep the previous header and footer layout. Explicit `chrome="inset"` still works. Plain CSS users can opt in with `data-chrome="inline"`.
+
+### Patch Changes
+
+- 5584cf0: Improve contrast for switches, sliders and validation errors, distinguish neutral button states, and align field spacing, typography and corner radii. Select now displays a numeric zero, and switch thumbs follow the reading direction.
+
+  Keep anchored menus and popovers within the available space, align dialog and sheet headings, and apply density to command search. Built-in icons now default to 16px and preserve custom styles with or without an explicit size.
+
+- Updated dependencies [5584cf0]
+  - @codeui/inkstone@0.4.1
+
 ## 0.6.0
 
 ### Minor Changes
