@@ -82,14 +82,14 @@ Demos appear as their source code. Links between these pages are relative. Links
 
 ### Agent skill
 
-Coding agents spend fewer tokens when they read one slice of these docs instead of whole pages. Install the bundled skill in your project:
+Install the bundled skill in a project that depends on `@codeui/solid`:
 
 ```sh
 npx codeui-skill install                    # .claude/skills/codeui/SKILL.md
 npx codeui-skill install --dir .agents/skills
 ```
 
-The skill runs `node node_modules/@codeui/solid/skills/codeui/scripts/docs.mjs <command>`. `rules` prints the import and code rules, `list` prints the components with their main props, `api <component>` prints the props of one component, and `design` prints the Inkstone review checklist. Run it without a command for the full list. Run `install` again after an upgrade.
+The installed `SKILL.md` links the agent to `node_modules/@codeui/solid/skills/codeui/references/`. Open the Markdown for the component you are using, such as `select.md`. Use `index.md` to find a component. The component references and Inkstone review checklist ship with the kit. Rerun `install` after an upgrade to refresh `SKILL.md`.
 
 ## Changelog
 

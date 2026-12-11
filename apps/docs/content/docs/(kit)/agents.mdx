@@ -14,31 +14,22 @@ This page is for coding agents that generate UI with `@codeui/solid`. It lists t
 | `/docs/<page>.md` | One page as Markdown, such as `/docs/components/select.md`. Demos are replaced by their source code, and props tables by Markdown tables. |
 | `/docs/<page>.txt` | The same text as the `.md` route, served as plain text. |
 
-Start with `/llms.txt`. Fetch the `.md` of each component you use before you write code with it.
+Use `/llms.txt` to find the page for a component. Open the example or API section that answers your question.
 
 ## Agent skill
 
-A component page is long, and most of it is demos. Inside a project, install the skill that ships with the kit instead:
+Inside a project that depends on `@codeui/solid`, install its bundled skill:
 
 ```sh
 npx codeui-skill install                    # writes .claude/skills/codeui/SKILL.md
 npx codeui-skill install --dir .agents/skills
 ```
 
-The skill points the agent to `node_modules/@codeui/solid/skills/codeui/scripts/docs.mjs`. The script prints one slice of the Markdown that ships in the package, so the answers always match the installed version:
-
-| Command | Prints |
-| --- | --- |
-| `rules` | The import map, the rules for generated code, and what does not exist |
-| `example` | The complete example screen from [Rules for generated code](#rules-for-generated-code) |
-| `list` | Every component, its parts entry, and its main props |
-| `api <component>` | The Ready API props tables of one component |
-| `section <component> <section>` | One section of one component page, such as `anatomy` |
-| `design [section]` | The `DESIGN.md` review checklist, or one section such as `9.4` |
+The skill directs the agent to `node_modules/@codeui/solid/skills/codeui/references/`. Each component file has a basic example and links to the API and other details. The files ship with the kit and match the installed version.
 
 Run `npx codeui-skill install` again after you upgrade the kit.
 
-The kit package also ships its design specification as `node_modules/@codeui/solid/DESIGN.md`. Read it before you build a new screen.
+For design decisions, see the [Inkstone design guide](/docs/design).
 
 ## Import map
 
@@ -107,7 +98,7 @@ Every stateful component follows Kobalte's pattern. Pass the uncontrolled defaul
 `TextField`, `TextArea`, `NumberField`, `Select`, `Combobox`, `Checkbox`, `RadioList`, `Switch`, `Slider`, and `OptionCardGroup` take `label`, `description`, and `errorMessage`. The kit links the label and the messages to the input.
 
 - On the text fields and `Select`, `errorMessage` shows only while `validationState="invalid"`. The kit runs no validation of its own.
-- `Select` requires `aria-label` in its type, even when it has a `label`.
+- Give `Select` an `aria-label` when it has no visible `label`.
 - To build a custom field, use the helpers in [Field helpers](/docs/utilities/field-helpers).
 - To build options from objects, use `createSelectOptions`, `createComboboxOptions`, `createOptionCardItems`, or `createAccordionItems`. See [Options and collections](/docs/utilities/options-and-collections).
 
