@@ -60,6 +60,18 @@ Handles, in order of preference:
 
 Overlays (Dialog, Popover, Select content, Tooltip) render in a portal outside `#storybook-root`: query from `page`, not from the root.
 
+## Solid dev diagnostics
+
+```sh
+node $K/scripts/launch.mjs --dev
+node $K/scripts/diagnostics.mjs <story-id>... [--theme dark|light|both] [--out <file.json>] [--run <runId>]
+```
+
+- Counts Solid's dev-build console reports (`[EFFECT_RELAY_TEAR]`, `[STRICT_READ_UNTRACKED]`, …) per story and theme, after a short keyboard or pointer interaction for tabs, menus, switches, command menus and resizable panes. It needs a `--dev` run, because the static build is a production build and prints nothing.
+- Each story loads with `?attribution`. The Storybook preview turns that into `attribution.enable()`. Without it, the attribution-only codes (`EFFECT_RELAY_TEAR`, `EFFECT_WRITES_OWN_SOURCE`, `HOT_SCOPE_*`) never fire.
+- Each finding prints its `at` location and its `owner`, the innermost component in the report's `in` chain. Kobalte's dist has no source locations, so `at` falls back to the kit's JSX site even when the cause is inside Kobalte. Trust the `owner` (`<KTabs.List>`, `<ComboboxBase>`) over `at`. To find the read site, wrap `console.warn` in an init script, record `new Error().stack` with `Error.stackTraceLimit` raised, and capture the stack: strict-read reports are synchronous with the read.
+- For before and after counts, run it twice with `--out` and compare the JSON. Do not edit kit source while a capture runs, because HMR mixes both versions into one report.
+
 ## Evidence
 
 Every drive writes to the stable folder **`.verify-codeui/evidence/<UTCstamp>-<story-id>[-label]/`**:

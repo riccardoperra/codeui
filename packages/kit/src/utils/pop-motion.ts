@@ -42,7 +42,11 @@ export function createPopMotion<Args extends unknown[]>(
 	};
 
 	createEffect(
-		() => ({ open: open(), target: target(), forced: props.forceMount }),
+		() => {
+			const isOpen = open();
+			// While closed the effect only releases the target, so clearing it must not run the effect again.
+			return { open: isOpen, target: isOpen ? target() : untrack(target), forced: props.forceMount };
+		},
 		({ open, target, forced }) => {
 			if (!target) return;
 			const { element, applyMotion } = target;
