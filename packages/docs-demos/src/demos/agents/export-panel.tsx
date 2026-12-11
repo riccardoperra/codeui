@@ -15,7 +15,6 @@ export default function ExportPanel() {
 				Export snippet
 			</Text>
 			<Select
-				aria-label="Format"
 				label="Format"
 				options={formats}
 				value={format()}

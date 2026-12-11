@@ -12,7 +12,6 @@ const languages: Language[] = [
 export default function SelectRawObjectsDemo() {
 	return (
 		<Select
-			aria-label="Language"
 			label="Language"
 			placeholder="Choose a language"
 			options={languages}

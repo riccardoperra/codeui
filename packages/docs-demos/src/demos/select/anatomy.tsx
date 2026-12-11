@@ -9,7 +9,6 @@ export default function SelectAnatomy() {
 	return (
 		<div style={{ width: "260px" }}>
 			<Select
-				aria-label="Font"
 				label="Font"
 				description="Used by every new snippet."
 				options={fonts}

@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import solid from "@solidjs/vite-plugin";
 
 export default defineConfig(({ isSsrBuild }) => ({
+	// Vite library builds leave Node environment checks in the browser bundle.
+	define: isSsrBuild ? undefined : { "process.env.NODE_ENV": JSON.stringify("production") },
 	plugins: [solid({ ssr: true })],
 	ssr: { noExternal: true },
 	build: {

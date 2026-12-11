@@ -15,7 +15,6 @@ export default function SelectObjectOptionsDemo() {
 	const themeOptions = createSelectOptions(themes, { key: "name", valueKey: "id" });
 	return (
 		<Select
-			aria-label="Theme"
 			label="Theme"
 			placeholder="Choose a theme"
 			options={themeOptions.options()}

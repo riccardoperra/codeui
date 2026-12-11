@@ -2,7 +2,7 @@ import { TextArea } from "@codeui/solid";
 
 export default function TextAreaBasic() {
 	return (
-		<div style={{ width: "360px" }}>
+		<div style={{ width: "min(100%, 360px)" }}>
 			<TextArea
 				label="Snippet"
 				description="Paste the code to render."
