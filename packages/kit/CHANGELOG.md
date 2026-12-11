@@ -1,5 +1,23 @@
 # @codeui/solid
 
+## 0.7.0
+
+### Minor Changes
+
+- 4907711: Ship a `codeui` agent skill. `npx codeui-skill install` writes `.claude/skills/codeui/SKILL.md`. The skill points to version-matched Markdown references for individual components in the installed package.
+- Solid Dialog and Dialog.Content now default to an inline header with an optional decorative icon, density-aware spacing and a scrolling body. Set `chrome="bar"` to keep the previous header and footer layout. Explicit `chrome="inset"` still works. Plain CSS users can opt in with `data-chrome="inline"`.
+
+### Patch Changes
+
+- 5584cf0: Improve contrast for switches, sliders and validation errors, distinguish neutral button states, and align field spacing, typography and corner radii. Select now displays a numeric zero, and switch thumbs follow the reading direction.
+
+  Keep anchored menus and popovers within the available space, align dialog and sheet headings, and apply density to command search. Built-in icons now default to 16px and preserve custom styles with or without an explicit size.
+
+- a4f64b0: Remove the Solid 2 dev diagnostics that come from kit code. `TextField`, `TextArea`, `NumberField` and `Checkbox` no longer write `ref` into props they don't own. A toast reads its duration, and a `Sheet` portal its `mount` node, inside a tracking scope. `CommandMenu` reads its section label in JSX. Pop and transition motion no longer reruns its effect when a menu closes without an exit. The warnings that remain on Tabs, SegmentedControl, Switch, menus and Combobox come from `@kobalte/core` 2.1.0.
+- Updated dependencies [5584cf0]
+- Updated dependencies
+  - @codeui/styles@0.7.0
+
 ## 0.6.1
 
 ### Patch Changes
