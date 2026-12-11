@@ -1,4 +1,3 @@
-import { pickProps } from "../../utils/pick-props";
 import type { DialogContentProps as KDialogContentProps } from "@kobalte/core/dialog";
 import { createSignal, onCleanup, Show, omit } from "solid-js";
 import { isServer, type JSX } from "@solidjs/web";
@@ -66,52 +65,66 @@ function createPhoneLayout() {
  * scrim. A nonmodal sheet has no scrim and leaves the page usable.
  */
 export function Sheet(props: SheetProps) {
-	const local = pickProps(props, "children", "title", "description", "footer", "side", "draggable", "mount", "showCloseButton", "closeLabel", "class", "classes", "aria-label", "contentProps");
-	const root = omit(props, "children", "title", "description", "footer", "side", "draggable", "mount", "showCloseButton", "closeLabel", "class", "classes", "aria-label", "contentProps");
-	const showCloseButton = () => local.showCloseButton !== false;
+	const root = omit(
+		props,
+		"children",
+		"title",
+		"description",
+		"footer",
+		"side",
+		"draggable",
+		"mount",
+		"showCloseButton",
+		"closeLabel",
+		"class",
+		"classes",
+		"aria-label",
+		"contentProps",
+	);
+	const showCloseButton = () => props.showCloseButton !== false;
 	const phone = createPhoneLayout();
 	// A hidden grip would be the first tabbable, and focus could not move in.
-	const showHandle = () => local.draggable && ((local.side ?? "bottom") === "bottom" || phone());
+	const showHandle = () => props.draggable && ((props.side ?? "bottom") === "bottom" || phone());
 	return (
 		<S.Root {...root}>
-			<S.Portal mount={local.mount}>
+			<S.Portal mount={props.mount}>
 				<Show when={root.modal !== false}>
-					<S.Overlay class={local.classes?.overlay} />
+					<S.Overlay class={props.classes?.overlay} />
 				</Show>
 				<S.Content
-					{...local.contentProps}
-					side={local.side}
-					aria-label={local["aria-label"]}
-					class={mergeClasses(local.class, local.classes?.content)}
+					{...props.contentProps}
+					side={props.side}
+					aria-label={props["aria-label"]}
+					class={mergeClasses(props.class, props.classes?.content)}
 				>
 					<Show when={showHandle()}>
-						<S.Handle aria-label={local.closeLabel} class={local.classes?.handle} />
+						<S.Handle aria-label={props.closeLabel} class={props.classes?.handle} />
 					</Show>
 					<Show
-						when={local.title}
+						when={props.title}
 						fallback={
 							<Show when={showCloseButton()}>
-								<S.Header class={local.classes?.header}>
-									<S.CloseButton aria-label={local.closeLabel} class={local.classes?.closeButton} />
+								<S.Header class={props.classes?.header}>
+									<S.CloseButton aria-label={props.closeLabel} class={props.classes?.closeButton} />
 								</S.Header>
 							</Show>
 						}
 					>
 						{title => (
-							<S.Header class={local.classes?.header}>
-								<S.Title class={local.classes?.title}>{title()}</S.Title>
+							<S.Header class={props.classes?.header}>
+								<S.Title class={props.classes?.title}>{title()}</S.Title>
 								<Show when={showCloseButton()}>
-									<S.CloseButton aria-label={local.closeLabel} class={local.classes?.closeButton} />
+									<S.CloseButton aria-label={props.closeLabel} class={props.classes?.closeButton} />
 								</Show>
 							</S.Header>
 						)}
 					</Show>
-					<Show when={local.description}>
-						{description => <S.Description class={local.classes?.description}>{description()}</S.Description>}
+					<Show when={props.description}>
+						{description => <S.Description class={props.classes?.description}>{description()}</S.Description>}
 					</Show>
-					<S.Body class={local.classes?.body}>{local.children}</S.Body>
-					<Show when={local.footer}>
-						{footer => <S.Footer class={local.classes?.footer}>{footer()}</S.Footer>}
+					<S.Body class={props.classes?.body}>{props.children}</S.Body>
+					<Show when={props.footer}>
+						{footer => <S.Footer class={props.classes?.footer}>{footer()}</S.Footer>}
 					</Show>
 				</S.Content>
 			</S.Portal>

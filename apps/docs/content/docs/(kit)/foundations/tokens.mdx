@@ -63,9 +63,9 @@ The backgrounds of pages, islands, fields and floating layers. The names are inv
 | `surface.scrollThumbHover` | `--cui-surface-scroll-thumb-hover` | `#666666` | `#bbbbbb` |
 | `surface.secondary` | `--cui-surface-secondary` | `#373737` | `#dcdcdc` |
 | `surface.toast` | `--cui-surface-toast` | `#252525` | `#ffffff` |
-| `surface.track` | `--cui-surface-track` | `#535353` | `#8c8c8c` |
+| `surface.track` | `--cui-surface-track` | `#8c8c8c` | `#666666` |
 
-The light and dark surfaces share a grey ramp ([Colour](/docs/design/color#light-mode-is-one-grey-family)). `surface.fieldHover` is one fill step above a field, for a hovered or selected card. `surface.track` is the switch off track. `surface.secondary` uses `gray.300` in light and `gray.700` in dark. No component reads it. Only the deprecated `themeVars.neutralSoft` alias points at it.
+The light and dark surfaces share a grey ramp ([Colour](/docs/design/color#light-mode-is-one-grey-family)). `surface.fieldHover` is one fill step above a field, for a hovered or selected card. `surface.track` colours the off switch and the unfilled part of a slider. `surface.secondary` uses `gray.300` in light and `gray.700` in dark. No component reads it. Only the deprecated `themeVars.neutralSoft` alias points at it.
 
 ## Text
 
@@ -88,7 +88,7 @@ The light and dark surfaces share a grey ramp ([Colour](/docs/design/color#light
 | `text.panelMuted` | `--cui-text-panel-muted` | `#aaaaaa` | `#535353` |
 | `text.panel` | `--cui-text-panel` | `#f1f1f1` | `#1c1c1c` |
 | `text.toast` | `--cui-text-toast` | `#f1f1f1` | `#1c1c1c` |
-| `text.danger` | `--cui-text-danger` | `#fc8181` | `#c53030` |
+| `text.danger` | `--cui-text-danger` | `#fc8181` | `#b52b2b` |
 
 `text.default` is primary and `text.muted` and `text.hint` are secondary in both modes. Use `text.tertiary` only on the page, an island or a field, and `text.disabled` for unavailable controls.
 
@@ -101,7 +101,7 @@ The light and dark surfaces share a grey ramp ([Colour](/docs/design/color#light
 | Token | CSS variable | Dark | Light |
 | --- | --- | --- | --- |
 | `action.neutral.active` | `--cui-action-neutral-active` | `#535353` | `#cccccc` |
-| `action.neutral.base` | `--cui-action-neutral-base` | `#292929` | `#dcdcdc` |
+| `action.neutral.base` | `--cui-action-neutral-base` | `#292929` | `#e6e6e6` |
 | `action.neutral.hover` | `--cui-action-neutral-hover` | `#373737` | `#dcdcdc` |
 | `action.neutral.text` | `--cui-action-neutral-text` | `#f1f1f1` | `#1c1c1c` |
 | `action.brand.active` | `--cui-action-brand-active` | `#004f8e` | `#004f8e` |

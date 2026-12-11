@@ -1,4 +1,3 @@
-import { pickProps } from "../../utils/pick-props";
 import type { TextFieldRootOptions as KTextFieldRootOptions } from "@kobalte/core/text-field";
 import { Show, type Ref, omit } from "solid-js";
 import { type JSX } from "@solidjs/web";
@@ -7,7 +6,7 @@ import type { SlotProp } from "../../utils/component";
 import { mergeClasses } from "../../utils/css";
 import type { FieldWithErrorMessageSupport } from "../Field/FieldError/createFieldErrorMessageProps";
 import type { BaseFieldProps } from "../Field/createBaseFieldProps";
-import { INPUT_KEYS, type FieldInputProps, type FieldClasses } from "../Field/inputProps";
+import { splitFieldProps, type FieldInputProps, type FieldClasses } from "../Field/inputProps";
 import type { InputNumberOptions } from "./options";
 
 type TextFieldSlot = "root" | "input" | "label" | "errorLabel";
@@ -47,8 +46,7 @@ export function NumberField(props: NumberFieldProps) {
 		"classes",
 	);
 
-	const inputProps = pickProps(others, ...INPUT_KEYS);
-	const rootProps = omit(others, ...INPUT_KEYS);
+	const { inputProps, rootProps } = splitFieldProps(others);
 
 	return (
 		<P.Root

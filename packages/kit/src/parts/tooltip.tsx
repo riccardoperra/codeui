@@ -1,4 +1,3 @@
-import { pickProps } from "../utils/pick-props";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/tooltip.css";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
@@ -34,12 +33,11 @@ function TriggerElement(
 		"type", "onFocus", "onBlur", "aria-describedby", "ref",
 		"onPointerEnter", "onPointerMove", "onPointerLeave", "onTriggerPointerEnter",
 	] as const;
-	const local = pickProps(props, ...keys);
 	const others = omit(props, ...keys);
 	const hover = createHoverIntent();
 	let wrapper!: HTMLDivElement;
 	createEffect(
-		() => local["aria-describedby"],
+		() => props["aria-describedby"],
 		description => {
 			const target = wrapper.querySelector<HTMLElement>(focusable) ?? wrapper;
 			if (!description) return;
@@ -57,24 +55,24 @@ function TriggerElement(
 	return (
 		<div
 			ref={[
-				local.ref,
+				props.ref,
 				(element: HTMLDivElement) => {
 					wrapper = element;
 				},
 			]}
-			onFocusIn={local.onFocus}
-			onFocusOut={local.onBlur}
+			onFocusIn={props.onFocus}
+			onFocusOut={props.onBlur}
 			onPointerEnter={event => {
-				callHandler(event, local.onTriggerPointerEnter);
+				callHandler(event, props.onTriggerPointerEnter);
 				hover.enter(event);
 			}}
 			onPointerMove={event => {
-				callHandler(event, local.onPointerMove);
-				if (hover.move(event)) callHandler(event, local.onPointerEnter);
+				callHandler(event, props.onPointerMove);
+				if (hover.move(event)) callHandler(event, props.onPointerEnter);
 			}}
 			onPointerLeave={event => {
 				if (event.pointerType !== "touch") hover.leave();
-				callHandler(event, local.onPointerLeave);
+				callHandler(event, props.onPointerLeave);
 			}}
 			{...others}
 		/>

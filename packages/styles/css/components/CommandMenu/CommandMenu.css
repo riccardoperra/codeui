@@ -28,7 +28,7 @@
       animation: none;
     }
 
-    @media (max-width: 767px) {
+    @media (max-width: 768px) {
       top: var(--cui-space-2);
       bottom: auto;
     }
@@ -49,8 +49,7 @@
     align-items: center;
     flex-shrink: 0;
     gap: var(--cui-space-3);
-    /* Search chrome keeps its own height. */
-    --cui-commandmenu-search-height: 36px;
+    --cui-commandmenu-search-height: var(--cui-control-height-sm);
     min-height: var(--cui-commandmenu-search-height);
     padding: 0 var(--cui-space-3);
     border-radius: var(--cui-radius-lg);
@@ -68,7 +67,7 @@
     background: transparent;
     color: var(--cui-text-input);
     font: inherit;
-    font-size: max(var(--cui-font-size-caption), var(--cui-field-text-minimum, 0px));
+    font-size: max(var(--cui-font-size-sm), var(--cui-field-text-minimum, 0px));
   }
   .cui-commandmenu-search-input::placeholder {
     color: var(--cui-text-hint);
@@ -93,10 +92,13 @@
     scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
   }
   .cui-commandmenu-group {
-    padding: var(--cui-space-3) var(--cui-space-3) var(--cui-space-1);
+    padding: var(--cui-space-2) var(--cui-space-3) var(--cui-space-1);
     color: var(--cui-text-hint);
     font-size: var(--cui-font-size-xs);
     font-weight: var(--cui-font-weight-semibold);
+  }
+  .cui-commandmenu-group:first-child {
+    padding-block-start: 0;
   }
   .cui-commandmenu-item {
     display: flex;
@@ -106,6 +108,7 @@
     padding: 0 var(--cui-space-3);
     border-radius: var(--cui-radius-nav);
     color: var(--cui-text-dialog);
+    line-height: var(--cui-font-line-height-snug);
     cursor: pointer;
     user-select: none;
     outline: none;
@@ -163,12 +166,7 @@
     color: var(--cui-text-hint);
     font-size: var(--cui-font-size-sm);
   }
-  @media (--cui-coarse-pointer) {
-    .cui-commandmenu-search {
-      --cui-commandmenu-search-height: 40px;
-    }
-  }
-  @media (max-width: 767px) {
+  @media (max-width: 768px) {
     .cui-commandmenu-search-input {
       font-size: var(--cui-font-size-md);
     }

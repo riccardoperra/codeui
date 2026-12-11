@@ -2,7 +2,7 @@ import { TextField } from "@codeui/solid";
 
 export default function TextFieldBasic() {
 	return (
-		<div style={{ width: "320px" }}>
+		<div style={{ width: "min(100%, 360px)" }}>
 			<TextField
 				label="Snippet name"
 				placeholder="my-snippet"

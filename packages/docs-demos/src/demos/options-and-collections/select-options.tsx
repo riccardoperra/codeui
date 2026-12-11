@@ -15,7 +15,6 @@ export default function SelectOptionsHelperDemo() {
 	return (
 		<>
 			<Select
-				aria-label="Theme"
 				label="Theme"
 				options={themeOptions.options()}
 				{...themeOptions.props()}

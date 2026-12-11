@@ -5,7 +5,6 @@ const fonts = ["JetBrains Mono", "Fira Code", "Source Code Pro", "Cascadia Code"
 export default function SelectClassesDemo() {
 	return (
 		<Select
-			aria-label="Font"
 			label="Font"
 			options={fonts}
 			defaultValue="Fira Code"

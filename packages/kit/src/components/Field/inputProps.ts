@@ -1,4 +1,5 @@
-import { JSX } from "@solidjs/web";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export const INPUT_KEYS = [
 	"aria-label",
@@ -68,6 +69,16 @@ export type FieldInputProps = {
 		? string
 		: JSX.InputHTMLAttributes<HTMLInputElement>[Key];
 };
+
+// Share the lookup across fields. The two prop views keep Solid getters reactive.
+const inputKeys = new Set<PropertyKey>(INPUT_KEYS);
+export function splitFieldProps<T extends FieldInputProps>(props: T) {
+	return {
+		inputProps: omit(props, key => !inputKeys.has(key)) as FieldInputProps,
+		rootProps: omit(props, key => inputKeys.has(key)) as Omit<T, keyof FieldInputProps>,
+	};
+}
+
 export type FieldClasses = Partial<
 	Record<"root" | "input" | "label" | "description" | "errorMessage", string>
 >;

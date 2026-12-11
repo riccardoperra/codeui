@@ -17,12 +17,16 @@
     background-color: var(--cui-hovercard-content-background);
     border-radius: var(--cui-hovercard-content-radius);
     padding: var(--cui-hovercard-content-padding);
-    max-width: var(--cui-hovercard-content-max-width);
+    max-width: min(var(--cui-hovercard-content-max-width), var(--cui-popper-content-available-width, calc(100vw - 2 * var(--cui-space-2))));
+    max-height: var(--cui-popper-content-available-height, calc(100dvh - 2 * var(--cui-space-2)));
     overflow-wrap: break-word;
     color: var(--cui-hovercard-content-color);
     font-size: var(--cui-hovercard-content-font-size);
     line-height: var(--cui-hovercard-content-line-height);
-    overflow: hidden;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
     z-index: 50;
     display: flex;
     flex-direction: column;
@@ -44,7 +48,7 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
     text-decoration-color: var(--cui-hovercard-trigger-decoration-color);
-    transition: text-decoration-color var(--cui-motion-duration-fast) ease;
+    transition: text-decoration-color var(--cui-motion-duration-fast) var(--cui-motion-ease-out);
   }
   :where(a[data-cui="hovercard-trigger"])[data-expanded] {
     text-decoration-color: currentColor;
@@ -88,13 +92,13 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
+    width: var(--cui-space-4);
+    height: var(--cui-space-4);
     color: var(--cui-text-muted);
   }
   .cui-hovercard-item-icon > svg {
-    width: 16px;
-    height: 16px;
+    width: var(--cui-space-4);
+    height: var(--cui-space-4);
   }
   .cui-hovercard-item-id {
     flex-shrink: 0;

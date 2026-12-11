@@ -63,6 +63,27 @@ it("pops a context menu in and out from a pointer click", async () => {
 });
 
 
+it("keeps a context menu in view when its pointer position is outside the viewport", async () => {
+	render(() => (
+		<ContextMenu>
+			<ContextMenu.Trigger>Preview</ContextMenu.Trigger>
+			<ContextMenu.Portal>
+				<ContextMenu.Content>
+					<ContextMenu.Item>Copy name</ContextMenu.Item>
+				</ContextMenu.Content>
+			</ContextMenu.Portal>
+		</ContextMenu>
+	));
+	fireEvent.contextMenu(screen.getByText("Preview"), { clientX: window.innerWidth + 120, clientY: 40 });
+	const menu = await screen.findByRole("menu");
+	await waitFor(() => {
+		const rect = menu.getBoundingClientRect();
+		expect(rect.width).toBeGreaterThan(0);
+		expect(rect.left).toBeGreaterThan(0);
+		expect(rect.right).toBeLessThanOrEqual(window.innerWidth);
+	});
+});
+
 it("pops a hovered context submenu and closes it instantly with ArrowLeft", async () => {
 	render(() => (
 		<ContextMenu>

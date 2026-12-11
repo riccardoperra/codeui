@@ -7,7 +7,6 @@ export default function SelectBasicDemo() {
 	const [font, setFont] = createSignal("JetBrains Mono");
 	return (
 		<Select
-			aria-label="Font"
 			label="Font"
 			placeholder="Choose a font"
 			options={fonts}

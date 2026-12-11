@@ -1,9 +1,11 @@
 import { cleanup, render, waitFor } from "@solidjs/testing-library";
 import { createSignal, createStore } from "solid-js";
+import { CommandMenu } from "../src/components/CommandMenu/CommandMenu";
 import { Listbox } from "../src/components/Listbox/Listbox";
 import { VirtualizedListbox } from "../src/components/Listbox/VirtualizedListbox";
 import { Select } from "../src/components/Select/Select";
 import * as Menu from "../src/parts/dropdown-menu";
+import { expectFocus, press } from "./helpers";
 
 afterEach(cleanup);
 
@@ -48,6 +50,26 @@ describe.each([
 			</div>
 		));
 		await expectRows(container, ".cui-listbox-item", 4, height);
+	});
+
+	it("matches the command search height to its results", async () => {
+		const { container } = render(() => {
+			let scope!: HTMLDivElement;
+			return (
+				<div ref={scope} data-cui-density={density}>
+					<CommandMenu
+						open
+						mount={scope}
+						title="Export"
+						items={options.map(label => ({ id: label, textValue: label, label }))}
+						onOpenChange={() => {}}
+						onSelect={() => {}}
+					/>
+				</div>
+			);
+		});
+		await expectRows(container, ".cui-commandmenu-search", 1, height);
+		await expectRows(container, ".cui-commandmenu-item", 2, height);
 	});
 
 	it("sizes DropdownMenu rows", async () => {
@@ -113,4 +135,31 @@ it("renders new virtualized options when the row count stays the same", async ()
 	});
 	await findByRole("option", { name: "WebP" });
 	expect(queryByRole("option", { name: "PNG" })).toBeNull();
+});
+
+it("keeps the last menu item reachable when the anchor has limited space", async () => {
+	const { getByRole } = render(() => (
+		<Menu.Root open modal={false}>
+			<Menu.Trigger>Actions</Menu.Trigger>
+			<Menu.Content style="--cui-popper-content-available-height:100px;--cui-popper-content-available-width:154px">
+				<Menu.Item>Rename</Menu.Item>
+				<Menu.Item>Duplicate</Menu.Item>
+				<Menu.Item>Copy link</Menu.Item>
+				<Menu.Item>Delete</Menu.Item>
+			</Menu.Content>
+		</Menu.Root>
+	));
+	const menu = getByRole("menu");
+	const last = getByRole("menuitem", { name: "Delete" });
+	await waitFor(() => {
+		expect(menu.clientWidth).toBeLessThanOrEqual(154);
+		expect(menu.clientHeight).toBeLessThanOrEqual(100);
+		expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
+		expect(getComputedStyle(menu).overflowY).toBe("auto");
+	});
+	await expectFocus(menu);
+	press("End");
+	await expectFocus(last);
+	expect(menu.scrollTop).toBeGreaterThan(0);
+	expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(menu.getBoundingClientRect().bottom);
 });

@@ -29,7 +29,7 @@ for (const mode of ["light", "dark"]) {
 			assert(wcag(themeValues.action[role].text, fill.hex) >= 4.5, `${mode} ${role}.${state} label contrast`);
 		}
 	}
-	assert.deepEqual(values.text.danger.$value, palette.red[mode === "dark" ? 300 : 500].$value);
+	assert.deepEqual(values.text.danger.$value, palette.red[mode === "dark" ? 300 : 600].$value);
 	assert.equal(values.action.brand.base.$value.components.length, 3);
 	assert.equal(values.component, undefined);
 	assert.equal(values.palette, undefined);

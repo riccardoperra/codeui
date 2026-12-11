@@ -26,7 +26,7 @@ export default function DialogAnatomy() {
 								</D.Nav>
 							</D.Sidebar>
 							<D.Main>
-								<D.Header>
+								<D.Header icon={<SlidersIcon />}>
 									<D.Title>Settings / General</D.Title>
 									<D.CloseButton aria-label="Close settings" />
 								</D.Header>

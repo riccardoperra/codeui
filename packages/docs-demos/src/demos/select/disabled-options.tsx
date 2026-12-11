@@ -12,7 +12,6 @@ const formats: Format[] = [
 export default function SelectDisabledOptionsDemo() {
 	return (
 		<Select
-			aria-label="Export format"
 			label="Export format"
 			options={formats}
 			optionValue="id"

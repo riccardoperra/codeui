@@ -5,7 +5,6 @@ import { Select } from "@codeui/solid";
 export default function SelectClasses() {
 	return (
 		<Select
-			aria-label="Font"
 			label="Font"
 			options={["JetBrains Mono", "Fira Code", "Source Code Pro"]}
 			defaultValue="JetBrains Mono"

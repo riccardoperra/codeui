@@ -5,6 +5,7 @@ export default function Demo() {
 			label="Background opacity"
 			defaultValue={75}
 			showValue
+			getValueLabel={({ values }) => `${values[0]}%`}
 			description="Adjust the exported background."
 		/>
 	);

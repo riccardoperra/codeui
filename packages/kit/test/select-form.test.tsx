@@ -9,6 +9,11 @@ function submittedValues(form: HTMLFormElement, name: string) {
 }
 
 describe("Select in a form", () => {
+	it("displays zero as the selected numeric option", () => {
+		render(() => <Select label="Count" options={[0, 1]} defaultValue={0} />);
+		expect(screen.getByRole("button", { name: /Count/ })).toHaveTextContent("0");
+	});
+
 	it("submits the selected value under its name", () => {
 		render(() => (
 			<form data-testid="form">

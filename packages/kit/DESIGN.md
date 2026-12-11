@@ -124,7 +124,7 @@ Danger, caution and success mark states the user must notice. They never decorat
 - A finished item shows no status icon and never decorates success in green. Its row keeps its time. See §9.11.
   <!-- 2026-11-25: "alcuni sembrano warning anche se sono in to test" / "questi messaggi su t3 sono warning ma da noi appaiono come messaggi normali" -->
 
-Gosfuig generates the red, orange, and green ramps for danger, caution, and success. Each status fill uses step `500` for base, `600` for hover, and `700` for active. Error text uses `red.500` in Light and `red.300` in Dark.
+Gosfuig generates the red, orange, and green ramps for danger, caution, and success. Each status fill uses step `500` for base, `600` for hover, and `700` for active. Error text uses `red.600` in Light and `red.300` in Dark to keep at least 4.5:1 contrast on a field.
 
 The hover and active colours follow a theme override of the base through CSS relative colours. `test/derived-palette.test.ts` checks the computed colours against `theme-values.ts`.
 
@@ -211,7 +211,7 @@ The header has no bar. It is the first row of islands, and its edges align with 
 | Inner corners of a split control                              | 4px    | proposed               |
 | Dot, switch, avatar, pill                                     | full   | `--cui-radius-full`    |
 
-Today buttons are 9px, dialogs 14px and the toolbar 18px. **Proposed:** move them to the table; drop `xs` (7), `sm` (9) and `xl` (18).
+Default buttons, fields and segmented tracks use `--cui-radius-md` (12px). Smaller controls and nested segments keep tighter corners.
 
 Every radius except `none` and `full` is its value times `--cui-radius-scale` (default `1`). A theme changes the shape with the scale, not by editing radii one by one, so the ratios between levels hold. At scale `0` the corners are square; the 4px floor applies to Inkstone only.
 
@@ -306,7 +306,7 @@ Rules for every movement:
 - Hover styles only under `@media (hover: hover) and (pointer: fine)`.
 - **No materials.** Unlike Apple's design language, Inkstone has no translucency or `backdrop-filter` on the interface. Matte is a trait.
 
-The kit's popover, hover card, dropdown menu, list popovers and tooltip follow Pop, and its toast follows Rise. Several toasts stack like a deck, after Sonner: the newest in front, up to two older ones peeking 12px behind it at 95% and 90% scale with their content hidden, each a step closer to the page colour (`filter: brightness()`) so the cards read apart. A toast is a floating surface: `--cui-shadow-dialog`, with its inner ring in dark mode. A toast enters with a transition from its edge, so the stack moves back while it rises. Hover or focus fans them out with `transform` and `clip-path` over 400ms ease-out; a toast leaves toward its edge in 200ms; `expand` keeps them fanned out. The original Pop overlays use CSS keyframes. The kit keeps each closing surface mounted until its exit finishes. The rest of the kit's motion is slower than these rules today: buttons press in 200ms `ease`, and the focus ring transitions with `ease-in`. **Proposed:** move them to Press and a 120ms colour change.
+The kit's popover, hover card, dropdown menu, list popovers and tooltip follow Pop, and its toast follows Rise. Several toasts stack like a deck, after Sonner: the newest in front, up to two older ones peeking 12px behind it at 95% and 90% scale with their content hidden, each a step closer to the page colour (`filter: brightness()`) so the cards read apart. A toast is a floating surface: `--cui-shadow-dialog`, with its inner ring in dark mode. A toast enters with a transition from its edge, so the stack moves back while it rises. Hover or focus fans them out with `transform` and `clip-path` over 400ms ease-out; a toast leaves toward its edge in 200ms; `expand` keeps them fanned out. The original Pop overlays use CSS keyframes. The kit keeps each closing surface mounted until its exit finishes. Buttons use Press for pointer input. Keyboard activation and reduced motion skip the scale change.
 
 The kit sheet follows Slide with transitions, and its scrim fades with it. It stays mounted until its exit ends, and the page under it takes clicks during that exit. Opened or closed from the keyboard, it does not move.
 
@@ -386,12 +386,15 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
 - A picker opens anchored to its row, over the panel that holds it: 360px, radius 16, padding 16.
 - A side sheet floats 8px in from the top, bottom and its edge of the area it covers, with all corners rounded. Mount it in the content island so it and its scrim cover the island, not the sidebar. Choosing another record while it is open swaps its content in place. At 768px and below it becomes a bottom sheet with the grip.
 - A dialog is for settings and for blocking decisions, not for confirming something undoable.
+- Solid dialogs default to inline chrome. An inline dialog puts its optional decorative icon beside the title, with the close button on the same row. Its description spans the content width. Use 16px corners, 20px insets at comfortable and touch density, and 16px insets with tighter gaps at compact density. Width follows dialog size. A full-size dialog reaches the viewport edges with square corners.
+- Put long content in the scrolling body so the title and actions stay visible. A form can compose titled groups of related fields. Use a well for one block such as an export preview.
 - A tooltip is one line that names one thing. A description, or more than one fact, goes in a hover card beside its trigger, on the right unless there is no room, wrapped at about 20rem. It opens on click too, so touch works. Never use the `title` attribute. Everything in a hover card is reachable another way. Use the kit `HoverCard`: `right-start` by default, a click or tap opens it at once, Pop motion, and the floating surface. Moving to the next trigger while a card is open moves that card: it slides to the new trigger and resizes to the new content in 200ms ease-out, with no second pop. From the keyboard it swaps in place. Hover cards share one card per page; a `HoverCardGroup` gives a set of triggers their own. A text trigger has a dotted underline in the hint tone that takes the text colour on hover and while open.
   <!-- 2026-11-26: "anziché usare title dovevamo usare hovercard laterale a destra" -->
 - A list in a menu or hover card has one line per entry: state icon, identifier, title truncated. Show nesting by indent, and drop a prefix every entry shares. Two or more entries for one action go in a submenu labelled with the count. A long list caps at about 24rem and scrolls on its own. In a hover card, use `HoverCardList` and `HoverCardItem`; the icon slot stays when an entry has no icon.
   <!-- 2026-11-25: "quando ci sono molti task annidati la UI é incomprensibile su questa hover card" -->
   <!-- 2026-11-26: "il menù è pieno di 'Open NomePr'. E sbagliatissimo" -->
 - Escape closes the innermost layer only.
+- Fit anchored overlays to the available space around the trigger. Scroll long content inside the overlay and keep the focused item in view.
 - Scrollbars inside overlays set `scrollbar-color`; never mix it with `::-webkit-scrollbar`.
 
 ### 9.6 Command menu
@@ -406,7 +409,7 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
 
 ### 9.7 Actions in dialogs and toasts
 
-Close and Confirm on the right; a tertiary action is a small ghost icon button on the left. No full-width buttons on desktop. A toast action is an inline text action. On a phone the footer stacks.
+Close and Confirm on the right; a tertiary action is a small ghost icon button on the left. No full-width buttons on desktop. A toast action is an inline text action. On a phone the footer stacks. In landscape, an inline dialog keeps its actions in a wrapping row to leave room for the body.
 
 An action at the end of a sentence or notice is a text link after `--cui-space-2`, in default text, underlined on hover. Never a button box pressed against the text.
 <!-- 2026-11-25: "Il pulsante sign in se possibile devi farlo di tipo link perché li senza spazio é orrendo" -->
@@ -464,6 +467,7 @@ A person is an avatar: their picture when there is one, otherwise one or two ini
 
 ### 9.15 Forms and inputs
 
+- Use `--cui-space-2` (8px) between a field label, its control and its hint or error. Leave more space between fields so the hint stays with its control.
 - A setup form asks the main choice first and puts the advanced methods behind a disclosure. Each method has a one-line hint on where to find its value. An error sits under the field that caused it and clears when the method changes.
   <!-- 2026-11-24: Settings → Connections review, four radios "senza istruzioni" -->
 - A suggested value is the field's placeholder with a Tab keycap to accept it, not a separate chip.
@@ -476,7 +480,7 @@ A person is an avatar: their picture when there is one, otherwise one or two ini
 ## 10. Accessibility
 
 - Contrast 4.5:1 for text up to 18px; 3:1 for large text, icons, rings and control edges. Both themes.
-- The switch off track stays below 3:1 on some surfaces. It reaches 3.2:1 on the light page, 2.7:1 on a light field and 1.9:1 on a dark field. The thumb position and blue on track also indicate state.
+- The off switch track contrasts by at least 3:1 with the page, island, field and white thumb in both themes. The thumb position also indicates the state.
 - Every control works from the keyboard. Pickers and cards open with Enter and Space. Lists preview on focus as on hover.
 - One focus ring: 2px, 2px offset, `--cui-focus-color`, on `:focus-visible`. In packed lists, trees and toolbars the ring sits inside the row (`outline-offset: calc(var(--cui-focus-width) * -1)`) and shows only for keyboard input, so it never covers a neighbour.
   <!-- 2026-11-24: "forse anche l'outline che va sopra quel new thread non va bene?" -->

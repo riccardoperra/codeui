@@ -1,16 +1,7 @@
 import { createSignal, For } from "solid-js";
-import {
-	Stack,
-	Button,
-	Dialog,
-	DialogPanelContent,
-	DialogPanelFooter,
-} from "@codeui/solid";
+import { Button, Dialog, DialogPanelContent, DialogPanelFooter } from "@codeui/solid";
 
-const changes = Array.from(
-	{ length: 40 },
-	(_, i) => `Snippet ${i + 1} moved to the "Archive" folder`,
-);
+const changes = Array.from({ length: 40 }, (_, i) => `Snippet ${i + 1} moved to the "Archive" folder`);
 
 export default function DialogOverflow() {
 	const [open, setOpen] = createSignal(false);
@@ -26,11 +17,9 @@ export default function DialogOverflow() {
 					</ul>
 				</DialogPanelContent>
 				<DialogPanelFooter>
-					<Stack direction="row" gap="0" justify="end">
-						<Button variant="primary" onClick={() => setOpen(false)}>
-							Done
-						</Button>
-					</Stack>
+					<Button variant="primary" onClick={() => setOpen(false)}>
+						Done
+					</Button>
 				</DialogPanelFooter>
 			</Dialog>
 		</>

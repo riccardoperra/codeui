@@ -1,4 +1,3 @@
-import { pickProps } from "../utils/pick-props";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/pagination.css";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
@@ -75,19 +74,18 @@ export type ItemProps = Omit<
 };
 
 export function Item(props: ItemProps) {
-	const local = pickProps(props, "active", "class", "page", "rounded", "aria-label");
 	const others = omit(props, "active", "class", "page", "rounded", "aria-label");
 	const defaultLabel = () =>
-		local.page ? (local.active ? `Page ${local.page} active` : `Page ${local.page}`) : "";
+		props.page ? (props.active ? `Page ${props.page} active` : `Page ${props.page}`) : "";
 
 	return (
 		<IconButton
 			data-cui="pagination-item"
-			pill={local.rounded}
-			variant={local.active ? "primary" : "secondary"}
-			aria-label={local["aria-label"] ?? defaultLabel()}
+			pill={props.rounded}
+			variant={props.active ? "primary" : "secondary"}
+			aria-label={props["aria-label"] ?? defaultLabel()}
 			{...others}
-			class={mergeClasses(styles.paginationItem, local.class)}
+			class={mergeClasses(styles.paginationItem, props.class)}
 		/>
 	);
 }

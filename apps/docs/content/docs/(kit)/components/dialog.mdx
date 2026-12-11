@@ -22,6 +22,7 @@ The dialog traps focus, puts a scrim behind the panel, and returns focus to the 
 `Dialog` renders the overlay, the panel, and a header with the title and a close button.
 Provide your own trigger and control the dialog with `open` and `onOpenChange`.
 Put the body in `DialogPanelContent` and the actions in `DialogPanelFooter`. Close and Confirm sit on the right.
+Pass `icon` to place a decorative icon before the title.
 
 ## Anatomy
 
@@ -36,6 +37,7 @@ Put the body in `DialogPanelContent` and the actions in `DialogPanelFooter`. Clo
 | `Positioner` | `div` | `positioner` | `dialog-positioner` | Centers the panel and paints the scrim |
 | `DialogPanel`, `Content` | `div` | `panel` | `dialog-panel` | `role="dialog"` |
 | `Header` | `div` | `header` | `dialog-panel-title` | Row with the title and the close button |
+| Header icon | `span` | `icon` | `dialog-icon` | Decorative icon beside the title |
 | `Title` | `h2` | `title` | `dialog-title` | Accessible name of the dialog |
 | `CloseButton` | `button` | `closeButton` | `dialog-close-button` | Closes the dialog |
 | `Description` | `p` | `description` | `dialog-description` | Accessible description |
@@ -73,10 +75,15 @@ The positioner keeps an 8px gutter on every side, 16px around an `export` panel,
 
 <SolidDemo name="dialog/inset" />
 
-`chrome` sets how the header sits in the panel. `bar`, the default, puts the title in a 56px bar with a divider under it.
-`inset` puts the title in the panel padding with no divider. The panel gets 20px padding, a 20px gap between its children, and 24px corners. The close button becomes a small ghost icon button.
-A `settings` panel keeps 14px corners, because its panes reach the edges.
-With `inset`, `Footer` becomes a right-aligned row of actions that stacks at 768px and below. Close and Confirm sit on the right.
+`inline` is the default. The icon, title, and ghost close button share a row. The description spans the panel below it.
+`bar` uses the original 56px header with a divider.
+`inset` uses 20px panel padding and gaps, 24px corners, and a ghost close button. A `settings` panel keeps 14px corners because its panes reach the edges.
+Both layouts align actions to the right. At 768px and below, `inset` stacks the actions. The `inline` footer stacks them in portrait and keeps a wrapping row in landscape.
+
+### Density
+
+Inline dialogs use the density of their mounted subtree. Compact uses 16px panel insets and tighter vertical spacing. Comfortable and Touch use 20px insets. Touch uses larger control heights.
+Set `data-cui-density="compact"` on `Dialog` or `Content` to scope density to that panel. Dialog size still sets its width.
 
 ### Split body and sections
 
@@ -92,7 +99,7 @@ The options are kit components too. A `SettingsGroup` holds a `SettingsRow` with
 
 <SolidDemo name="dialog/title-and-description" />
 
-`title` and `description` take JSX, so a title can carry a badge and a description can carry a keycap.
+`title`, `icon`, and `description` take JSX, so a title can carry a badge and a description can carry a keycap. The icon is decorative.
 The title names the dialog through `aria-labelledby`. The description renders in a `p` element, so keep it to inline content.
 Without `title`, the header and its close button do not render. Then give the dialog an `aria-label`.
 
@@ -101,7 +108,7 @@ Without `title`, the header and its close button do not render. Then give the di
 <SolidDemo name="dialog/overflow" />
 
 `DialogPanelContent` scrolls when the content is taller than the viewport. The header and the footer stay in place.
-`DialogPanelFooter` adds padding only. Lay out the buttons inside it with your own flex row.
+Put buttons directly in `DialogPanelFooter` to use the inline footer layout. With `chrome="bar"`, supply your own action layout.
 
 ### Classes
 
@@ -115,7 +122,7 @@ To style `DialogPanelContent` or `DialogPanelFooter`, pass `class` to them direc
 <SolidDemo name="dialog/mount" />
 
 `mount` sets the node the dialog is portaled into. The default is `document.body`.
-Use it to keep the dialog inside a themed subtree, such as an element with `data-cui-theme`, or inside a shadow root.
+Use it to keep the dialog inside a subtree with `data-cui-theme` or `data-cui-density`, or inside a shadow root.
 The positioner is `position: fixed`, so the dialog still covers the viewport.
 
 ## States
@@ -178,6 +185,8 @@ Import the parts from `@codeui/solid/dialog/parts`. Each part carries the kit st
 
 <SolidDemo name="dialog/parts" />
 
+This form puts each set of fields in a `Section` inside the scrolling `Body`. The submit button sits in `Footer` and uses its `form` attribute to submit the form by ID. Use a `group` for fields with their own heading and a `well` for a single preview or block of content.
+
 ### Build a custom layout
 
 <SolidDemo name="dialog/settings-layout" />
@@ -220,7 +229,9 @@ Kobalte's `Dialog.Content`. The panel. It adds focus return without a trigger, d
 
 ### `Header`
 
-A `div` that lays out the title and the close button in one row. With `chrome="bar"` it has a divider under it. It is not a Kobalte part.
+A `div` that lays out the title and close button in one row. Pass `icon` to render a decorative icon before the title. With `chrome="bar"` the header has a divider.
+
+<PropsTable name="DialogHeaderPart" />
 
 ### `Title`
 
@@ -232,7 +243,7 @@ Kobalte's `Dialog.Description`. A `p` that describes the dialog.
 
 ### `CloseButton`
 
-Kobalte's `Dialog.CloseButton`, rendered as an extra-small secondary [IconButton](/docs/components/icon-button) with a close icon. With `chrome="inset"` it is a small ghost icon button. `size`, `variant`, and `ghost` override both defaults.
+Kobalte's `Dialog.CloseButton`, rendered as a small ghost [IconButton](/docs/components/icon-button) with inline or inset chrome. With `chrome="bar"` it is extra-small and secondary. `size`, `variant`, and `ghost` override the defaults.
 
 <PropsTable name="DialogCloseButtonPart" />
 
@@ -245,7 +256,7 @@ With `chrome="inset"` it has no padding of its own. Inside `Main` it is a column
 
 ### `Footer`
 
-A `div` with the content padding. The same component as `DialogPanelFooter`. With `chrome="inset"` it is a right-aligned row of actions.
+The same component as `DialogPanelFooter`. Inline and inset chrome right-align the actions on desktop. See [Chrome](#chrome) for the phone layouts. Bar chrome adds content padding.
 
 ### `Sidebar`
 
@@ -334,13 +345,17 @@ IDs for the title and the description come from Solid's `createUniqueId`, so the
 | --- | --- |
 | `--cui-surface-dialog` | Panel fill |
 | `--cui-shadow-dialog` | Panel shadow |
-| `--cui-text-dialog` | Body and description text |
+| `--cui-text-dialog` | Body text |
+| `--cui-text-muted` | Description text |
+| `--cui-surface-scroll-thumb` | Scrollbar thumb |
 | `--cui-text-dialog-title` | Title text |
 | `--cui-border-dialog-title`, `--cui-border-width` | Divider under the header |
 | `--cui-surface-scrim` | Scrim behind the panel |
-| `--cui-radius-lg` | Panel radius |
+| `--cui-radius-card` | Default panel radius (16px) |
+| `--cui-radius-lg` | Inset settings panel radius (14px) |
 | `--cui-radius-dialog` | Panel radius with `chrome="inset"`, except `settings` |
-| `--cui-space-6` | Panel padding |
+| `--cui-space-6` | Bar panel padding |
+| `--cui-space-4`, `--cui-space-5` | Inline insets at compact and comfortable density |
 | `--cui-space-5` | Panel padding and gap with `chrome="inset"`, split body gap |
 | `--cui-space-2`, `--cui-space-4` | Gutter around the panel, and around an `export` panel |
 | `--cui-surface-panel` | `Main` fill. In light mode, the current `NavItem` fill |
@@ -349,7 +364,7 @@ IDs for the title and the description come from Solid's `createUniqueId`, so the
 | `--cui-text-muted`, `--cui-text-default` | `NavItem` text, idle and current |
 | `--cui-radius-card`, `--cui-radius-nav` | `Section` island and `NavItem` corners |
 | `--cui-focus-width`, `--cui-focus-color`, `--cui-focus-offset` | `NavItem` focus ring |
-| `--cui-font-size-lg`, `--cui-font-weight-medium` | Title type |
+| `--cui-font-size-md`, `--cui-font-weight-semibold` | Title type |
 | `--cui-motion-duration-panel`, `--cui-motion-duration-fast`, `--cui-motion-ease-out` | Open and close animation of the panel and the scrim |
 
 `dialogThemeVars` from `@codeui/solid/dialog/parts` holds the dialog's local variables. Set them on the panel with a vanilla-extract class (`vars`) or `assignInlineVars` to tune one dialog:

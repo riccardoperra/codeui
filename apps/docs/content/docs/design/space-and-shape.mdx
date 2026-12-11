@@ -9,7 +9,7 @@ Spacing uses a 4px grid with 2px half steps: `2 · 4 · 6 · 8 · 12 · 16 · 24
 
 ### Proximity does the grouping
 
-There are no lines between groups, so space alone shows what belongs together. The rule is simple: the space inside a group is always smaller than the space between groups. A title and its description sit 2–4px apart. Rows in a group touch. Groups sit 16–24px apart. A heading has more space above it than below, so it attaches to the content that follows.
+There are no lines between groups, so space alone shows what belongs together. The rule is simple: the space inside a group is always smaller than the space between groups. A title and its description sit 2–4px apart. Use `--cui-space-2` (8px) between a field label, its control and its hint or error. Leave more space between fields so the hint stays with its control. Rows in a group touch. Groups sit 16–24px apart. A heading has more space above it than below, so it attaches to the content that follows.
 
 <DoDont>
   <Do note="Rows touch inside their group, and groups sit 16px apart. The two groups read as two groups.">
@@ -38,7 +38,7 @@ The radius therefore depends on where an element sits, not on what kind of compo
 | Island, floating bar, command menu | 22px |
 | Group, popover, dialog, nudge | 16px |
 | Field inside a 22px surface | 14px |
-| Control: button, segmented track, option card | 12px |
+| Control: button, field, segmented track, option card | 12px |
 | Row: menu row, nav item, segment | 10px |
 | Badge, tag, keycap | 6px |
 | Dot, switch, pill | full |
@@ -80,5 +80,6 @@ Comfortable is the default density. Compact multiplies heights by 0.875, and tou
 Checkbox, Radio and Switch use their own geometry. Menu, listbox, select, combobox, command menu and navigation rows use `--cui-control-height-sm` (32px compact, 36px comfortable, 40px touch). A segment fills the space inside the track padding.
 
 - Choose a size and density that give standalone targets at least 28px on desktop and 40px on a phone. A tiny mark keeps a 24px hit box.
+- Icons are 16px in controls and rows, 14px in segments and 20px in a rail or phone tab bar. Leave 6–8px between the icon and its label.
 - A row has a fixed 20px slot for its leading icon, so the text of every row lines up even when some rows have no icon.
 - An icon-only button always has a tooltip and an accessible name.

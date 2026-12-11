@@ -1,6 +1,7 @@
 @layer cui.components {
-  .cui-icon {
-    width: var(--cui-icon-size, 1.1em);
-    height: var(--cui-icon-size, 1.1em);
+  :where(.cui-icon) {
+    flex-shrink: 0;
+    width: var(--cui-icon-size, var(--cui-space-4));
+    height: var(--cui-icon-size, var(--cui-space-4));
   }
 }

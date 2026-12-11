@@ -25,6 +25,7 @@
 		"publish": "changeset publish",
 		"docs:scaffold": "node tools/docs/scaffold.mjs",
 		"docs:coverage": "node tools/docs/coverage.mjs",
+		"docs:test": "node tools/docs/test-demos.mjs",
 		"docs:check-llms": "node tools/docs/check-llms.mjs",
 		"docs:export-kit": "pnpm --filter @codeui/docs run export:kit",
 		"docs:lint": "node tools/docs/lint-demos.mjs && node tools/docs/lint-links.mjs && node tools/docs/lint-anatomy.mjs",

@@ -1,4 +1,3 @@
-import { pickProps } from "../utils/pick-props";
 import { popoverStyleProps } from "@codeui/styles/popover";
 import { HydratablePortal } from "../utils/hydratable-portal";
 import "@codeui/styles/theme.css";
@@ -200,7 +199,6 @@ export type CloseButtonProps = Omit<PolymorphicProps<"button", IconButtonProps>,
 	};
 
 export function CloseButton(props: CloseButtonProps) {
-	const local = pickProps(props, "class", "children", "aria-label");
 	const others = omit(props, "class", "children", "aria-label");
 	return (
 		<KPopover.CloseButton
@@ -209,10 +207,10 @@ export function CloseButton(props: CloseButtonProps) {
 			variant={"secondary"}
 			{...others}
 			data-cui={popoverParts.closeButton}
-			aria-label={local["aria-label"] ?? "close"}
-			class={mergeClasses(popoverStyles.closeButton(), local.class)}
+			aria-label={props["aria-label"] ?? "close"}
+			class={mergeClasses(popoverStyles.closeButton(), props.class)}
 		>
-			{local.children ?? <CloseIcon />}
+			{props.children ?? <CloseIcon />}
 		</KPopover.CloseButton>
 	);
 }

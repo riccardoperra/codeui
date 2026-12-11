@@ -55,6 +55,7 @@ function Root(props: Parameters<typeof K.Root>[0]) {
 		<MenuMotionContext value={scope}>
 			<PopMotionContext value={motion.setTarget}>
 				<K.Root
+					overlap
 					{...props}
 					forceMount={motion.forceMount() || scope.submenuClosing()}
 					onOpenChange={motion.onOpenChange}

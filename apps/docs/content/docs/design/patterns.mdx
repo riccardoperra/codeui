@@ -58,6 +58,8 @@ The preview is a schematic drawn in the option's own colours, not a miniature of
 | Sheet | A panel on a phone; a side sheet for a record's details or form | Scrim when modal |
 | Dialog | Settings, or a decision that blocks | Scrim |
 
+Size anchored overlays to the space around the trigger. When the content is taller than that space, let it scroll inside the overlay so the last item stays reachable.
+
 A picker opens over the panel that holds it, anchored to its row. It does not push the rows below it down, and it does not dim the page. The user is choosing a value for the content, so the content must stay visible.
 
 <DoDont>
@@ -70,6 +72,10 @@ A picker opens over the panel that holds it, anchored to its row. It does not pu
 </DoDont>
 
 A dialog is for settings and for decisions the user must make before continuing, such as reviewing detected secrets before an export. It is not for asking "are you sure?" about something that can be undone.
+
+Solid dialogs default to inline chrome. An inline dialog puts its optional icon beside the title and the close button on the same row. The description spans the content width. It uses 16px corners and 20px insets at comfortable and touch density. Compact uses 16px insets and tighter gaps. Dialog size sets its width. A full-size dialog reaches the viewport edges with square corners.
+
+Long content scrolls in the body while the title and actions stay visible. Use titled groups for related fields and a well for one block such as an export preview.
 
 A tooltip is one line that names one thing. A description, or several facts about a row, goes in a hover card beside its trigger, on the right unless there is no room, wrapped at about 20rem. It opens on click too, so touch works, and everything in it is reachable another way. The `title` attribute is never used: it is slow, unstyled, and invisible to touch and keyboard. Use the kit [`HoverCard`](/docs/components/hover-card): it opens on hover, focus and click, sits on the right by default, and follows Pop. Moving to the next trigger while a card is open moves that card instead of opening a second one: it slides to the new trigger and resizes to the new content. A trigger in running text has a dotted underline in the hint tone, so it reads as something to hover.
 
@@ -87,7 +93,7 @@ Rows are an icon, the name, and the description on the right. The highlighted ro
 
 ## Actions in dialogs and toasts
 
-Close and Confirm go on the right of the footer. A third, minor action is a small ghost button with an icon on the left. A toast's action is an inline text link. CodeImage first tried full-width buttons in a toast and a dialog, and they were rejected: "i pulsanti messi così sono orrendi".
+Close and Confirm go on the right of the footer. On phones, inline dialogs stack the actions in portrait and let them wrap in a row in landscape to leave room for the form. A third, minor action is a small ghost button with an icon on the left. A toast's action is an inline text link. CodeImage first tried full-width buttons in a toast and a dialog, and they were rejected: "i pulsanti messi così sono orrendi".
 
 <DoDont>
   <Do note="Close and Export on the right, the primary last. The minor action is a ghost button on the left.">

@@ -34,6 +34,9 @@
 		padding: var(--cui-space-4);
 		max-block-size: calc(100dvh - var(--cui-space-4));
 		overflow: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+		scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
 		font-size: var(--cui-font-size-caption);
 		line-height: var(--cui-font-line-height-normal);
 		position: fixed;

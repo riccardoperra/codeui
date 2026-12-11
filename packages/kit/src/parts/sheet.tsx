@@ -1,4 +1,3 @@
-import { pickProps } from "../utils/pick-props";
 import { HydratablePortal } from "../utils/hydratable-portal";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/sheet.css";
@@ -165,10 +164,9 @@ export type ContentProps<T extends ValidComponent = "div"> = KDialogContentProps
  * the sheet opened.
  */
 export function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, ContentProps<T>>) {
-	const allProps = props as PolymorphicProps<"div", ContentProps>;
-	const local = pickProps(allProps, "class", "side");
-	const others = omit(allProps, "class", "side", "ref", "onOpenAutoFocus", "onCloseAutoFocus", "onInteractOutside", "onFocusOutside", "onPointerDownOutside");
-	const { layer, props: focus } = createDialogFocus(allProps);
+	const local = props as PolymorphicProps<"div", ContentProps>;
+	const others = omit(local, "class", "side", "ref", "onOpenAutoFocus", "onCloseAutoFocus", "onInteractOutside", "onFocusOutside", "onPointerDownOutside");
+	const { layer, props: focus } = createDialogFocus(local);
 	const motion = motionAttribute();
 	const context = useContext(SheetContext);
 	const contained = useContext(ContainedContext);
@@ -176,7 +174,7 @@ export function Content<T extends ValidComponent = "div">(props: PolymorphicProp
 		<LayerScope layer={layer}>
 			<KDialog.Content
 				ref={[
-					allProps.ref,
+					local.ref,
 					(element: HTMLElement) =>
 						context?.setExitTarget({ element, applyMotion: () => untrack(context.moves) }),
 				]}
@@ -240,7 +238,6 @@ export type CloseButtonProps = Omit<PolymorphicProps<"button", IconButtonProps>,
 	};
 
 export function CloseButton(props: CloseButtonProps) {
-	const local = pickProps(props, "class", "children", "aria-label");
 	const others = omit(props, "class", "children", "aria-label");
 	return (
 		<KDialog.CloseButton
@@ -249,10 +246,10 @@ export function CloseButton(props: CloseButtonProps) {
 			variant={"secondary"}
 			{...others}
 			data-cui={sheetParts.closeButton}
-			aria-label={local["aria-label"] ?? "close"}
-			class={mergeClasses(sheetStyles.closeButton(), local.class)}
+			aria-label={props["aria-label"] ?? "close"}
+			class={mergeClasses(sheetStyles.closeButton(), props.class)}
 		>
-			{local.children ?? <CloseIcon />}
+			{props.children ?? <CloseIcon />}
 		</KDialog.CloseButton>
 	);
 }
@@ -268,7 +265,6 @@ export type HandleProps = Omit<ComponentProps<"button">, "aria-label"> & {
  * A drag that is cancelled or does not go far enough settles back open.
  */
 export function Handle(props: HandleProps) {
-	const local = pickProps(props, "class", "aria-label", "onClick", "onPointerDown", "onPointerMove", "onPointerUp", "onPointerCancel");
 	const others = omit(props, "class", "aria-label", "onClick", "onPointerDown", "onPointerMove", "onPointerUp", "onPointerCancel");
 	const dialog = useDialogContext();
 	const context = useContext(SheetContext);
@@ -284,26 +280,26 @@ export function Handle(props: HandleProps) {
 			{...others}
 			ref={[others.ref, (element: HTMLButtonElement) => (handle = element)]}
 			data-cui={sheetParts.handle}
-			aria-label={local["aria-label"] ?? "close"}
-			class={mergeClasses(sheetStyles.handle(), local.class)}
+			aria-label={props["aria-label"] ?? "close"}
+			class={mergeClasses(sheetStyles.handle(), props.class)}
 			onPointerDown={event => {
-				callHandler(event, local.onPointerDown);
+				callHandler(event, props.onPointerDown);
 				drag.onPointerDown(event);
 			}}
 			onPointerMove={event => {
-				callHandler(event, local.onPointerMove);
+				callHandler(event, props.onPointerMove);
 				drag.onPointerMove(event);
 			}}
 			onPointerUp={event => {
-				callHandler(event, local.onPointerUp);
+				callHandler(event, props.onPointerUp);
 				drag.onPointerUp(event);
 			}}
 			onPointerCancel={event => {
-				callHandler(event, local.onPointerCancel);
+				callHandler(event, props.onPointerCancel);
 				drag.onPointerCancel(event);
 			}}
 			onClick={event => {
-				callHandler(event, local.onClick);
+				callHandler(event, props.onClick);
 				if (drag.consumeClick() || event.defaultPrevented) return;
 				dialog.close();
 			}}

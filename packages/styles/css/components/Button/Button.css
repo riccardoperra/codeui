@@ -46,15 +46,23 @@
       outline-offset: var(--cui-focus-offset);
     }
   }
-  .cui-button:not(:is([data-disabled], :disabled)):hover {
-    background: var(--cui-button-hover-background);
+  @media (--cui-hover-pointer) {
+    .cui-button:not(:is([data-disabled], :disabled)):hover {
+      background: var(--cui-button-hover-background);
+    }
   }
   .cui-button:not(:is([data-disabled], :disabled)):active {
     background: var(--cui-button-active-background);
-    animation: none;
-    transform: scale(0.97);
   }
-  .cui-button[data-disabled] {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-cui-input="keyboard"]) .cui-button:not(:is([data-disabled], :disabled)):active {
+      transform: scale(0.97);
+    }
+  }
+  :root[data-cui-input="keyboard"] .cui-button {
+    transition: none;
+  }
+  .cui-button:is([data-disabled], :disabled) {
     --cui-button-background: var(--cui-component-button-button-disabled-background);
     --cui-button-color: var(--cui-component-button-button-disabled-color);
     opacity: 0.5;

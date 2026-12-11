@@ -37,7 +37,9 @@ Use NumberField when you need an exact typed value. Pair a slider with a number 
 
 <SolidDemo name="slider/value-label" />
 
-The track is a 2px line in `--cui-border-divider` with the filled part in `--cui-action-brand-base`. The thumb is a 12px white dot with a 1px divider border and `--cui-shadow-lg`, as CodeImage draws its range thumb, so it keeps an edge on a light surface. Its hit area stays 28px, 40px on a touch screen. Set `data-orientation="vertical"` on a custom track and fill.
+With `showValue`, the value sits beside the label. Use `getValueLabel` to include a unit such as a percentage.
+
+The 2px track uses `--cui-surface-track` and the fill uses `--cui-action-brand-base`. A 2px brand ring outlines the 16px white thumb on both themes. Its hit area stays 28px, or 40px on a touch screen. Set `data-orientation="vertical"` on a custom track and fill.
 
 ## States
 
@@ -162,7 +164,7 @@ The root, labels, controls, and form inputs render on the server. No part uses a
 
 The component reads these foundation variables. Shared field labels and messages also use the field typography and validation tokens.
 
-`--cui-action-brand-base`, `--cui-action-brand-text`, `--cui-border-divider`, `--cui-border-width`, `--cui-shadow-lg`, `--cui-focus-color`, `--cui-focus-offset`, `--cui-focus-width`, `--cui-font-size-caption`, `--cui-font-size-xs`, `--cui-font-line-height-caption`, `--cui-font-line-height-xs`, `--cui-radius-full`, `--cui-space-0-5`, `--cui-space-2`, `--cui-space-3`, `--cui-space-32`, `--cui-text-danger`, `--cui-text-default`, `--cui-text-hint`, `--cui-text-label`.
+`--cui-action-brand-base`, `--cui-action-brand-text`, `--cui-surface-track`, `--cui-border-width-strong`, `--cui-shadow-thumb`, `--cui-focus-color`, `--cui-focus-offset`, `--cui-focus-width`, `--cui-font-size-caption`, `--cui-font-size-sm`, `--cui-font-line-height-sm`, `--cui-font-weight-medium`, `--cui-font-size-xs`, `--cui-font-line-height-caption`, `--cui-font-line-height-xs`, `--cui-radius-full`, `--cui-space-0-5`, `--cui-space-2`, `--cui-space-4`, `--cui-space-32`, `--cui-text-danger`, `--cui-text-default`, `--cui-text-hint`, `--cui-text-label`.
 
 ## Composition examples
 

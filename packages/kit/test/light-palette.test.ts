@@ -15,11 +15,12 @@ const at = (path: string): Leaf =>
 			(node, key) => (node as Record<string, unknown>)?.[key],
 			themeValues,
 		) as Leaf;
-const light = (path: string): string => {
+const color = (path: string, theme: "light" | "dark"): string => {
 	const value = at(path);
 	if (value === undefined) throw new Error(`No token ${path}`);
-	return normalizeHex(typeof value === "string" ? value : value.light);
+	return normalizeHex(typeof value === "string" ? value : value[theme]);
 };
+const light = (path: string) => color(path, "light");
 
 /** Tokens in the neutral groups that are not neutral greys. */
 const NOT_NEUTRAL = new Set([
@@ -111,18 +112,34 @@ pairs["control edge (text.hint)"] = {
 	on: ["page", "island", "field"],
 	min: 3,
 };
-// The off track uses gray.550. Thumb position also indicates the switch state (§10).
-pairs["surface.track (switch off, exception)"] = {
-	fg: "surface.track",
-	on: ["page", "island", "field"],
-	min: 2.25,
-};
 // Links and brand-soft labels.
 pairs["action.brandSoft.text"] = {
 	fg: "action.brandSoft.text",
 	on: ["page", "island", "field"],
 	min: 4.5,
 };
+
+describe.each(["light", "dark"] as const)("%s controls", theme => {
+	it("keeps validation text legible inside and below a field", () => {
+		for (const surface of [SURFACES.page, SURFACES.island, SURFACES.field]) {
+			expect(contrast(color("text.danger", theme), color(surface, theme))).toBeGreaterThanOrEqual(4.5);
+		}
+	});
+
+	it("keeps the switch track distinct from the thumb and its background", () => {
+		const track = color("surface.track", theme);
+		for (const token of [SURFACES.page, SURFACES.island, SURFACES.field, "action.brand.text"]) {
+			expect(contrast(track, color(token, theme)), token).toBeGreaterThanOrEqual(3);
+		}
+	});
+
+	it("increases neutral button contrast on hover and press", () => {
+		const canvas = color(SURFACES.island, theme);
+		const ratio = (state: string) => contrast(color(`action.neutral.${state}`, theme), canvas);
+		expect(ratio("hover")).toBeGreaterThan(ratio("base"));
+		expect(ratio("active")).toBeGreaterThan(ratio("hover"));
+	});
+});
 
 const lightOrMissing = (path: string) => {
 	try {

@@ -8,7 +8,7 @@
         },
         "segmentedTextColor": {
           "$type": "color",
-          "$value": "{text.default}"
+          "$value": "{text.muted}"
         },
         "activeSegmentedTextColor": {
           "$type": "color",
@@ -121,11 +121,11 @@
           },
           "segmentRadius": {
             "$type": "dimension",
-            "$value": "{radius.xs}"
+            "$value": "{radius.sm}"
           },
           "segmentWrapperRadius": {
             "$type": "dimension",
-            "$value": "{radius.sm}"
+            "$value": "{radius.md}"
           }
         },
         "size-xs": {

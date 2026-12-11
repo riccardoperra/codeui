@@ -8,11 +8,11 @@
         },
         "contentRadius": {
           "$type": "dimension",
-          "$value": "{radius.lg}"
+          "$value": "{radius.card}"
         },
         "contentPadding": {
           "$type": "dimension",
-          "$value": "{space.2}"
+          "$value": "{space.1-5}"
         },
         "contentBorderColor": {
           "$type": "color",

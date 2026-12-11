@@ -99,6 +99,7 @@
     align-items: center;
   }
   .cui-segmentedcontrol-segment {
+    --cui-icon-size: var(--cui-font-size-sm);
     appearance: none;
     border: 0;
     background-color: transparent;

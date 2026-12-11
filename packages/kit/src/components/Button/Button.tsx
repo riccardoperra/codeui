@@ -1,11 +1,11 @@
-import { pickProps } from "../../utils/pick-props";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/button.css";
 import {
 	Button as KButton,
 	ButtonRootProps as KButtonRootProps,
 } from "@kobalte/core/button";
-import { Show, omit } from "solid-js";
+import { Show, omit, onSettled } from "solid-js";
+import { trackInputModality } from "../../utils/modality";
 import { JSX, ValidComponent } from "@solidjs/web";
 import * as styles from "./Button.css";
 import { ButtonIcon } from "./ButtonIcon";
@@ -22,15 +22,8 @@ export type ButtonProps<T extends ValidComponent = "button"> = KButtonRootProps<
 export function Button<T extends ValidComponent = "button">(
 	props: PolymorphicProps<T, ButtonProps<T>>,
 ) {
+	onSettled(trackInputModality);
 	const local = props as PolymorphicProps<"button", ButtonProps>;
-	const internal = pickProps(
-		local,
-		"class",
-		"children",
-		"leftIcon",
-		"onClick",
-		"aria-disabled",
-	);
 	const others = omit(
 		local,
 		"size",
@@ -53,7 +46,7 @@ export function Button<T extends ValidComponent = "button">(
 			event.stopImmediatePropagation();
 			return;
 		}
-		const handler = internal.onClick as
+		const handler = local.onClick as
 			| JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent>
 			| undefined;
 		if (typeof handler === "function") handler(event);
@@ -68,21 +61,21 @@ export function Button<T extends ValidComponent = "button">(
 				ghost: local.ghost,
 				pill: local.pill,
 				block: local.block,
-				class: internal.class,
+				class: local.class,
 			})}
 			data-loading={local.loading ? "true" : undefined}
 			{...others}
 			aria-busy={local.loading ? "true" : undefined}
-			aria-disabled={local.loading ? "true" : internal["aria-disabled"]}
+			aria-disabled={local.loading ? "true" : local["aria-disabled"]}
 			onClick={onClick}
 		>
 			<Show when={local.loading}>
 				<Loading />
 			</Show>
-			<Show when={internal.leftIcon} keyed={false}>
+			<Show when={local.leftIcon} keyed={false}>
 				{leftIcon => <ButtonIcon>{leftIcon()}</ButtonIcon>}
 			</Show>
-			{internal.children}
+			{local.children}
 		</KButton>
 	);
 }

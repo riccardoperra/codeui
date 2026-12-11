@@ -83,7 +83,7 @@ function Item<T extends ValidComponent = "div">(props: RatingItemProps<T>) {
 
 function StarIcon(props: SvgIconProps) {
 	return (
-		<SvgIcon viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+		<SvgIcon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" {...props}>
 			<path d="M11.48 3.5a.56.56 0 0 1 1.04 0l2.12 5.11a.56.56 0 0 0 .48.35l5.52.44c.5.04.7.66.32.99l-4.2 3.6a.56.56 0 0 0-.18.56l1.28 5.38a.56.56 0 0 1-.84.61l-4.73-2.89a.56.56 0 0 0-.58 0l-4.73 2.89a.56.56 0 0 1-.84-.61l1.28-5.38a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.44a.56.56 0 0 0 .48-.35z" />
 		</SvgIcon>
 	);
@@ -109,7 +109,7 @@ function ItemControl<T extends ValidComponent = "div">(props: RatingItemControlP
 			{local.children ?? (
 				<>
 					<StarIcon class={styles.icon} />
-					<StarIcon class={mergeClasses(styles.icon, styles.iconFill)} />
+					<StarIcon fill="currentColor" class={mergeClasses(styles.icon, styles.iconFill)} />
 				</>
 			)}
 		</K.ItemControl>

@@ -77,7 +77,7 @@ Inkstone asks for 4.5:1 for text up to 18px, and 3:1 for large text, icons, ring
 
 The shared brand fill is `#0076cf` in both themes. Hover uses `#0068b9` and active uses `#004f8e`. White labels reach 4.7:1, 5.7:1, and 8.4:1 in those states. The focus ring uses `--cui-accent-focus`, `#63b3ed` in dark mode and `#0068b9` in light mode. Links and labels on the 15% wash use `--cui-action-brand-soft-text`, `#63b3ed` in dark mode and `#004f8e` in light mode.
 
-The switch off track stays below 3:1 on some surfaces. The thumb position and the blue on track also indicate state.
+The off switch track contrasts by at least 3:1 with the page, island, field and white thumb in both themes. The thumb position also indicates the state.
 
 `pnpm --filter @codeui/solid test` checks the light pairs: `packages/kit/test/light-palette.test.ts` fails when a light text, ring or edge token drops below its target.
 
