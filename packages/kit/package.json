@@ -33,11 +33,15 @@
 	"files": [
 		"dist",
 		"docs",
+		"skills",
 		"DESIGN.md"
 	],
 	"type": "module",
 	"module": "dist/esm/index.js",
 	"types": "dist/types/index.d.ts",
+	"bin": {
+		"codeui-skill": "./skills/codeui/scripts/install.mjs"
+	},
 	"exports": {
 		".": {
 			"solid": {

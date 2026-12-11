@@ -16,6 +16,28 @@ This page is for coding agents that generate UI with `@codeui/solid`. It lists t
 
 Start with `/llms.txt`. Fetch the `.md` of each component you use before you write code with it.
 
+## Agent skill
+
+A component page is long, and most of it is demos. Inside a project, install the skill that ships with the kit instead:
+
+```sh
+npx codeui-skill install                    # writes .claude/skills/codeui/SKILL.md
+npx codeui-skill install --dir .agents/skills
+```
+
+The skill points the agent to `node_modules/@codeui/solid/skills/codeui/scripts/docs.mjs`. The script prints one slice of the Markdown that ships in the package, so the answers always match the installed version:
+
+| Command | Prints |
+| --- | --- |
+| `rules` | The import map, the rules for generated code, and what does not exist |
+| `example` | The complete example screen from [Rules for generated code](#rules-for-generated-code) |
+| `list` | Every component, its parts entry, and its main props |
+| `api <component>` | The Ready API props tables of one component |
+| `section <component> <section>` | One section of one component page, such as `anatomy` |
+| `design [section]` | The `DESIGN.md` review checklist, or one section such as `9.4` |
+
+Run `npx codeui-skill install` again after you upgrade the kit.
+
 The kit package also ships its design specification as `node_modules/@codeui/solid/DESIGN.md`. Read it before you build a new screen.
 
 ## Import map

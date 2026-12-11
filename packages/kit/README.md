@@ -80,6 +80,17 @@ The package ships the kit docs as Markdown, built from the same source as the do
 
 Demos appear as their source code. Links between these pages are relative. Links to the CSS-only docs keep their site path.
 
+### Agent skill
+
+Coding agents spend fewer tokens when they read one slice of these docs instead of whole pages. Install the bundled skill in your project:
+
+```sh
+npx codeui-skill install                    # .claude/skills/codeui/SKILL.md
+npx codeui-skill install --dir .agents/skills
+```
+
+The skill runs `node node_modules/@codeui/solid/skills/codeui/scripts/docs.mjs <command>`. `rules` prints the import and code rules, `list` prints the components with their main props, `api <component>` prints the props of one component, and `design` prints the Inkstone review checklist. Run it without a command for the full list. Run `install` again after an upgrade.
+
 ## Changelog
 
 See [CHANGELOG.md](./CHANGELOG.md).
