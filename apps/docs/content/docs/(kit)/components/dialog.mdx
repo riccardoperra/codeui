@@ -20,6 +20,7 @@ The dialog traps focus, puts a scrim behind the panel, and returns focus to the 
 <SolidDemo name="dialog/basic" />
 
 `Dialog` renders the overlay, the panel, and a header with the title and a close button.
+Provide your own trigger and control the dialog with `open` and `onOpenChange`.
 Put the body in `DialogPanelContent` and the actions in `DialogPanelFooter`. Close and Confirm sit on the right.
 
 ## Anatomy
@@ -121,7 +122,6 @@ The positioner is `position: fixed`, so the dialog still covers the viewport.
 
 ### Controlled and uncontrolled
 
-The ready `Dialog` has no trigger, so you control it with `open` and `onOpenChange`.
 For an uncontrolled dialog, compose the styled parts with a `Trigger` and leave `open` unset. The [settings layout](#build-a-custom-layout) below does this.
 
 ### Motion

@@ -80,6 +80,17 @@ The package ships the kit docs as Markdown, built from the same source as the do
 
 Demos appear as their source code. Links between these pages are relative. Links to the CSS-only docs keep their site path.
 
+### Agent skill
+
+Install the bundled skill in a project that depends on `@codeui/solid`:
+
+```sh
+npx codeui-skill install                    # .claude/skills/codeui/SKILL.md
+npx codeui-skill install --dir .agents/skills
+```
+
+The installed `SKILL.md` links the agent to `node_modules/@codeui/solid/skills/codeui/references/`. Open the Markdown for the component you are using, such as `select.md`. Use `index.md` to find a component. The component references and Inkstone review checklist ship with the kit. Rerun `install` after an upgrade to refresh `SKILL.md`.
+
 ## Changelog
 
 See [CHANGELOG.md](./CHANGELOG.md).

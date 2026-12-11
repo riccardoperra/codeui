@@ -46,3 +46,11 @@ __screenshots__
 
 # kit docs as Markdown, written by apps/docs/scripts/export-kit-docs.mjs on prepack
 /packages/kit/docs/
+/packages/kit/skills/codeui/references/
+
+# local tool state: Turborepo cache, agent worktrees and settings, codegraph index
+.turbo/
+/.claude/worktrees/
+/.claude/settings.json
+/.claude/settings.local.json
+/.codegraph/
