@@ -16,7 +16,7 @@
         },
         "panelRadius": {
           "$type": "dimension",
-          "$value": "{radius.lg}"
+          "$value": "{radius.card}"
         },
         "dividerColor": {
           "$type": "color",
@@ -24,7 +24,7 @@
         },
         "titleFontSize": {
           "$type": "dimension",
-          "$value": "{font.size.lg}"
+          "$value": "{font.size.md}"
         },
         "overlayBackground": {
           "$type": "color",

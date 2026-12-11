@@ -4,4 +4,12 @@
     width: var(--cui-button-button-height);
     height: var(--cui-button-button-height);
   }
+  @media (--cui-coarse-pointer) {
+    /* Keep a 40px hit target without changing the layout of overlay headers. */
+    .cui-iconbutton:is([data-cui=dialog-close-button], [data-cui=popover-close-button], [data-cui=sheet-close-button])::after {
+      content: "";
+      position: absolute;
+      inset: min(0px, calc(50% - var(--cui-space-5)));
+    }
+  }
 }

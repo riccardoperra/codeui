@@ -13,6 +13,8 @@
   .cui-tooltip-content {
     margin: 0;
     width: auto;
+    max-width: var(--cui-popper-content-available-width, calc(100vw - 2 * var(--cui-space-2)));
+    overflow-wrap: anywhere;
     z-index: var(--cui-tooltip-z-index);
     font-size: var(--cui-tooltip-font-size);
     line-height: var(--cui-tooltip-line-height);

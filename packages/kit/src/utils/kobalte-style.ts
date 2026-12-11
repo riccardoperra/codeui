@@ -6,6 +6,7 @@ const variables = {
 	"--cui-color-swatch-picker-item-color": "var(--kb-color-swatch-picker-item-color)",
 	"--cui-meter-fill-width": "var(--kb-meter-fill-width)",
 	"--cui-popper-anchor-width": "var(--kb-popper-anchor-width)",
+	"--cui-popper-content-available-width": "var(--kb-popper-content-available-width)",
 	"--cui-popper-content-available-height": "var(--kb-popper-content-available-height)",
 	"--cui-popper-content-transform-origin": "var(--kb-popper-content-transform-origin)",
 	"--cui-toast-swipe-end-x": "var(--kb-toast-swipe-end-x)",

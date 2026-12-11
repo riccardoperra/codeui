@@ -2,10 +2,6 @@
 	.cui-context-menu-trigger {
 		border-radius: var(--cui-radius-md);
 	}
-	.cui-context-menu-content {
-		max-block-size: var(--cui-popper-content-available-height, 60dvh);
-		overflow: auto;
-	}
 	.cui-menu-group {
 		display: grid;
 	}
@@ -15,6 +11,9 @@
 		font-size: var(--cui-font-size-xs);
 		font-weight: var(--cui-font-weight-semibold);
 		color: var(--cui-text-muted);
+	}
+	:where(.cui-context-menu-content, .cui-dropdownmenu-content) > .cui-menu-group:first-child > .cui-menu-group-label {
+		padding-block-start: 0;
 	}
 	.cui-menu-item-description {
 		margin-inline-start: auto;

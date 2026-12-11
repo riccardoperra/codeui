@@ -99,15 +99,18 @@
     z-index: 50;
     display: flex;
     flex-direction: column;
-    min-width: var(--cui-popper-anchor-width);
+    min-width: min(var(--cui-popper-anchor-width, 0px), var(--cui-popper-content-available-width, calc(100vw - 2 * var(--cui-space-2))));
     max-height: min(400px, var(--cui-popper-content-available-height, 400px));
     padding: var(--cui-space-1-5);
     overflow: auto;
+    max-width: var(--cui-popper-content-available-width, calc(100vw - 2 * var(--cui-space-2)));
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
     background: var(--cui-surface-menu);
     color: var(--cui-text-menu);
-    border: var(--cui-border-width) solid var(--cui-border-menu);
     border-radius: var(--cui-radius-card);
-    box-shadow: var(--cui-shadow-menu);
+    box-shadow: var(--cui-shadow-dialog);
     outline: none;
     transform-origin: var(--cui-popper-content-transform-origin);
     animation: cui-motion-pop-out var(--cui-motion-duration-fast) var(--cui-motion-ease-out) forwards;
@@ -126,6 +129,8 @@
     flex-direction: column;
     margin: 0;
     padding: 0;
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
     list-style: none;
     outline: none;
   }
@@ -178,6 +183,7 @@
     width: var(--cui-space-4);
     height: var(--cui-space-4);
     margin-inline-start: auto;
+    align-items: center;
   }
   .cui-combobox-section {
     padding: var(--cui-space-1-5) var(--cui-space-2) var(--cui-space-1);

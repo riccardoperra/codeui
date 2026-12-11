@@ -392,6 +392,7 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
   <!-- 2026-11-25: "quando ci sono molti task annidati la UI é incomprensibile su questa hover card" -->
   <!-- 2026-11-26: "il menù è pieno di 'Open NomePr'. E sbagliatissimo" -->
 - Escape closes the innermost layer only.
+- Fit anchored overlays to the available space around the trigger. Scroll long content inside the overlay and keep the focused item in view.
 - Scrollbars inside overlays set `scrollbar-color`; never mix it with `::-webkit-scrollbar`.
 
 ### 9.6 Command menu

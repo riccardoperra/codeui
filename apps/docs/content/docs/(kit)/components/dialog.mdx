@@ -334,11 +334,14 @@ IDs for the title and the description come from Solid's `createUniqueId`, so the
 | --- | --- |
 | `--cui-surface-dialog` | Panel fill |
 | `--cui-shadow-dialog` | Panel shadow |
-| `--cui-text-dialog` | Body and description text |
+| `--cui-text-dialog` | Body text |
+| `--cui-text-muted` | Description text |
+| `--cui-surface-scroll-thumb` | Scrollbar thumb |
 | `--cui-text-dialog-title` | Title text |
 | `--cui-border-dialog-title`, `--cui-border-width` | Divider under the header |
 | `--cui-surface-scrim` | Scrim behind the panel |
-| `--cui-radius-lg` | Panel radius |
+| `--cui-radius-card` | Default panel radius (16px) |
+| `--cui-radius-lg` | Inset settings panel radius (14px) |
 | `--cui-radius-dialog` | Panel radius with `chrome="inset"`, except `settings` |
 | `--cui-space-6` | Panel padding |
 | `--cui-space-5` | Panel padding and gap with `chrome="inset"`, split body gap |
@@ -349,7 +352,7 @@ IDs for the title and the description come from Solid's `createUniqueId`, so the
 | `--cui-text-muted`, `--cui-text-default` | `NavItem` text, idle and current |
 | `--cui-radius-card`, `--cui-radius-nav` | `Section` island and `NavItem` corners |
 | `--cui-focus-width`, `--cui-focus-color`, `--cui-focus-offset` | `NavItem` focus ring |
-| `--cui-font-size-lg`, `--cui-font-weight-medium` | Title type |
+| `--cui-font-size-md`, `--cui-font-weight-semibold` | Title type |
 | `--cui-motion-duration-panel`, `--cui-motion-duration-fast`, `--cui-motion-ease-out` | Open and close animation of the panel and the scrim |
 
 `dialogThemeVars` from `@codeui/solid/dialog/parts` holds the dialog's local variables. Set them on the panel with a vanilla-extract class (`vars`) or `assignInlineVars` to tune one dialog:

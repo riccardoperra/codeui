@@ -19,11 +19,16 @@
     background-color: var(--cui-popover-content-background);
     border-radius: var(--cui-popover-content-radius);
     padding: var(--cui-popover-content-padding);
-    max-width: var(--cui-popover-content-max-width);
-    color: var(--cui-popover-description-color);
+    max-width: min(var(--cui-popover-content-max-width), var(--cui-popper-content-available-width, calc(100vw - 2 * var(--cui-space-2))));
+    max-height: var(--cui-popper-content-available-height, calc(100dvh - 2 * var(--cui-space-2)));
+    overflow-wrap: anywhere;
+    color: var(--cui-text-dialog);
     font-size: var(--cui-popover-content-font-size);
     line-height: var(--cui-popover-content-line-height);
-    overflow: hidden;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
     z-index: 50;
     list-style-type: none;
     display: flex;
@@ -42,7 +47,11 @@
   :where(.cui-popover-content)[data-variant="bordered"] {
     border: var(--cui-border-width) solid var(--cui-popover-content-border-color);
   }
+  .cui-popover-title, .cui-popover-description {
+    margin: 0;
+  }
   .cui-popover-title {
+    gap: var(--cui-space-2);
     color: var(--cui-popover-title-color);
     display: flex;
     align-items: center;
