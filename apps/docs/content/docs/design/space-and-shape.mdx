@@ -9,7 +9,7 @@ Spacing uses a 4px grid with 2px half steps: `2 · 4 · 6 · 8 · 12 · 16 · 24
 
 ### Proximity does the grouping
 
-There are no lines between groups, so space alone shows what belongs together. The rule is simple: the space inside a group is always smaller than the space between groups. A title and its description sit 2–4px apart. Rows in a group touch. Groups sit 16–24px apart. A heading has more space above it than below, so it attaches to the content that follows.
+There are no lines between groups, so space alone shows what belongs together. The rule is simple: the space inside a group is always smaller than the space between groups. A title and its description sit 2–4px apart. Use `--cui-space-2` (8px) between a field label, its control and its hint or error. Leave more space between fields so the hint stays with its control. Rows in a group touch. Groups sit 16–24px apart. A heading has more space above it than below, so it attaches to the content that follows.
 
 <DoDont>
   <Do note="Rows touch inside their group, and groups sit 16px apart. The two groups read as two groups.">
@@ -38,7 +38,7 @@ The radius therefore depends on where an element sits, not on what kind of compo
 | Island, floating bar, command menu | 22px |
 | Group, popover, dialog, nudge | 16px |
 | Field inside a 22px surface | 14px |
-| Control: button, segmented track, option card | 12px |
+| Control: button, field, segmented track, option card | 12px |
 | Row: menu row, nav item, segment | 10px |
 | Badge, tag, keycap | 6px |
 | Dot, switch, pill | full |

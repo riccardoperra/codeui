@@ -1,4 +1,3 @@
-import { pickProps } from "../../utils/pick-props";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/combobox.css";
 import type { ComboboxRootOptions } from "@kobalte/core/combobox";
@@ -73,26 +72,41 @@ function EmptyContent(props: { children: JSX.Element }) {
 export function Combobox<Option, OptGroup = never>(
 	props: ComboboxProps<Option, OptGroup>,
 ) {
-	const allProps = props as ComboboxProps<Option, OptGroup>;
-	const local = pickProps(allProps, "class", "classes", "label", "description", "errorMessage", "aria-label", "aria-labelledby", "inputRef", "inputId", "inputValue", "onInputChange", "renderOption", "emptyContent", "mount", "size");
-	const others = omit(allProps, "class", "classes", "label", "description", "errorMessage", "aria-label", "aria-labelledby", "inputRef", "inputId", "inputValue", "onInputChange", "renderOption", "emptyContent", "mount", "size");
-	const classes = (part: P.ComboboxPart) => local.classes?.[part];
+	const others = omit(
+		props,
+		"class",
+		"classes",
+		"label",
+		"description",
+		"errorMessage",
+		"aria-label",
+		"aria-labelledby",
+		"inputRef",
+		"inputId",
+		"inputValue",
+		"onInputChange",
+		"renderOption",
+		"emptyContent",
+		"mount",
+		"size",
+	);
+	const classes = (part: P.ComboboxPart) => props.classes?.[part];
 	let syncing = false;
 	return (
 		<P.Root<Option, OptGroup>
 			{...(others as ComboboxRootOptions<Option, OptGroup>)}
 			allowsEmptyCollection={
-				others.allowsEmptyCollection ?? local.emptyContent !== undefined
+				others.allowsEmptyCollection ?? props.emptyContent !== undefined
 			}
 			onInputChange={value => {
-				if (!syncing) local.onInputChange?.(value);
+				if (!syncing) props.onInputChange?.(value);
 			}}
-			class={mergeClasses(local.class, classes("root"))}
+			class={mergeClasses(props.class, classes("root"))}
 			itemComponent={item => (
 				<P.Item item={item.item} class={classes("item")}>
 					<P.ItemLabel class={classes("itemLabel")}>
-						{local.renderOption
-							? local.renderOption(item.item.rawValue)
+						{props.renderOption
+							? props.renderOption(item.item.rawValue)
 							: item.item.textValue}
 					</P.ItemLabel>
 					<P.ItemIndicator class={classes("itemIndicator")}>
@@ -102,25 +116,25 @@ export function Combobox<Option, OptGroup = never>(
 			)}
 		>
 			<ControlledInputValue
-				value={local.inputValue}
+				value={props.inputValue}
 				sync={write => {
 					syncing = true;
 					write();
 					syncing = false;
 				}}
 			/>
-			<Show when={local.label}>
+			<Show when={props.label}>
 				{label => <P.Label class={classes("label")}>{label()}</P.Label>}
 			</Show>
-			<P.Control size={local.size} class={classes("control")}>
+			<P.Control size={props.size} class={classes("control")}>
 				<P.Input
-					{...(isServer && local.inputValue !== undefined
-						? { value: local.inputValue }
+					{...(isServer && props.inputValue !== undefined
+						? { value: props.inputValue }
 						: {})}
-					ref={local.inputRef}
-					id={local.inputId}
-					aria-label={local["aria-label"]}
-					aria-labelledby={local["aria-labelledby"]}
+					ref={props.inputRef}
+					id={props.inputId}
+					aria-label={props["aria-label"]}
+					aria-labelledby={props["aria-labelledby"]}
 					class={classes("input")}
 				/>
 				<P.Trigger class={classes("trigger")}>
@@ -129,12 +143,12 @@ export function Combobox<Option, OptGroup = never>(
 					</P.Icon>
 				</P.Trigger>
 			</P.Control>
-			<Show when={local.description}>
+			<Show when={props.description}>
 				{description => (
 					<P.Description class={classes("description")}>{description()}</P.Description>
 				)}
 			</Show>
-			<Show when={props.validationState === "invalid" && local.errorMessage}>
+			<Show when={props.validationState === "invalid" && props.errorMessage}>
 				{errorMessage => (
 					<P.ErrorMessage class={classes("errorMessage")}>
 						{errorMessage()}
@@ -144,10 +158,10 @@ export function Combobox<Option, OptGroup = never>(
 			<Show when={others.name}>
 				{name => <FormValue name={name()} disabled={others.disabled} />}
 			</Show>
-			<P.Portal mount={local.mount}>
+			<P.Portal mount={props.mount}>
 				<P.Content class={classes("content")}>
 					<P.Listbox class={classes("listbox")} />
-					<Show when={local.emptyContent}>
+					<Show when={props.emptyContent}>
 						{emptyContent => <EmptyContent>{emptyContent()}</EmptyContent>}
 					</Show>
 				</P.Content>

@@ -3,6 +3,18 @@ import { createSignal, flush } from "solid-js";
 
 import { Switch } from "../src/components/Switch/Switch";
 afterEach(cleanup);
+it.each(["ltr", "rtl"] as const)("moves the checked thumb to the inline end in %s", dir => {
+	const { container } = render(() => (
+		<div dir={dir}>
+			<Switch label="Preview" defaultChecked />
+		</div>
+	));
+	const track = container.querySelector('[data-cui="switch-control"]')!.getBoundingClientRect();
+	const thumb = container.querySelector('[data-cui="switch-thumb"]')!.getBoundingClientRect();
+	const offset = thumb.x + thumb.width / 2 - (track.x + track.width / 2);
+	expect(Math.sign(offset)).toBe(dir === "rtl" ? -1 : 1);
+});
+
 it("links rich field content, exposes invalid state and submits checked values", () => {
 	const { container } = render(() => (
 		<form>

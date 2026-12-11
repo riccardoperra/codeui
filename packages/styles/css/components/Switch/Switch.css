@@ -32,7 +32,7 @@
     border-radius: var(--cui-radius-full);
     background: var(--cui-surface-track);
     cursor: pointer;
-    transition: background-color var(--cui-motion-duration-fast) ease;
+    transition: background-color var(--cui-motion-duration-fast) var(--cui-motion-ease-out);
   }
   .cui-switch-control::before {
     content: "";
@@ -55,9 +55,6 @@
   .cui-switch-control:is([data-disabled], :disabled) {
     cursor: not-allowed;
   }
-  :root[data-cui-input="keyboard"] .cui-switch-control {
-    transition: none;
-  }
   .cui-switch-thumb {
     flex-shrink: 0;
     width: var(--cui-switch-thumb-size);
@@ -68,14 +65,20 @@
     transition: transform var(--cui-motion-duration-fast) var(--cui-motion-ease-out);
   }
   .cui-switch-thumb[data-checked] {
-    transform: translateX(calc(var(--cui-switch-track-width) - var(--cui-switch-track-height)));
+    --cui-switch-travel: calc(var(--cui-switch-track-width) - var(--cui-switch-track-height));
+    transform: translateX(var(--cui-switch-travel));
   }
-  :root[data-cui-input="keyboard"] .cui-switch-thumb {
+  .cui-switch-thumb[data-checked]:dir(rtl) {
+    transform: translateX(calc(-1 * var(--cui-switch-travel)));
+  }
+  :root[data-cui-input="keyboard"] :is(.cui-switch-control, .cui-switch-thumb) {
     transition: none;
   }
   .cui-switch-label {
     color: var(--cui-text-label);
-    line-height: var(--cui-font-line-height-caption);
+    font-size: var(--cui-font-size-sm);
+    font-weight: var(--cui-font-weight-medium);
+    line-height: var(--cui-font-line-height-sm);
     cursor: pointer;
   }
   .cui-switch-description {
@@ -110,7 +113,7 @@
     }
   }
   @media (--cui-reduced-motion) {
-    .cui-switch-thumb {
+    .cui-switch-control, .cui-switch-thumb {
       transition: none;
     }
   }

@@ -2,7 +2,7 @@
 	.cui-date-field {
 		display: flex;
 		flex-direction: column;
-		gap: var(--cui-space-3);
+		gap: var(--cui-space-2);
 	}
 	.cui-date-field-input {
 		display: flex;
@@ -14,7 +14,7 @@
 		overflow: hidden;
 		cursor: text;
 	}
-	.cui-date-field-input:focus-within {
+	.cui-date-field-input:focus-within:where(:not(:has(:focus-visible))) {
 		border-color: var(--cui-focus-color);
 	}
 	.cui-date-field-input:has(:focus-visible) {
@@ -41,8 +41,7 @@
 		background-color: var(--cui-action-brand-soft-base);
 		color: var(--cui-action-brand-soft-text);
 	}
-	.cui-date-field-input[data-disabled] .cui-date-field-segment,
-	.cui- .cui-date-field-segment {
+	.cui-date-field-input[data-disabled] .cui-date-field-segment {
 		cursor: not-allowed;
 	}
 	.cui-date-field-input[data-invalid] .cui-date-field-segment:not([data-placeholder]) {

@@ -2,21 +2,18 @@
   .cui-numberfield {
     display: flex;
     flex-direction: column;
-    gap: var(--cui-space-3);
+    gap: var(--cui-space-2);
   }
   .cui-numberfield-input {
-    padding-right: var(--cui-space-3);
-    padding-left: var(--cui-space-3);
-    padding-top: 0;
-    padding-bottom: 0;
-    outline: none;
+    font-variant-numeric: tabular-nums;
+    padding: 0 var(--cui-space-3);
   }
   .cui-numberfield-group {
     position: relative;
   }
   .cui-numberfield-controls {
     position: absolute;
-    right: var(--cui-space-2);
+    inset-inline-end: var(--cui-space-2);
     top: 50%;
     transform: translateY(-50%);
     flex-direction: column;
@@ -28,10 +25,7 @@
     color: var(--cui-text-input);
     border-radius: var(--cui-radius-md);
   }
-  .cui-numberfield-group:hover .cui-numberfield-controls {
-    display: flex;
-  }
-  .cui-numberfield-group:focus-within .cui-numberfield-controls {
+  .cui-numberfield-group:is(:hover, :focus-within) .cui-numberfield-controls {
     display: flex;
   }
   .cui-numberfield-control-button {

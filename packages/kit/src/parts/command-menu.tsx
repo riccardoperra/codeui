@@ -1,4 +1,3 @@
-import { pickProps } from "../utils/pick-props";
 import { HydratablePortal } from "../utils/hydratable-portal";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/commandmenu.css";
@@ -48,9 +47,8 @@ export type TriggerProps<T extends ValidComponent = "button"> = KDialogTriggerPr
 export function Trigger<T extends ValidComponent = "button">(
 	props: PolymorphicProps<T, TriggerProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"button", TriggerProps>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"button", TriggerProps>;
+	const others = omit(local, "class");
 	return <Dialog.Trigger {...others} {...partAttributes("trigger", local)} />;
 }
 
@@ -58,9 +56,8 @@ export type OverlayProps<T extends ValidComponent = "div"> = KDialogOverlayProps
 export function Overlay<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, OverlayProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", OverlayProps>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"div", OverlayProps>;
+	const others = omit(local, "class");
 	return <Dialog.Overlay {...others} {...partAttributes("overlay", local)} />;
 }
 
@@ -164,10 +161,9 @@ function highlightFirst(context: K.ComboboxContextValue) {
  */
 export function Content<Option, OptGroup = never>(props: ContentProps<Option, OptGroup>) {
 	const engine = props;
-	const local = pickProps(props, "class", "children");
 	const others = omit(props, ...engineKeys, "class", "children");
 	return (
-		<Dialog.Content {...others} {...partAttributes("content", local)}>
+		<Dialog.Content {...others} {...partAttributes("content", props)}>
 			<K.Root<Option, OptGroup, typeof Passthrough>
 				as={Passthrough}
 				options={engine.options}
@@ -194,7 +190,7 @@ export function Content<Option, OptGroup = never>(props: ContentProps<Option, Op
 				}}
 			>
 				<HighlightAdapter<Option> onHighlightChange={engine.onHighlightChange} />
-				{local.children}
+				{props.children}
 			</K.Root>
 		</Dialog.Content>
 	);
@@ -204,18 +200,16 @@ export type TitleProps<T extends ValidComponent = "h2"> = KDialogTitleProps<T>;
 export function Title<T extends ValidComponent = "h2">(
 	props: PolymorphicProps<T, TitleProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"h2", TitleProps>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"h2", TitleProps>;
+	const others = omit(local, "class");
 	return <Dialog.Title {...others} {...partAttributes("title", local)} />;
 }
 
 export type SearchProps = ComponentProps<"div">;
 /** The field around the search input, its icon and the key hint. */
 export function Search(props: SearchProps) {
-	const local = pickProps(props, "class");
 	const others = omit(props, "class");
-	return <div {...others} {...partAttributes("search", local)} />;
+	return <div {...others} {...partAttributes("search", props)} />;
 }
 
 export type SearchInputProps<T extends ValidComponent = "input"> =
@@ -223,9 +217,8 @@ export type SearchInputProps<T extends ValidComponent = "input"> =
 export function SearchInput<T extends ValidComponent = "input">(
 	props: PolymorphicProps<T, SearchInputProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"input", SearchInputProps>;
-	const local = pickProps(allProps, "class", "onKeyDown");
-	const others = omit(allProps, "class", "onKeyDown");
+	const local = props as PolymorphicProps<"input", SearchInputProps>;
+	const others = omit(local, "class", "onKeyDown");
 	return (
 		<K.Input
 			autocomplete="off"
@@ -244,9 +237,8 @@ export function SearchInput<T extends ValidComponent = "input">(
 export type HintProps = ComponentProps<"span">;
 /** Key hints such as "↑↓ preview · ↵ apply · esc cancel". Hidden on phones. */
 export function Hint(props: HintProps) {
-	const local = pickProps(props, "class");
 	const others = omit(props, "class");
-	return <span aria-hidden="true" {...others} {...partAttributes("hint", local)} />;
+	return <span aria-hidden="true" {...others} {...partAttributes("hint", props)} />;
 }
 
 export type ListboxProps<
@@ -259,9 +251,8 @@ export function Listbox<
 	OptGroup = never,
 	T extends ValidComponent = "ul",
 >(props: PolymorphicProps<T, ListboxProps<Option, OptGroup, T>>) {
-	const allProps = props as PolymorphicProps<"ul", ListboxProps<Option, OptGroup>>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"ul", ListboxProps<Option, OptGroup>>;
+	const others = omit(local, "class");
 	return (
 		<K.Listbox<Option, OptGroup> {...others} {...partAttributes("listbox", local)} />
 	);
@@ -272,35 +263,31 @@ export type GroupProps<T extends ValidComponent = "li"> = K.ComboboxSectionProps
 export function Group<T extends ValidComponent = "li">(
 	props: PolymorphicProps<T, GroupProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"li", GroupProps>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"li", GroupProps>;
+	const others = omit(local, "class");
 	return <K.Section {...others} {...partAttributes("group", local)} />;
 }
 
 export type GroupLabelProps = ComponentProps<"span">;
 export function GroupLabel(props: GroupLabelProps) {
-	const local = pickProps(props, "class");
 	const others = omit(props, "class");
-	return <span {...others} {...partAttributes("groupLabel", local)} />;
+	return <span {...others} {...partAttributes("groupLabel", props)} />;
 }
 
 export type ItemProps<T extends ValidComponent = "li"> = K.ComboboxItemProps<T>;
 export function Item<T extends ValidComponent = "li">(
 	props: PolymorphicProps<T, ItemProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"li", ItemProps>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"li", ItemProps>;
+	const others = omit(local, "class");
 	return <K.Item {...others} {...partAttributes("item", local)} />;
 }
 
 export type LeadingProps = ComponentProps<"span">;
 /** A fixed box before the label, so labels line up with or without a visual. */
 export function Leading(props: LeadingProps) {
-	const local = pickProps(props, "class");
 	const others = omit(props, "class");
-	return <span aria-hidden="true" {...others} {...partAttributes("leading", local)} />;
+	return <span aria-hidden="true" {...others} {...partAttributes("leading", props)} />;
 }
 
 export type ItemLabelProps<T extends ValidComponent = "div"> =
@@ -308,9 +295,8 @@ export type ItemLabelProps<T extends ValidComponent = "div"> =
 export function ItemLabel<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ItemLabelProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ItemLabelProps>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"div", ItemLabelProps>;
+	const others = omit(local, "class");
 	return <K.ItemLabel {...others} {...partAttributes("itemLabel", local)} />;
 }
 
@@ -319,9 +305,8 @@ export type ItemDescriptionProps<T extends ValidComponent = "div"> =
 export function ItemDescription<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ItemDescriptionProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ItemDescriptionProps>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"div", ItemDescriptionProps>;
+	const others = omit(local, "class");
 	return <K.ItemDescription {...others} {...partAttributes("itemDescription", local)} />;
 }
 
@@ -331,28 +316,25 @@ export type ItemIndicatorProps<T extends ValidComponent = "div"> =
 export function ItemIndicator<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ItemIndicatorProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ItemIndicatorProps>;
-	const local = pickProps(allProps, "class");
-	const others = omit(allProps, "class");
+	const local = props as PolymorphicProps<"div", ItemIndicatorProps>;
+	const others = omit(local, "class");
 	return <K.ItemIndicator {...others} {...partAttributes("itemIndicator", local)} />;
 }
 
 export type ShortcutProps = ComponentProps<"span">;
 export function Shortcut(props: ShortcutProps) {
-	const local = pickProps(props, "class");
 	const others = omit(props, "class");
-	return <span {...others} {...partAttributes("shortcut", local)} />;
+	return <span {...others} {...partAttributes("shortcut", props)} />;
 }
 
 export type EmptyProps = ComponentProps<"div">;
 /** Rendered only while no option matches the query. */
 export function Empty(props: EmptyProps) {
-	const local = pickProps(props, "class");
 	const others = omit(props, "class");
 	const context = K.useComboboxContext();
 	return (
 		<Show when={context.listState().collection().getSize() === 0}>
-			<div role="status" {...others} {...partAttributes("empty", local)} />
+			<div role="status" {...others} {...partAttributes("empty", props)} />
 		</Show>
 	);
 }

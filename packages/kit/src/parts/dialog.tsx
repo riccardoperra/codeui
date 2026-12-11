@@ -1,4 +1,3 @@
-import { pickProps } from "../utils/pick-props";
 import { dialogStyleProps } from "@codeui/styles/dialog";
 import { HydratablePortal } from "../utils/hydratable-portal";
 import "@codeui/styles/theme.css";
@@ -132,10 +131,9 @@ export type ContentProps<T extends ValidComponent = "div"> = KDialogContentProps
  * returns focus to the element that had it when the dialog opened.
  */
 export function Content<T extends ValidComponent = "div">(props: PolymorphicProps<T, ContentProps<T>>) {
-	const allProps = props as PolymorphicProps<"div", ContentProps>;
-	const local = pickProps(allProps, "class", "size", "chrome");
-	const others = omit(allProps, "class", "size", "chrome", "onOpenAutoFocus", "onCloseAutoFocus", "onInteractOutside", "onFocusOutside", "onPointerDownOutside");
-	const { layer, props: focus } = createDialogFocus(allProps);
+	const local = props as PolymorphicProps<"div", ContentProps>;
+	const others = omit(local, "class", "size", "chrome", "onOpenAutoFocus", "onCloseAutoFocus", "onInteractOutside", "onFocusOutside", "onPointerDownOutside");
+	const { layer, props: focus } = createDialogFocus(local);
 	const motion = motionAttribute();
 	const chrome = () => local.chrome ?? "bar";
 
@@ -197,7 +195,6 @@ export type CloseButtonProps = Omit<PolymorphicProps<"button", IconButtonProps>,
 	};
 
 export function CloseButton(props: CloseButtonProps) {
-	const local = pickProps(props, "class", "children", "aria-label");
 	const others = omit(props, "class", "children", "aria-label");
 	const { chrome } = useContext(ChromeContext);
 	return (
@@ -208,10 +205,10 @@ export function CloseButton(props: CloseButtonProps) {
 			ghost={chrome() === "inset"}
 			{...others}
 			data-cui={dialogParts.closeButton}
-			aria-label={local["aria-label"] ?? "close"}
-			class={mergeClasses(dialogStyles.closeButton(), local.class)}
+			aria-label={props["aria-label"] ?? "close"}
+			class={mergeClasses(dialogStyles.closeButton(), props.class)}
 		>
-			{local.children ?? <CloseIcon />}
+			{props.children ?? <CloseIcon />}
 		</KDialog.CloseButton>
 	);
 }

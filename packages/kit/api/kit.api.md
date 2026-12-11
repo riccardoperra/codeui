@@ -402,8 +402,8 @@ export declare const themeValues: {
             readonly light: "#ffffff";
         };
         readonly track: {
-            readonly dark: "#535353";
-            readonly light: "#8c8c8c";
+            readonly dark: "#8c8c8c";
+            readonly light: "#666666";
         };
     };
     readonly text: {
@@ -466,7 +466,7 @@ export declare const themeValues: {
         };
         readonly danger: {
             readonly dark: "#fc8181";
-            readonly light: "#c53030";
+            readonly light: "#b52b2b";
         };
     };
     readonly action: {
@@ -477,7 +477,7 @@ export declare const themeValues: {
             };
             readonly base: {
                 readonly dark: "#292929";
-                readonly light: "#dcdcdc";
+                readonly light: "#e6e6e6";
             };
             readonly hover: {
                 readonly dark: "#373737";
@@ -5345,10 +5345,14 @@ export * from "@codeui/styles/internal/components/Field/fieldStyle";
 ## components/Field/inputProps.d.ts
 
 ```ts
-import { JSX } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
 export declare const INPUT_KEYS: readonly ["aria-label", "aria-labelledby", "aria-describedby", "aria-details", "aria-autocomplete", "aria-controls", "aria-activedescendant", "aria-expanded", "aria-haspopup", "aria-keyshortcuts", "aria-invalid", "aria-required", "aria-busy", "aria-disabled", "aria-hidden", "aria-errormessage", "aria-live", "aria-atomic", "aria-relevant", "aria-roledescription", "aria-description", "aria-owns", "aria-flowto", "aria-current", "aria-pressed", "aria-checked", "aria-selected", "aria-multiline", "aria-multiselectable", "aria-orientation", "aria-readonly", "aria-placeholder", "aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-valuetext", "aria-posinset", "aria-setsize", "aria-level", "aria-modal", "aria-sort", "aria-rowcount", "aria-rowindex", "aria-rowspan", "aria-colcount", "aria-colindex", "aria-colspan", "autocomplete", "inputmode", "enterkeyhint", "spellcheck", "type", "maxlength", "minlength", "pattern", "autofocus"];
 export type FieldInputProps = {
     [Key in (typeof INPUT_KEYS)[number]]?: Key extends "aria-describedby" | "aria-label" | "aria-labelledby" ? string : JSX.InputHTMLAttributes<HTMLInputElement>[Key];
+};
+export declare function splitFieldProps<T extends FieldInputProps>(props: T): {
+    inputProps: FieldInputProps;
+    rootProps: Omit<T, keyof FieldInputProps>;
 };
 export type FieldClasses = Partial<Record<"root" | "input" | "label" | "description" | "errorMessage", string>>;
 ```
@@ -6869,7 +6873,7 @@ export { textParts, textStyles } from "../../parts/text.js";
 ## components/TextArea/TextArea.d.ts
 
 ```ts
-import { FieldInputProps, FieldClasses } from "../Field/inputProps.js";
+import { type FieldInputProps, type FieldClasses } from "../Field/inputProps.js";
 import type { TextFieldRootOptions as KTextFieldRootOptions, TextFieldTextAreaProps as KTextFieldTextAreaProps } from "@kobalte/core/text-field";
 import { Ref } from "solid-js";
 import { JSX } from "@solidjs/web";
@@ -6909,7 +6913,7 @@ export * from "@codeui/styles/internal/components/TextField/TextField.css";
 ## components/TextField/TextField.d.ts
 
 ```ts
-import { FieldInputProps, FieldClasses } from "../Field/inputProps.js";
+import { type FieldInputProps, type FieldClasses } from "../Field/inputProps.js";
 import type { TextFieldRootOptions as KTextFieldRootOptions } from "@kobalte/core/text-field";
 import { Ref } from "solid-js";
 import { JSX } from "@solidjs/web";

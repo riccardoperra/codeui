@@ -1,4 +1,3 @@
-import { pickProps } from "../../utils/pick-props";
 import type {
 	SelectItemProps as KSelectItemProps,
 	SelectRootProps as KSelectRootProps,
@@ -75,21 +74,6 @@ export function SelectItem<T>(
 export function Select<Option, OptGroup = never>(
 	props: ParentProps<SelectProps<Option, OptGroup>>,
 ) {
-	const local = pickProps(
-		props,
-		"aria-label",
-		"children",
-		"size",
-		"variant",
-		"errorMessage",
-		"description",
-		"label",
-		"itemLabel",
-		"valueComponent",
-		"classes",
-		"slotClasses",
-		"mount",
-	);
 	const others = omit(
 		props,
 		"aria-label",
@@ -101,6 +85,7 @@ export function Select<Option, OptGroup = never>(
 		"label",
 		"itemLabel",
 		"valueComponent",
+		"valueComponentMultiple",
 		"classes",
 		"slotClasses",
 		"mount",
@@ -109,38 +94,38 @@ export function Select<Option, OptGroup = never>(
 	return (
 		<P.Root<Option, OptGroup>
 			{...others}
-			class={partClass(local, "root")}
-			size={local.size}
+			class={partClass(props, "root")}
+			size={props.size}
 			itemComponent={itemProps => (
 				<SelectItem
 					item={itemProps.item}
-					itemLabel={local.itemLabel}
-					classes={local.classes}
+					itemLabel={props.itemLabel}
+					classes={props.classes}
 				/>
 			)}
 		>
-			<Show when={local.label} keyed={false}>
-				{label => <P.Label class={partClass(local, "label")}>{label()}</P.Label>}
+			<Show when={props.label} keyed={false}>
+				{label => <P.Label class={partClass(props, "label")}>{label()}</P.Label>}
 			</Show>
 			<Show when={props.name}>
 				{name => <P.FormValue name={name()} disabled={props.disabled} />}
 			</Show>
 			<P.Trigger
-				size={local.size}
-				variant={local.variant}
-				aria-label={local["aria-label"]}
-				class={partClass(local, "trigger")}
+				size={props.size}
+				variant={props.variant}
+				aria-label={props["aria-label"]}
+				class={partClass(props, "trigger")}
 			>
-				<P.Value<Option> class={partClass(local, "value")}>
+				<P.Value<Option> class={partClass(props, "value")}>
 					{state => {
 						return (
 							<Show
 								fallback={(() => {
 									const value = state.selectedOption();
-									if (!value) return null;
-									return local.valueComponent
-										? local.valueComponent(state.selectedOption)
-										: (state.selectedOption() as string);
+									if (value == null) return null;
+									return props.valueComponent
+										? props.valueComponent(state.selectedOption)
+										: (value as string);
 								})()}
 								when={props.multiple}
 							>
@@ -154,30 +139,30 @@ export function Select<Option, OptGroup = never>(
 						);
 					}}
 				</P.Value>
-				<P.Icon class={partClass(local, "icon")}>
+				<P.Icon class={partClass(props, "icon")}>
 					<SelectorIcon />
 				</P.Icon>
 			</P.Trigger>
-			<Show when={local.description} keyed={false}>
+			<Show when={props.description} keyed={false}>
 				{description => (
-					<P.Description class={partClass(local, "description")}>
+					<P.Description class={partClass(props, "description")}>
 						{description()}
 					</P.Description>
 				)}
 			</Show>
 			<Show
-				when={props.validationState === "invalid" && local.errorMessage}
+				when={props.validationState === "invalid" && props.errorMessage}
 				keyed={false}
 			>
 				{errorMessage => (
-					<P.ErrorMessage class={partClass(local, "errorMessage")}>
+					<P.ErrorMessage class={partClass(props, "errorMessage")}>
 						{errorMessage()}
 					</P.ErrorMessage>
 				)}
 			</Show>
-			<P.Portal mount={local.mount}>
-				<P.Content class={partClass(local, "content")}>
-					<P.Listbox class={partClass(local, "listbox")} />
+			<P.Portal mount={props.mount}>
+				<P.Content class={partClass(props, "content")}>
+					<P.Listbox class={partClass(props, "listbox")} />
 				</P.Content>
 			</P.Portal>
 		</P.Root>

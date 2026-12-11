@@ -45,7 +45,7 @@
           },
           "border-radius": {
             "$type": "dimension",
-            "$value": "{radius.sm}"
+            "$value": "{radius.md}"
           }
         },
         "size-md": {

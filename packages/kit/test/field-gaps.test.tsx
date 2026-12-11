@@ -19,6 +19,20 @@ import {
 
 afterEach(cleanup);
 
+it.each([TextField, TextArea, NumberField])("inherits the host font and paints one focus ring", Field => {
+	const { container } = render(() => (
+		<div style={{ "font-family": "monospace" }}>
+			<Field label="Size" />
+		</div>
+	));
+	const input = container.querySelector<HTMLElement>("input, textarea")!;
+	input.focus();
+	const style = getComputedStyle(input);
+	expect(style.fontFamily).toBe("monospace");
+	expect(style.outlineStyle).toBe("solid");
+	expect(style.borderColor).toBe("rgba(0, 0, 0, 0)");
+});
+
 it.each([TextField, TextArea, NumberField])(
 	"routes input attributes and renders rich field content",
 	Field => {

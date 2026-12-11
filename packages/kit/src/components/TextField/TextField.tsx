@@ -1,5 +1,4 @@
-import { pickProps } from "../../utils/pick-props";
-import { INPUT_KEYS, FieldInputProps, FieldClasses } from "../Field/inputProps";
+import { splitFieldProps, type FieldInputProps, type FieldClasses } from "../Field/inputProps";
 import type { TextFieldRootOptions as KTextFieldRootOptions } from "@kobalte/core/text-field";
 import { Ref, Show, omit } from "solid-js";
 import { JSX } from "@solidjs/web";
@@ -38,8 +37,7 @@ export function TextField(props: TextFieldProps) {
 		"classes",
 	);
 
-	const inputProps = pickProps(others, ...INPUT_KEYS);
-	const rootProps = omit(others, ...INPUT_KEYS);
+	const { inputProps, rootProps } = splitFieldProps(others);
 	return (
 		<P.Root
 			size={props.size}

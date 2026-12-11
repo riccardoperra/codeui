@@ -1,4 +1,3 @@
-import { pickProps } from "../utils/pick-props";
 import { comboboxStyleProps } from "@codeui/styles/combobox";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/combobox.css";
@@ -58,15 +57,13 @@ export type RootProps<
 export function Root<Option, OptGroup = never, T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, RootProps<Option, OptGroup, T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", RootProps<Option, OptGroup>> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const input = allProps;
-	const others = omit(allProps, ...variantKeys, "onInputChange", "forceMount", "onOpenChange");
-	const motion = createPopMotion(allProps);
+	const local = props as PolymorphicProps<"div", RootProps<Option, OptGroup>> & Local;
+	const others = omit(local, ...variantKeys, "onInputChange", "forceMount", "onOpenChange");
+	const motion = createPopMotion(local);
 	// Kobalte clears a single selection on empty text only when `value` is undefined.
 	// Report the clear for a controlled value too, so the parent can drop it.
 	const onInputChange = (text: string) => {
-		input.onInputChange?.(text);
+		local.onInputChange?.(text);
 		if (text === "" && !others.multiple && others.value != null) {
 			(others.onChange as ((value: Option | null) => void) | undefined)?.(null);
 		}
@@ -91,9 +88,8 @@ export type ControlProps<
 export function Control<Option, T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ControlProps<Option, T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ControlProps<Option>> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"div", ControlProps<Option>> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.Control<Option> {...others} {...partAttributes("control", local)} />;
 }
 
@@ -102,9 +98,8 @@ export type InputProps<T extends ValidComponent = "input"> = K.ComboboxInputProp
 export function Input<T extends ValidComponent = "input">(
 	props: PolymorphicProps<T, InputProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"input", InputProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"input", InputProps> & Local;
+	const others = omit(local, ...variantKeys);
 	const context = K.useComboboxContext();
 	const events = others;
 	const rest = omit(others, "onKeyDown");
@@ -126,9 +121,8 @@ export type TriggerProps<T extends ValidComponent = "button"> =
 export function Trigger<T extends ValidComponent = "button">(
 	props: PolymorphicProps<T, TriggerProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"button", TriggerProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"button", TriggerProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.Trigger {...others} {...partAttributes("trigger", local)} />;
 }
 
@@ -137,9 +131,8 @@ export type IconProps<T extends ValidComponent = "span"> = K.ComboboxIconProps<T
 export function Icon<T extends ValidComponent = "span">(
 	props: PolymorphicProps<T, IconProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"span", IconProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"span", IconProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.Icon {...others} {...partAttributes("icon", local)} />;
 }
 
@@ -153,9 +146,8 @@ export type ContentProps<T extends ValidComponent = "div"> = K.ComboboxContentPr
 export function Content<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ContentProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ContentProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"div", ContentProps> & Local;
+	const others = omit(local, ...variantKeys);
 	const refs = others;
 	const rest = omit(others, "ref");
 	return (
@@ -174,9 +166,8 @@ export type ArrowProps<T extends ValidComponent = "div"> = K.ComboboxArrowProps<
 export function Arrow<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ArrowProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ArrowProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"div", ArrowProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.Arrow {...others} {...partAttributes("arrow", local)} />;
 }
 
@@ -190,15 +181,14 @@ export function Listbox<
 	OptGroup = never,
 	T extends ValidComponent = "ul",
 >(props: PolymorphicProps<T, ListboxProps<Option, OptGroup, T>>) {
-	const allProps = props as PolymorphicProps<"ul", ListboxProps<Option, OptGroup>> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys, "scrollRef");
+	const local = props as PolymorphicProps<"ul", ListboxProps<Option, OptGroup>> & Local;
+	const others = omit(local, ...variantKeys, "scrollRef");
 	const context = K.useComboboxContext();
 	return (
 		<K.Listbox<Option, OptGroup>
 			{...others}
 			{...partAttributes("listbox", local)}
-			scrollRef={allProps.scrollRef ?? context.contentRef}
+			scrollRef={local.scrollRef ?? context.contentRef}
 		/>
 	);
 }
@@ -208,9 +198,8 @@ export type ItemProps<T extends ValidComponent = "li"> = K.ComboboxItemProps<T> 
 export function Item<T extends ValidComponent = "li">(
 	props: PolymorphicProps<T, ItemProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"li", ItemProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"li", ItemProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.Item {...others} {...partAttributes("item", local)} />;
 }
 
@@ -219,9 +208,8 @@ export type ItemLabelProps<T extends ValidComponent = "div"> =
 export function ItemLabel<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ItemLabelProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ItemLabelProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"div", ItemLabelProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.ItemLabel {...others} {...partAttributes("itemLabel", local)} />;
 }
 
@@ -230,9 +218,8 @@ export type ItemDescriptionProps<T extends ValidComponent = "div"> =
 export function ItemDescription<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ItemDescriptionProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ItemDescriptionProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"div", ItemDescriptionProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.ItemDescription {...others} {...partAttributes("itemDescription", local)} />;
 }
 
@@ -241,9 +228,8 @@ export type ItemIndicatorProps<T extends ValidComponent = "div"> =
 export function ItemIndicator<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ItemIndicatorProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ItemIndicatorProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"div", ItemIndicatorProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.ItemIndicator {...others} {...partAttributes("itemIndicator", local)} />;
 }
 
@@ -252,17 +238,15 @@ export type SectionProps<T extends ValidComponent = "li"> = K.ComboboxSectionPro
 export function Section<T extends ValidComponent = "li">(
 	props: PolymorphicProps<T, SectionProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"li", SectionProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"li", SectionProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.Section {...others} {...partAttributes("section", local)} />;
 }
 
 export type HiddenSelectProps = K.ComboboxHiddenSelectProps & ComboboxVariants;
 export function HiddenSelect(props: HiddenSelectProps) {
-	const local = pickProps(props, ...variantKeys);
 	const others = omit(props, ...variantKeys);
-	return <K.HiddenSelect {...others} {...partAttributes("hiddenSelect", local)} />;
+	return <K.HiddenSelect {...others} {...partAttributes("hiddenSelect", props)} />;
 }
 
 export type LabelProps<T extends ValidComponent = "span"> = K.ComboboxLabelProps<T> &
@@ -270,9 +254,8 @@ export type LabelProps<T extends ValidComponent = "span"> = K.ComboboxLabelProps
 export function Label<T extends ValidComponent = "span">(
 	props: PolymorphicProps<T, LabelProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"span", LabelProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"span", LabelProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.Label {...others} {...partAttributes("label", local)} />;
 }
 
@@ -281,9 +264,8 @@ export type DescriptionProps<T extends ValidComponent = "div"> =
 export function Description<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, DescriptionProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", DescriptionProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"div", DescriptionProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.Description {...others} {...partAttributes("description", local)} />;
 }
 
@@ -292,9 +274,8 @@ export type ErrorMessageProps<T extends ValidComponent = "div"> =
 export function ErrorMessage<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ErrorMessageProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ErrorMessageProps> & Local;
-	const local = pickProps(allProps, ...variantKeys);
-	const others = omit(allProps, ...variantKeys);
+	const local = props as PolymorphicProps<"div", ErrorMessageProps> & Local;
+	const others = omit(local, ...variantKeys);
 	return <K.ErrorMessage {...others} {...partAttributes("errorMessage", local)} />;
 }
 

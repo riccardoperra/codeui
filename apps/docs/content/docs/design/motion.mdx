@@ -57,7 +57,7 @@ The command menu opens with no animation because it is opened from the keyboard.
 
 <FigEasing n={1} caption={<><b>Ease-out moves first and settles last.</b> The user sees the response at once. Ease-in waits at the start, which is exactly when the user is watching.</>} />
 
-<FigPress n={2} caption={<><b>Press and hold.</b> At 120ms ease-out the button answers under the finger. At 200ms ease, the kit's current value, it lags behind.</>} />
+<FigPress n={2} caption={<><b>Press and hold.</b> At 120ms ease-out the button answers under the finger. At 200ms ease, it lags behind.</>} />
 
 <FigPop n={3} caption={<><b>A popover grows out of what opened it.</b> From the centre it seems to come from nowhere. Modals are the exception: they belong to the whole page, so they open from the centre.</>} />
 
@@ -82,7 +82,6 @@ The kit's own components are slower and softer than the app that uses them.
 
 | Today in the kit | Should be |
 | --- | --- |
-| Button press: 200ms `ease` | Press, 120ms ease-out |
 | Focus ring: 150ms `ease-in` | A 120ms colour change, ease-out |
 | Dialog: Pop as keyframes, in 200ms from `scale(0.96)`, out 120ms toward `scale(0.98)`, scrim fades, no motion from the keyboard | Pop, as a reversible transition |
 | Segmented indicator: 160ms ease-out on click, instant from the keyboard | 200ms ease-out, or no animation in working panels |

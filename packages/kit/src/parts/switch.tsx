@@ -1,5 +1,4 @@
 import { mergeClasses } from "../utils/css";
-import { pickProps } from "../utils/pick-props";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/switch.css";
 import * as K from "@kobalte/core/switch";
@@ -42,9 +41,8 @@ export type RootProps<T extends ValidComponent = "div"> = K.SwitchRootProps<T> &
 export function Root<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, RootProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", RootProps>;
-	const local = pickProps(allProps, "class", "size");
-	const others = omit(allProps, "class", "size");
+	const local = props as PolymorphicProps<"div", RootProps>;
+	const others = omit(local, "class", "size");
 	onSettled(trackInputModality);
 	const appearance = bindAppearance(() =>
 		switchStyleProps.root({ size: local.size, class: mergeClasses(local.class) }),
@@ -56,9 +54,8 @@ export type InputProps<T extends ValidComponent = "input"> = K.SwitchInputProps<
 export function Input<T extends ValidComponent = "input">(
 	props: PolymorphicProps<T, InputProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"input", InputProps>;
-	const local = pickProps(allProps, "class", "size");
-	const others = omit(allProps, "class", "size");
+	const local = props as PolymorphicProps<"input", InputProps>;
+	const others = omit(local, "class", "size");
 	const appearance = bindAppearance(() =>
 		switchStyleProps.input({ size: local.size, class: mergeClasses(local.class) }),
 	);
@@ -69,9 +66,8 @@ export type ControlProps<T extends ValidComponent = "div"> = K.SwitchControlProp
 export function Control<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ControlProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ControlProps>;
-	const local = pickProps(allProps, "class", "size");
-	const others = omit(allProps, "class", "size");
+	const local = props as PolymorphicProps<"div", ControlProps>;
+	const others = omit(local, "class", "size");
 	const appearance = bindAppearance(() =>
 		switchStyleProps.control({ size: local.size, class: mergeClasses(local.class) }),
 	);
@@ -82,9 +78,8 @@ export type ThumbProps<T extends ValidComponent = "div"> = K.SwitchThumbProps<T>
 export function Thumb<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ThumbProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ThumbProps>;
-	const local = pickProps(allProps, "class", "size");
-	const others = omit(allProps, "class", "size");
+	const local = props as PolymorphicProps<"div", ThumbProps>;
+	const others = omit(local, "class", "size");
 	const appearance = bindAppearance(() =>
 		switchStyleProps.thumb({ size: local.size, class: mergeClasses(local.class) }),
 	);
@@ -95,9 +90,8 @@ export type LabelProps<T extends ValidComponent = "label"> = K.SwitchLabelProps<
 export function Label<T extends ValidComponent = "label">(
 	props: PolymorphicProps<T, LabelProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"label", LabelProps>;
-	const local = pickProps(allProps, "class", "size");
-	const others = omit(allProps, "class", "size");
+	const local = props as PolymorphicProps<"label", LabelProps>;
+	const others = omit(local, "class", "size");
 	const appearance = bindAppearance(() =>
 		switchStyleProps.label({ size: local.size, class: mergeClasses(local.class) }),
 	);
@@ -108,9 +102,8 @@ export type DescriptionProps<T extends ValidComponent = "div"> =
 export function Description<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, DescriptionProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", DescriptionProps>;
-	const local = pickProps(allProps, "class", "size");
-	const others = omit(allProps, "class", "size");
+	const local = props as PolymorphicProps<"div", DescriptionProps>;
+	const others = omit(local, "class", "size");
 	const appearance = bindAppearance(() =>
 		switchStyleProps.description({ size: local.size, class: mergeClasses(local.class) }),
 	);
@@ -121,9 +114,8 @@ export type ErrorMessageProps<T extends ValidComponent = "div"> =
 export function ErrorMessage<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, ErrorMessageProps<T>>,
 ) {
-	const allProps = props as PolymorphicProps<"div", ErrorMessageProps>;
-	const local = pickProps(allProps, "class", "size");
-	const others = omit(allProps, "class", "size");
+	const local = props as PolymorphicProps<"div", ErrorMessageProps>;
+	const others = omit(local, "class", "size");
 	const appearance = bindAppearance(() =>
 		switchStyleProps.errorMessage({ size: local.size, class: mergeClasses(local.class) }),
 	);

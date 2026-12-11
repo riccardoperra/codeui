@@ -138,7 +138,9 @@ Use tertiary text for captions on the page, an island or a field. Keep the disab
 
 Both modes use the 16-step achromatic ramp shown above. The light page uses `gray.100`, the island uses `gray.150`, and the field uses `gray.250`. In dark mode those roles use `gray.900`, `gray.950`, and `gray.750`.
 
-The switch off track uses `gray.550` in light mode and `gray.650` in dark mode. The thumb position also indicates the state where the track has less than 3:1 contrast against its surface.
+The off switch track uses `gray.600` in light mode and `gray.550` in dark mode. It reaches 3:1 against the white thumb and at least 4:1 against a field in either theme.
+
+Neutral buttons start at the field fill. Hover and press each move one step further along the grey ramp, from `gray.250` to `gray.300` to `gray.350` in light mode and from `gray.750` to `gray.700` to `gray.650` in dark mode.
 
 ## One accent, five jobs
 
@@ -186,7 +188,7 @@ The hover, active, soft, focus and selection colours follow `--cui-action-brand-
 
 Danger, caution and success mark states the user must notice: an error, a destructive confirmation, a failed export. They do not decorate anything and are not used to label categories. Danger fills only the confirm button of a destructive dialog, and an error always pairs its colour with an icon.
 
-Toghen resolves the status tokens from the Gosfuig ramps. Danger uses red, caution uses orange, and success uses green. Each fill uses step `500` at rest, `600` on hover, and `700` when active. Error text uses `red.500` in Light and `red.300` in Dark.
+Toghen resolves the status tokens from the Gosfuig ramps. Danger uses red, caution uses orange, and success uses green. Each fill uses step `500` at rest, `600` on hover, and `700` when active. Error text uses `red.600` in Light and `red.300` in Dark to keep at least 4.5:1 contrast on a field.
 
 When you override a status `base` token, its hover and active colours follow through CSS relative colours.
 

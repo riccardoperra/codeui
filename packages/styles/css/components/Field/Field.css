@@ -17,7 +17,8 @@
     background-color: var(--cui-field-background);
     border-radius: var(--cui-radius-md);
     width: 100%;
-    min-width: 0px;
+    min-width: 0;
+    outline: none;
     font-size: max(var(--cui-field-font-size), var(--cui-field-text-minimum, 0px));
     height: var(--cui-field-input-height, 100%);
     color: var(--cui-field-color);
@@ -28,7 +29,7 @@
     color: var(--cui-text-hint);
     opacity: 1;
   }
-  .cui-field-input:focus {
+  .cui-field-input:focus:where(:not(:focus-visible)) {
     border-color: var(--cui-focus-color);
   }
   .cui-field-input:focus-visible {
@@ -41,7 +42,7 @@
       color: var(--cui-text-danger);
     }
 
-    &[data-disabled] {
+    &:is([data-disabled], :disabled) {
       cursor: not-allowed;
       opacity: 0.4;
     }
@@ -82,10 +83,6 @@
       border-radius: 0;
       padding-left: 0;
       padding-right: 0;
-    }
-
-    &[data-variant="inline"][data-disabled] {
-      background-color: transparent;
     }
   }
 }

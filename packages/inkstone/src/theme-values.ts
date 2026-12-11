@@ -153,8 +153,8 @@ export const themeValues = {
 			"light": "#ffffff"
 		},
 		"track": {
-			"dark": "#535353",
-			"light": "#8c8c8c"
+			"dark": "#8c8c8c",
+			"light": "#666666"
 		}
 	},
 	"text": {
@@ -217,7 +217,7 @@ export const themeValues = {
 		},
 		"danger": {
 			"dark": "#fc8181",
-			"light": "#c53030"
+			"light": "#b52b2b"
 		}
 	},
 	"action": {
@@ -228,7 +228,7 @@ export const themeValues = {
 			},
 			"base": {
 				"dark": "#292929",
-				"light": "#dcdcdc"
+				"light": "#e6e6e6"
 			},
 			"hover": {
 				"dark": "#373737",

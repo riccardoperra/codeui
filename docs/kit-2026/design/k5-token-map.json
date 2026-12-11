@@ -46,7 +46,7 @@
       "token": "action.neutral.base",
       "css": "--cui-action-neutral-base",
       "dark": "#292929",
-      "light": "#dcdcdc",
+      "light": "#e6e6e6",
       "source": "Gosfuig palette aliases in the Inkstone DTCG resolver"
     },
     {
@@ -405,8 +405,8 @@
       "group": "surfaces",
       "token": "surface.track",
       "css": "--cui-surface-track",
-      "dark": "#535353",
-      "light": "#8c8c8c",
+      "dark": "#8c8c8c",
+      "light": "#666666",
       "source": "Gosfuig palette aliases in the Inkstone DTCG resolver"
     },
     {
@@ -422,7 +422,7 @@
       "token": "text.danger",
       "css": "--cui-text-danger",
       "dark": "#fc8181",
-      "light": "#c53030",
+      "light": "#b52b2b",
       "source": "K5 implementation, raised to WCAG AA text contrast; proposed error text role"
     },
     {

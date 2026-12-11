@@ -2,13 +2,9 @@
   .cui-textarea {
     display: flex;
     flex-direction: column;
-    gap: var(--cui-space-3);
+    gap: var(--cui-space-2);
   }
   .cui-textarea-input {
-    padding-right: var(--cui-space-3);
-    padding-left: var(--cui-space-3);
-    padding-top: var(--cui-space-2);
-    padding-bottom: var(--cui-space-2);
-    outline: none;
+    padding: var(--cui-space-2) var(--cui-space-3);
   }
 }

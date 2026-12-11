@@ -2,7 +2,7 @@
 	.cui-date-picker {
 		display: flex;
 		flex-direction: column;
-		gap: var(--cui-space-3);
+		gap: var(--cui-space-2);
 	}
 	.cui-date-picker-trigger {
 		display: flex;

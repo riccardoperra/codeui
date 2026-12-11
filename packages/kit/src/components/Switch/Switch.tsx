@@ -14,10 +14,9 @@ export type SwitchProps = Omit<P.RootProps, "children"> &
 	};
 export function createSwitchProps(props: Accessor<SwitchProps>) {
 	const ids = createBaseFieldProps({}, props).ids;
-	const root = () => {
-		const allProps = props();
-		const rest = omit(
-			allProps,
+	return {
+		root: () => omit(
+			props(),
 			"label",
 			"description",
 			"errorMessage",
@@ -26,11 +25,7 @@ export function createSwitchProps(props: Accessor<SwitchProps>) {
 			"aria-labelledby",
 			"aria-describedby",
 			"classes",
-		);
-		return rest;
-	};
-	return {
-		root,
+		),
 		input: () => ({
 			id: ids.input(),
 			"aria-label": props()["aria-label"],

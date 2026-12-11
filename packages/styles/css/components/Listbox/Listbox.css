@@ -43,11 +43,11 @@
     --cui-listbox-item-hover-text-color: var(--cui-component-listbox-list-theme-primary-theme-neutral-item-hover-text-color);
   }
   .cui-listbox-item {
-    text-align: left;
+    text-align: start;
     justify-content: space-between;
     border: 0;
     padding: var(--cui-space-1) var(--cui-space-3);
-    border-radius: var(--cui-radius-sm);
+    border-radius: var(--cui-radius-nav);
     background: transparent;
     color: var(--cui-listbox-item-text-color);
     user-select: none;
@@ -56,24 +56,15 @@
     outline: none;
     font-weight: var(--cui-font-weight-normal);
     gap: var(--cui-space-2);
-    margin: var(--cui-space-1) 0;
     min-height: var(--cui-listbox-item-min-height);
   }
-  .cui-listbox-item:disabled {
+  .cui-listbox-item:is(:disabled, [data-disabled]) {
     opacity: var(--cui-listbox-item-disabled-opacity);
+    cursor: not-allowed;
   }
-  .cui-listbox-item:focus {
-    box-shadow: none;
-    outline: none;
+  .cui-listbox-item:is(:focus, [data-highlighted]) {
     background-color: var(--cui-listbox-item-hover-background);
     color: var(--cui-listbox-item-hover-text-color);
-  }
-  .cui-listbox-item:focus-visible {
-    background-color: var(--cui-listbox-item-hover-background);
-    color: var(--cui-listbox-item-hover-text-color);
-  }
-  .cui-listbox-item:first-child,.cui-listbox-item:last-child {
-    margin: 0;
   }
   .cui-listbox-item {
     &[data-size=xs] {
@@ -88,20 +79,9 @@
     &[data-size=md] {
       font-size: var(--cui-component-listbox-item-size-md-font-size);
     }
-
-    &[data-highlighted] {
-      box-shadow: none;
-      outline: none;
-      background-color: var(--cui-listbox-item-hover-background);
-      color: var(--cui-listbox-item-hover-text-color);
-    }
-
-    &[data-disabled] {
-      opacity: var(--cui-listbox-item-disabled-opacity);
-    }
   }
   .cui-listbox-item-indicator {
-    margin-left: auto;
+    margin-inline-start: auto;
     height: var(--cui-listbox-indicator-size);
     width: var(--cui-listbox-indicator-size);
     stroke-dashoffset: 32;

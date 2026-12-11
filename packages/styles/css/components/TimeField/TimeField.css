@@ -2,7 +2,7 @@
 	.cui-time-field {
 		display: flex;
 		flex-direction: column;
-		gap: var(--cui-space-3);
+		gap: var(--cui-space-2);
 	}
 	.cui-time-field-input {
 		display: flex;
@@ -14,7 +14,7 @@
 		overflow: hidden;
 		cursor: text;
 	}
-	.cui-time-field-input:focus-within {
+	.cui-time-field-input:focus-within:where(:not(:has(:focus-visible))) {
 		border-color: var(--cui-focus-color);
 	}
 	.cui-time-field-input:has(:focus-visible) {
@@ -40,8 +40,7 @@
 		background-color: var(--cui-action-brand-soft-base);
 		color: var(--cui-action-brand-soft-text);
 	}
-	.cui-time-field-input[data-disabled] .cui-time-field-segment,
-	.cui- .cui-time-field-segment {
+	.cui-time-field-input[data-disabled] .cui-time-field-segment {
 		cursor: not-allowed;
 	}
 	.cui-time-field-input[data-invalid] .cui-time-field-segment:not([data-placeholder]) {

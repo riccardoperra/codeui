@@ -53,7 +53,7 @@
           },
           "borderRadius": {
             "$type": "dimension",
-            "$value": "{radius.sm}"
+            "$value": "{radius.md}"
           }
         },
         "xs": {
