@@ -18,20 +18,24 @@ export type DialogProps = KDialogRootOptions &
 		| "onInteractOutside"
 	> & {
 		size?: D.DialogSize;
-		/** How the header sits in the panel. Defaults to `bar`. */
+		/** How the header sits in the panel. Defaults to `inline`. */
 		chrome?: D.DialogChrome;
 		/** `auto` animates pointer opens and closes; `none` never animates. Defaults to `auto`. */
 		motion?: D.DialogMotion;
 		title?: JSX.Element;
+		/** A decorative icon before the title. */
+		icon?: JSX.Element;
 		description?: JSX.Element;
 		/** Accessible name of the close button. Defaults to "close". */
 		closeLabel?: string;
 		/** Node the dialog is portaled into. Defaults to `document.body`. */
 		mount?: globalThis.Element;
+		/** Density of the panel. Defaults to the density where it is mounted. */
+		"data-cui-density"?: "compact" | "comfortable" | "touch";
 		/** Classes for the parts this component renders, keyed by part name. */
 		classes?: Pick<
 			D.DialogClasses,
-			"overlay" | "positioner" | "panel" | "header" | "title" | "description" | "closeButton"
+			"overlay" | "positioner" | "panel" | "header" | "icon" | "title" | "description" | "closeButton"
 		>;
 		"aria-label"?: string;
 	};
@@ -41,6 +45,7 @@ export const DialogPanelContent = D.Body;
 export const DialogPanelFooter = D.Footer;
 
 const contentKeys = [
+	"data-cui-density",
 	"aria-label",
 	"onOpenAutoFocus",
 	"onCloseAutoFocus",
@@ -58,6 +63,7 @@ export function Dialog(props: ParentProps<DialogProps>) {
 		"chrome",
 		"children",
 		"title",
+		"icon",
 		"description",
 		"closeLabel",
 		"mount",
@@ -72,10 +78,10 @@ export function Dialog(props: ParentProps<DialogProps>) {
 					<D.Content {...content} size={props.size} chrome={props.chrome} class={props.classes?.panel}>
 						<Show when={props.title}>
 							{title => (
-							<D.Header class={props.classes?.header}>
-								<D.Title class={props.classes?.title}>{title()}</D.Title>
-								<D.CloseButton aria-label={props.closeLabel} class={props.classes?.closeButton} />
-							</D.Header>
+								<D.Header icon={props.icon} class={props.classes?.header} classes={props.classes}>
+									<D.Title class={props.classes?.title}>{title()}</D.Title>
+									<D.CloseButton aria-label={props.closeLabel} class={props.classes?.closeButton} />
+								</D.Header>
 							)}
 						</Show>
 						<Show when={props.description}>

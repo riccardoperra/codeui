@@ -386,6 +386,8 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
 - A picker opens anchored to its row, over the panel that holds it: 360px, radius 16, padding 16.
 - A side sheet floats 8px in from the top, bottom and its edge of the area it covers, with all corners rounded. Mount it in the content island so it and its scrim cover the island, not the sidebar. Choosing another record while it is open swaps its content in place. At 768px and below it becomes a bottom sheet with the grip.
 - A dialog is for settings and for blocking decisions, not for confirming something undoable.
+- Solid dialogs default to inline chrome. An inline dialog puts its optional decorative icon beside the title, with the close button on the same row. Its description spans the content width. Use 16px corners, 20px insets at comfortable and touch density, and 16px insets with tighter gaps at compact density. Width follows dialog size. A full-size dialog reaches the viewport edges with square corners.
+- Put long content in the scrolling body so the title and actions stay visible. A form can compose titled groups of related fields. Use a well for one block such as an export preview.
 - A tooltip is one line that names one thing. A description, or more than one fact, goes in a hover card beside its trigger, on the right unless there is no room, wrapped at about 20rem. It opens on click too, so touch works. Never use the `title` attribute. Everything in a hover card is reachable another way. Use the kit `HoverCard`: `right-start` by default, a click or tap opens it at once, Pop motion, and the floating surface. Moving to the next trigger while a card is open moves that card: it slides to the new trigger and resizes to the new content in 200ms ease-out, with no second pop. From the keyboard it swaps in place. Hover cards share one card per page; a `HoverCardGroup` gives a set of triggers their own. A text trigger has a dotted underline in the hint tone that takes the text colour on hover and while open.
   <!-- 2026-11-26: "anziché usare title dovevamo usare hovercard laterale a destra" -->
 - A list in a menu or hover card has one line per entry: state icon, identifier, title truncated. Show nesting by indent, and drop a prefix every entry shares. Two or more entries for one action go in a submenu labelled with the count. A long list caps at about 24rem and scrolls on its own. In a hover card, use `HoverCardList` and `HoverCardItem`; the icon slot stays when an entry has no icon.
@@ -407,7 +409,7 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
 
 ### 9.7 Actions in dialogs and toasts
 
-Close and Confirm on the right; a tertiary action is a small ghost icon button on the left. No full-width buttons on desktop. A toast action is an inline text action. On a phone the footer stacks.
+Close and Confirm on the right; a tertiary action is a small ghost icon button on the left. No full-width buttons on desktop. A toast action is an inline text action. On a phone the footer stacks. In landscape, an inline dialog keeps its actions in a wrapping row to leave room for the body.
 
 An action at the end of a sentence or notice is a text link after `--cui-space-2`, in default text, underlined on hover. Never a button box pressed against the text.
 <!-- 2026-11-25: "Il pulsante sign in se possibile devi farlo di tipo link perché li senza spazio é orrendo" -->

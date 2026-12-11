@@ -20,6 +20,7 @@ export const dialogThemeVars = {
 	islandBackground: "var(--cui-dialog-island-background)" as `var(--${string})`,
 	splitColumns: "var(--cui-dialog-split-columns)" as `var(--${string})`,
 };
+export const icon: string = "cui-dialog-icon";
 export const main: string = "cui-dialog-main";
 export const nav: string = "cui-dialog-nav";
 export const navIcon: string = "cui-dialog-nav-icon";

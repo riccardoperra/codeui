@@ -79,6 +79,12 @@
             "$type": "dimension",
             "$value": "{radius.dialog}"
           }
+        },
+        "chrome-inline": {
+          "panelRadius": {
+            "$type": "dimension",
+            "$value": "{radius.card}"
+          }
         }
       },
       "section": {

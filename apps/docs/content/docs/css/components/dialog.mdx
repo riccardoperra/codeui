@@ -18,6 +18,7 @@ The positioner is `position: fixed`, so in these demos it fills the frame. On a 
 | Positioner | `div` | `cui-dialog-positioner` | `dialog-positioner` |
 | Panel | `div` | `cui-dialog-panel` | `dialog-panel` |
 | Header | `div` | `cui-dialog-title` | `dialog-panel-title` |
+| Header icon | `span` | `cui-dialog-icon` | `dialog-icon` |
 | Title | `h2` | None | `dialog-title` |
 | Close button | `button` | IconButton classes | `dialog-close-button` |
 | Description | `p` | `cui-dialog-description` | `dialog-description` |
@@ -42,7 +43,8 @@ The positioner paints the scrim in its `::before`. The overlay is an extra fixed
 | Attribute | Values | Default |
 | --- | --- | --- |
 | `data-size` on the panel | `auto`, `xs`, `sm`, `md`, `lg`, `xl`, `full`, `settings`, `export` | `auto` |
-| `data-chrome` on the panel and the positioner | `inset` | None |
+| `data-chrome` on the panel | `inline`, `inset` | Original bar |
+| `data-cui-density` on the panel or an ancestor | `compact`, `comfortable`, `touch` | Inherited |
 | `data-panel-size` on the positioner | `auto`, `export`, `full` | `auto` |
 | `data-layout` on the body | `default`, `split` | `default` |
 | `data-variant` on a section | `group`, `well` | `group` |
@@ -61,6 +63,12 @@ The positioner paints the scrim in its `::before`. The overlay is an extra fixed
 `settings` is 1000×680 and `export` is 800 wide. Both shrink to fit a smaller viewport. Set `data-panel-size="export"` on the positioner of an `export` panel for its 16px gutter.
 
 This demo shows bare panels without a positioner. The panel class declares its own colors, so it keeps them. Inside a positioner, the panel cannot grow past the gutter; here `max-width: 100%` does that job.
+
+### Inline chrome
+
+Set `data-chrome="inline"` on the panel. Put a decorative icon before the title with `aria-hidden="true"`. The description sits below the header. The body scrolls and the footer right-aligns its actions on desktop, then stacks them on a phone in portrait. In landscape the actions wrap in a row.
+
+The panel uses 16px insets at compact density and 20px at comfortable and touch densities. Size still sets the panel width.
 
 ### Inset chrome
 
