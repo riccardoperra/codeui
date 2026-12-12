@@ -11,6 +11,7 @@ import type { PolymorphicProps } from "@kobalte/core/polymorphic";
 import type { ValidComponent } from "@solidjs/web";
 import { mergeClasses } from "../../utils/css";
 import { createMenuMotionScope, MenuMotionContext } from "../../utils/menu-motion";
+import { menuFocusIn } from "../../utils/menu-scroll";
 import { createTransitionMotion, motionRef, PopMotionContext } from "../../utils/pop-motion";
 import {
 	Arrow,
@@ -38,7 +39,8 @@ function Content<T extends ValidComponent = "div">(
 	return (
 		<Show when={!motion || motion.present()}>
 			<K.Content
-				{...omit(local, "ref")}
+				{...omit(local, "ref", "onFocusIn")}
+				onFocusIn={menuFocusIn(local.onFocusIn)}
 				ref={[motionRef(), local.ref]}
 				style={kobalteStyle(local.style)}
 				data-cui="context-menu-content"

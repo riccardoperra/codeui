@@ -1,5 +1,6 @@
 import { omit, Show, useContext } from "solid-js";
 import { MenuMotionContext } from "../utils/menu-motion";
+import { menuFocusIn } from "../utils/menu-scroll";
 import { createTransitionMotion, motionRef, PopMotionContext } from "../utils/pop-motion";
 import * as dropdown from "@codeui/styles/dropdownmenu";
 import { kobalteStyle } from "../utils/kobalte-style";
@@ -185,7 +186,8 @@ export function SubContent<T extends ValidComponent = "div">(
 	return (
 		<Show when={!motion || motion.present()}>
 			<K.SubContent
-				{...omit(local, "ref")}
+				{...omit(local, "ref", "onFocusIn")}
+				onFocusIn={menuFocusIn(local.onFocusIn)}
 				ref={[motionRef({ hover: true }), local.ref]}
 				style={kobalteStyle(local.style)}
 				data-cui-motion="pop"

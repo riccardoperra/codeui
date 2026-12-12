@@ -19,12 +19,13 @@ import { PolymorphicProps } from "@kobalte/core/polymorphic";
 import { mergeClasses } from "../../utils/css";
 import { createPopMotion, motionRef, PopMotionContext } from "../../utils/pop-motion";
 import { createMenuMotionScope, MenuMotionContext } from "../../utils/menu-motion";
+import { menuFocusIn } from "../../utils/menu-scroll";
 
 export function DropdownMenuContent<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, KDropdownMenuContentProps<T>>,
 ) {
 	const local = props as PolymorphicProps<"div", KDropdownMenuContentProps>;
-	const others = omit(local, "ref", "class", "onOpenAutoFocus");
+	const others = omit(local, "ref", "class", "onOpenAutoFocus", "onFocusIn");
 	const motion = useContext(MenuMotionContext);
 	return (
 		<Show when={!motion || motion.present()}>
@@ -32,6 +33,7 @@ export function DropdownMenuContent<T extends ValidComponent = "div">(
 				ref={[motionRef(), local.ref]}
 				data-cui={"dropdownmenu-content"}
 				{...others}
+				onFocusIn={menuFocusIn(local.onFocusIn)}
 				class={mergeClasses(styles.content, local.class)}
 				onOpenAutoFocus={event => {
 					local.onOpenAutoFocus?.(event);
@@ -127,7 +129,7 @@ export function DropdownSubMenuContent<T extends ValidComponent = "div">(
 	props: PolymorphicProps<T, KDropdownMenuSubContentProps<T>>,
 ) {
 	const local = props as PolymorphicProps<"div", KDropdownMenuSubContentProps>;
-	const others = omit(local, "ref", "class");
+	const others = omit(local, "ref", "class", "onFocusIn");
 	const motion = useContext(MenuMotionContext);
 	// A submenu opens on hover, so a pointer that only moved counts.
 	return (
@@ -135,6 +137,7 @@ export function DropdownSubMenuContent<T extends ValidComponent = "div">(
 			<KDropdownMenu.SubContent
 				ref={[motionRef({ hover: true }), local.ref]}
 				{...others}
+				onFocusIn={menuFocusIn(local.onFocusIn)}
 				class={mergeClasses(styles.subMenuContent, local.class)}
 			/>
 		</Show>

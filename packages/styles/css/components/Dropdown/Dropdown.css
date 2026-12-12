@@ -4,7 +4,9 @@
   .cui-dropdownmenu-content {
     --cui-dropdownmenu-content-background: var(--cui-component-dropdown-dropdown-menu-theme-content-background);
     --cui-dropdownmenu-content-radius: var(--cui-component-dropdown-dropdown-menu-theme-content-radius);
-    --cui-dropdownmenu-content-box-shadow: var(--cui-shadow-dialog);
+    --cui-dropdownmenu-content-box-shadow:
+      inset 0 0 0 var(--cui-border-width) var(--cui-dropdownmenu-content-background),
+      var(--cui-shadow-dialog);
     --cui-dropdownmenu-content-padding: var(--cui-component-dropdown-dropdown-menu-theme-content-padding);
     --cui-dropdownmenu-content-min-width: var(--cui-component-dropdown-dropdown-menu-theme-content-min-width);
     --cui-dropdownmenu-content-border-color: var(--cui-component-dropdown-dropdown-menu-theme-content-border-color);
@@ -23,16 +25,19 @@
     box-shadow: var(--cui-dropdownmenu-content-box-shadow);
     background-color: var(--cui-dropdownmenu-content-background);
     border-radius: var(--cui-dropdownmenu-content-radius);
-    padding: var(--cui-dropdownmenu-content-padding);
+    padding: 0 var(--cui-dropdownmenu-content-padding);
+    border-block: var(--cui-dropdownmenu-content-padding) solid transparent;
     --cui-dropdownmenu-available-width: var(--cui-popper-content-available-width, calc(100vw - 2 * var(--cui-space-2)));
     min-width: min(max(var(--cui-dropdownmenu-content-min-width), var(--cui-popper-anchor-width, 0px)), var(--cui-dropdownmenu-available-width));
     max-width: var(--cui-dropdownmenu-available-width);
-    max-height: min(24rem, var(--cui-popper-content-available-height, calc(100dvh - 2 * var(--cui-space-2))));
+    max-height: min(
+      24rem + 2 * var(--cui-dropdownmenu-content-padding),
+      var(--cui-popper-content-available-height, calc(100dvh - 2 * var(--cui-space-2)))
+    );
     color: var(--cui-dropdownmenu-item-text-color);
     font-size: var(--cui-dropdownmenu-item-font-size);
     line-height: var(--cui-dropdownmenu-item-line-height);
     overflow: auto;
-    scroll-padding-block: var(--cui-dropdownmenu-content-padding);
     overflow-wrap: anywhere;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -41,7 +46,8 @@
     list-style-type: none;
     display: flex;
     flex-direction: column;
-    outline: none;
+    outline: var(--cui-border-width) solid light-dark(transparent, var(--cui-dropdownmenu-content-border-color));
+    outline-offset: calc(-1 * var(--cui-border-width));
     transform-origin: var(--cui-popper-content-transform-origin);
     animation: cui-motion-pop-out var(--cui-motion-duration-fast) var(--cui-motion-ease-out) forwards;
   }

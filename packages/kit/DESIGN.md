@@ -395,6 +395,7 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
   <!-- 2026-11-26: "il menù è pieno di 'Open NomePr'. E sbagliatissimo" -->
 - Escape closes the innermost layer only.
 - Fit anchored overlays to the available space around the trigger. Scroll long content inside the overlay and keep the focused item in view.
+- Keep the 6px menu insets fixed while rows scroll. The 24rem cap applies to the rows. The available height includes both insets.
 - Scrollbars inside overlays set `scrollbar-color`; never mix it with `::-webkit-scrollbar`.
 
 ### 9.6 Command menu
