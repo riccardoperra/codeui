@@ -137,6 +137,24 @@ it("renders new virtualized options when the row count stays the same", async ()
 	expect(queryByRole("option", { name: "PNG" })).toBeNull();
 });
 
+it("fits twelve compact actions without scrolling away the menu insets", async () => {
+	const { getByRole, getAllByRole } = render(() => (
+		<Menu.Root open modal={false}>
+			<Menu.Trigger>Actions</Menu.Trigger>
+			<Menu.Content data-cui-density="compact" style="--cui-popper-content-available-height:500px">
+				{Array.from({ length: 12 }, (_, i) => <Menu.Item>Action {i + 1}</Menu.Item>)}
+			</Menu.Content>
+		</Menu.Root>
+	));
+	const menu = getByRole("menu");
+	await expectFocus(menu);
+	const items = getAllByRole("menuitem");
+	expect(menu.scrollHeight).toBe(menu.clientHeight);
+	const bounds = menu.getBoundingClientRect();
+	expect(items[0].getBoundingClientRect().top - bounds.top).toBe(6);
+	expect(bounds.bottom - items[11].getBoundingClientRect().bottom).toBe(6);
+});
+
 it("keeps the last menu item reachable when the anchor has limited space", async () => {
 	const { getByRole } = render(() => (
 		<Menu.Root open modal={false}>
@@ -153,7 +171,7 @@ it("keeps the last menu item reachable when the anchor has limited space", async
 	const last = getByRole("menuitem", { name: "Delete" });
 	await waitFor(() => {
 		expect(menu.clientWidth).toBeLessThanOrEqual(154);
-		expect(menu.clientHeight).toBeLessThanOrEqual(100);
+		expect(menu.getBoundingClientRect().height).toBeLessThanOrEqual(100);
 		expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
 		expect(getComputedStyle(menu).overflowY).toBe("auto");
 	});
@@ -161,5 +179,9 @@ it("keeps the last menu item reachable when the anchor has limited space", async
 	press("End");
 	await expectFocus(last);
 	expect(menu.scrollTop).toBeGreaterThan(0);
-	expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(menu.getBoundingClientRect().bottom);
+	expect(menu.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom).toBe(6);
+	press("Home");
+	const first = getByRole("menuitem", { name: "Rename" });
+	await expectFocus(first);
+	expect(first.getBoundingClientRect().top - menu.getBoundingClientRect().top).toBe(6);
 });
