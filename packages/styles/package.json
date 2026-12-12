@@ -1,6 +1,6 @@
 {
   "name": "@codeui/styles",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Static Inkstone CSS and framework-neutral class helpers",
   "license": "MIT",
   "type": "module",
