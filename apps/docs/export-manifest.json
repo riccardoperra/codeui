@@ -500,6 +500,7 @@
 			"CommandPaletteState": "components/command-menu#use-the-controller-alone",
 			"createCommandPalette": "components/command-menu#use-the-controller-alone",
 			"CommandPalette": "components/command-menu#add-pages-and-action-sources",
+			"CommandPaletteFooter": "components/command-menu#actions-on-a-form-page",
 			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources"
 		},
 		"@codeui/solid/accordion/parts": {
@@ -1045,6 +1046,7 @@
 			"CommandPaletteState": "components/command-menu#use-the-controller-alone",
 			"createCommandPalette": "components/command-menu#use-the-controller-alone",
 			"CommandPalette": "components/command-menu#add-pages-and-action-sources",
+			"CommandPaletteFooter": "components/command-menu#actions-on-a-form-page",
 			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources"
 		},
 		"@codeui/solid/dialog": {

@@ -1,7 +1,11 @@
 import { page, userEvent } from "vitest/browser";
 import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { createSignal, flush, onCleanup } from "solid-js";
-import { CommandPalette, createCommandPalette } from "../src/ready/command-menu";
+import {
+	CommandPalette,
+	CommandPaletteFooter,
+	createCommandPalette,
+} from "../src/ready/command-menu";
 import { expectDismissed, expectFocus, press, tick } from "./helpers";
 
 afterEach(cleanup);
@@ -351,7 +355,7 @@ it("keeps labels still while pointer hover nudges the navigation arrows", async 
 	await expectFocus(input);
 });
 
-it("keeps actions outside the scrolling body and submits its form by click or Enter", async () => {
+it("keeps page actions inside their own form and submits by click or Enter", async () => {
 	const palette = createCommandPalette({ root: "home", items: () => actions });
 	const submit = vi.fn();
 	const [hidden, setHidden] = createSignal(false);
@@ -362,26 +366,26 @@ it("keeps actions outside the scrolling body and submits its form by click or En
 			title="Projects"
 			onOpenChange={() => {}}
 			onSelect={() => {}}
-			footer={hidden() ? null : undefined}
-			footerActions={
-				palette.page() === "create" ? (
-					<button type="submit" form="new-project">
-						Create project
-					</button>
-				) : (
-					<button onClick={() => palette.push("create")}>Add project</button>
+			footer={
+				hidden() || palette.page() !== "home" ? null : (
+					<CommandPaletteFooter navigation>
+						<button onClick={() => palette.push("create")}>Add project</button>
+					</CommandPaletteFooter>
 				)
 			}
 			body={
 				palette.page() === "create" && (
 					<form
-						id="new-project"
 						onSubmit={event => {
 							event.preventDefault();
 							submit();
 						}}
 					>
 						<input aria-label="Project name" required />
+						<div style={{ height: "120vh" }} />
+						<CommandPaletteFooter>
+							<button type="submit">Create project</button>
+						</CommandPaletteFooter>
 					</form>
 				)
 			}
@@ -397,7 +401,16 @@ it("keeps actions outside the scrolling body and submits its form by click or En
 	const footer = create.closest("[data-cui=commandmenu-footer]");
 	expect(footer).toHaveTextContent("Back");
 	expect(footer).not.toHaveTextContent("Navigate");
-	expect(create.closest("form")).toBeNull();
+	expect(create.closest("form")).toContainElement(input);
+	const body = create.closest<HTMLElement>(".cui-commandmenu-body")!;
+	const top = create.getBoundingClientRect().top;
+	expect(create.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+		body.getBoundingClientRect().bottom,
+	);
+	body.scrollTop = 100;
+	expect(body.scrollTop).toBeGreaterThan(0);
+	expect(create.getBoundingClientRect().top).toBe(top);
+	body.scrollTop = 0;
 	await userEvent.click(create);
 	expect(submit).not.toHaveBeenCalled();
 	await expectFocus(input);

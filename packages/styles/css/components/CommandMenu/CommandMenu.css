@@ -364,6 +364,13 @@
     row-gap: var(--cui-space-2);
     flex-shrink: 0;
   }
+  .cui-commandmenu-body .cui-commandmenu-footer {
+    position: sticky;
+    bottom: calc(-1 * var(--cui-space-2));
+    background: var(--cui-surface-dialog);
+    margin-block: var(--cui-space-2) calc(-1 * var(--cui-space-2));
+    padding: var(--cui-space-2) 0;
+  }
   .cui-commandmenu-actions {
     display: flex;
     flex-wrap: wrap;

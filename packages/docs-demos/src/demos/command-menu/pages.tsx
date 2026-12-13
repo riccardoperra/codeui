@@ -1,7 +1,8 @@
-import { createEffect, createSignal, createUniqueId, onCleanup } from "solid-js";
+import { createEffect, createSignal, onCleanup } from "solid-js";
 import {
 	Button,
 	CommandPalette,
+	CommandPaletteFooter,
 	createCommandPalette,
 	type CommandItem,
 	HoverCard,
@@ -102,10 +103,28 @@ function ThreadRow(props: { item: Action; highlightedId?: string }) {
 	);
 }
 
+function CreateProjectPage(props: { onCreate: (name: string) => void }) {
+	return (
+		<form
+			onSubmit={event => {
+				event.preventDefault();
+				const name = String(new FormData(event.currentTarget).get("project")).trim();
+				if (name) props.onCreate(name);
+			}}
+		>
+			<TextField label="Project name" name="project" required />
+			<CommandPaletteFooter>
+				<Button variant="primary" type="submit">
+					Create project
+				</Button>
+			</CommandPaletteFooter>
+		</form>
+	);
+}
+
 export default function PagesDemo() {
 	const [open, setOpen] = createSignal(false);
 	const [result, setResult] = createSignal("");
-	const projectForm = createUniqueId();
 	const palette = createCommandPalette<Action, Page>({
 		root: "home",
 		items: page => {
@@ -161,31 +180,15 @@ export default function PagesDemo() {
 								: item.textValue,
 						)
 					}
-					footerActions={
-						palette.page() === "create" && (
-							<Button variant="primary" type="submit" form={projectForm}>
-								Create project
-							</Button>
-						)
-					}
 					body={
-						palette.page() === "create" ? (
-							<form
-								id={projectForm}
-								onSubmit={event => {
-									event.preventDefault();
-									const name = String(
-										new FormData(event.currentTarget).get("project"),
-									).trim();
-									if (name) {
-										setResult(`New thread in ${name}`);
-										setOpen(false);
-									}
+						palette.page() === "create" && (
+							<CreateProjectPage
+								onCreate={name => {
+									setResult(`New thread in ${name}`);
+									setOpen(false);
 								}}
-							>
-								<TextField label="Project name" name="project" required />
-							</form>
-						) : undefined
+							/>
+						)
 					}
 				/>
 			</HoverCardGroup>

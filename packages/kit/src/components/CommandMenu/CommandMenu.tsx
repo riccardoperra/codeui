@@ -1,5 +1,6 @@
 import type { DialogContentProps } from "@kobalte/core/dialog";
 import {
+	createContext,
 	createEffect,
 	createMemo,
 	createSignal,
@@ -7,6 +8,7 @@ import {
 	For,
 	Show,
 	untrack,
+	useContext,
 } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { Button } from "../Button/Button";
@@ -78,20 +80,60 @@ export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<
 	backLabel?: string;
 	pageLabel?: (page: Page) => string;
 	header?: JSX.Element;
-	/** Replaces the entire footer, including actions. Pass null to hide it. */
+	/** Replaces the default list footer. Pass null to hide it. */
 	footer?: JSX.Element;
-	/** End-aligned controls beside the default key hints, including on custom pages. */
-	footerActions?: JSX.Element;
 	/** Replaces the search and results, for example with a form. */
 	body?: JSX.Element;
 	renderItem?: (item: T) => JSX.Element;
 	renderGroup?: (group: CommandGroup<T>) => JSX.Element;
 };
 
+const PaletteContext = createContext<{
+	canGoBack: () => boolean;
+	footerClass: () => string | undefined;
+}>();
+
+/** Place inside a custom page or form to keep actions beside the Escape hint. */
+export function CommandPaletteFooter(props: {
+	children?: JSX.Element;
+	navigation?: boolean;
+}) {
+	const palette = useContext(PaletteContext);
+	if (!palette)
+		throw new Error("[codeui] CommandPaletteFooter requires a CommandPalette");
+	return (
+		<P.Footer class={palette.footerClass()}>
+			<Show when={props.navigation}>
+				<span>
+					<Kbd size="md">↑</Kbd> <Kbd size="md">↓</Kbd> Navigate
+				</span>
+				<span>
+					<Kbd size="md">Enter</Kbd> Select
+				</span>
+			</Show>
+			<span>
+				<Kbd size="md">Esc</Kbd> {palette.canGoBack() ? "Back" : "Close"}
+			</span>
+			<Show when={props.children}>
+				{controls => <div class="cui-commandmenu-actions">{controls()}</div>}
+			</Show>
+		</P.Footer>
+	);
+}
+
 export function CommandPalette<T extends CommandItem, Page = string>(
 	props: CommandPaletteProps<T, Page>,
 ) {
-	return <Menu {...props} items={props.palette.items()} query={props.palette.query()} />;
+	return (
+		<PaletteContext
+			value={{
+				canGoBack: props.palette.canGoBack,
+				footerClass: () => props.classes?.footer,
+			}}
+		>
+			<Menu {...props} items={props.palette.items()} query={props.palette.query()} />
+		</PaletteContext>
+	);
 }
 
 function PagePath<T extends CommandItem, Page>(
@@ -189,9 +231,6 @@ function Menu<T extends CommandItem, Page>(
 ) {
 	const palette = props.palette;
 	const footer = createMemo(() => (props.open ? props.footer : undefined));
-	const actions = createMemo(() =>
-		props.open && footer() === undefined ? props.footerActions : undefined,
-	);
 	const body = createMemo(() => {
 		const content = props.open ? props.body : undefined;
 		return content === false ? undefined : content;
@@ -479,25 +518,10 @@ function Menu<T extends CommandItem, Page>(
 						</div>
 					</Show>
 					<Show
-						when={palette && footer() === undefined && (body() == null || actions())}
+						when={palette && footer() === undefined && body() == null}
 						fallback={footer()}
 					>
-						<P.Footer class={classes("footer")}>
-							<Show when={body() == null}>
-								<span>
-									<Kbd size="md">↑</Kbd> <Kbd size="md">↓</Kbd> Navigate
-								</span>
-								<span>
-									<Kbd size="md">Enter</Kbd> Select
-								</span>
-							</Show>
-							<span>
-								<Kbd size="md">Esc</Kbd> {palette?.canGoBack() ? "Back" : "Close"}
-							</span>
-							<Show when={actions()}>
-								{controls => <div class="cui-commandmenu-actions">{controls()}</div>}
-							</Show>
-						</P.Footer>
+						<CommandPaletteFooter navigation />
 					</Show>
 				</P.Content>
 			</P.Portal>

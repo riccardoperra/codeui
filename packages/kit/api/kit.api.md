@@ -4973,15 +4973,18 @@ export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<Com
     backLabel?: string;
     pageLabel?: (page: Page) => string;
     header?: JSX.Element;
-    /** Replaces the entire footer, including actions. Pass null to hide it. */
+    /** Replaces the default list footer. Pass null to hide it. */
     footer?: JSX.Element;
-    /** End-aligned controls beside the default key hints, including on custom pages. */
-    footerActions?: JSX.Element;
     /** Replaces the search and results, for example with a form. */
     body?: JSX.Element;
     renderItem?: (item: T) => JSX.Element;
     renderGroup?: (group: CommandGroup<T>) => JSX.Element;
 };
+/** Place inside a custom page or form to keep actions beside the Escape hint. */
+export declare function CommandPaletteFooter(props: {
+    children?: JSX.Element;
+    navigation?: boolean;
+}): JSX.Element;
 export declare function CommandPalette<T extends CommandItem, Page = string>(props: CommandPaletteProps<T, Page>): JSX.Element;
 /**
  * A searchable list of commands in a dialog, for a shortcut such as Cmd+K
@@ -8674,7 +8677,7 @@ export type { ComboboxProps, ComboboxClasses, ComboboxOption, ComboboxOptionsCon
 ## ready/command-menu.d.ts
 
 ```ts
-export { CommandMenu, CommandPalette, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
+export { CommandMenu, CommandPalette, CommandPaletteFooter, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
 export type { CommandItem, CommandMenuProps, CommandPaletteProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
 export { createCommandPalette } from "../components/CommandMenu/createCommandPalette.js";
 export type { CommandEntry, CommandGroup, CommandPaletteOptions, CommandPaletteState, } from "../components/CommandMenu/createCommandPalette.js";

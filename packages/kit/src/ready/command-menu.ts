@@ -1,6 +1,7 @@
 export {
 	CommandMenu,
 	CommandPalette,
+	CommandPaletteFooter,
 	CommandMenuParts,
 	commandMenuStyles,
 	filterCommandItems,
