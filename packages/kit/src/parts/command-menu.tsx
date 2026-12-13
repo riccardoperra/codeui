@@ -337,6 +337,12 @@ export function Shortcut(props: ShortcutProps) {
 	return <span {...others} {...partAttributes("shortcut", props)} />;
 }
 
+export type PreviewProps = ComponentProps<"div">;
+export function Preview(props: PreviewProps) {
+	const others = omit(props, "class");
+	return <div {...others} {...partAttributes("preview", props)} />;
+}
+
 export type FooterProps = ComponentProps<"div">;
 export function Footer(props: FooterProps) {
 	const others = omit(props, "class");
@@ -378,4 +384,5 @@ export const CommandMenuParts = {
 	Shortcut,
 	Empty,
 	Footer,
+	Preview,
 };

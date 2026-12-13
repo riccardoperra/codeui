@@ -663,7 +663,9 @@
 			"TriggerProps": "components/command-menu#trigger",
 			"useCommandMenuContext": "components/command-menu#usecommandmenucontext",
 			"Footer": "components/command-menu#footer",
-			"FooterProps": "components/command-menu#footer"
+			"FooterProps": "components/command-menu#footer",
+			"Preview": "components/command-menu#preview",
+			"PreviewProps": "components/command-menu#preview"
 		},
 		"@codeui/solid/dialog/parts": {
 			"Body": "components/dialog#body",

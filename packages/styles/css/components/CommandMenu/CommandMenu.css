@@ -10,6 +10,7 @@
   /* The Solid panel also carries Dialog's base class. */
   .cui-commandmenu-content,
   .cui-dialog-panel.cui-commandmenu-content {
+    --cui-commandmenu-list-height: calc(6 * var(--cui-control-height-sm) + var(--cui-space-4));
     --cui-dialog-panel-radius: var(--cui-component-command-menu-content-panel-radius);
     position: fixed;
     left: 50%;
@@ -33,6 +34,57 @@
       top: var(--cui-space-2);
       bottom: auto;
     }
+  }
+  .cui-commandmenu-content.cui-commandmenu-top {
+    --cui-commandmenu-offset: min(18dvh, 10rem);
+    top: var(--cui-commandmenu-offset);
+    bottom: auto;
+    max-height: calc(100dvh - var(--cui-commandmenu-offset) - var(--cui-space-4));
+
+    @media (max-width: 768px) {
+      --cui-commandmenu-offset: var(--cui-space-2);
+    }
+  }
+  .cui-commandmenu-top .cui-commandmenu-search {
+    order: -1;
+  }
+  .cui-commandmenu-content.cui-commandmenu-center {
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+  .cui-commandmenu-content.cui-commandmenu-bottom {
+    top: auto;
+    bottom: var(--cui-space-4);
+  }
+  .cui-commandmenu-content.cui-commandmenu-split {
+    width: min(56rem, calc(100vw - 2 * var(--cui-space-4)));
+  }
+  .cui-commandmenu-results, .cui-commandmenu-text {
+    display: contents;
+  }
+  .cui-commandmenu-split .cui-commandmenu-results {
+    display: flex;
+    min-height: 0;
+    gap: var(--cui-space-2);
+    max-height: var(--cui-commandmenu-list-height);
+  }
+  .cui-commandmenu-split .cui-commandmenu-listbox {
+    min-width: 0;
+    flex: 1;
+  }
+  .cui-commandmenu-preview {
+    box-sizing: border-box;
+    width: 40%;
+    min-width: 0;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
+    padding: var(--cui-space-3);
+    background: var(--cui-surface-canvas);
+    border-radius: var(--cui-radius-md);
+    color: var(--cui-text-muted);
   }
   .cui-commandmenu-title {
     position: absolute;
@@ -85,7 +137,7 @@
     padding: 0;
     list-style: none;
     outline: none;
-    max-height: calc(6 * var(--cui-control-height-sm) + var(--cui-space-4));
+    max-height: var(--cui-commandmenu-list-height);
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-block: var(--cui-space-2);
@@ -172,6 +224,66 @@
       font-size: var(--cui-font-size-md);
     }
     .cui-commandmenu-hint {
+      display: none;
+    }
+  }
+  .cui-commandmenu-content.cui-commandmenu-multiline {
+    --cui-commandmenu-list-height: calc(6 * (var(--cui-control-height-sm) + var(--cui-space-4)) + var(--cui-space-4));
+  }
+  .cui-commandmenu-multiline .cui-commandmenu-text {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+    gap: var(--cui-space-0-5);
+    padding-block: var(--cui-space-1-5);
+  }
+  .cui-commandmenu-multiline .cui-commandmenu-item-description {
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  @media (max-width: 768px) {
+    .cui-commandmenu-split .cui-commandmenu-results {
+      flex-direction: column;
+      max-height: none;
+    }
+    .cui-commandmenu-split .cui-commandmenu-listbox {
+      flex: 1 1 auto;
+    }
+    .cui-commandmenu-preview {
+      flex-shrink: 0;
+      width: 100%;
+      max-height: 20dvh;
+    }
+    .cui-commandmenu-text {
+      flex: 1;
+      display: grid;
+      min-width: 0;
+      gap: var(--cui-space-0-5);
+      padding-block: var(--cui-space-1-5);
+    }
+    .cui-commandmenu-text .cui-commandmenu-item-description {
+      max-width: 100%;
+    }
+    .cui-commandmenu-text .cui-commandmenu-item-label {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .cui-commandmenu-item .cui-commandmenu-shortcut {
+      display: none;
+    }
+    .cui-commandmenu-search-input::placeholder {
+      text-overflow: ellipsis;
+    }
+  }
+  @media (max-width: 768px) and (max-height: 480px) {
+    .cui-commandmenu-split .cui-commandmenu-footer {
       display: none;
     }
   }

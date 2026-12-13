@@ -400,13 +400,14 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
 
 ### 9.6 Command menu
 
-`Mod+K` everywhere. Bottom centre, 16px from the edge, `min(640px, …)`, radius 22, padding 8, six rows at the shared sm height, no scrim. Grouped under Meta 600 labels. The highlighted row has field fill, previews on the content, Enter applies, Escape restores. A one-line hint in the input row: `↑↓ preview · ↵ apply · esc cancel`. It lists every visible option, action and setting, read from the same data as the controls.
+`Mod+K` everywhere. Default to bottom centre, 16px from the edge on desktop and top centre, 8px from the edge on phones. Use top centre for multi-page search so the input stays still as the results change. Place the path below the input there. Use centre for a fixed-size picker. Width `min(640px, …)`, radius 22, padding 8, six standard rows at the shared sm height, no scrim. Grouped under Meta 600 labels. The highlighted row has field fill, previews on the content, Enter applies, Escape restores. It lists every visible option, action and setting, read from the same data as the controls.
 
 - A group label in a menu has about `--cui-space-2` above it and `--cui-space-1` below. The first label adds no space above.
   <!-- 2026-11-26: "il padding-top di skills etc mi sembra troppo, alleggeriamolo" -->
 - The key hints sit in a footer row of keycaps (`↑↓ Navigate`, `↵ Run`, `esc Close`), not in the input row.
   <!-- 2026-11-26: "Mi piace tantissimo questo dropdown fatto cosi per lo slash menu" -->
-- Rows are icon, name, then the description on the right. The highlighted row's full description opens in a hover card that follows the arrow keys.
+- Place the icon before the name. Short descriptions go on the right. Longer descriptions can wrap to two lines below the name. On phones, move descriptions below the name, wrap the name to two lines and hide per-row shortcuts.
+- An optional preview follows the highlight beside the results, below them on phones. The split layout can grow to 56rem. The preview scrolls independently and leaves focus in search.
 
 ### 9.7 Actions in dialogs and toasts
 

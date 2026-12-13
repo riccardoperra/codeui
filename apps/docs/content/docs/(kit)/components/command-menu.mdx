@@ -43,6 +43,14 @@ Use `palette.register(page => items)` to contribute commands from a plugin or an
 - Use `body` for a form or another custom view. Return `undefined` on list pages. The path stays visible above the form.
 - Use `limit` to cap the rows after filtering. `palette.count()` includes every match. Show the count and prompt people to narrow their search when results exceed the limit. For server-ranked data, provide `filter: items => items` and read `palette.query()` in your data loader.
 
+### Placement and details
+
+Both `CommandMenu` and `CommandPalette` accept `placement="top"`, `"center"` or `"bottom"`. Omit it for bottom centre on desktop and top centre on phones. Use `"top"` for multi-page palettes. The path appears below search so the input stays put as you navigate.
+
+Set `descriptionLines={2}` to wrap descriptions below the label. On phones, labels can wrap to two lines, descriptions always sit below them and row shortcuts are hidden. Use a short placeholder such as “Search…” on narrow screens.
+
+Choose Switch thread in the demo to try `renderPreview`. It receives the highlighted item and moves below the results on phones. Keep the preview read-only so people can continue typing. Clear the prop on pages that do not need a preview.
+
 ### Use the controller alone
 
 Import from `@codeui/solid/command-menu/state` to avoid loading components or CSS. Entries need only `id` and `textValue`. Use `palette.groups()` for grouped results, `palette.setQuery(text)` to search, and `palette.select(item, run)` to navigate or run an enabled command. Your view owns focus and keyboard events. Use `groupCommandItems(items)` to group an existing array without creating a controller.
@@ -86,9 +94,10 @@ const palette = createCommandPalette({
 | `ItemIndicator` | `div` | `itemIndicator` | `commandmenu-item-indicator` | `aria-hidden` |
 | `Shortcut` | `span` | `shortcut` | `commandmenu-shortcut` | none |
 | `Empty` | `div` | `empty` | `commandmenu-empty` | `status` |
+| `Preview` | `div` | `preview` | `commandmenu-preview` | none |
 | `Footer` | `div` | `footer` | `commandmenu-footer` | none |
 
-The ready `CommandMenu` renders every part except `Trigger` and `Overlay`. The app opens the menu from its own shortcut, and the menu has no scrim so the content behind it stays visible as the preview.
+The ready `CommandMenu` omits `Trigger`, `Overlay` and `Footer`. Both ready components render `Preview` only when requested. The app opens the menu from its own shortcut, and the menu has no scrim so the content behind it stays visible as the preview.
 
 ## Variants
 
@@ -223,6 +232,10 @@ Renders the list of options as a Kobalte combobox listbox. It shows six rows, th
 ### `Overlay`
 
 Renders a fixed, full-screen layer behind the panel, as a Kobalte dialog overlay. It has no fill. The design has no scrim for the command menu, so the ready component does not render it.
+
+### `Preview`
+
+Use `Preview` for details about the highlighted command. It accepts native div props. The ready components handle the split layout and highlight changes through `renderPreview`.
 
 ### `Portal`
 

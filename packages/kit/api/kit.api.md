@@ -1220,6 +1220,7 @@ export declare const itemLabel: string;
 export declare const leading: string;
 export declare const listbox: string;
 export declare const overlay: string;
+export declare const preview: string;
 export declare const search: string;
 export declare const searchInput: string;
 export declare const shortcut: string;
@@ -3441,6 +3442,7 @@ export declare const commandMenuParts: {
     readonly shortcut: "commandmenu-shortcut";
     readonly empty: "commandmenu-empty";
     readonly footer: "commandmenu-footer";
+    readonly preview: "commandmenu-preview";
 };
 export type CommandMenuPart = keyof typeof commandMenuParts;
 export type CommandMenuClasses = Partial<Record<CommandMenuPart, string>>;
@@ -4940,6 +4942,12 @@ export type CommandMenuProps<T extends CommandItem> = {
     items: readonly T[];
     /** The accessible name of the dialog, the search field and the list. Not shown. */
     title: JSX.Element;
+    /** Defaults to bottom on desktop and top on phones. */
+    placement?: "top" | "center" | "bottom";
+    /** Two lines place the description below the label. */
+    descriptionLines?: 1 | 2;
+    /** Show details for the highlighted command alongside the results. */
+    renderPreview?: (item: T) => JSX.Element;
     placeholder?: string;
     /** Key hints shown at the end of the search field, such as "↑↓ preview · ↵ apply · esc cancel". */
     hint?: JSX.Element;
@@ -7710,6 +7718,8 @@ export type ItemIndicatorProps<T extends ValidComponent = "div"> = K.ComboboxIte
 export declare function ItemIndicator<T extends ValidComponent = "div">(props: PolymorphicProps<T, ItemIndicatorProps<T>>): JSX.Element;
 export type ShortcutProps = ComponentProps<"span">;
 export declare function Shortcut(props: ShortcutProps): JSX.Element;
+export type PreviewProps = ComponentProps<"div">;
+export declare function Preview(props: PreviewProps): JSX.Element;
 export type FooterProps = ComponentProps<"div">;
 export declare function Footer(props: FooterProps): JSX.Element;
 export type EmptyProps = ComponentProps<"div">;
@@ -7737,6 +7747,7 @@ export declare const CommandMenuParts: {
     Shortcut: typeof Shortcut;
     Empty: typeof Empty;
     Footer: typeof Footer;
+    Preview: typeof Preview;
 };
 ```
 

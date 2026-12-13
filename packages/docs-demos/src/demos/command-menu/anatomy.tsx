@@ -67,6 +67,7 @@ export default function CommandMenuAnatomy() {
 									<M.Hint>↑↓ preview · ↵ apply · esc cancel</M.Hint>
 								</M.Search>
 								<M.Listbox aria-label="Commands" />
+								{index() === 0 ? <M.Preview>PNG · 1280 × 720</M.Preview> : null}
 								<M.Empty>No command matches</M.Empty>
 								{index() === 0 ? <M.Footer>Press Enter to run a command</M.Footer> : null}
 							</M.Content>

@@ -87,11 +87,11 @@ Escape closes only the innermost layer. In CodeImage, pressing Escape on a segme
 
 ## Command menu
 
-`⌘K`, or `Ctrl+K` outside Apple platforms, opens the command menu in every layout. It floats at the bottom centre, six rows tall, with no scrim, so the content stays in view while you browse.
+`⌘K`, or `Ctrl+K` outside Apple platforms, opens the command menu in every layout. It fits six standard rows and has no scrim. The default is bottom centre on desktop and top centre on phones. Choose top centre for multi-page search. The path sits below search so the field stays still as results change. Centre placement works for a fixed-size picker.
 
 It lists every option of every visible control, every action and every setting. It reads the same data as the controls, so a new setting appears in it without extra work. Moving through the rows previews each option on the content. Enter applies it and Escape puts the old value back. A footer row of keycaps says so: `↑↓ Navigate · ↵ Apply · esc Close`.
 
-Rows are an icon, the name, and the description on the right. The highlighted row's full description opens in a hover card that follows the arrow keys. A group label has about `--cui-space-2` above it and `--cui-space-1` below, and the first label adds nothing above.
+Rows show an icon, a name and a short description on the right. Longer descriptions can take two lines below the name. On phones the description moves under the name, the name can wrap to two lines and row shortcuts disappear. An optional preview follows the highlight beside the list or below it on phones. It scrolls independently. The split panel can grow to 56rem. A group label has about `--cui-space-2` above it and `--cui-space-1` below, and the first label adds nothing above.
 
 ## Actions in dialogs and toasts
 

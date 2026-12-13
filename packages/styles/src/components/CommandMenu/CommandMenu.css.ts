@@ -11,6 +11,7 @@ export const itemLabel: string = "cui-commandmenu-item-label";
 export const leading: string = "cui-commandmenu-leading";
 export const listbox: string = "cui-commandmenu-listbox";
 export const overlay: string = "cui-commandmenu-overlay";
+export const preview: string = "cui-commandmenu-preview";
 export const search: string = "cui-commandmenu-search";
 export const searchInput: string = "cui-commandmenu-search-input";
 export const shortcut: string = "cui-commandmenu-shortcut";

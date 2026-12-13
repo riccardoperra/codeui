@@ -1,4 +1,4 @@
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { createSignal, flush, onCleanup } from "solid-js";
 import { CommandPalette, createCommandPalette } from "../src/ready/command-menu";
@@ -205,4 +205,95 @@ it("keeps server ordering and skips disabled commands in a headless palette", ()
 	palette.select(first, run);
 	palette.select(second, run);
 	expect(run).toHaveBeenCalledExactlyOnceWith(second);
+});
+
+it("anchors the search field across filtering and page changes and respects explicit placement", async () => {
+	await page.viewport(1024, 768);
+	const [placement, setPlacement] = createSignal<"top" | "center" | "bottom">("top");
+	const palette = createCommandPalette({
+		root: "home",
+		items: page => (page === "home" ? actions : [entry("CodeUI")]),
+		pageFor: item => (item.id === "New thread" ? "projects" : undefined),
+	});
+	render(() => (
+		<CommandPalette
+			palette={palette}
+			placement={placement()}
+			open
+			title="Search"
+			pageLabel={page => page}
+			onOpenChange={() => {}}
+			onSelect={() => {}}
+		/>
+	));
+	const input = screen.getByRole("combobox");
+	await expectFocus(input);
+	const dialog = screen.getByRole("dialog");
+	const bounds = () => dialog.getBoundingClientRect();
+	const y = input.getBoundingClientRect().top;
+	expect(bounds().left + bounds().width / 2).toBe(innerWidth / 2);
+	expect(bounds().top).toBeLessThan(innerHeight / 4);
+	await userEvent.keyboard("new{Enter}");
+	await screen.findByRole("option", { name: "CodeUI" });
+	expect(input.getBoundingClientRect().top).toBe(y);
+	expect(dialog.getAnimations()).toHaveLength(0);
+	await userEvent.keyboard("{Escape}");
+	expect(input.getBoundingClientRect().top).toBe(y);
+	flush(() => setPlacement("center"));
+	expect(bounds().top + bounds().height / 2).toBeCloseTo(innerHeight / 2, 0);
+	flush(() => setPlacement("bottom"));
+	expect(innerHeight - bounds().bottom).toBe(16);
+});
+
+it("previews only the active result and keeps long descriptions readable on phones", async () => {
+	await page.viewport(1024, 768);
+	const description =
+		"Look through project files and jump directly to a matching line. ".repeat(5);
+	const palette = createCommandPalette({
+		root: "home",
+		items: () => actions.map(item => ({ ...item, description, shortcut: "⌘ K" })),
+	});
+	render(() => (
+		<CommandPalette
+			palette={palette}
+			open
+			placement="top"
+			descriptionLines={2}
+			renderPreview={item => <strong>Preview of {item.id}</strong>}
+			title="Search"
+			emptyContent="No results"
+			onOpenChange={() => {}}
+			onSelect={() => {}}
+		/>
+	));
+	const input = screen.getByRole("combobox");
+	await expectFocus(input);
+	const list = screen.getByRole("listbox");
+	const preview = await screen.findByText("Preview of New thread");
+	expect(preview.getBoundingClientRect().left).toBeGreaterThan(
+		list.getBoundingClientRect().right,
+	);
+	await userEvent.keyboard("{ArrowDown}");
+	const next = await screen.findByText("Preview of New project");
+	expect(preview).not.toBeInTheDocument();
+	try {
+		await page.viewport(390, 844);
+		const dialog = screen.getByRole("dialog");
+		expect(dialog.getBoundingClientRect().top).toBe(8);
+		expect(dialog.scrollWidth).toBe(dialog.clientWidth);
+		expect(next.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+			list.getBoundingClientRect().bottom,
+		);
+		const detail = screen.getAllByText(description.trim())[0];
+		expect(detail.clientHeight).toBeCloseTo(
+			parseFloat(getComputedStyle(detail).lineHeight) * 2,
+			0,
+		);
+		expect(screen.getAllByText("⌘ K")[0]).not.toBeVisible();
+		await userEvent.keyboard("zzz");
+		await screen.findByText("No results");
+		expect(next).not.toBeInTheDocument();
+	} finally {
+		await page.viewport(1024, 768);
+	}
 });

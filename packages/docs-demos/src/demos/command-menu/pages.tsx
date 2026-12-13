@@ -18,6 +18,7 @@ const actions: Action[] = [
 		label: "New thread",
 		group: "Actions",
 		next: "projects",
+		description: "Choose a project or create one",
 	},
 	{
 		id: "threads",
@@ -25,6 +26,7 @@ const actions: Action[] = [
 		label: "Switch thread",
 		group: "Actions",
 		next: "threads",
+		description: "Find a recent conversation",
 	},
 	{
 		id: "settings",
@@ -86,6 +88,22 @@ export default function PagesDemo() {
 			<span role="status">{result()}</span>
 			<CommandPalette
 				palette={palette}
+				placement="top"
+				descriptionLines={2}
+				renderPreview={
+					palette.page() === "threads"
+						? item => (
+								<Stack gap="2">
+									<strong>{item.label}</strong>
+									<span>
+										{item.id === "Review keyboard shortcuts"
+											? "Check whether Escape returns to the previous page."
+											: "Keep the highlighted file in view when more results arrive."}
+									</span>
+								</Stack>
+							)
+						: undefined
+				}
 				open={open()}
 				onOpenChange={setOpen}
 				title={titles[palette.page()]}

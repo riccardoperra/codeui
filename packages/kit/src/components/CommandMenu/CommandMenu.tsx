@@ -43,6 +43,12 @@ export type CommandMenuProps<T extends CommandItem> = {
 	items: readonly T[];
 	/** The accessible name of the dialog, the search field and the list. Not shown. */
 	title: JSX.Element;
+	/** Defaults to bottom on desktop and top on phones. */
+	placement?: "top" | "center" | "bottom";
+	/** Two lines place the description below the label. */
+	descriptionLines?: 1 | 2;
+	/** Show details for the highlighted command alongside the results. */
+	renderPreview?: (item: T) => JSX.Element;
 	placeholder?: string;
 	/** Key hints shown at the end of the search field, such as "↑↓ preview · ↵ apply · esc cancel". */
 	hint?: JSX.Element;
@@ -230,10 +236,10 @@ function Menu<T extends CommandItem, Page>(
 			),
 	);
 	let closedByMenu = false;
-	let highlighted: T | undefined;
+	const [highlighted, setHighlighted] = createSignal<T>();
 	const reportHighlight = (item: T | undefined) => {
-		if (highlighted === item) return;
-		highlighted = item;
+		if (untrack(highlighted) === item) return;
+		setHighlighted(() => item);
 		if (item) palette?.highlight(item.id);
 		props.onHighlightChange?.(item);
 	};
@@ -267,7 +273,13 @@ function Menu<T extends CommandItem, Page>(
 		>
 			<P.Portal mount={props.mount}>
 				<P.Content<T, CommandGroup<T>>
-					class={mergeClasses(props.class, classes("content"))}
+					class={mergeClasses(
+						props.class,
+						classes("content"),
+						props.placement && `cui-commandmenu-${props.placement}`,
+						props.descriptionLines === 2 && "cui-commandmenu-multiline",
+						props.renderPreview && body() == null && "cui-commandmenu-split",
+					)}
 					aria-labelledby={titleId}
 					options={body() == null ? groups() : []}
 					optionValue="id"
@@ -325,12 +337,14 @@ function Menu<T extends CommandItem, Page>(
 								<Show when={hasLeading().has(item)}>
 									<P.Leading class={classes("leading")}>{item.leading}</P.Leading>
 								</Show>
-								<P.ItemLabel class={classes("itemLabel")}>{item.label}</P.ItemLabel>
-								<Show when={item.description}>
-									<P.ItemDescription class={classes("itemDescription")}>
-										{item.description}
-									</P.ItemDescription>
-								</Show>
+								<div class="cui-commandmenu-text">
+									<P.ItemLabel class={classes("itemLabel")}>{item.label}</P.ItemLabel>
+									<Show when={item.description}>
+										<P.ItemDescription class={classes("itemDescription")}>
+											{item.description}
+										</P.ItemDescription>
+									</Show>
+								</div>
 								<Show when={item.current}>
 									<P.ItemIndicator forceMount class={classes("itemIndicator")}>
 										<CheckIcon />
@@ -390,22 +404,31 @@ function Menu<T extends CommandItem, Page>(
 							</Show>
 						</P.Search>
 						{props.header}
-						<P.Listbox
-							aria-labelledby={titleId}
-							class={classes("listbox")}
-							ref={element => {
-								list = element;
-							}}
-							onScroll={event => {
-								if (palette)
-									offsets.set(palette.path().at(-1)!, event.currentTarget.scrollTop);
-							}}
-						/>
-						<Show when={props.emptyContent}>
-							{emptyContent => (
-								<P.Empty class={classes("empty")}>{emptyContent()}</P.Empty>
-							)}
-						</Show>
+						<div class="cui-commandmenu-results">
+							<P.Listbox
+								aria-labelledby={titleId}
+								class={classes("listbox")}
+								ref={element => {
+									list = element;
+								}}
+								onScroll={event => {
+									if (palette)
+										offsets.set(palette.path().at(-1)!, event.currentTarget.scrollTop);
+								}}
+							/>
+							<Show when={props.emptyContent}>
+								{emptyContent => (
+									<P.Empty class={classes("empty")}>{emptyContent()}</P.Empty>
+								)}
+							</Show>
+							<Show when={props.renderPreview && highlighted()} keyed>
+								{item => (
+									<P.Preview class={classes("preview")}>
+										{props.renderPreview?.(item)}
+									</P.Preview>
+								)}
+							</Show>
+						</div>
 					</Show>
 					<Show when={body() != null}>
 						<div
