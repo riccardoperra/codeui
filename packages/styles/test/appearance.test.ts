@@ -12,6 +12,8 @@ import { switchStyleProps } from "@codeui/styles/switch";
 describe("published appearance helpers", () => {
 	it("keeps island appearance and content spacing on separate elements", () => {
 		expect(islandStyleProps()).toEqual(islandStyleProps.root());
+		expect(islandStyleProps()["data-variant"]).toBe("main");
+		expect(islandStyleProps({ variant: "default" })["data-variant"]).toBe("default");
 		expect(islandStyleProps.root({ variant: "inset" })).toEqual({
 			class: "cui-island",
 			"data-cui": "island",

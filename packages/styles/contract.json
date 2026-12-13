@@ -238,7 +238,9 @@
         "scrollThumbHover": "var(--cui-surface-scroll-thumb-hover)",
         "secondary": "var(--cui-surface-secondary)",
         "toast": "var(--cui-surface-toast)",
-        "track": "var(--cui-surface-track)"
+        "track": "var(--cui-surface-track)",
+        "group": "var(--cui-surface-group)",
+        "inset": "var(--cui-surface-inset)"
       },
       "text": {
         "default": "var(--cui-text-default)",
@@ -1709,13 +1711,13 @@
       "default": {
         "class": "cui-island",
         "data-cui": "island",
-        "data-variant": "default"
+        "data-variant": "main"
       },
       "root": {
         "default": {
           "class": "cui-island",
           "data-cui": "island",
-          "data-variant": "default"
+          "data-variant": "main"
         }
       },
       "content": {
@@ -4026,15 +4028,16 @@
         "variant": {
           "kind": "enum",
           "values": [
+            "main",
             "default",
             "inset",
             "raised"
           ],
           "base": {
-            "value": "default",
+            "value": "main",
             "class": "cui-island"
           },
-          "default": "default"
+          "default": "main"
         },
         "padding": {
           "kind": "enum",

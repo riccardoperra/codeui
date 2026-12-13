@@ -43,6 +43,7 @@ const adapterAttributes = new Set([
 ]);
 const dateSegmentAttributes = new Set(["data-separator", "data-type"]);
 const componentAdapterAttributes = {
+	island: new Set(["data-island-edge"]),
 	"checkbox-group": new Set(["data-orientation"]),
 	"color-slider": new Set(["data-orientation"]),
 	"color-swatch-picker": new Set(["data-layout"]),

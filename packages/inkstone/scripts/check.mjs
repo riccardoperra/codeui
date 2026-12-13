@@ -66,20 +66,24 @@ function styleRules(css) {
 	return rules;
 }
 
-const grayFloor = palette.gray[950].$value.hex;
+const obsidianShades = {
+	"surface.panel": "#000000",
+	"surface.inset": "#0c0c0c",
+	"surface.canvas": "#141414",
+};
 const sources = {
 	obsidian: (path, value) =>
 		typeof value === "string"
 			? assert.match(value, /^\{palette\.gray\.\d+\}$/, `obsidian ${path} uses the grey ramp`)
-			: assert(value.hex < grayFloor, `obsidian ${path} is raw only below gray.950`),
+			: assert.equal(value.hex, obsidianShades[path], `obsidian ${path} must use an approved island shade`),
 	"iris-light": (path, value) => assert.match(String(value), /^\{palette\.iris\.\d+\}$/, `iris-light ${path} uses the iris ramp`),
 	"iris-dark": (path, value) => assert.match(String(value), /^\{palette\.iris\.\d+\}$/, `iris-dark ${path} uses the iris ramp`),
 };
 /** Obsidian raises its islands above a black page; Iris carves them like Inkstone. `depth` is the least island-to-page contrast. */
-const islands = { obsidian: { raised: true, depth: 1.2 }, iris: { raised: false, depth: 1.05 } };
-const surfaces = { page: "surface-panel", island: "surface-canvas", field: "surface-input", floating: "surface-dialog", hover: "surface-field-hover" };
+const islands = { obsidian: { raised: true, depth: 1.13 }, iris: { raised: false, depth: 1.05 } };
+const surfaces = { page: "surface-panel", island: "surface-canvas", group: "surface-group", inset: "surface-inset", field: "surface-input", floating: "surface-dialog", hover: "surface-field-hover" };
 const everywhere = Object.keys(surfaces);
-const resting = ["page", "island", "field"];
+const resting = ["page", "island", "group", "inset", "field"];
 const contrastTargets = [
 	["text-default", everywhere, 4.5],
 	["text-muted", everywhere, 4.5],
@@ -119,6 +123,10 @@ for (const [name, contexts] of Object.entries(palettes)) {
 		assert(wcag(brand.text, brand.base) >= 4.5, `${name} ${mode} brand label`);
 		for (const surface of [...resting, "floating"])
 			assert(wcag(brand.base, value(surfaces[surface])) >= 3, `${name} ${mode} brand fill on ${surface}`);
+		if (name === "obsidian") {
+			const layers = ["panel", "inset", "canvas", "group", "dialog", "input"].map(key => value("surface-" + key));
+			assert(layers.every((fill, i) => !i || wcag(fill, "#fff") < wcag(layers[i - 1], "#fff")), "Obsidian surfaces get lighter with depth");
+		}
 		const island = wcag(value("surface-canvas"), "#fff");
 		const page = wcag(value("surface-panel"), "#fff");
 		const depth = wcag(value("surface-canvas"), value("surface-panel"));

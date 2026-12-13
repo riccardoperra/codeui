@@ -5,16 +5,25 @@
 		box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
 	}
 
-	.cui-island[data-variant="inset"] {
-		background-color: var(--cui-surface-panel);
+	.cui-island:is([data-variant="default"], [data-variant="inset"], [data-variant="raised"]) {
 		border-radius: var(--cui-radius-card);
 		box-shadow: none;
 	}
 
+	.cui-island[data-variant="default"] {
+		background-color: var(--cui-surface-group);
+	}
+
+	.cui-island[data-variant="inset"] {
+		background-color: var(--cui-surface-inset);
+	}
+
 	.cui-island[data-variant="raised"] {
 		background-color: var(--cui-surface-dialog);
-		border-radius: var(--cui-radius-card);
-		box-shadow: none;
+	}
+
+	.cui-island[data-island-edge] {
+		box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-menu);
 	}
 
 	.cui-island-content {

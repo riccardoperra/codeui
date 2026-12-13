@@ -155,6 +155,14 @@ export const themeValues = {
 		"track": {
 			"dark": "#8c8c8c",
 			"light": "#666666"
+		},
+		"group": {
+			"dark": "#1c1c1c",
+			"light": "#fafafa"
+		},
+		"inset": {
+			"dark": "#1c1c1c",
+			"light": "#fafafa"
 		}
 	},
 	"text": {

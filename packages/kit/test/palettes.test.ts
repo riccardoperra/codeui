@@ -25,7 +25,7 @@ const inkstone = (mode: "light" | "dark") => ({
 const EXPECTED = {
 	"Inkstone light": inkstone("light"),
 	"Inkstone dark": inkstone("dark"),
-	Obsidian: { page: "#000000", island: "#1c1c1c", field: "#292929", edge: "#292929" },
+	Obsidian: { page: "#000000", island: "#141414", field: "#292929", edge: "#292929" },
 	"Iris light": { page: "#f3f2ff", island: "#eae8fe", field: "#dfdcfa", edge: "#0000" },
 	"Iris dark": { page: "#242232", island: "#191825", field: "#2c293d", edge: "#0000" },
 };

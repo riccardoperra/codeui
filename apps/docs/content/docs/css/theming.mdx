@@ -38,7 +38,9 @@ This example uses Obsidian’s page, island, and field values as a starting poin
 [data-cui-theme="dark"] {
   &[data-app-palette="black"] {
     --cui-surface-panel: #000000;
-    --cui-surface-canvas: #1c1c1c;
+    --cui-surface-canvas: #141414;
+    --cui-surface-group: #1c1c1c;
+    --cui-surface-inset: #0c0c0c;
     --cui-surface-input: #292929;
     --cui-border-island: #292929;
   }
@@ -57,7 +59,7 @@ Set both attributes on the same element. Use `<html>` for the whole page or a wr
 
 Load `@codeui/styles/theme.css` and `@codeui/styles/island.css`, or use `@codeui/styles/all.css`. The [Solid component](/docs/components/island) loads its styles automatically.
 
-Apply `.cui-island` to a panel. Use `data-variant="inset"` on a nested island for the page fill. Add [island content](/docs/css/components/island) only where you need padding.
+Apply `.cui-island` to a panel. Use `data-variant="default"` for a nested group or `data-variant="inset"` for recessed content. Add [island content](/docs/css/components/island) only where you need padding.
 
 ### Obsidian
 

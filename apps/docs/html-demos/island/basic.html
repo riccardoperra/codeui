@@ -1,15 +1,22 @@
 <aside class="cui-island" data-cui="island" aria-label="Workspace">
   <div class="cui-island-content" data-cui="island-content">
     <div style="display: grid; gap: var(--cui-space-3)">
-      <strong>Workspace · Default</strong>
-      <div class="cui-island" data-cui="island" data-variant="inset">
+      <strong>Workspace · Main</strong>
+      <div class="cui-island" data-cui="island" data-variant="default">
         <div class="cui-island-content" data-cui="island-content" data-padding="3">
-          Project files · Inset
+          <div style="display: grid; gap: var(--cui-space-3)">
+            Project files · Default
+            <div class="cui-island" data-cui="island" data-variant="raised">
+              <div class="cui-island-content" data-cui="island-content" data-padding="3">
+                Pending changes · Raised
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="cui-island" data-cui="island" data-variant="raised">
+      <div class="cui-island" data-cui="island" data-variant="inset">
         <div class="cui-island-content" data-cui="island-content" data-padding="3">
-          Pending changes · Raised
+          Build output · Inset
         </div>
       </div>
     </div>

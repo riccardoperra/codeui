@@ -297,3 +297,14 @@ it("server-renders an avatar with its name, initials and picture", () => {
 	expect(html).toContain(">AL<");
 	expect(html).toMatch(/<img[^>]*src="\/ada.png"/);
 });
+
+it("resolves automatic island depth during server rendering", () => {
+	const html = renderToString(() => (
+		<Island><IslandContent><Island><Island>Files</Island></Island></IslandContent></Island>
+	));
+	expect(html.match(/data-variant="[^"]+"/g)).toEqual([
+		'data-variant="main"',
+		'data-variant="default"',
+		'data-variant="raised"',
+	]);
+});

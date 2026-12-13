@@ -117,6 +117,8 @@ declare const values: {
         readonly secondary: "var(--cui-surface-secondary)";
         readonly toast: "var(--cui-surface-toast)";
         readonly track: "var(--cui-surface-track)";
+        readonly group: "var(--cui-surface-group)";
+        readonly inset: "var(--cui-surface-inset)";
     };
     readonly text: {
         readonly default: "var(--cui-text-default)";
@@ -404,6 +406,14 @@ export declare const themeValues: {
         readonly track: {
             readonly dark: "#8c8c8c";
             readonly light: "#666666";
+        };
+        readonly group: {
+            readonly dark: "#1c1c1c";
+            readonly light: "#fafafa";
+        };
+        readonly inset: {
+            readonly dark: "#1c1c1c";
+            readonly light: "#fafafa";
         };
     };
     readonly text: {
@@ -2552,12 +2562,12 @@ export declare const iconButtonStyleProps: (options?: IconButtonStyleOptions) =>
 ```ts
 export type IslandStyleOptions = {
     class?: string;
-    variant?: "default" | "inset" | "raised";
+    variant?: "main" | "default" | "inset" | "raised";
 };
 declare const root: (options?: IslandStyleOptions) => {
     class: string;
     "data-cui": "island";
-    "data-variant": "inset" | "default" | "raised";
+    "data-variant": "main" | "inset" | "default" | "raised";
 };
 export type IslandContentStyleOptions = {
     class?: string;
@@ -2566,12 +2576,12 @@ export type IslandContentStyleOptions = {
 export declare const islandStyleProps: ((options?: Parameters<typeof root>[0]) => {
     class: string;
     "data-cui": "island";
-    "data-variant": "inset" | "default" | "raised";
+    "data-variant": "main" | "inset" | "default" | "raised";
 }) & {
     root: (options?: IslandStyleOptions) => {
         class: string;
         "data-cui": "island";
-        "data-variant": "inset" | "default" | "raised";
+        "data-variant": "main" | "inset" | "default" | "raised";
     };
     content: (options?: IslandContentStyleOptions) => {
         class: string;
@@ -7975,7 +7985,10 @@ export { islandParts, islandStyles, type IslandPart } from "@codeui/styles/islan
 type PartProps<T extends ValidComponent, Options> = Options & {
     as?: T;
 } & Omit<ComponentProps<T>, keyof Options | "as">;
-export type RootProps<T extends ValidComponent = "div"> = PartProps<T, IslandStyleOptions>;
+type Level = NonNullable<IslandStyleOptions["variant"]>;
+export type RootProps<T extends ValidComponent = "div"> = PartProps<T, Omit<IslandStyleOptions, "variant"> & {
+    variant?: Level | "auto";
+}>;
 export type ContentProps<T extends ValidComponent = "div"> = PartProps<T, IslandContentStyleOptions>;
 export declare function Root<T extends ValidComponent = "div">(props: RootProps<T>): import("@solidjs/web").JSX.Element;
 export declare function Content<T extends ValidComponent = "div">(props: ContentProps<T>): import("@solidjs/web").JSX.Element;

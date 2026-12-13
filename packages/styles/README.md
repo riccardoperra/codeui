@@ -146,7 +146,7 @@ When CSS supports a named default, the helper emits that value and bare markup r
 | `@codeui/styles/table` | `tableStyleProps()` | `size` `sm`, `md` (default `md`) · `striped` boolean |
 | `@codeui/styles/resizable` | `resizableStyleProps()` | `orientation` `horizontal`, `vertical` (default `horizontal`) |
 | `@codeui/styles/avatar` | `avatarStyleProps()` | `size` `xs`, `sm`, `md`, `lg` (default `xs`) · `unassigned` boolean |
-| `@codeui/styles/island` | `islandStyleProps()` (root) | `variant` `default`, `inset`, `raised` (default `default`) |
+| `@codeui/styles/island` | `islandStyleProps()` (root) | `variant` `main`, `default`, `inset`, `raised` (default `main`) |
 | `@codeui/styles/island` | `islandStyleProps.content()` | `padding` `3`, `4` (default `4`) |
 
 <!-- appearance:end -->

@@ -93,7 +93,9 @@ const values = {
 		"scrollThumbHover": "var(--cui-surface-scroll-thumb-hover)",
 		"secondary": "var(--cui-surface-secondary)",
 		"toast": "var(--cui-surface-toast)",
-		"track": "var(--cui-surface-track)"
+		"track": "var(--cui-surface-track)",
+		"group": "var(--cui-surface-group)",
+		"inset": "var(--cui-surface-inset)"
 	},
 	"text": {
 		"default": "var(--cui-text-default)",
