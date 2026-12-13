@@ -67,6 +67,14 @@
     "track": {
       "$type": "color",
       "$value": "{palette.gray.600}"
+    },
+    "group": {
+      "$type": "color",
+      "$value": "{surface.panel}"
+    },
+    "inset": {
+      "$type": "color",
+      "$value": "{surface.panel}"
     }
   },
   "text": {

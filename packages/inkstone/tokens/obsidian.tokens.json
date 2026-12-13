@@ -16,8 +16,32 @@
     },
     "canvas": {
       "$type": "color",
-      "$value": "{palette.gray.900}",
-      "$description": "Islands: raised above the black page, on the grey Inkstone dark uses for its page."
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784313725490196,
+          0.0784313725490196,
+          0.0784313725490196
+        ],
+        "hex": "#141414"
+      },
+      "$description": "Main island between gray.950 and gray.900."
+    },
+    "group": {
+      "$type": "color",
+      "$value": "{palette.gray.900}"
+    },
+    "inset": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.047058823529411764,
+          0.047058823529411764,
+          0.047058823529411764
+        ],
+        "hex": "#0c0c0c"
+      }
     }
   },
   "text": {

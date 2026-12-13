@@ -8,7 +8,7 @@ export type IslandContent = Pick<IslandContentProps<ValidComponent>, "as" | "pad
 export const notes = {
 	Island: {
 		as: { default: '"div"', description: "Element or component to render." },
-		variant: { default: '"default"', description: "Selects the fill and corner radius." },
+		variant: { default: '"auto"', description: "Follows the nearest parent island unless you choose a level." },
 		class: { description: "Class added to the panel." },
 	},
 	IslandContent: {

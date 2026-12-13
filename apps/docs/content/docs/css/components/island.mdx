@@ -15,12 +15,14 @@ Change the docs theme below to try the same layout with your preferred palette.
 
 | Part | Class | `data-cui` | Attribute |
 | --- | --- | --- | --- |
-| Root | `cui-island` | `island` | `data-variant="default"`, `"inset"`, or `"raised"` |
+| Root | `cui-island` | `island` | `data-variant="main"`, `"default"`, `"inset"`, or `"raised"` |
 | Content | `cui-island-content` | `island-content` | `data-padding="4"` or `"3"` |
 
 The root supplies the panel fill and corners. It adds no padding. Put the content class on an existing child for 16px of padding. Set `data-padding="3"` for 12px. Skip the class when your content handles its own spacing.
 
-Use `inset` for the page fill or `raised` for the dialog fill. Both use smaller corners and omit the outer edge.
+Plain HTML and style helpers start at `main`. Set `data-variant="default"` for a nested group and `data-variant="raised"` for its children. Set `data-island-edge` when repeating the same level inside itself. Use `inset` for recessed content. Only Solid tracks the parent automatically.
+
+If you previously set `data-variant="default"` on the outer panel, change it to `main` or remove the attribute.
 
 ## Style helpers
 

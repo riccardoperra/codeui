@@ -10,6 +10,22 @@
       "source": "Gosfuig palette aliases in the Inkstone DTCG resolver"
     },
     {
+      "group": "surfaces",
+      "token": "surface.group",
+      "css": "--cui-surface-group",
+      "dark": "#1c1c1c",
+      "light": "#fafafa",
+      "source": "Inkstone surface.panel alias with an Obsidian override"
+    },
+    {
+      "group": "surfaces",
+      "token": "surface.inset",
+      "css": "--cui-surface-inset",
+      "dark": "#1c1c1c",
+      "light": "#fafafa",
+      "source": "Inkstone surface.panel alias with an Obsidian override"
+    },
+    {
       "group": "text",
       "token": "text.default",
       "css": "--cui-text-default",

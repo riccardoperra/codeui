@@ -10,12 +10,19 @@ export const Nested: Story = {
 		<Island as="aside" aria-label="Workspace">
 			<IslandContent>
 				<Stack gap="3">
-					<Text weight="semibold">Workspace</Text>
-					<Island variant="inset">
-						<IslandContent padding="3">Project files</IslandContent>
+					<Text weight="semibold">Workspace · Main</Text>
+					<Island>
+						<IslandContent padding="3">
+							<Stack gap="3">
+								<Text>Project files · Default</Text>
+								<Island>
+									<IslandContent padding="3">Pending changes · Raised</IslandContent>
+								</Island>
+							</Stack>
+						</IslandContent>
 					</Island>
-					<Island variant="raised">
-						<IslandContent padding="3">Pending changes</IslandContent>
+					<Island variant="inset">
+						<IslandContent padding="3">Build output · Inset</IslandContent>
 					</Island>
 				</Stack>
 			</IslandContent>
@@ -27,7 +34,7 @@ export const MixedSpacing: Story = {
 	render: () => (
 		<Island>
 			<IslandContent as="header">Build output</IslandContent>
-			<pre style={{ margin: 0, padding: "var(--cui-space-3)", background: "var(--cui-surface-panel)" }}>
+			<pre style={{ margin: 0, padding: "var(--cui-space-3)", background: "var(--cui-surface-inset)" }}>
 				All checks passed
 			</pre>
 			<IslandContent as="footer" padding="3">

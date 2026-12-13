@@ -49,7 +49,8 @@ Inkstone and Iris carve darker islands into a lighter page. Obsidian raises them
 | -------- | --------------------------------------------------------- | ------------------------- | ------------------- | -------------------------- |
 | Page     | Behind everything. The header sits directly on it          | `#1c1c1c`                 | `#fafafa`              | `--cui-surface-panel`      |
 | Island   | Content area, side panel, settings group                  | `#111111`                 | `#f1f1f1`           | `--cui-surface-canvas`     |
-| Inset    | The open section inside an island                         | `#1c1c1c`                 | `#fafafa`              | `--cui-surface-panel`      |
+| Group    | Nested island                                            | `#1c1c1c`                 | `#fafafa`           | `--cui-surface-group`      |
+| Inset    | Recessed content                                         | `#1c1c1c`                 | `#fafafa`           | `--cui-surface-inset`      |
 | Field    | Field, tile, card, hovered or selected row                | `#292929`                 | `#e6e6e6`           | `--cui-surface-input`      |
 | Floating | Menu, popover, command menu, dialog, floating bar         | `#252525` + ring + shadow | `#fff` + shadow     | `--cui-surface-dialog`     |
 
@@ -62,21 +63,23 @@ Inkstone and Iris carve darker islands into a lighter page. Obsidian raises them
 
 Why: a bordered, compact build was rejected for "un layout più unito e a isole". Fill steps group content without drawing lines that compete with it.
 
-Use `Island` for the outer panel. It supplies the fill, radius and inner edge. The root adds no padding or layout. Use `IslandContent` for 16px of padding or `padding="3"` for 12px. Omit it around content that owns its spacing. Nested islands use `variant="inset"` for the page fill or `variant="raised"` for the dialog fill. Both use the group radius without an edge or drop shadow.
+Use `Island` for the outer panel. It supplies the fill, radius and inner edge. The root adds no padding or layout. Use `IslandContent` for 16px of padding or `padding="3"` for 12px. Omit it around content that owns its spacing. Solid resolves `auto` against the nearest parent island. The root uses `main`, its children use `default`, and their children use `raised`. Further levels keep the raised fill and get an inner edge. Choose `inset` explicitly for recessed content. Its automatic child starts at `main`. Only main uses the command radius. Other levels use the group radius.
 
 **Obsidian** keeps the page pure black. Load `@codeui/solid/obsidian.css` and set `data-cui-palette="obsidian"`. Offer it in dark mode. A full-page preview can select Obsidian and dark mode together.
 
 | Level    | Obsidian                  |
 | -------- | ------------------------- |
 | Page     | `#000000`                 |
-| Island   | `#1c1c1c`, edge `#292929` |
-| Inset    | `#000000`                 |
+| Inset    | `#0c0c0c`                 |
+| Main     | `#141414`, edge `#292929` |
+| Default  | `#1c1c1c`                 |
+| Raised   | `#252525`                 |
 | Field    | `#292929`                 |
 | Floating | `#252525` + ring          |
 
-- Islands rise above black. The inset returns to the page black. A field stays lighter than its island.
+- Reserve black for the page. A recessed group stays above black, and a field stays lighter than the raised fill.
 - Use `--cui-border-island` (§2.5) on the island only. It is transparent in Inkstone and Iris.
-- Only page black falls below the shared grey ramp.
+- The page and inset fall below gray.950. Main sits between gray.950 and gray.900.
 
 **Iris** uses pale lavender in light mode and muted violet in dark mode. Load `@codeui/solid/iris.css` and set `data-cui-palette="iris"`. It keeps Inkstone's recessed islands and blue accent. Use the same semantic roles in both modes. Keep the tint in the palette definition.
 
@@ -140,6 +143,8 @@ A line is allowed only where a fill would vanish:
 2. a focus or selection ring;
 3. a ring around a colour fill that could match its background (swatch, orb, avatar), neutral at 16–35% alpha;
 4. the edge of an island, `--cui-border-island`. It is transparent in Inkstone and visible in Obsidian, where an island one step above a black page needs it.
+
+When parent and child resolve to the same level, use a single inner edge in `--cui-border-menu` to separate them.
 
 No other line between islands, around a field, between rows or around an unselected card. A split button is two parts with a 2px gap and 4px inner corners.
 
@@ -527,7 +532,7 @@ Do not propose these again without a new reason.
 ## 12. Review checklist
 
 - [ ] The content stays still when anything opens; previews do not reflow anything.
-- [ ] No new borders; fills follow §2.1.
+- [ ] Fills follow §2.1 and edges follow §2.5.
 - [ ] Accent only for focus, selection, on, new and one primary action; selected rows are neutral.
 - [ ] Text from §3, at least 11px, weights 400/500/600, mostly secondary.
 - [ ] Radii follow nesting.

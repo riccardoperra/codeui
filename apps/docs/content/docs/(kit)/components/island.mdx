@@ -45,13 +45,30 @@ Both components load their CSS automatically. You can also import them from `@co
 
 ## Variants
 
+Omitting `variant` selects `auto`. Solid follows the nearest parent island through content and layout components. Changing a parent variant updates its automatic descendants in place.
+
+```tsx
+<Island>
+  <IslandContent>
+    <Island>
+      <IslandContent>
+        <Island>Pending changes</Island>
+      </IslandContent>
+    </Island>
+  </IslandContent>
+</Island>
+```
+
 | Variant | Use | Fill |
 | --- | --- | --- |
-| `default` | Main panel or sidebar | `--cui-surface-canvas` |
-| `inset` | Recessed group | `--cui-surface-panel` |
-| `raised` | Group that stands out inside the panel | `--cui-surface-dialog` |
+| `main` | Outermost panel or child of an inset | `--cui-surface-canvas` |
+| `default` | Group inside a main panel | `--cui-surface-group` |
+| `raised` | Group inside a default or raised island | `--cui-surface-dialog` |
+| `inset` | Explicitly recessed content | `--cui-surface-inset` |
 
-The default island uses the 22px command radius and the palette's inner edge. Both nested variants use the 16px card radius. Elevation changes the fill without adding a drop shadow or a stacking context.
+Main uses the 22px command radius and the palette’s inner edge. Other levels use the 16px card radius. A child at the same level as its parent gets a subtle inner edge. No level adds a drop shadow or a stacking context.
+
+If you used `variant="default"` for an outer panel, remove the prop or switch to `variant="main"`. An explicit `default` now selects the group fill.
 
 ## API reference
 

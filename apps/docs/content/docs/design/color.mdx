@@ -101,15 +101,17 @@ The kit's tokens were named before the carved layout existed. `--cui-surface-can
 | Level    | Inkstone dark | Obsidian |
 | -------- | ------------- | -------- |
 | Page     | `#1c1c1c`     | `#000000` |
-| Island   | `#111111`     | `#1c1c1c` |
-| Inset    | `#1c1c1c`     | `#000000` |
+| Inset    | `#1c1c1c`     | `#0c0c0c` |
+| Main     | `#111111`     | `#141414` |
+| Default  | `#1c1c1c`     | `#1c1c1c` |
+| Raised   | `#252525`     | `#252525` |
 | Field    | `#292929`     | `#292929` |
 | Hover    | `#373737`     | `#373737` |
 | Floating | `#252525`     | `#252525` |
 
 Obsidian uses `gray.500` (`#9b9b9b`) for tertiary text on fields.
 
-Use [Island](/docs/components/island) for each panel. Its inner edge uses `--cui-border-island`, which is transparent outside Obsidian. Use `variant="inset"` to return to the page colour or `variant="raised"` for the dialog fill. Reserve drop shadows for floating controls.
+Use [Island](/docs/components/island) for each panel. Its inner edge uses `--cui-border-island`, which is transparent outside Obsidian. Solid automatically chooses main, default and raised as you nest islands. Use `variant="inset"` for a recessed area. Only the page uses pure black. Reserve drop shadows for floating controls.
 
 ## Iris, the lavender palette
 
@@ -206,5 +208,6 @@ A line is allowed only where a fill would disappear:
 2. **Focus and selection rings.**
 3. **A ring around a colour swatch, orb or avatar** whose colour could match the background. Use a neutral grey at 16–35% opacity.
 4. **The edge of an island in Obsidian.** On a black page, an island one step lighter is hard to see without it. Use `--cui-border-island`, which is transparent in Inkstone.
+5. **Repeated island levels.** A child at the same level as its parent uses an inner edge in `--cui-border-menu`.
 
 A split button such as Export is still a single control. Its two parts are separated by a 2px gap and 4px inner corners, not by a border.
