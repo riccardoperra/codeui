@@ -1,5 +1,18 @@
 # @codeui/styles
 
+## 0.9.0
+
+### Minor Changes
+
+- a2e094d: Solid islands now follow their parent automatically. A root uses `main`, nested groups use `default`, and deeper groups use `raised`. Use `inset` for recessed content. Obsidian keeps black on the page and uses a darker main canvas with separate group and inset tokens.
+
+  If an outer panel explicitly uses `default`, change it to `main` or omit the variant. Plain CSS and style helpers use explicit levels for nested groups.
+
+### Patch Changes
+
+- Updated dependencies [a2e094d]
+  - @codeui/inkstone@0.6.0
+
 ## 0.8.0
 
 ### Minor Changes
