@@ -67,6 +67,15 @@ html > body[data-scroll-locked] {
     margin-inline: auto;
   }
 
+  /* A default island would disappear against the usual card fill. */
+  [data-backdrop='contrast'] {
+    background-color: var(--cui-surface-dialog);
+  }
+
+  :root.dark[data-cui-palette='obsidian'] [data-backdrop='contrast'] {
+    background-color: var(--cui-surface-panel);
+  }
+
   .solid-demo-stage {
     display: flex;
     flex-wrap: wrap;

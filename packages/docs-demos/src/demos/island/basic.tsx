@@ -5,10 +5,15 @@ export default function IslandBasic() {
 		<Island as="aside" aria-label="Workspace">
 			<IslandContent>
 				<Stack gap="3">
-					<Text weight="semibold">Workspace</Text>
+					<Text weight="semibold">Workspace · Default</Text>
 					<Island variant="inset">
 						<IslandContent padding="3">
-							<Text tone="muted">Changes save automatically.</Text>
+							<Text tone="muted">Project files · Inset</Text>
+						</IslandContent>
+					</Island>
+					<Island variant="raised">
+						<IslandContent padding="3">
+							<Text tone="muted">Pending changes · Raised</Text>
 						</IslandContent>
 					</Island>
 				</Stack>

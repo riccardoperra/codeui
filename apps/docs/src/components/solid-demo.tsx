@@ -1,3 +1,4 @@
+import { DemoPreview } from './demo-preview';
 import { useEffect, useRef, type RefObject } from 'react';
 
 const ssr = import.meta.env.SSR ? await import('@codeui/docs-demos/server') : null;
@@ -40,12 +41,12 @@ export function useSolidDemo(name: string, onMount?: (host: HTMLElement) => void
 }
 
 /** `source="hidden"` stops remark-kit from printing the demo source under it. */
-export function SolidDemo({ name, width }: { name: string; source?: 'hidden'; width?: 'wide' }) {
+export function SolidDemo({ name, width, backdrop }: { name: string; backdrop?: 'contrast'; source?: 'hidden'; width?: 'wide' }) {
   const demo = useSolidDemo(name);
   return (
-    <div className="solid-demo-preview not-prose my-6 rounded-2xl bg-fd-card" data-width={width}>
+    <DemoPreview className="solid-demo-preview" width={width} backdrop={backdrop}>
       {demo.hydration}
       <div {...demo.host} className="solid-demo-stage" />
-    </div>
+    </DemoPreview>
   );
 }

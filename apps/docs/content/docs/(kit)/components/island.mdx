@@ -3,11 +3,19 @@ title: Island
 description: Group content on a panel with optional padding.
 ---
 
+## When to use
+
 Use `Island` for a workspace, sidebar, or nested group. It supplies the background and rounded corners. It leaves spacing and scrolling to you.
 
-<SolidDemo name="island/basic" />
+## Live demo
 
-## When to add padding
+The default workspace contains two islands. Switch to dark mode to try Obsidian.
+
+<SolidDemo name="island/basic" backdrop="contrast" />
+
+## Ready API
+
+### When to add padding
 
 Put a list, toolbar, or editor directly in the island if it already handles spacing. Use `IslandContent` around just the part that needs padding. In this example the toolbar reaches both edges.
 
