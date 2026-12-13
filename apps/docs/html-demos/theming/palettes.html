@@ -1,65 +1,59 @@
 <style>
   .palette-samples {
-    & > [data-cui-theme] {
-      flex: 1 1 200px;
-      max-inline-size: 240px;
-      min-inline-size: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--cui-space-3);
+
+    & > section {
       padding: var(--cui-space-1-5);
-      border-radius: var(--cui-radius-card);
+      border-radius: calc(var(--cui-radius-command) + var(--cui-space-1-5));
       background: var(--cui-surface-panel);
       color: var(--cui-text-default);
     }
 
-    & .palette-island {
-      padding: var(--cui-space-4);
-      border-radius: var(--cui-radius-nav);
-      background: var(--cui-surface-canvas);
-      box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
+    & header {
+      padding: var(--cui-space-2) var(--cui-space-4);
+      font-weight: var(--cui-font-weight-semibold);
+    }
+
+    & [data-variant="inset"] {
+      color: var(--cui-text-muted);
+      font-size: var(--cui-font-size-caption);
     }
   }
 </style>
 
-<div
-  class="cui-stack palette-samples"
-  data-direction="row"
-  data-gap="3"
-  data-wrap="true"
-  data-justify="center"
->
-  <div data-cui-theme="dark" class="cui-stack" data-gap="3">
-    <div class="cui-stack palette-island" data-gap="3">
-      <span class="cui-text" data-weight="medium">Inkstone</span>
-      <div class="cui-stack" data-direction="row" data-gap="2" data-wrap="true">
-        <button type="button" class="cui-button" data-cui="button" data-variant="primary">
-          Export
-        </button>
-        <button
-          type="button"
-          class="cui-button"
-          data-cui="button"
-          data-variant="secondary"
-        >
-          Copy
-        </button>
-      </div>
+<div class="palette-samples">
+  <section data-cui-theme="dark" data-cui-palette="inkstone">
+    <header>Inkstone · dark</header>
+    <div class="cui-stack cui-island cui-island-content" data-padding="3" data-gap="3">
+      <span>Project settings</span>
+      <div class="cui-island cui-island-content" data-variant="inset" data-padding="3">3 changes pending</div>
+      <button type="button" class="cui-button" data-cui="button" data-variant="secondary">Review changes</button>
     </div>
-  </div>
-  <div data-cui-theme="dark" data-cui-palette="obsidian" class="cui-stack" data-gap="3">
-    <div class="cui-stack palette-island" data-gap="3">
-      <span class="cui-text" data-weight="medium">Obsidian</span>
-      <div class="cui-stack" data-direction="row" data-gap="2" data-wrap="true">
-        <button type="button" class="cui-button" data-cui="button" data-variant="primary">
-          Export
-        </button>
-        <button
-          type="button"
-          class="cui-button"
-          data-cui="button"
-          data-variant="secondary"
-        >
-          Copy
-        </button>
-      </div>
+  </section>
+  <section data-cui-theme="dark" data-cui-palette="obsidian">
+    <header>Obsidian · dark</header>
+    <div class="cui-stack cui-island cui-island-content" data-padding="3" data-gap="3">
+      <span>Project settings</span>
+      <div class="cui-island cui-island-content" data-variant="inset" data-padding="3">3 changes pending</div>
+      <button type="button" class="cui-button" data-cui="button" data-variant="secondary">Review changes</button>
     </div>
-  </div>
+  </section>
+  <section data-cui-theme="dark" data-cui-palette="iris">
+    <header>Iris · dark</header>
+    <div class="cui-stack cui-island cui-island-content" data-padding="3" data-gap="3">
+      <span>Project settings</span>
+      <div class="cui-island cui-island-content" data-variant="inset" data-padding="3">3 changes pending</div>
+      <button type="button" class="cui-button" data-cui="button" data-variant="secondary">Review changes</button>
+    </div>
+  </section>
+  <section data-cui-theme="light" data-cui-palette="iris">
+    <header>Iris · light</header>
+    <div class="cui-stack cui-island cui-island-content" data-padding="3" data-gap="3">
+      <span>Project settings</span>
+      <div class="cui-island cui-island-content" data-variant="inset" data-padding="3">3 changes pending</div>
+      <button type="button" class="cui-button" data-cui="button" data-variant="secondary">Review changes</button>
+    </div>
+  </section>
 </div>

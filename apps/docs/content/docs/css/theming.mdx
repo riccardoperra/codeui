@@ -32,15 +32,15 @@ The [Inkstone colour](/docs/design/color) page lists the semantic roles. Each co
 
 Choose a mode as your base. Add a selector for your palette and override the semantic roles you want to change. Components inside the selector inherit those values. Use your own attribute to make the palette opt in.
 
-This example uses Obsidian’s page, island, and field values as a starting point for a custom dark palette. It keeps Inkstone’s text and brand values.
+This example uses Obsidian’s page, island, and field values as a starting point for a custom dark palette. The brand stays blue.
 
 ```css title="app.css"
 [data-cui-theme="dark"] {
   &[data-app-palette="black"] {
     --cui-surface-panel: #000000;
-    --cui-surface-canvas: #0c0c0c;
-    --cui-surface-input: #1c1c1c;
-    --cui-border-island: #1c1c1c;
+    --cui-surface-canvas: #1c1c1c;
+    --cui-surface-input: #292929;
+    --cui-border-island: #292929;
   }
 }
 ```
@@ -49,24 +49,21 @@ Set both attributes on the same element. Use `<html>` for the whole page or a wr
 
 ```html
 <section data-cui-theme="dark" data-app-palette="black">
-  <!-- Render your components here. -->
+  <div class="cui-island">Project settings</div>
 </section>
 ```
 
-Draw an island's edge with `--cui-border-island`. The same rule works with the base theme and with your palette.
+### Islands and insets
 
-```css
-.island {
-  background: var(--cui-surface-canvas);
-  box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
-}
-```
+Load `@codeui/styles/theme.css` and `@codeui/styles/island.css`, or use `@codeui/styles/all.css`. The [Solid component](/docs/components/island) loads its styles automatically.
+
+Apply `.cui-island` to a panel. Use `data-variant="inset"` on a nested island for the page fill. Add [island content](/docs/css/components/island) only where you need padding.
 
 ### Obsidian
 
 CodeUI ships the full Obsidian example as a stylesheet. It applies the same approach to menus, floating surfaces, and neutral controls.
 
-<HtmlDemo name="theming/palettes" width="compact" />
+<HtmlDemo name="theming/palettes" />
 
 ```ts
 import "@codeui/solid/obsidian.css";
@@ -85,7 +82,19 @@ Obsidian applies in a dark scope and on the root when it follows the system’s 
 
 If you activate Obsidian below a theme scope, the browser needs [CSS `@scope` support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40scope). For older browsers, set both attributes on the same element.
 
-The file sets only `--cui-*` tokens, in the `cui.overrides` layer, so it loads in any order and your own unlayered overrides still win.
+The nearest palette wins. Set `data-cui-palette="inkstone"` on a nested preview to restore the default colours there. Each stylesheet resets its tokens in `cui.components` and applies its palette in `cui.overrides`. Your unlayered styles still win.
+
+### Iris
+
+Iris uses pale lavender in light mode and muted violet in dark mode. It follows the active mode, so switching palettes keeps the user's light or dark preference.
+
+```ts
+import "@codeui/solid/iris.css";
+
+document.documentElement.setAttribute("data-cui-palette", "iris");
+```
+
+For plain CSS, load `@codeui/styles/iris.css`. For tokens alone, load `@codeui/inkstone/iris.css`. You can load both optional palettes and change the attribute at runtime. Remove it to restore Inkstone.
 
 ## Density
 

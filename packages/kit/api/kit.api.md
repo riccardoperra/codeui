@@ -850,6 +850,7 @@ export * as sheet from "./sheet.js";
 export * as skeleton from "./skeleton.js";
 export * as slider from "./slider.js";
 export * as spinner from "./spinner.js";
+export * as island from "./island.js";
 export * as stack from "./stack.js";
 export * as switch from "./switch.js";
 export * as table from "./table.js";
@@ -1458,6 +1459,13 @@ export declare const iconButton: string;
 export declare const fallback: string;
 export declare const img: string;
 export declare const root: string;
+```
+
+## @codeui/styles/internal/components/Island/Island.css.d.ts
+
+```ts
+export declare const root: () => string;
+export declare const content: () => string;
 ```
 
 ## @codeui/styles/internal/components/Kbd/Kbd.css.d.ts
@@ -2537,6 +2545,41 @@ export declare const iconButtonStyleProps: (options?: IconButtonStyleOptions) =>
 };
 ```
 
+## @codeui/styles/internal/generated-appearance/island.d.ts
+
+```ts
+export type IslandStyleOptions = {
+    class?: string;
+    variant?: "default" | "inset" | "raised";
+};
+declare const root: (options?: IslandStyleOptions) => {
+    class: string;
+    "data-cui": "island";
+    "data-variant": "inset" | "default" | "raised";
+};
+export type IslandContentStyleOptions = {
+    class?: string;
+    padding?: "3" | "4";
+};
+export declare const islandStyleProps: ((options?: Parameters<typeof root>[0]) => {
+    class: string;
+    "data-cui": "island";
+    "data-variant": "inset" | "default" | "raised";
+}) & {
+    root: (options?: IslandStyleOptions) => {
+        class: string;
+        "data-cui": "island";
+        "data-variant": "inset" | "default" | "raised";
+    };
+    content: (options?: IslandContentStyleOptions) => {
+        class: string;
+        "data-cui": "island-content";
+        "data-padding": "3" | "4";
+    };
+};
+export {};
+```
+
 ## @codeui/styles/internal/generated-appearance/kbd.d.ts
 
 ```ts
@@ -2987,7 +3030,7 @@ export type StackStyleOptions = {
 export declare const stackStyleProps: (options?: StackStyleOptions) => {
     class: string;
     "data-cui": "stack";
-    "data-gap": "auto" | "2" | "0" | "10" | "20" | "40" | "0.5" | "1" | "1.5" | "2.5" | "3" | "4" | "5" | "6" | "8" | "12" | "16" | "24" | "32" | "48" | "56" | "64" | "px";
+    "data-gap": "auto" | "2" | "0" | "10" | "20" | "40" | "3" | "4" | "0.5" | "1" | "1.5" | "2.5" | "5" | "6" | "8" | "12" | "16" | "24" | "32" | "48" | "56" | "64" | "px";
     "data-align": "center" | "stretch" | "end" | "start" | "baseline";
     "data-justify": "center" | "end" | "start" | "between" | "around" | "evenly";
     "data-direction": "column" | "row";
@@ -3523,6 +3566,20 @@ export type HoverCardStyles = {
 export declare const hoverCardStyles: HoverCardStyles;
 ```
 
+## @codeui/styles/internal/parts/island.d.ts
+
+```ts
+export declare const islandParts: {
+    readonly root: "island";
+    readonly content: "island-content";
+};
+export type IslandPart = keyof typeof islandParts;
+export declare const islandStyles: {
+    root: () => string;
+    content: () => string;
+};
+```
+
 ## @codeui/styles/internal/parts/kbd.d.ts
 
 ```ts
@@ -3919,6 +3976,14 @@ export declare function toPx(value: number): string;
 ```ts
 export declare function omit<T extends Record<string, any>, K extends keyof T>(obj: T, keys: K[]): Omit<T, K>;
 export declare function mapValues<T extends Record<string, any>, R>(obj: T, cb: (item: T[keyof T]) => R): Record<keyof T, R>;
+```
+
+## @codeui/styles/island.d.ts
+
+```ts
+export * from "./internal/components/Island/Island.css.js";
+export { islandParts, type IslandPart, islandStyles } from "./internal/parts/island.js";
+export * from "./internal/generated-appearance/island.js";
 ```
 
 ## @codeui/styles/kbd.d.ts
@@ -5682,6 +5747,12 @@ export type ImageProps<T extends ValidComponent = "span"> = PolymorphicProps<T, 
 export {};
 ```
 
+## components/Island/Island.d.ts
+
+```ts
+export { Root as Island, Content as IslandContent, type RootProps as IslandProps, type ContentProps as IslandContentProps, type IslandPart, islandParts, islandStyles, } from "../../parts/island.js";
+```
+
 ## components/Kbd/Kbd.d.ts
 
 ```ts
@@ -7337,6 +7408,7 @@ export * as icons from "./icons/index.js";
 export { tokens, themeTokens, themeVars, breakpoints, layoutVars, responsiveStyle, } from "./foundation/index.js";
 export { mergeClasses } from "./utils/css.js";
 export type { FieldClasses } from "./components/Field/inputProps.js";
+export * from "./ready/island.js";
 export * from "./ready/stack.js";
 export * from "./ready/text.js";
 export * from "./ready/switch.js";
@@ -7780,6 +7852,21 @@ export declare function Section(props: SectionProps): JSX.Element;
 ```ts
 export { DropdownMenu as Root, DropdownMenuTrigger as Trigger, DropdownMenuPortal as Portal, DropdownMenuContent as Content, DropdownMenuItem as Item, DropdownMenuSeparator as Separator, DropdownSubMenu as Sub, DropdownSubMenuTrigger as SubTrigger, DropdownSubMenuContent as SubContent, type DropdownMenuItemProps as ItemProps, type DropdownSubMenuProps as SubProps, type DropdownSubMenuTriggerProps as SubTriggerProps, } from "../components/Dropdown/Dropdown.js";
 export { Group, GroupLabel, ItemLabel, ItemDescription, type DropdownMenuGroupProps as GroupProps, type DropdownMenuGroupLabelProps as GroupLabelProps, type DropdownMenuItemLabelProps as ItemLabelProps, type DropdownMenuItemDescriptionProps as ItemDescriptionProps, type DropdownMenuRootProps as RootProps, type DropdownMenuTriggerProps as TriggerProps, type DropdownMenuPortalProps as PortalProps, type DropdownMenuContentProps as ContentProps, type DropdownMenuSeparatorProps as SeparatorProps, type DropdownMenuSubContentProps as SubContentProps, } from "@kobalte/core/dropdown-menu";
+```
+
+## parts/island.d.ts
+
+```ts
+import { type IslandStyleOptions, type IslandContentStyleOptions } from "@codeui/styles/island";
+import { type ComponentProps, type ValidComponent } from "@solidjs/web";
+export { islandParts, islandStyles, type IslandPart } from "@codeui/styles/island";
+type PartProps<T extends ValidComponent, Options> = Options & {
+    as?: T;
+} & Omit<ComponentProps<T>, keyof Options | "as">;
+export type RootProps<T extends ValidComponent = "div"> = PartProps<T, IslandStyleOptions>;
+export type ContentProps<T extends ValidComponent = "div"> = PartProps<T, IslandContentStyleOptions>;
+export declare function Root<T extends ValidComponent = "div">(props: RootProps<T>): import("@solidjs/web").JSX.Element;
+export declare function Content<T extends ValidComponent = "div">(props: ContentProps<T>): import("@solidjs/web").JSX.Element;
 ```
 
 ## parts/kbd.d.ts
@@ -8666,6 +8753,12 @@ export { IconButton } from "../components/IconButton/IconButton.js";
 
 ```ts
 export * from "../components/Image/Image.js";
+```
+
+## ready/island.d.ts
+
+```ts
+export * from "../components/Island/Island.js";
 ```
 
 ## ready/kbd.d.ts

@@ -1,0 +1,27 @@
+@layer cui.components {
+	.cui-island {
+		background-color: var(--cui-surface-canvas);
+		border-radius: var(--cui-radius-command);
+		box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
+	}
+
+	.cui-island[data-variant="inset"] {
+		background-color: var(--cui-surface-panel);
+		border-radius: var(--cui-radius-card);
+		box-shadow: none;
+	}
+
+	.cui-island[data-variant="raised"] {
+		background-color: var(--cui-surface-dialog);
+		border-radius: var(--cui-radius-card);
+		box-shadow: none;
+	}
+
+	.cui-island-content {
+		padding: var(--cui-space-4);
+	}
+
+	.cui-island-content[data-padding="3"] {
+		padding: var(--cui-space-3);
+	}
+}

@@ -246,11 +246,13 @@ for (const file of await files(path.join(out, "types"))) {
 		(await readFile(file, "utf8")).replace(/(["'])(\.[^"']*)\.js\1/g, "$1$2.cjs$1"),
 	);
 }
-// Obsidian: the optional dark palette, republished as is from Inkstone.
-await writeFile(
-	path.join(out, "obsidian.css"),
-	await readFile(fileURLToPath(import.meta.resolve("@codeui/inkstone/obsidian.css")), "utf8"),
-);
+// The optional palettes, republished as is from Inkstone.
+const palettes = ["obsidian", "iris"];
+for (const palette of palettes)
+	await writeFile(
+		path.join(out, `${palette}.css`),
+		await readFile(fileURLToPath(import.meta.resolve(`@codeui/inkstone/${palette}.css`)), "utf8"),
+	);
 const pkg = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
 const jsExport = name => ({
 	import: { types: `./dist/types/${name}.d.ts`, default: `./dist/esm/${name}.js` },
@@ -267,7 +269,7 @@ for (const name of [...Object.keys(registry), "all"]) {
 	pkg.exports[`./${name}.css`] = `./dist/${name}.css`;
 	if (name !== "all") pkg.exports[`./${name}`] = jsExport(name);
 }
-pkg.exports["./obsidian.css"] = "./dist/obsidian.css";
+for (const palette of palettes) pkg.exports[`./${palette}.css`] = `./dist/${palette}.css`;
 for (const name of Object.keys(entryPoints).filter(name => name.startsWith("internal/")))
 	pkg.exports[`./${name}`] = jsExport(name);
 pkg.typesVersions = {

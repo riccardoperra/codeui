@@ -26,19 +26,27 @@ const rolePaths = {
 
 const readTokenFile = async file =>
 	JSON.parse(await readFile(new URL(`../tokens/${file}`, import.meta.url), "utf8"));
-const [foundation, dark, obsidian, config] = await Promise.all([
+const [foundation, dark, obsidian, irisLight, irisDark, config] = await Promise.all([
 	readTokenFile("foundation.tokens.json"),
 	readTokenFile("dark.tokens.json"),
 	readTokenFile("obsidian.tokens.json"),
+	readTokenFile("iris-light.tokens.json"),
+	readTokenFile("iris-dark.tokens.json"),
 	readTokenFile("inkstone.palette.json"),
 ]);
 const valueAt = (tree, path) => path.split(".").reduce((value, key) => value?.[key], tree);
 /**
- * Each theme's roles, as `[family, step]` of a ramp. Obsidian layers over dark, and its page and
- * island blacks sit below the grey ramp, so those two roles hold their colour value instead.
+ * Each theme's roles, as `[family, step]` of a ramp. A palette layers over the mode it replaces.
+ * Obsidian's page black sits below the grey ramp, so that role holds its colour value instead.
  */
 export const themes = Object.fromEntries(
-	Object.entries({ light: [foundation], dark: [dark, foundation], obsidian: [obsidian, dark, foundation] }).map(
+	Object.entries({
+		light: [foundation],
+		dark: [dark, foundation],
+		obsidian: [obsidian, dark, foundation],
+		"iris-light": [irisLight, foundation],
+		"iris-dark": [irisDark, dark, foundation],
+	}).map(
 		([mode, sources]) => [
 			mode,
 			Object.fromEntries(
@@ -61,6 +69,7 @@ const rampLabels = {
 	red: "Danger red",
 	orange: "Caution orange",
 	green: "Success green",
+	iris: "Iris lavender",
 };
 
 const palette = resolvePalette(parsePaletteSpec(config));
@@ -161,8 +170,8 @@ function rampUsage(leaves) {
 
 export function paletteReference() {
 	const light = tokenLeaves(foundation);
-	const lightUsage = rampUsage(light);
-	const darkUsage = rampUsage(new Map([...light, ...tokenLeaves(dark)]));
+	const lightUsage = rampUsage([...light, ...tokenLeaves(irisLight)]);
+	const darkUsage = rampUsage([...new Map([...light, ...tokenLeaves(dark)]), ...tokenLeaves(irisDark)]);
 	const swatch = (family, step) => {
 		const color = colorAt([family, step]);
 		return { id: `${family}.${step}`, hex: color.hex, oklch: oklch(color) };

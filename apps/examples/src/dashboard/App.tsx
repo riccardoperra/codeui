@@ -1,4 +1,4 @@
-import { Button, type CommandItem, CommandMenu, createToaster, DropdownMenuItem, IconButton, Kbd, Sheet, Text, Toaster, Tooltip } from "@codeui/solid";
+import { Button, type CommandItem, CommandMenu, createToaster, DropdownMenuItem, IconButton, Island, Kbd, Sheet, Text, Toaster, Tooltip } from "@codeui/solid";
 import Activity from "@lucide/solid/icons/activity";
 import ChartNoAxesColumn from "@lucide/solid/icons/chart-no-axes-column";
 import Menu from "@lucide/solid/icons/menu";
@@ -12,7 +12,7 @@ import { ExampleMenu, MadeWith } from "../shared/ExampleMenu";
 import { modKey, onModK } from "../shared/hotkey";
 import { createIsPhone } from "../shared/media";
 import { createControlSize } from "../shared/size";
-import { palette, setPalette, setTheme, theme, type Palette, type Theme } from "../shared/theme";
+import { activePalette, palette, palettes, previewPalette, setPalette, previewTheme, setTheme, theme, type Palette, type Theme } from "../shared/theme";
 import { Customers } from "./Customers";
 import { CustomerSheet } from "./CustomerSheet";
 import { type RangeId, ranges } from "./data";
@@ -119,18 +119,23 @@ export function App() {
 			label: value === "dark" ? "Dark theme" : "Light theme",
 			group: "Theme",
 			current: theme() === value,
-			preview: () => setTheme(value),
+			preview: () => previewTheme(value),
 			run: () => setTheme(value),
 		})),
-		// Obsidian changes only dark mode, so picking a palette also turns dark mode on.
-		...(["inkstone", "obsidian"] as Palette[]).map<Command>(value => ({
+		...palettes.map<Command>(({ value, label }) => ({
 			id: `palette-${value}`,
-			textValue: `${value} dark palette`,
-			label: value === "obsidian" ? "Obsidian palette" : "Inkstone palette",
+			textValue: `${label} palette`,
+			label: `${label} palette`,
 			group: "Theme",
-			current: theme() === "dark" && palette() === value,
-			preview: () => (setTheme("dark"), setPalette(value)),
-			run: () => (setTheme("dark"), setPalette(value)),
+			current: activePalette() === value,
+			preview: () => {
+				if (value === "obsidian") previewTheme("dark");
+				previewPalette(value);
+			},
+			run: () => {
+				if (value === "obsidian") setTheme("dark");
+				setPalette(value);
+			},
 		})),
 		...sections.map<Command>(section => ({
 			id: `settings-${section.id}`,
@@ -147,8 +152,8 @@ export function App() {
 		if (!saved) return;
 		pulse.setView(saved.view);
 		pulse.setRange(saved.range);
-		setTheme(saved.theme);
-		setPalette(saved.palette);
+		previewTheme(saved.theme);
+		previewPalette(saved.palette);
 	};
 	const openCommands = () => {
 		saved = { view: pulse.view(), range: pulse.range(), theme: theme(), palette: palette() };
@@ -206,11 +211,11 @@ export function App() {
 				</header>
 				<div class="dash-body">
 					<Show when={!isPhone()}>
-						<aside class="ex-island dash-side">
+						<Island as="aside" class="dash-side">
 							<Navigation />
-						</aside>
+						</Island>
 					</Show>
-					<main class="ex-island ex-scroll dash-main">
+					<Island as="main" class="ex-scroll dash-main">
 						<Switch>
 							<Match when={pulse.view() === "overview"}>
 								<Overview />
@@ -219,7 +224,7 @@ export function App() {
 								<Customers />
 							</Match>
 						</Switch>
-					</main>
+					</Island>
 				</div>
 			</div>
 			<Show when={isPhone()}>
@@ -237,11 +242,14 @@ export function App() {
 				placeholder="Search views, ranges and settings"
 				hint="↑↓ preview · ↵ apply · esc cancel"
 				emptyContent="No command matches"
-				onHighlightChange={item => (item?.preview ? item.preview() : restore())}
+				onHighlightChange={item => {
+					restore();
+					item?.preview?.();
+				}}
 				onCancel={restore}
 				onSelect={item => {
-					// An action leaves the previewed values as they were when the menu opened.
-					if (!item.preview) restore();
+					restore();
+					saved = undefined;
 					item.run();
 				}}
 			/>

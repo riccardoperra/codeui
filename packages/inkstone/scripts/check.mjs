@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { breakpoints, themeValues, tokens } from "@codeui/inkstone";
 import { wcag } from "gosfuig";
+import { palettes } from "./tokens.mjs";
 
 const require = createRequire(import.meta.url);
 assert.deepEqual(require("@codeui/inkstone"), { breakpoints, themeValues, tokens });
@@ -34,37 +35,103 @@ for (const mode of ["light", "dark"]) {
 	assert.equal(values.component, undefined);
 	assert.equal(values.palette, undefined);
 }
-// Obsidian: an optional dark palette over the theme, built from tokens/obsidian.tokens.json.
-const obsidian = await read("@codeui/inkstone/obsidian.css");
-assert(obsidian.startsWith(await read("@codeui/inkstone/layers.css")));
-assert.match(obsidian, /@layer cui\.overrides \{/);
-for (const [, selectors] of obsidian.matchAll(/^([^@{}\n][^{}]*)\{/gm))
-	for (const selector of selectors.split(",").map(part => part.trim()))
-		assert.match(selector, /\[data-cui-palette=obsidian\]/, `Obsidian is opt-in: ${selector}`);
-const obsidianVars = Object.fromEntries(
-	[...obsidian.matchAll(/(--cui-[\w-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]),
-);
-for (const name of Object.keys(obsidianVars)) assert.match(theme, new RegExp(`${name}:`), `${name} is a theme token`);
-const obsidianSource = JSON.parse(await readFile(new URL("../tokens/obsidian.tokens.json", import.meta.url), "utf8"));
-const grayFloor = palette.gray[950].$value.hex;
-for (const [group, roles] of Object.entries(obsidianSource).filter(([key]) => !key.startsWith("$")))
-	for (const [role, token] of Object.entries(roles).flatMap(([key, value]) =>
-		"$value" in value ? [[key, value]] : Object.entries(value).map(([sub, leaf]) => [`${key}.${sub}`, leaf]),
-	)) {
-		if (typeof token.$value === "string") assert.match(token.$value, /^\{palette\.gray\.\d+\}$/, `${group}.${role} uses the grey ramp`);
-		else assert(token.$value.hex < grayFloor, `${group}.${role} is raw only below gray.950`);
+// Optional palettes: opt-in stylesheets over the theme, built from the token files of each context.
+const layerOrder = await read("@codeui/inkstone/layers.css");
+const tokenFile = async name =>
+	JSON.parse(await readFile(new URL(`../tokens/${name}.tokens.json`, import.meta.url), "utf8"));
+const colorTokens = tree =>
+	Object.entries(tree).flatMap(([key, value]) =>
+		key.startsWith("$") ? [] : "$value" in value ? [[key, value.$value]] : colorTokens(value).map(([path, leaf]) => [`${key}.${path}`, leaf]),
+	);
+/** `--cui-*` name → Inkstone value in each mode. */
+const inkstoneValues = {};
+(function collect(references, values) {
+	for (const [key, reference] of Object.entries(references)) {
+		if (typeof reference !== "string") collect(reference, values[key]);
+		else if (typeof values[key] === "object") inkstoneValues[/^var\((--[\w-]+)\)$/.exec(reference)[1]] = values[key];
 	}
-const dark = name => obsidianVars[`--cui-${name}`] ?? themeValues.surface[name.replace(/^surface-/, "").replace(/-(\w)/g, (_, c) => c.toUpperCase())]?.dark;
+})(tokens, themeValues);
+const declarations = block => Object.fromEntries([...block.matchAll(/(--cui-[\w-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]));
+/** Every style rule in the sheet, with the preludes of the at-rules around it. */
+function styleRules(css) {
+	const rules = [];
+	const open = [];
+	for (const [, prelude, close] of css.matchAll(/([^{};]+)\{|(\})/g)) {
+		if (close) open.pop();
+		else {
+			if (!prelude.trim().startsWith("@")) rules.push({ selector: prelude.trim(), around: [...open] });
+			open.push(prelude.trim());
+		}
+	}
+	return rules;
+}
+
+const grayFloor = palette.gray[950].$value.hex;
+const sources = {
+	obsidian: (path, value) =>
+		typeof value === "string"
+			? assert.match(value, /^\{palette\.gray\.\d+\}$/, `obsidian ${path} uses the grey ramp`)
+			: assert(value.hex < grayFloor, `obsidian ${path} is raw only below gray.950`),
+	"iris-light": (path, value) => assert.match(String(value), /^\{palette\.iris\.\d+\}$/, `iris-light ${path} uses the iris ramp`),
+	"iris-dark": (path, value) => assert.match(String(value), /^\{palette\.iris\.\d+\}$/, `iris-dark ${path} uses the iris ramp`),
+};
+/** Obsidian raises its islands above a black page; Iris carves them like Inkstone. `depth` is the least island-to-page contrast. */
+const islands = { obsidian: { raised: true, depth: 1.2 }, iris: { raised: false, depth: 1.05 } };
 const surfaces = { page: "surface-panel", island: "surface-canvas", field: "surface-input", floating: "surface-dialog", hover: "surface-field-hover" };
-for (const [surface, token] of Object.entries(surfaces)) {
-	const background = dark(token);
-	assert(wcag(themeValues.text.default.dark, background) >= 4.5, `Obsidian primary text on ${surface}`);
-	assert(wcag(themeValues.text.muted.dark, background) >= 4.5, `Obsidian secondary text on ${surface}`);
-	if (surface !== "hover" && surface !== "floating")
-		assert(wcag(themeValues.text.tertiary.dark, background) >= 4.5, `Obsidian tertiary text on ${surface}`);
+const everywhere = Object.keys(surfaces);
+const resting = ["page", "island", "field"];
+const contrastTargets = [
+	["text-default", everywhere, 4.5],
+	["text-muted", everywhere, 4.5],
+	["text-tertiary", resting, 4.5],
+	["text-danger", resting, 4.5],
+	["action-brand-soft-text", resting, 4.5],
+	["accent-focus", everywhere, 3],
+	["surface-track", resting, 3],
+];
+const measured = [];
+for (const [name, contexts] of Object.entries(palettes)) {
+	const sheet = await read(`@codeui/inkstone/${name}.css`);
+	assert(sheet.startsWith(layerOrder), `${name}.css declares the shared layer order`);
+	for (const { selector, around } of styleRules(sheet))
+		assert([selector, ...around].some(part => part.includes("[data-cui-palette")), `${name} is opt-in: ${selector}`);
+	const paletteScope = `@scope \\(\\[data-cui-palette=${name}\\]\\)[^{]*\\{\\n`;
+	const otherPalette = `\\[data-cui-palette\\]:not\\(\\[data-cui-palette=${name}\\]\\)`;
+	for (const [mode, context] of Object.entries(contexts)) {
+		for (const [path, value] of colorTokens(await tokenFile(context))) sources[context](path, value);
+		const own = declarations(new RegExp(`${paletteScope}\\[data-cui-theme=${mode}\\] \\{([^}]*)\\}`).exec(sheet)[1]);
+		const reset = declarations(new RegExp(`@scope \\(\\[data-cui-theme=${mode}\\]\\) to [^{]*\\{\\n:scope${otherPalette},\\n${otherPalette} \\{([^}]*)\\}`).exec(sheet)[1]);
+		assert(Object.keys(own).length > 0, `${name} changes ${mode} tokens`);
+		assert.deepEqual(Object.keys(reset), Object.keys(own), `${name} ${mode} returns its own tokens to Inkstone`);
+		for (const property of Object.keys(own)) {
+			assert(inkstoneValues[property], `${property} is a themed Inkstone token`);
+			assert.equal(reset[property], inkstoneValues[property][mode], `${name} ${mode} ${property} resets to Inkstone`);
+			assert.notEqual(own[property], reset[property], `${name} ${mode} ${property} differs from Inkstone`);
+		}
+		const value = token => own[`--cui-${token}`] ?? inkstoneValues[`--cui-${token}`]?.[mode];
+		for (const [token, on, minimum] of contrastTargets)
+			for (const surface of on) {
+				const actual = wcag(value(token), value(surfaces[surface]));
+				assert(actual >= minimum, `${name} ${mode} ${token} on ${surface} is ${actual.toFixed(2)}:1 (expected ${minimum}:1)`);
+			}
+		const brand = themeValues.action.brand;
+		assert(wcag(value("surface-track"), brand.text) >= 3, `${name} ${mode} switch track against its thumb`);
+		assert(wcag(brand.text, brand.base) >= 4.5, `${name} ${mode} brand label`);
+		for (const surface of [...resting, "floating"])
+			assert(wcag(brand.base, value(surfaces[surface])) >= 3, `${name} ${mode} brand fill on ${surface}`);
+		const island = wcag(value("surface-canvas"), "#fff");
+		const page = wcag(value("surface-panel"), "#fff");
+		const depth = wcag(value("surface-canvas"), value("surface-panel"));
+		assert(islands[name].raised ? island < page : island > page, `${name} ${mode} islands are ${islands[name].raised ? "raised" : "carved"}`);
+		assert(depth >= islands[name].depth, `${name} ${mode} island against the page is ${depth.toFixed(2)}:1`);
+		assert(wcag(value("surface-input"), value("surface-canvas")) >= 1.05, `${name} ${mode} field against its island`);
+		assert(wcag(value("surface-field-hover"), value("surface-canvas")) > wcag(value("surface-input"), value("surface-canvas")), `${name} ${mode} hover steps away from the field`);
+		measured.push(`${name} ${mode}: island/page ${depth.toFixed(2)}, tertiary on field ${wcag(value("text-tertiary"), value("surface-input")).toFixed(2)}`);
+	}
 }
 
 const pkg = JSON.parse(await read("@codeui/inkstone/package.json"));
 assert.equal(pkg.dependencies, undefined);
 assert.equal(pkg.peerDependencies, undefined);
-console.log("Verified Inkstone theme CSS, the Obsidian palette, standalone token data, and ESM/CJS exports.");
+console.log(`Verified Inkstone theme CSS, the ${Object.keys(palettes).join(" and ")} palettes, standalone token data, and ESM/CJS exports.`);
+console.log(measured.join("\n"));

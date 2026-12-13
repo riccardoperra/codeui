@@ -21,7 +21,7 @@ type CssFrameProps = {
 };
 
 /**
- * Renders HTML in a sandboxed iframe that loads only `@codeui/styles/all.css`. The sandbox has no
+ * Renders HTML in a sandboxed iframe that loads the component and palette stylesheets. The sandbox has no
  * `allow-scripts`, so nothing in the frame can run JavaScript.
  */
 export function CssFrame({ html, theme, density, minHeight = 96, title, className }: CssFrameProps) {
@@ -38,7 +38,7 @@ export function CssFrame({ html, theme, density, minHeight = 96, title, classNam
     return observeDocsTheme(setDocsTheme);
   }, []);
 
-  // The frame follows the docs dark palette (Obsidian or Inkstone) without reloading.
+  // The frame follows the docs palette without reloading.
   useEffect(() => {
     const sync = () => copyPalette(ref.current?.contentDocument);
     const observer = new MutationObserver(sync);

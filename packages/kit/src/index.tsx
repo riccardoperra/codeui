@@ -82,6 +82,7 @@ export { mergeClasses } from "./utils/css";
 
 export type { FieldClasses } from "./components/Field/inputProps";
 
+export * from "./ready/island";
 export * from "./ready/stack";
 
 export * from "./ready/text";

@@ -52,6 +52,19 @@ it.each([TextField, TextArea, NumberField])(
 	},
 );
 
+import { Island, IslandContent } from "../src/ready/island";
+it("server renders a full-width header beside optional padded content", () => {
+	const html = renderToString(() => (
+		<Island as="aside" variant="inset">
+			<header>Files</header>
+			<IslandContent as="section" padding="3">Project</IslandContent>
+		</Island>
+	));
+	expect(html).toMatch(/<aside[^>]*data-variant="inset"/);
+	expect(html).toMatch(/<header[^>]*>Files<\/header>/);
+	expect(html).toMatch(/<section[^>]*data-padding="3"[^>]*>Project<\/section>/);
+});
+
 import { Stack } from "../src/components/Stack/Stack";
 import { Text } from "../src/components/Text/Text";
 it("server renders Stack tokens and semantic Text content", () => {

@@ -23,6 +23,10 @@ Every color, radius, spacing, shadow and motion value is a `--cui-*` custom prop
 
 Set `data-cui-theme="dark"` or `data-cui-theme="light"` on `<html>` or on any subtree. Without the attribute, the kit follows `prefers-color-scheme`.
 
+Import `@codeui/solid/iris.css` and set `data-cui-palette="iris"` for lavender in both modes. For a black page in dark mode, import `@codeui/solid/obsidian.css` and set `data-cui-palette="obsidian"`. Remove the attribute to restore Inkstone.
+
+Use `Island` for a panel and `<Island variant="inset">` for a group inside it. Wrap content in `IslandContent` for 16px of padding. Omit it when the child already supplies its own spacing. Both components load their CSS automatically.
+
 ```css
 /* Retheme the whole app. These tokens have one value for both modes,
    so :root reaches every nested data-cui-theme scope. */

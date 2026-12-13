@@ -1,5 +1,5 @@
 import "../shared/base.css";
-import { Badge, Link, Text } from "@codeui/solid";
+import { Badge, Island, Link, Text } from "@codeui/solid";
 import { For } from "solid-js";
 import { render } from "@solidjs/web";
 import { docsUrl, examples } from "../shared/examples";
@@ -21,7 +21,7 @@ function Gallery() {
 				<For each={examples}>
 					{example => (
 						<li>
-							<a class="gallery-card" href={`./${example.slug}/`}>
+							<Island as="a" class="gallery-card" href={`./${example.slug}/`}>
 								<span class="gallery-card-title">
 									<Text size="md" weight="semibold">
 										{example.title}
@@ -31,7 +31,7 @@ function Gallery() {
 								<Text as="span" size="caption" tone="muted">
 									{example.description}
 								</Text>
-							</a>
+							</Island>
 						</li>
 					)}
 				</For>

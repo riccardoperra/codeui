@@ -13,6 +13,7 @@ import {
 	DropdownSubMenuContent,
 	DropdownSubMenuTrigger,
 	IconButton,
+	Island,
 	Kbd,
 	SegmentedControl,
 	SegmentedControlItem,
@@ -40,7 +41,7 @@ import { ExampleMenu } from "../shared/ExampleMenu";
 import { modKey, onModK } from "../shared/hotkey";
 import { createIsPhone } from "../shared/media";
 import { createControlSize } from "../shared/size";
-import { setTheme, theme, type Theme as Interface } from "../shared/theme";
+import { previewTheme, setTheme, theme, type Theme as Interface } from "../shared/theme";
 import { exportButtonId, ExportDialog, ImportDialog } from "./ExportDialog";
 import type { LanguageId } from "./highlight";
 import { Panel, PanelTabs } from "./Panel";
@@ -338,7 +339,7 @@ export function App() {
 				label: value === "dark" ? "Dark interface" : "Light interface",
 				group: "Interface",
 				current: theme() === value,
-				preview: () => setTheme(value),
+				preview: () => previewTheme(value),
 				run: () => setTheme(value),
 			})),
 		];
@@ -349,7 +350,7 @@ export function App() {
 		studio.setPreview(null);
 		studio.setSample(before.sample);
 		studio.setView(before.view);
-		setTheme(before.interface);
+		previewTheme(before.interface);
 	};
 	const openCommands = () => {
 		before = { interface: theme(), sample: studio.sample(), view: studio.view() };
@@ -408,14 +409,14 @@ export function App() {
 					</ExampleMenu>
 				</header>
 				<div class="ts-body">
-					<main class="ex-island ts-stage">
+					<Island as="main" class="ts-stage">
 						<Stage />
 						<Toolbar hidden={commandsOpen()} />
-					</main>
+					</Island>
 					<Show when={!isPhone()}>
-						<aside class="ex-island ex-scroll ts-side" aria-label="Theme">
+						<Island as="aside" class="ex-scroll ts-side" aria-label="Theme">
 							<Panel />
-						</aside>
+						</Island>
 					</Show>
 				</div>
 			</div>

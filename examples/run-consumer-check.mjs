@@ -111,15 +111,17 @@ assert.equal(require("@codeui/inkstone/package.json").dependencies, undefined);
 		}
 	}
 	const resolvePacked = createRequire(join(fixtures.vite.cwd, "package.json")).resolve;
-	const palettes = Object.keys(tarballs).map(name =>
-		readFileSync(resolvePacked(`${name}/obsidian.css`), "utf8"),
-	);
-	report(
-		"Packed Obsidian exports",
-		palettes[0].includes("[data-cui-palette=obsidian]") &&
-			palettes.every(css => css === palettes[0]),
-		"all three package exports resolve to the same opt-in stylesheet",
-	);
+	for (const palette of ["obsidian", "iris"]) {
+		const sheets = Object.keys(tarballs).map(name =>
+			readFileSync(resolvePacked(`${name}/${palette}.css`), "utf8"),
+		);
+		report(
+			`Packed ${palette} exports`,
+			sheets[0].includes(`[data-cui-palette=${palette}]`) &&
+				sheets.every(css => css === sheets[0]),
+			"all three package exports resolve to the same opt-in stylesheet",
+		);
+	}
 	try {
 		if (fixtures.ssr.error) throw new Error("blocked by SSR build failure above");
 		const html = run("node", ["dist/entry.mjs"], fixtures.ssr.cwd);

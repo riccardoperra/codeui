@@ -16,10 +16,10 @@ In Inkstone, the interface is the stone and the user's work is the ink. The inte
 
 | Trait                                 | Not          | In practice                                                                                           |
 | ------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| **Carved**                            | stacked      | Islands are recessed into the page: darker than it, borderless, with no shadow.                       |
+| **Carved**                            | stacked      | Islands use fill for depth. Only Obsidian raises them above a black page.                       |
 | **Matte**                             | glossy       | No glass, blur, gradients or glow on the interface. Colour and effects belong to the user's content.  |
 | **The work moves, controls respond**  | lively       | The content changes smoothly. Controls answer in 120ms or not at all. The keyboard is never animated.  |
-| **One signal**                        | colourful    | Neutral greys. One blue for focus, selection, "on", "new" and the single primary action.              |
+| **One signal**                        | colourful    | Neutral or softly tinted surfaces. One blue for focus, selection, "on", "new" and the single primary action.              |
 | **Roomy**                             | dense        | 36px controls, a 360px panel, one open section. Fewer things, each easy to hit.                       |
 | **Exact**                             | approximate  | Concentric radii, tabular numbers, reserved widths. Nothing shifts by a pixel.                         |
 
@@ -43,7 +43,7 @@ Use semantic `--cui-*` tokens in component styles. Keep raw colour values and ra
 
 ### 2.1 Surfaces
 
-The page is the lighter surface. Islands are carved into it.
+Inkstone and Iris carve darker islands into a lighter page. Obsidian raises them above black.
 
 | Level    | Use                                                       | Dark                      | Light               | Token today                |
 | -------- | --------------------------------------------------------- | ------------------------- | ------------------- | -------------------------- |
@@ -62,20 +62,23 @@ The page is the lighter surface. Islands are carved into it.
 
 Why: a bordered, compact build was rejected for "un layout più unito e a isole". Fill steps group content without drawing lines that compete with it.
 
-**Obsidian** is a second dark palette for a black interface. An app loads `@codeui/solid/obsidian.css` and picks it with `data-cui-palette="obsidian"`; without the attribute the kit stays Inkstone. It changes only dark-mode tokens and keeps the Inkstone text colours. Offer Obsidian in dark mode when the palette is a separate setting. A full-page theme preview can select dark mode and Obsidian together.
+Use `Island` for the outer panel. It supplies the fill, radius and inner edge. The root adds no padding or layout. Use `IslandContent` for 16px of padding or `padding="3"` for 12px. Omit it around content that owns its spacing. Nested islands use `variant="inset"` for the page fill or `variant="raised"` for the dialog fill. Both use the group radius without an edge or drop shadow.
 
-| Level    | Obsidian                       |
-| -------- | ------------------------------ |
-| Page     | `#000000`                      |
-| Island   | `#0c0c0c`, edge `#1c1c1c`      |
-| Inset    | `#000000`                      |
-| Field    | `#1c1c1c`                      |
-| Floating | `#111111` + ring               |
+**Obsidian** keeps the page pure black. Load `@codeui/solid/obsidian.css` and set `data-cui-palette="obsidian"`. Offer it in dark mode. A full-page preview can select Obsidian and dark mode together.
 
-- Islands are raised one step above the page instead of carved, because nothing is darker than black. The inset is still carved: it returns to the page black.
-- Islands draw `--cui-border-island` (§2.5). It is transparent in Inkstone, so draw it on every island and both palettes work.
-- Other neutrals come from the grey ramp. Only the page and island blacks are raw values, because they sit below `gray.950`.
-  <!-- 2026-12-03: "mi piacciono molto tutti e 3 [...] facciamo un unico nuovo tema" -->
+| Level    | Obsidian                  |
+| -------- | ------------------------- |
+| Page     | `#000000`                 |
+| Island   | `#1c1c1c`, edge `#292929` |
+| Inset    | `#000000`                 |
+| Field    | `#292929`                 |
+| Floating | `#252525` + ring          |
+
+- Islands rise above black. The inset returns to the page black. A field stays lighter than its island.
+- Use `--cui-border-island` (§2.5) on the island only. It is transparent in Inkstone and Iris.
+- Only page black falls below the shared grey ramp.
+
+**Iris** uses pale lavender in light mode and muted violet in dark mode. Load `@codeui/solid/iris.css` and set `data-cui-palette="iris"`. It keeps Inkstone's recessed islands and blue accent. Use the same semantic roles in both modes. Keep the tint in the palette definition.
 
 ### 2.2 Text
 
@@ -86,6 +89,7 @@ Why: a bordered, compact build was rejected for "un layout più unito e a isole"
 | Tertiary  | Captions and metadata on page, island or field only             | `#8c8c8c` | `#666666` | `--cui-text-tertiary`                    |
 | Disabled  | Unavailable controls                                            | `#666666`    | `#bbbbbb` | `--cui-text-disabled`                    |
 
+- Obsidian uses `gray.500` (`#9b9b9b`) for tertiary text so captions stay legible on a field. Iris uses its own text ramp in both modes.
 - Most text is secondary. Primary marks what matters or what is selected.
 - Hierarchy comes from tone, then weight, then size.
 - Accent text is only for links and inline text actions.
@@ -217,7 +221,7 @@ Every radius except `none` and `full` is its value times `--cui-radius-scale` (d
 
 ### 5.2 Elevation
 
-- Islands in the layout have no shadow.
+- Islands in the layout have no drop shadow. Use the island and inset fills in §2.1 to show nesting.
 - Floating surfaces have `--cui-shadow-dialog` and, in dark mode, a 1px inner ring.
 - A surface revealed with `clip-path` uses `filter: drop-shadow()`.
 - No backdrop unless the surface is modal.

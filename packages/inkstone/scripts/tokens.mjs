@@ -10,6 +10,14 @@ const controlDensities = {
 	comfortable: 1,
 	touch: 1.125,
 };
+/**
+ * Optional palettes, each published as `<name>.css`. A palette names the resolver context that
+ * replaces Inkstone in each mode it covers; a mode it leaves out stays Inkstone.
+ */
+export const palettes = {
+	obsidian: { dark: "obsidian" },
+	iris: { light: "iris-light", dark: "iris-dark" },
+};
 
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 const cssName = keys =>
@@ -118,8 +126,16 @@ export async function generateTokens(root) {
 	const references = {};
 	const breakpoints = {};
 	const resolved = { light: {}, dark: {} };
-	/** Obsidian declarations: only the tokens whose value differs from Inkstone dark. */
-	const obsidian = {};
+	/**
+	 * Per palette and mode, the tokens whose value differs from Inkstone: `own` holds the
+	 * palette's values and `inkstone` the values they replace.
+	 */
+	const paletteVars = Object.fromEntries(
+		Object.entries(palettes).map(([palette, contexts]) => [
+			palette,
+			Object.fromEntries(Object.keys(contexts).map(mode => [mode, { own: {}, inkstone: {} }])),
+		]),
+	);
 	for (const name of collection.getAllPaths()) {
 		if (name.startsWith("palette.")) continue;
 		const keys = name.split(".");
@@ -161,8 +177,15 @@ export async function generateTokens(root) {
 		const scoped = dark !== light || resolver.dependsOn(name).direct.includes("theme");
 		const publicKeys = keys[0] === "space" ? [keys[0], keys[1].replace("-", ".")] : keys;
 		assign(values, publicKeys, scoped ? { dark, light } : light);
-		const inObsidian = valueIn("obsidian");
-		if (inObsidian !== dark) obsidian[`--${cssName(publicKeys)}`] = inObsidian;
+		for (const [palette, contexts] of Object.entries(palettes))
+			for (const [mode, context] of Object.entries(contexts)) {
+				const inkstone = { light, dark }[mode];
+				const own = valueIn(context);
+				if (own === inkstone) continue;
+				const property = `--${cssName(publicKeys)}`;
+				paletteVars[palette][mode].own[property] = own;
+				paletteVars[palette][mode].inkstone[property] = inkstone;
+			}
 	}
 	const entries = leaves(values);
 	const names = new Set();
@@ -189,7 +212,7 @@ export async function generateTokens(root) {
 			`export const breakpoints = ${object(breakpoints)} as const;\nexport type Breakpoint = keyof typeof breakpoints;`,
 		),
 	]);
-	return { entries, breakpoints, resolved, obsidian };
+	return { entries, breakpoints, resolved, palettes: paletteVars };
 }
 
 export function renderTheme(
@@ -261,27 +284,64 @@ export function renderTheme(
 	return { css: `@layer cui.components {\n${css}\n}\n`, media };
 }
 
-/**
- * Obsidian is an optional dark palette next to Inkstone: loading it changes nothing until
- * `data-cui-palette="obsidian"` is set on the root or on a subtree. It then applies wherever
- * dark mode applies, with only the values that differ from Inkstone dark. It sits in
- * `cui.overrides`, so it wins over `theme.css` whichever stylesheet loads first.
- */
-export function renderObsidian({ obsidian }) {
-	const palette = "[data-cui-palette=obsidian]";
-	const dark = "[data-cui-theme=dark]";
-	const light = "[data-cui-theme=light]";
-	const body = Object.entries(obsidian)
+const themeScope = mode => `[data-cui-theme=${mode}]`;
+const otherMode = { light: "dark", dark: "light" };
+const systemMode = {
+	dark: "(prefers-color-scheme: dark)",
+	light: "not all and (prefers-color-scheme: dark)",
+};
+const styleRule = (selector, vars) =>
+	`${selector} {\n${Object.entries(vars)
 		.map(([name, value]) => `  ${name}: ${value};`)
-		.join("\n");
-	const rule = selectors => `${selectors.join(",\n")} {\n${body}\n}`;
-	const withinDark = selector => `@scope (${selector}) to (${light}) {\n${rule([palette])}\n}`;
+		.join("\n")}\n}`;
+const scopeRule = (root, limit, selector, vars) =>
+	`@scope (${root}) to (${limit}) {\n${styleRule(selector, vars)}\n}`;
+
+/**
+ * Rules that give `vars` to every element matching `selector` where `mode` is in effect: on a
+ * theme scope or inside one, up to the next scope of the other mode. Without a theme scope, the
+ * system mode decides.
+ */
+function inMode(mode, selector, vars) {
+	const otherScope = themeScope(otherMode[mode]);
+	const within = root =>
+		scopeRule(root, otherScope, `:scope${selector},\n${selector}`, vars);
 	return [
-		"@layer cui.overrides {",
-		`@media (prefers-color-scheme: dark) {\n${rule([`:root${palette}:not(${light})`])}\n${withinDark(`:root:not(${light})`)}\n}`,
-		rule([`${palette}${dark}`, `${palette} ${dark}`]),
-		withinDark(dark),
-		"}",
+		`@media ${systemMode[mode]} {\n${within(`:root:not(${otherScope})`)}\n}`,
+		within(themeScope(mode)),
+	];
+}
+
+/**
+ * A palette is opt-in: loading its stylesheet changes nothing until `data-cui-palette="<name>"`
+ * is set on the root or on a subtree. It then applies in each mode the palette covers.
+ *
+ * - `cui.overrides` holds the palette's values, so it wins over `theme.css` whichever stylesheet
+ *   loads first. A theme scope inside the subtree gets them again, because `theme.css` resets
+ *   every token there; the scope stops at another palette, so the nearest palette decides.
+ * - `cui.components` returns the same tokens to Inkstone on any other `data-cui-palette` element,
+ *   so a palette nested in this one does not inherit its values. Every loaded palette does this for
+ *   its own tokens, and a palette's own values win by layer.
+ */
+export function renderPalette(name, modes) {
+	const palette = `[data-cui-palette=${name}]`;
+	const anotherPalette = `[data-cui-palette]:not(${palette})`;
+	const layer = (layerName, rules) => `@layer ${layerName} {\n${rules.join("\n")}\n}`;
+	const entries = Object.entries(modes);
+	return [
+		layer(
+			"cui.components",
+			entries.flatMap(([mode, { inkstone }]) => inMode(mode, anotherPalette, inkstone)),
+		),
+		layer(
+			"cui.overrides",
+			entries.flatMap(([mode, { own }]) => [
+				styleRule(`${palette}${themeScope(mode)}`, own),
+				`@media ${systemMode[mode]} {\n${styleRule(`:root${palette}:not([data-cui-theme])`, own)}\n}`,
+				...inMode(mode, palette, own),
+				scopeRule(palette, anotherPalette, themeScope(mode), own),
+			]),
+		),
 		"",
 	].join("\n");
 }

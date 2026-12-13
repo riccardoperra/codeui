@@ -101,10 +101,11 @@ export default defineConfig(({ watch }) => ({
 	unbundle: true,
 	dts: false,
 	clean: watch ? false : ["dist"],
-	copy: {
-		from: fileURLToPath(import.meta.resolve("@codeui/styles/obsidian.css")),
+	// The optional palettes, republished as is from @codeui/styles.
+	copy: ["obsidian", "iris"].map(palette => ({
+		from: fileURLToPath(import.meta.resolve(`@codeui/styles/${palette}.css`)),
 		to: "dist",
-	},
+	})),
 	report: false,
 	deps: { neverBundle: true },
 	plugins: [

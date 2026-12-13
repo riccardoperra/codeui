@@ -157,6 +157,10 @@
     "foundation/cui.css.ts",
     "components/Spinner/Spinner.css.ts"
   ],
+  "components/Island/Island.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Island/Island.css.ts"
+  ],
   "components/Stack/Stack.css.ts": [
     "foundation/cui.css.ts",
     "components/Stack/Stack.css.ts"

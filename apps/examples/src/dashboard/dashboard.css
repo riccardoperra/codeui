@@ -2,7 +2,7 @@
 .dash-body {
 	display: grid;
 	grid-template-columns: 232px minmax(0, 1fr);
-	gap: var(--cui-space-2);
+	gap: var(--cui-space-1-5);
 	min-height: 0;
 }
 

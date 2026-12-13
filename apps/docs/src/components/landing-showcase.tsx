@@ -1,24 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'fumadocs-core/link';
 import { useTheme } from 'fumadocs-ui/provider/base';
-import { setPalette, usePalette } from './palette-switch';
+import { setPalette, usePalette, type Palette } from './palette-switch';
 import { useSolidDemo } from './solid-demo';
 
-type ThemeChoice = 'inkstone' | 'obsidian' | 'custom';
+type ThemeChoice = Palette | 'custom';
 
 const inkstone = { accent: '#0076cf', radius: 1 };
-const themes = [
-  { id: 'inkstone', name: 'Inkstone' },
-  { id: 'obsidian', name: 'Obsidian' },
-  { id: 'custom', name: 'Custom CSS' },
-] as const;
-
-const obsidianSurfaces = {
-  '--cui-surface-panel': '#000000',
-  '--cui-surface-canvas': '#0c0c0c',
-  '--cui-border-island': '#1c1c1c',
-};
-
 function brandText(hex: string) {
   const channels = [1, 3, 5].map(offset => {
     const value = Number.parseInt(hex.slice(offset, offset + 2), 16) / 255;
@@ -30,9 +18,8 @@ function brandText(hex: string) {
 
 function themeCss(choice: ThemeChoice, overrides: Record<string, string>) {
   if (choice === 'inkstone') return '@import "@codeui/inkstone/theme.css";';
-  if (choice === 'obsidian') {
-    const declarations = Object.entries(obsidianSurfaces).map(([name, value]) => `    ${name}: ${value};`);
-    return ['.my-theme {', '  &[data-cui-theme="dark"] {', ...declarations, '  }', '}'].join('\n');
+  if (choice !== 'custom') {
+    return `@import "@codeui/inkstone/theme.css";\n@import "@codeui/inkstone/${choice}.css";`;
   }
   const declarations = Object.entries(overrides).map(([name, value]) => `  ${name}: ${value};`);
   return ['.my-theme {', ...declarations, '}'].join('\n');
@@ -46,7 +33,7 @@ export function LandingShowcase() {
   const [copyStatus, setCopyStatus] = useState('');
   const code = useRef<HTMLElement>(null);
 
-  const selection = custom ? 'custom' : resolvedTheme === 'dark' ? palette : 'inkstone';
+  const selection = custom ? 'custom' : palette === 'obsidian' && resolvedTheme !== 'dark' ? 'inkstone' : palette;
   const visible = custom ? settings : inkstone;
   const { accent, radius } = settings;
   const overrides = {
@@ -81,7 +68,7 @@ export function LandingShowcase() {
   function choose(next: ThemeChoice) {
     setCopyStatus('');
     setCustom(next === 'custom');
-    setPalette(next === 'obsidian' ? 'obsidian' : 'inkstone');
+    setPalette(next === 'custom' ? 'inkstone' : next);
     if (next === 'obsidian' && resolvedTheme !== 'dark') setTheme('dark');
   }
 
@@ -126,7 +113,7 @@ export function LandingShowcase() {
         </header>
         <div className="landing-toolbar">
           <fieldset className="landing-theme-choices" aria-label="Palette">
-            {themes.map(({ id, name }) => (
+            {paletteCards.map(({ id, name }) => (
               <label key={id}>
                 <input
                   type="radio"
@@ -135,7 +122,7 @@ export function LandingShowcase() {
                   checked={selection === id}
                   onChange={() => choose(id)}
                 />
-                <span>{name}</span>
+                <span>{id === 'custom' ? 'Custom CSS' : name}</span>
               </label>
             ))}
           </fieldset>
@@ -174,8 +161,8 @@ export function LandingShowcase() {
           >
             <h3 id="landing-css-title">Theme CSS</h3>
             <p>
-              {selection === 'obsidian'
-                ? 'Use these three surface overrides or load the full Obsidian palette.'
+              {selection === 'obsidian' || selection === 'iris'
+                ? `Set data-cui-palette="${selection}" on your theme scope.`
                 : selection === 'custom'
                   ? 'Apply this class to your theme scope.'
                   : 'Load the base theme to use Inkstone.'}
@@ -187,8 +174,8 @@ export function LandingShowcase() {
               <Link
                 className="landing-link"
                 href={
-                  selection === 'obsidian'
-                    ? '/docs/css/theming#obsidian'
+                  selection === 'obsidian' || selection === 'iris'
+                    ? `/docs/css/theming#${selection}`
                     : '/docs/foundations/theming#override-tokens-with-plain-css'
                 }
               >
@@ -399,13 +386,19 @@ const paletteCards = [
     id: 'inkstone',
     name: 'Inkstone',
     description: 'Default light and dark',
-    swatches: ['#1c1c1c', '#292929', '#0076cf'],
+    swatches: ['var(--cui-surface-panel)', 'var(--cui-surface-input)', 'var(--cui-action-brand-base)'],
   },
   {
     id: 'obsidian',
     name: 'Obsidian',
     description: 'Black surfaces in dark mode',
-    swatches: ['#000000', '#1c1c1c', '#0076cf'],
+    swatches: ['var(--cui-surface-panel)', 'var(--cui-surface-canvas)', 'var(--cui-action-brand-base)'],
+  },
+  {
+    id: 'iris',
+    name: 'Iris',
+    description: 'Lavender in light and dark',
+    swatches: ['var(--cui-surface-panel)', 'var(--cui-surface-input)', 'var(--cui-action-brand-base)'],
   },
   {
     id: 'custom',
@@ -467,7 +460,12 @@ function PackageDiagram({
           <div className="landing-palettes" role="group" aria-label="Preview a theme">
             {paletteCards.map(({ id, name, description, swatches }) => (
               <button key={id} type="button" aria-pressed={selection === id} onClick={() => onSelect(id)}>
-                <span className="landing-swatches" aria-hidden="true">
+                <span
+                  className="landing-swatches"
+                  aria-hidden="true"
+                  data-cui-theme={id === 'iris' ? 'light' : 'dark'}
+                  data-cui-palette={id === 'custom' ? 'inkstone' : id}
+                >
                   {(id === 'custom' ? [...swatches, accent] : swatches).map((color, index) => (
                     <i key={index} style={{ backgroundColor: color }} />
                   ))}

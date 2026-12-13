@@ -1,4 +1,4 @@
-import { Button, createToaster, DropdownMenuItem, IconButton, Kbd, SegmentedControl, SegmentedControlItem, Sheet, Text, Toaster } from "@codeui/solid";
+import { Button, createToaster, DropdownMenuItem, IconButton, Island, Kbd, SegmentedControl, SegmentedControlItem, Sheet, Text, Toaster } from "@codeui/solid";
 import FileCheck from "@lucide/solid/icons/file-check";
 import PanelLeft from "@lucide/solid/icons/panel-left";
 import RotateCcw from "@lucide/solid/icons/rotate-ccw";
@@ -108,18 +108,18 @@ export function App() {
 				</header>
 				<div class="pmi-body">
 					<Show when={!isPhone()}>
-						<aside class="ex-island ex-scroll pmi-side" aria-label="Workbench">
+						<Island as="aside" class="ex-scroll pmi-side" aria-label="Workbench">
 							<SidePanel />
-						</aside>
+						</Island>
 					</Show>
-					<main ref={main} class="ex-island pmi-main" data-inspector={bench.inspectorOpen() ? "" : undefined}>
+					<Island as="main" ref={main} class="pmi-main" data-inspector={bench.inspectorOpen() ? "" : undefined}>
 						<Toolbar />
 						{/* Before the paper in the Tab order: a stress invoice has thousands of fields to cross. */}
 						<Show when={bench.inspectorOpen()}>
 							<InspectorDock onClose={closeInspector} />
 						</Show>
 						<div class="ex-scroll pmi-scroll">{bench.editor.view.dom}</div>
-					</main>
+					</Island>
 				</div>
 			</div>
 			<Show when={isPhone()}>

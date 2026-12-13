@@ -18,10 +18,21 @@ assert(
 	"Usage: pnpm palette:generate [palette|light|dark|docs-css|reference] [output-file]",
 );
 
+/** Where the docs site applies each theme, and whether the theme is a dark one. */
+const docsThemes = {
+	light: { selector: ":root:not(.dark)", dark: false },
+	dark: { selector: ":root.dark", dark: true },
+	// Picked in the sidebar next to the theme switch; see palette-switch.tsx.
+	obsidian: { selector: ":root.dark[data-cui-palette=obsidian]", dark: true },
+	"iris-light": { selector: ":root:not(.dark)[data-cui-palette=iris]", dark: false },
+	"iris-dark": { selector: ":root.dark[data-cui-palette=iris]", dark: true },
+};
+
 function docsCss() {
+	assert.deepEqual(Object.keys(docsThemes), Object.keys(themes), "Every theme has a docs selector");
 	return colourCss(
 		Object.entries(themes).map(([theme, roles]) => {
-			const dark = theme !== "light";
+			const { selector, dark } = docsThemes[theme];
 			const text = roles["text.default"];
 			const link = ["blue", dark ? "300" : "700"];
 			const onLink = ["gray", dark ? "950" : "50"];
@@ -41,12 +52,7 @@ function docsCss() {
 			);
 
 			return [
-				{
-					light: ":root:not(.dark)",
-					dark: ":root.dark",
-					// Picked in the sidebar next to the theme switch; see palette-switch.tsx.
-					obsidian: ":root.dark[data-cui-palette=obsidian]",
-				}[theme],
+				selector,
 				{
 					"--color-fd-background": roles["surface.page"],
 					"--color-fd-foreground": text,

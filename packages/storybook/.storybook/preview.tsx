@@ -4,6 +4,7 @@ import { DARK_MODE_EVENT_NAME } from "@storybook-community/storybook-dark-mode";
 import "./reset.css";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/obsidian.css";
+import "@codeui/styles/iris.css";
 import "./global.css";
 import { DocsContainer, DocsContainerProps } from "@storybook/addon-docs/blocks";
 import { createEffect, createRoot, createSignal, type FlowProps, onSettled } from "solid-js";
@@ -32,9 +33,8 @@ function ThemeWrapper(props: FlowProps) {
 
 export const decorators = [
 	(Story: () => any, context: { globals: { palette?: string } }) => {
-		// Obsidian is loaded with the theme and picked per story from the toolbar.
 		const palette = context.globals.palette ?? "inkstone";
-		if (palette === "obsidian") document.documentElement.setAttribute("data-cui-palette", "obsidian");
+		if (palette !== "inkstone") document.documentElement.setAttribute("data-cui-palette", palette);
 		else document.documentElement.removeAttribute("data-cui-palette");
 		return (
 			<ThemeWrapper>
@@ -135,13 +135,14 @@ interface DarkModeStore {
 const preview: Preview = {
 	globalTypes: {
 		palette: {
-			description: "Dark palette",
+			description: "Palette",
 			toolbar: {
 				title: "Palette",
 				icon: "contrast",
 				items: [
 					{ value: "inkstone", title: "Inkstone" },
 					{ value: "obsidian", title: "Obsidian" },
+					{ value: "iris", title: "Iris" },
 				],
 				dynamicTitle: true,
 			},

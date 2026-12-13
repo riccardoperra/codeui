@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "tsdown";
-import { generateTokens, renderObsidian, renderTheme } from "./tokens.mjs";
+import { generateTokens, renderPalette, renderTheme } from "./tokens.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -34,7 +34,9 @@ const { css, media } = renderTheme(tokenData, derivations);
 await Promise.all([
 	writeFile(path.join(out, "layers.css"), layerOrder),
 	writeFile(path.join(out, "theme.css"), layerOrder + css),
-	writeFile(path.join(out, "obsidian.css"), layerOrder + renderObsidian(tokenData)),
+	...Object.entries(tokenData.palettes).map(([name, modes]) =>
+		writeFile(path.join(out, `${name}.css`), layerOrder + renderPalette(name, modes)),
+	),
 	writeFile(path.join(out, "custom-media.css"), media + "\n"),
 	...Object.entries(tokenData.resolved).map(([mode, values]) =>
 		writeFile(path.join(out, `${mode}.json`), JSON.stringify(values, null, 2) + "\n"),

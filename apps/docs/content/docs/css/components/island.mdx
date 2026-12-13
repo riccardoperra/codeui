@@ -1,0 +1,32 @@
+---
+title: Island
+description: Style panels and optional padded sections in plain HTML.
+---
+
+Load `@codeui/styles/theme.css` and `@codeui/styles/island.css`, or import `@codeui/styles/all.css`. The [Solid component](/docs/components/island) loads its styles automatically.
+
+<HtmlDemo name="island/basic" />
+
+## Markup
+
+| Part | Class | `data-cui` | Attribute |
+| --- | --- | --- | --- |
+| Root | `cui-island` | `island` | `data-variant="default"`, `"inset"`, or `"raised"` |
+| Content | `cui-island-content` | `island-content` | `data-padding="4"` or `"3"` |
+
+The root supplies the panel fill and corners. It adds no padding. Put the content class on an existing child for 16px of padding. Set `data-padding="3"` for 12px. Skip the class when your content handles its own spacing.
+
+Use `inset` for the page fill or `raised` for the dialog fill. Both use smaller corners and omit the outer edge.
+
+## Style helpers
+
+Import both helpers from the same entry. They return class names and attributes for your own markup.
+
+```ts
+import { islandStyleProps } from "@codeui/styles/island";
+
+const panel = islandStyleProps.root({ variant: "inset" });
+const body = islandStyleProps.content({ padding: "3" });
+```
+
+Calling `islandStyleProps()` is equivalent to calling `islandStyleProps.root()`. Import the CSS separately when using these helpers outside Solid.

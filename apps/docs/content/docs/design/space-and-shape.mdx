@@ -47,6 +47,8 @@ A theme changes the shape with one value, `--cui-radius-scale`, which multiplies
 
 The kit currently has eleven radius tokens, and some differ by only 1–2px (7, 9, 10, 12, 14, 16, 18…). CodeImage uses 22, 18 and 16px for things that are all "a floating island". The table above is the target. The 7, 9 and 18px tokens go away.
 
+The [Island](/docs/components/island) root leaves content spacing to the layout. Wrap just the sections that need padding in `IslandContent`. It adds 16px by default, or 12px with `padding="3"`. Skip it around a list or editor that supplies its own spacing.
+
 Content near a large radius also needs room. CodeImage's logo moved to 16px from the island edge because at 8px it looked "troppo attaccato a sx", pushed too far into the corner.
 
 ## Elevation
