@@ -3,6 +3,9 @@ name: Release
 on:
   push:
     branches: [main]
+    # Adding changesets updates the version PR. Merging it removes them.
+    paths:
+      - '.changeset/**/*.md'
   workflow_dispatch:
 
 permissions:
