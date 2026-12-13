@@ -215,6 +215,20 @@
 				"default": "./dist/cjs/ready/command-menu.cjs"
 			}
 		},
+		"./command-menu/state": {
+			"solid": {
+				"types": "./dist/types/components/CommandMenu/createCommandPalette.d.ts",
+				"default": "./dist/source/components/CommandMenu/createCommandPalette.js"
+			},
+			"import": {
+				"types": "./dist/types/components/CommandMenu/createCommandPalette.d.ts",
+				"default": "./dist/esm/components/CommandMenu/createCommandPalette.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/components/CommandMenu/createCommandPalette.d.cts",
+				"default": "./dist/cjs/components/CommandMenu/createCommandPalette.cjs"
+			}
+		},
 		"./kbd": {
 			"solid": {
 				"types": "./dist/types/ready/kbd.d.ts",
@@ -1622,6 +1636,9 @@
 			],
 			"command-menu": [
 				"dist/types/ready/command-menu.d.ts"
+			],
+			"command-menu/state": [
+				"dist/types/components/CommandMenu/createCommandPalette.d.ts"
 			],
 			"kbd": [
 				"dist/types/ready/kbd.d.ts"

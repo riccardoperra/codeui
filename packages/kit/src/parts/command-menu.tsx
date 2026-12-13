@@ -84,6 +84,7 @@ export type EngineProps<Option, OptGroup = never> = Pick<
 	K.ComboboxRootOptions<Option, OptGroup>,
 	EngineKeys
 > & {
+	restoreFocusKey?: () => string | undefined;
 	/**
 	 * Called with the option under the highlight each time it changes, from the
 	 * keyboard or the pointer, and with `undefined` when nothing is highlighted.
@@ -94,6 +95,7 @@ export type EngineProps<Option, OptGroup = never> = Pick<
 };
 
 const engineKeys = [
+	"restoreFocusKey",
 	"options",
 	"optionValue",
 	"optionTextValue",
@@ -122,6 +124,7 @@ function Passthrough(props: ParentProps) {
 }
 
 function HighlightAdapter<Option>(props: {
+	restoreFocusKey?: () => string | undefined;
 	onHighlightChange?: (option: Option | undefined) => void;
 }) {
 	const context = K.useComboboxContext();
@@ -137,21 +140,25 @@ function HighlightAdapter<Option>(props: {
 		const node = key == null ? undefined : context.listState().collection().getItem(key);
 		return node?.type === "item" ? (node.rawValue as Option) : undefined;
 	}, report);
-	onSettled(() => highlightFirst(context));
+	const restore = () => {
+		const key = props.restoreFocusKey?.();
+		const selection = manager();
+		selection.setFocused(true);
+		const enabled =
+			key != null &&
+			context.listState().collection().getItem(key)?.type === "item" &&
+			!selection.isDisabled(key);
+		selection.setFocusedKey(enabled ? key : context.keyboardDelegate().getFirstKey?.());
+	};
+	onSettled(restore);
 	createEffect(
-		context.inputValue,
+		() => [context.inputValue(), props.restoreFocusKey && context.listState().collection()],
 		// The engine clears the highlight right after the query changes.
-		() => queueMicrotask(() => highlightFirst(context)),
+		() => queueMicrotask(restore),
 		{ defer: true },
 	);
 	onCleanup(() => report(undefined));
 	return null;
-}
-
-function highlightFirst(context: K.ComboboxContextValue) {
-	const manager = context.listState().selectionManager();
-	manager.setFocused(true);
-	manager.setFocusedKey(context.keyboardDelegate().getFirstKey?.());
 }
 
 /**
@@ -189,7 +196,10 @@ export function Content<Option, OptGroup = never>(props: ContentProps<Option, Op
 					if (option != null) engine.onSelect?.(option);
 				}}
 			>
-				<HighlightAdapter<Option> onHighlightChange={engine.onHighlightChange} />
+				<HighlightAdapter<Option>
+					restoreFocusKey={engine.restoreFocusKey}
+					onHighlightChange={engine.onHighlightChange}
+				/>
 				{props.children}
 			</K.Root>
 		</Dialog.Content>
@@ -327,6 +337,18 @@ export function Shortcut(props: ShortcutProps) {
 	return <span {...others} {...partAttributes("shortcut", props)} />;
 }
 
+export type PreviewProps = ComponentProps<"div">;
+export function Preview(props: PreviewProps) {
+	const others = omit(props, "class");
+	return <div {...others} {...partAttributes("preview", props)} />;
+}
+
+export type FooterProps = ComponentProps<"div">;
+export function Footer(props: FooterProps) {
+	const others = omit(props, "class");
+	return <div {...others} {...partAttributes("footer", props)} />;
+}
+
 export type EmptyProps = ComponentProps<"div">;
 /** Rendered only while no option matches the query. */
 export function Empty(props: EmptyProps) {
@@ -361,4 +383,6 @@ export const CommandMenuParts = {
 	ItemIndicator,
 	Shortcut,
 	Empty,
+	Footer,
+	Preview,
 };

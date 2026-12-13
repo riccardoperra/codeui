@@ -18,6 +18,8 @@ export const commandMenuParts = {
 	itemIndicator: "commandmenu-item-indicator",
 	shortcut: "commandmenu-shortcut",
 	empty: "commandmenu-empty",
+	footer: "commandmenu-footer",
+	preview: "commandmenu-preview",
 } as const;
 export type CommandMenuPart = keyof typeof commandMenuParts;
 export type CommandMenuClasses = Partial<Record<CommandMenuPart, string>>;
@@ -40,4 +42,6 @@ export const commandMenuStyles: CommandMenuStyles = {
 	itemIndicator: () => styles.itemIndicator,
 	shortcut: () => styles.shortcut,
 	empty: () => styles.empty,
+	footer: () => styles.footer,
+	preview: () => styles.preview,
 };

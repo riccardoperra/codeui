@@ -13,7 +13,7 @@ The more often something happens, the less it should animate. An animation that 
 
 | How often | Decision | In CodeImage |
 | --- | --- | --- |
-| Keyboard action, or 100+ times a day | Never | The command menu, Escape, arrow keys, shortcuts |
+| Keyboard action, or 100+ times a day | Never | The command menu toggle, Escape, arrow keys, shortcuts |
 | Tens of times a day | 120ms or nothing | Switch, press, segments in a working panel |
 | Occasionally | Standard | Accordion, a popover opened by click, the settings dialog |
 | Rarely | May delight | What's new, onboarding |
@@ -51,7 +51,7 @@ Several spinners that mount at different moments, in a sidebar row, a list entry
 
 In CodeImage's side panel, the segmented control's indicator **jumps** to the new option instead of sliding. That is deliberate. The control is used many times while working, and the content it changes, such as the frame radius, animates instead. The control responds instantly and the content changes smoothly.
 
-The command menu opens with no animation because it is opened from the keyboard. Moving through its rows changes the theme on the canvas immediately, and Escape puts it back.
+Opening and closing the command menu is instant. On hover, the page chevron and back arrow move 2px in the direction of travel over 120ms. Touch and reduced motion keep both arrows still. Moving through its rows changes the theme on the canvas immediately, and Escape puts it back.
 
 ## The ingredients
 

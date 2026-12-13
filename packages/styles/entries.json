@@ -74,7 +74,8 @@
 		],
 		"dependencies": [
 			"dialog",
-			"combobox"
+			"combobox",
+			"kbd"
 		],
 		"helpers": "parts/command-menu.ts"
 	},

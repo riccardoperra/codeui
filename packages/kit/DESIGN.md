@@ -110,7 +110,7 @@ The accent is never a surface or a large fill. It has five uses:
 | The one primary action per surface | Filled button                            |
 
 - One filled accent button per surface.
-- A selected row in a list, menu, command menu or nav is neutral: field fill and primary text. Never an accent fill.
+- A selected row in a list, menu or nav uses field fill and primary text. The command menu uses the stronger neutral field hover fill against its floating surface. Never an accent fill.
 - "On" uses the soft wash. "Do" uses the filled button. Two same-shaped blue controls side by side read as one.
 - Accent on user content must not read as semantic red or green.
 - The shared brand fill is `#0076cf` in both themes. Hover uses `#0068b9` and active uses `#004f8e`. White labels reach 4.7:1, 5.7:1, and 8.4:1 in those states. The filled button, checked controls, progress indicator and active tab share the base.
@@ -239,7 +239,7 @@ Buttons, icon buttons, fields, select triggers and segmented tracks share one he
 
 Comfortable is the default density. Compact multiplies heights by 0.875, and touch multiplies them by 1.125. Heights round to the nearest 2px. A coarse pointer selects touch density automatically. Set `data-cui-density="compact|comfortable|touch"` on an element to set density for its subtree. Font sizes follow the control size, with a 16px minimum for fields at touch density and on touch devices.
 
-Checkbox, Radio and Switch use their own geometry. Menu, listbox, select, combobox, command menu and navigation rows use `--cui-control-height-sm` (32px compact, 36px comfortable, 40px touch). A segment fills the space inside the track padding. Settings rows have a 56px minimum.
+Checkbox, Radio and Switch use their own geometry. Menu, listbox, select, combobox and navigation rows use `--cui-control-height-sm` (32px compact, 36px comfortable, 40px touch). Command menu search and result rows add `--cui-space-1` to the sm height (36px compact, 40px comfortable, 44px touch). A segment fills the space inside the track padding. Settings rows have a 56px minimum.
 
 - Use targets of at least 28px on desktop and 40px on a phone. Choose `sm` or larger for standalone controls at touch density. A small mark keeps a 24px hit box.
 - In settings, allow 84px per segmented option.
@@ -257,7 +257,7 @@ Inkstone motion follows Emil Kowalski's interface rules, with Apple's rules for 
 
 | How often                        | Decision                                    |
 | -------------------------------- | ------------------------------------------- |
-| Keyboard action, or 100+ a day   | Never. Command menu, shortcuts, Escape, arrow keys, play/pause |
+| Keyboard action, or 100+ a day   | Never. Command menu toggle, shortcuts, Escape, arrow keys, play/pause |
 | Tens a day                       | 120ms or nothing. Hover, press, switch, segment in a working panel |
 | Occasional                       | Standard. Popover from a click, dialog, sheet, accordion |
 | Rare                             | May delight. What's new, onboarding, first export |
@@ -404,13 +404,15 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
 
 ### 9.6 Command menu
 
-`Mod+K` everywhere. Bottom centre, 16px from the edge, `min(640px, …)`, radius 22, padding 8, six rows at the shared sm height, no scrim. Grouped under Meta 600 labels. The highlighted row has field fill, previews on the content, Enter applies, Escape restores. A one-line hint in the input row: `↑↓ preview · ↵ apply · esc cancel`. It lists every visible option, action and setting, read from the same data as the controls.
+`Mod+K` everywhere. Default to bottom centre, 16px from the edge on desktop and top centre, 8px from the edge on phones. Use top centre for multi-page search so the input stays still as the results change. On nested lists, replace the search icon with a back arrow and name the scope in the placeholder. From the third level, show a compact path above search with the current page in a badge. Custom views keep the path above their content. Use centre for a fixed-size picker. Width `min(640px, …)`, radius 22, padding 8, six standard rows at 40px each in comfortable density, no scrim. Grouped under Meta 600 labels. Search uses the panel background and a 16px query. The highlighted row uses `--cui-surface-field-hover`. On hover, the page chevron and back arrow move 2px in the direction of travel over 120ms. Touch and reduced motion keep both arrows still. Enter applies the preview and Escape restores the previous value. It lists every visible option, action and setting, read from the same data as the controls.
 
 - A group label in a menu has about `--cui-space-2` above it and `--cui-space-1` below. The first label adds no space above.
   <!-- 2026-11-26: "il padding-top di skills etc mi sembra troppo, alleggeriamolo" -->
 - The key hints sit in a footer row of keycaps (`↑↓ Navigate`, `↵ Run`, `esc Close`), not in the input row.
   <!-- 2026-11-26: "Mi piace tantissimo questo dropdown fatto cosi per lo slash menu" -->
-- Rows are icon, name, then the description on the right. The highlighted row's full description opens in a hover card that follows the arrow keys.
+- Keep page actions at the end of the footer, visible as the content scrolls. On forms, keep the Escape hint on the left and align the primary action with the field’s right edge.
+- Place the icon before the name. Short descriptions go on the right. Longer descriptions can wrap to two lines below the name. On phones, move descriptions below the name, wrap the name to two lines and hide per-row shortcuts.
+- Use a hover card for short details that need no permanent space. An optional preview follows the highlight beside the results, below them on phones. The split layout can grow to 56rem. The preview scrolls independently and leaves focus in search.
 
 ### 9.7 Actions in dialogs and toasts
 

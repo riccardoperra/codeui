@@ -87,11 +87,13 @@ Escape closes only the innermost layer. In CodeImage, pressing Escape on a segme
 
 ## Command menu
 
-`⌘K`, or `Ctrl+K` outside Apple platforms, opens the command menu in every layout. It floats at the bottom centre, six rows tall, with no scrim, so the content stays in view while you browse.
+`⌘K`, or `Ctrl+K` outside Apple platforms, opens the command menu in every layout. It fits six standard rows and has no scrim. Search and standard rows are 40px tall at comfortable density. Search uses the panel background and a 16px query. The highlighted row uses `--cui-surface-field-hover` so it stands out from the panel. The default is bottom centre on desktop and top centre on phones. Choose top centre for multi-page search. On nested lists, replace the search icon with a back arrow and name the scope in the placeholder. From the third level, show a compact path above search with the current page in a badge. Custom views keep the path above their content. Centre placement works for a fixed-size picker.
 
 It lists every option of every visible control, every action and every setting. It reads the same data as the controls, so a new setting appears in it without extra work. Moving through the rows previews each option on the content. Enter applies it and Escape puts the old value back. A footer row of keycaps says so: `↑↓ Navigate · ↵ Apply · esc Close`.
 
-Rows are an icon, the name, and the description on the right. The highlighted row's full description opens in a hover card that follows the arrow keys. A group label has about `--cui-space-2` above it and `--cui-space-1` below, and the first label adds nothing above.
+Keep page actions at the end of the footer, visible as the content scrolls. On forms, keep the Escape hint on the left and align the primary action with the field’s right edge.
+
+Rows show an icon, a name and a short description on the right. Longer descriptions can take two lines below the name. On phones the description moves under the name, the name can wrap to two lines and row shortcuts disappear. Use a hover card for short details that need no permanent space. An optional preview follows the highlight beside the list or below it on phones. It scrolls independently. The split panel can grow to 56rem. A group label has about `--cui-space-2` above it and `--cui-space-1` below, and the first label adds nothing above.
 
 ## Actions in dialogs and toasts
 

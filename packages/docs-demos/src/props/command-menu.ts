@@ -21,6 +21,9 @@ export type CommandMenu = Pick<
 	| "items"
 	| "title"
 	| "placeholder"
+	| "placement"
+	| "descriptionLines"
+	| "renderPreview"
 	| "hint"
 	| "emptyContent"
 	| "query"
@@ -87,6 +90,9 @@ export const notes = {
 		onOpenChange: { description: "Called to open or close the menu. Runs after `onBeforeClose` and `onCancel` on close." },
 		items: { description: "The commands. Ids must be unique. Consecutive items with the same group and section share a heading." },
 		title: { description: "Accessible name of the dialog, the search field and the list. Not shown." },
+		placement: { description: "Anchor the panel at the top, center, or bottom. Defaults to bottom on desktop and top on phones." },
+		descriptionLines: { default: "1", description: "Use 2 to place descriptions below the label and wrap them to two lines." },
+		renderPreview: { description: "Show details for the highlighted command beside the results or below them on phones." },
 		placeholder: { description: "Placeholder of the search field." },
 		hint: { description: "Key hints at the end of the search field. Hidden from assistive technology and on phones." },
 		emptyContent: { description: "Shown while no item matches the query. Nothing renders when it is unset." },

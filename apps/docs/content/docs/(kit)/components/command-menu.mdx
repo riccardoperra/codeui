@@ -27,6 +27,152 @@ Three callbacks make the preview work:
 
 `onCancel` runs after `onBeforeClose` when the menu closes without a selection. That covers Escape, a click outside, and the app setting `open` to `false`. Use it to revert work that `onBeforeClose` does not cover, or to report that nothing changed.
 
+## Add pages and action sources
+
+Open the palette and choose **Search files**. Type `app` to search the demo files, then press Escape to return to the commands. Try **New thread → Create project** to open a form. The demo keeps the result on this page.
+
+<SolidDemo name="command-menu/pages" />
+
+### Register a page
+
+A feature can contribute both a command and its destination. The parent renders the palette once. `pageFor` returns the page to push, or `undefined` for a command that should run immediately.
+
+```tsx
+import { CommandPalette, createCommandPalette, type CommandItem } from "@codeui/solid";
+
+type Page = "home" | "files" | "create";
+type Action = CommandItem & { next?: Page };
+
+const palette = createCommandPalette<Action, Page>({
+  root: "home",
+  pageFor: action => action.next,
+});
+
+palette.registerPage("home", {
+  title: "Commands",
+  placeholder: "Search commands…",
+  items: () => [
+    { id: "search", label: "Search files", textValue: "Search files", next: "files" },
+    { id: "new", label: "Create project", textValue: "Create project", next: "create" },
+  ],
+});
+
+// Open from a button or your app's shortcut with palette.setOpen(true).
+<CommandPalette palette={palette} placement="top" />
+```
+
+`registerPage(key, definition)` registers a destination. Each key must be unique. For a feature with its own lifetime, pass the returned disposer to `onCleanup`. Removing a page in the active path returns to its parent and removes deeper steps. `currentPage()` reads the active definition and `getPage(key)` looks one up.
+
+Use `palette.register(page => items)` to contribute rows to an existing page. It returns a separate disposer. Items from the controller, page and registered sources appear in that order. Each page needs unique item IDs across all sources. Adjacent items with the same section and group share a heading.
+
+A page can supply `items`, `filter`, `renderItem` and `onSelect`. The page filter takes precedence over the controller filter. The page selection handler runs after close and takes precedence over the palette’s `onSelect`. Backspace in an empty search or Escape restores the previous query, highlight and scroll position. Escape at the root closes the palette and resets the stack.
+
+### Search files asynchronously
+
+Set `search: true` to keep the same textbox and keyboard-controlled list. The component mounts between them and can show loading, error and empty states. It owns these messages while mounted, so the palette hides its generic `emptyContent`. The live demo simulates a delayed response with sample paths. For a server, pass the query and an abort signal to your file loader.
+
+```tsx
+import { createEffect, createSignal, onCleanup } from "solid-js";
+import { useCommandPalette } from "@codeui/solid";
+
+palette.registerPage("files", {
+  title: "Search files",
+  placeholder: "Find a file…",
+  component: FileSearchPage,
+  search: true,
+  filter: items => items,
+  onSelect: item => openFile(item.id),
+});
+
+function FileSearchPage() {
+  const page = useCommandPalette<Action, Page>();
+  const [files, setFiles] = createSignal<Action[]>([]);
+  const [status, setStatus] = createSignal("Searching…");
+  onCleanup(page.register(key => key === "files" ? files() : []));
+
+  createEffect(page.query, query => {
+    const request = new AbortController();
+    setFiles([]);
+    setStatus("Searching…");
+    searchFiles(query, request.signal).then((paths: string[]) => {
+      if (request.signal.aborted) return;
+      setFiles(paths.map(path => ({ id: path, label: path, textValue: path })));
+      setStatus(paths.length ? "" : "No files found");
+    }).catch(() => {
+      if (!request.signal.aborted) setStatus("Search failed. Try again.");
+    });
+    return () => request.abort();
+  });
+
+  return <span role="status">{status()}</span>;
+}
+```
+
+`useCommandPalette()` reads the nearest palette. Use `query()` inside a reactive computation so typing triggers a new request. The effect cleanup cancels work on the next query or when the page unmounts. The identity filter preserves server ranking. Use `highlightedId()` for row details, `back()` to return one step and `close()` to dismiss the palette.
+
+### Customize a list
+
+- On a nested list, the search icon becomes a back button. Set a scoped placeholder such as “Search threads…”. Registered titles label the clickable path above search from the third level onward. Pass `pageLabel` to override the labels. The badge marks the current page. Phones show only the parent and current page.
+- Use `header` for scope controls. On list pages, pass `<CommandPaletteFooter navigation>…</CommandPaletteFooter>` to `footer` to add actions beside the default hints. Pass `footer={null}` to hide the default footer.
+- Use `renderGroup(group)` and `renderItem(item)` to display file names, counts, or matching lines. The palette keeps the option wrapper and keyboard handling. Keep controls outside options.
+- For pages without a registered definition, `body` can still supply a custom view. Return `undefined` on list pages.
+- Use `limit` to cap the rows after filtering. `palette.count()` includes every match. Show the count and prompt people to narrow their search when results exceed the limit. For server-ranked data, provide `filter: items => items` and read `palette.query()` in your data loader.
+
+### Actions on a form page
+
+Choose **New thread → Create project** in the demo. The page owns its fields, validation and footer. Place `CommandPaletteFooter` last inside the form. It keeps the actions visible as the form scrolls and shows the Escape hint for the current page. Enter and a click both use the same submit handler.
+
+```tsx
+palette.registerPage("create", {
+  title: "Create project",
+  component: CreateProjectPage,
+});
+
+function CreateProjectPage() {
+  const page = useCommandPalette();
+  return (
+    <form onSubmit={event => {
+      event.preventDefault();
+      createProject(new FormData(event.currentTarget));
+      page.close();
+    }}>
+      <TextField name="project" label="Project name" required />
+      <CommandPaletteFooter>
+        <Button variant="primary" type="submit">Create project</Button>
+      </CommandPaletteFooter>
+    </form>
+  );
+}
+```
+
+### Placement and details
+
+Both `CommandMenu` and `CommandPalette` accept `placement="top"`, `"center"` or `"bottom"`. Omit it for bottom centre on desktop and top centre on phones. Use `"top"` for multi-page palettes. The field stays in place as results change. On desktop, deeper paths extend above the field when space allows.
+
+Set `descriptionLines={2}` to wrap descriptions below the label. On phones, labels can wrap to two lines, descriptions always sit below them and row shortcuts are hidden. Use a short placeholder such as “Search…” on narrow screens.
+
+Choose Switch thread in the demo. Hover over a thread or use the arrow keys and pause. A [HoverCard](/docs/components/hover-card) shows the details without widening the palette. Escape dismisses the card first. The demo uses `renderItem` and `palette.highlightedId()` to keep focus in search.
+
+For a persistent preview such as file contents, pass `renderPreview`. It receives the highlighted item and moves below the results on phones. Keep the preview read-only so people can continue typing. Clear the prop on pages that do not need a preview.
+
+### Use the controller alone
+
+Import from `@codeui/solid/command-menu/state` to avoid loading components or CSS. Entries need only `id` and `textValue`. Use `palette.groups()` for grouped results, `palette.setQuery(text)` to search, and `palette.select(item, run)` to navigate or run an enabled command. Your view owns focus and keyboard events. Use `groupCommandItems(items)` to group an existing array without creating a controller.
+
+Use `push(page)` to add a step and `replace(page)` to change the current step. Read `path()` to render the stack. Each entry has a stable identity and a `page` value, so two visits to the same page can keep separate state. Call `back()` to return one step or `popTo(index)` to jump to a zero-based path index. Call `reset()` to start again at the root.
+
+```ts
+import { createCommandPalette } from "@codeui/solid/command-menu/state";
+
+const palette = createCommandPalette({
+  root: "home",
+  items: page => page === "home"
+    ? [{ id: "files", textValue: "Go to file" }]
+    : [{ id: "index.ts", textValue: "index.ts", group: "src" }],
+  pageFor: item => item.id === "files" ? "files" : undefined,
+});
+```
+
 ## Anatomy
 
 <Anatomy demo="command-menu/anatomy" />
@@ -52,8 +198,10 @@ Three callbacks make the preview work:
 | `ItemIndicator` | `div` | `itemIndicator` | `commandmenu-item-indicator` | `aria-hidden` |
 | `Shortcut` | `span` | `shortcut` | `commandmenu-shortcut` | none |
 | `Empty` | `div` | `empty` | `commandmenu-empty` | `status` |
+| `Preview` | `div` | `preview` | `commandmenu-preview` | none |
+| `Footer` | `div` | `footer` | `commandmenu-footer` | none |
 
-The ready `CommandMenu` renders every part except `Trigger` and `Overlay`. The app opens the menu from its own shortcut, and the menu has no scrim so the content behind it stays visible as the preview.
+The ready `CommandMenu` omits `Trigger`, `Overlay` and `Footer`. Both ready components render `Preview` only when requested. The app opens the menu from its own shortcut, and the menu has no scrim so the content behind it stays visible as the preview.
 
 ## Variants
 
@@ -75,7 +223,7 @@ Each item can carry a `group`, a `section`, a `leading` visual, a `description`,
 
 ### Open and closed
 
-`open` is required and controlled. `onOpenChange` reports every request to open or close. Every open starts with an empty query and the highlight on the first enabled item. The menu opens and closes without animation, and moving the highlight from the keyboard has no animation either. A menu that opens many times a session from the keyboard should not make people wait.
+`CommandMenu` requires `open` and `onOpenChange`. `CommandPalette` can use the same pair or let the controller own visibility with `palette.isOpen()` and `palette.setOpen(true)`. Every open starts with an empty query and the highlight on the first enabled item. The menu opens and closes without animation, and moving the highlight from the keyboard has no animation either. On hover, the page chevron and back arrow move 2px in the direction of travel over 120ms. Touch and reduced motion keep both arrows still.
 
 ### Empty
 
@@ -85,7 +233,7 @@ Type a name that matches nothing, such as "kiwi". `emptyContent` renders while n
 
 ### Highlighted
 
-The highlighted row gets the field fill and primary text. It is neutral, never an accent fill. `Item` carries `data-highlighted` while it has the highlight, and `onHighlightChange` reports it. The pointer moves the highlight the same way as the arrow keys, so a preview follows both.
+The highlighted row uses the stronger field hover fill and primary text. Search shares the panel background so the highlight stands out. It is neutral, never an accent fill. `Item` carries `data-highlighted` while it has the highlight, and `onHighlightChange` reports it. The pointer moves the highlight the same way as the arrow keys, so a preview follows both.
 
 ### Disabled item
 
@@ -93,7 +241,7 @@ A disabled item carries `data-disabled` and `aria-disabled="true"`. It shows at 
 
 ### Controlled query
 
-Pass `query` and `onQueryChange` to own the search text, for example to fetch results from a server. On close, the menu calls `onQueryChange("")` so the next open starts empty. The [run commands](/docs/patterns/run-commands) pattern shows a full example.
+For `CommandPalette`, read `palette.query()` and call `palette.setQuery(text)`. For `CommandMenu`, pass `query` and `onQueryChange` to own the search text, for example to fetch results from a server. On close, the menu calls `onQueryChange("")` so the next open starts empty. The [run commands](/docs/patterns/run-commands) pattern shows a full example.
 
 ## API reference [#ready-api]
 
@@ -113,7 +261,7 @@ Each entry in `items` is a `CommandItem`.
 
 ## Styled parts API
 
-Import the parts from `@codeui/solid/command-menu/parts`. Use them when the ready component cannot express your layout, such as a footer row or a custom item.
+Import the parts from `@codeui/solid/command-menu/parts`. Use them when the ready component cannot express your layout, such as a virtualized list.
 
 <SolidDemo name="command-menu/parts" />
 
@@ -138,6 +286,10 @@ Without a `Trigger`, focus returns on close to the element that had it when the 
 ### `Empty`
 
 Renders a `div` with `role="status"` only while no option matches the query. It takes the props of a `div`.
+
+### `Footer`
+
+Use `Footer` after the listbox to keep key hints visible as the results scroll. It accepts native div props.
 
 ### `Group`
 
@@ -184,6 +336,10 @@ Renders the list of options as a Kobalte combobox listbox. It shows six rows, th
 ### `Overlay`
 
 Renders a fixed, full-screen layer behind the panel, as a Kobalte dialog overlay. It has no fill. The design has no scrim for the command menu, so the ready component does not render it.
+
+### `Preview`
+
+Use `Preview` for details about the highlighted command. It accepts native div props. The ready components handle the split layout and highlight changes through `renderPreview`.
 
 ### `Portal`
 
@@ -281,16 +437,17 @@ The menu reads these custom properties. See [tokens](/docs/foundations/tokens) f
 | `--cui-shadow-dialog` | Panel shadow, through the dialog panel |
 | `--cui-text-dialog` | Item text |
 | `--cui-radius-command` | Panel corners |
-| `--cui-radius-lg` | Search field corners |
 | `--cui-radius-nav` | Item corners |
-| `--cui-surface-input` | Search field fill and the highlighted row |
+| `--cui-surface-input` | Current page badge |
+| `--cui-surface-field-hover` | Highlighted row |
 | `--cui-text-input` | Query text |
 | `--cui-text-hint` | Placeholder, search icon, hint, group labels, leading visuals, descriptions, shortcuts, and the empty message |
 | `--cui-action-brand-base` | The check of the current item |
 | `--cui-surface-scroll-thumb` | List scrollbar |
-| `--cui-space-1` to `--cui-space-5` | Padding, gaps, and the leading box |
-| `--cui-control-height-sm` | Search field and result rows (32px compact, 36px comfortable, 40px touch) |
-| `--cui-font-size-xs`, `--cui-font-size-sm`, `--cui-font-size-md` | Labels, results and query. The query uses `md` at 768px and below to prevent zoom on focus. |
+| `--cui-space-1` to `--cui-space-6` | Padding, gaps, and the leading box |
+| `--cui-control-height-sm` | Back button and page path |
+| `--cui-control-height-sm` + `--cui-space-1` | Search field and standard rows (36px compact, 40px comfortable, 44px touch) |
+| `--cui-font-size-xs`, `--cui-font-size-sm`, `--cui-font-size-md` | Labels, results and query. The query uses `md` at every width. |
 | `--cui-font-weight-semibold` | Group labels |
 
 ## Composition examples

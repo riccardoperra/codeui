@@ -670,7 +670,9 @@
       "itemDescription": "commandmenu-item-description",
       "itemIndicator": "commandmenu-item-indicator",
       "shortcut": "commandmenu-shortcut",
-      "empty": "commandmenu-empty"
+      "empty": "commandmenu-empty",
+      "footer": "commandmenu-footer",
+      "preview": "commandmenu-preview"
     },
     "commandMenuStyles": {
       "trigger": {
@@ -723,10 +725,17 @@
       },
       "empty": {
         "default": "cui-commandmenu-empty"
+      },
+      "footer": {
+        "default": "cui-commandmenu-footer"
+      },
+      "preview": {
+        "default": "cui-commandmenu-preview"
       }
     },
     "content": "cui-commandmenu-content",
     "empty": "cui-commandmenu-empty",
+    "footer": "cui-commandmenu-footer",
     "group": "cui-commandmenu-group",
     "groupLabel": "cui-commandmenu-group-label",
     "hint": "cui-commandmenu-hint",
@@ -737,6 +746,7 @@
     "leading": "cui-commandmenu-leading",
     "listbox": "cui-commandmenu-listbox",
     "overlay": "cui-commandmenu-overlay",
+    "preview": "cui-commandmenu-preview",
     "search": "cui-commandmenu-search",
     "searchInput": "cui-commandmenu-search-input",
     "shortcut": "cui-commandmenu-shortcut",

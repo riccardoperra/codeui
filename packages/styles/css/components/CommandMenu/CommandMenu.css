@@ -1,5 +1,4 @@
 @import "./command-menu-tokens.generated.css";
-@import "../Field/text-minimum.css";
 
 @layer cui.components {
   .cui-commandmenu-overlay {
@@ -10,6 +9,8 @@
   /* The Solid panel also carries Dialog's base class. */
   .cui-commandmenu-content,
   .cui-dialog-panel.cui-commandmenu-content {
+    --cui-commandmenu-row-height: calc(var(--cui-control-height-sm) + var(--cui-space-1));
+    --cui-commandmenu-list-height: calc(6 * var(--cui-commandmenu-row-height) + var(--cui-space-6));
     --cui-dialog-panel-radius: var(--cui-component-command-menu-content-panel-radius);
     position: fixed;
     left: 50%;
@@ -19,8 +20,9 @@
     width: min(640px, calc(100vw - 2 * var(--cui-space-4)));
     max-height: calc(100dvh - 2 * var(--cui-space-4));
     padding: var(--cui-space-2);
-    gap: var(--cui-space-1);
+    gap: var(--cui-space-2);
     transform: translateX(-50%);
+    font-family: var(--cui-font-family-sans);
     font-size: var(--cui-font-size-sm);
     animation: none;
 
@@ -32,6 +34,68 @@
       top: var(--cui-space-2);
       bottom: auto;
     }
+  }
+  .cui-commandmenu-content.cui-commandmenu-top {
+    --cui-commandmenu-offset: min(18dvh, 10rem);
+    top: var(--cui-commandmenu-offset);
+    bottom: auto;
+    max-height: calc(100dvh - var(--cui-commandmenu-offset) - var(--cui-space-4));
+
+    @media (max-width: 768px) {
+      --cui-commandmenu-offset: var(--cui-space-2);
+    }
+  }
+  @media (width > 768px) {
+    .cui-commandmenu-top.cui-commandmenu-with-path {
+      --cui-commandmenu-offset: max(
+        var(--cui-space-2),
+        calc(min(18dvh, 10rem) - var(--cui-control-height-sm) - var(--cui-space-2))
+      );
+    }
+  }
+  .cui-commandmenu-search .cui-commandmenu-back {
+    width: var(--cui-control-height-sm);
+    padding: 0;
+    margin-inline: calc((var(--cui-space-4) - var(--cui-control-height-sm)) / 2);
+    color: var(--cui-text-muted);
+  }
+  .cui-commandmenu-content.cui-commandmenu-center {
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+  .cui-commandmenu-content.cui-commandmenu-bottom {
+    top: auto;
+    bottom: var(--cui-space-4);
+  }
+  .cui-commandmenu-content.cui-commandmenu-split {
+    width: min(56rem, calc(100vw - 2 * var(--cui-space-4)));
+  }
+  .cui-commandmenu-results, .cui-commandmenu-text {
+    display: contents;
+  }
+  .cui-commandmenu-split .cui-commandmenu-results {
+    display: flex;
+    min-height: 0;
+    gap: var(--cui-space-2);
+    max-height: var(--cui-commandmenu-list-height);
+  }
+  .cui-commandmenu-split .cui-commandmenu-listbox {
+    min-width: 0;
+    flex: 1;
+  }
+  .cui-commandmenu-preview {
+    box-sizing: border-box;
+    width: 40%;
+    min-width: 0;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
+    padding: var(--cui-space-3);
+    background: var(--cui-surface-canvas);
+    border-radius: var(--cui-radius-md);
+    color: var(--cui-text-muted);
   }
   .cui-commandmenu-title {
     position: absolute;
@@ -49,25 +113,22 @@
     align-items: center;
     flex-shrink: 0;
     gap: var(--cui-space-3);
-    --cui-commandmenu-search-height: var(--cui-control-height-sm);
-    min-height: var(--cui-commandmenu-search-height);
+    min-height: var(--cui-commandmenu-row-height);
     padding: 0 var(--cui-space-3);
-    border-radius: var(--cui-radius-lg);
-    background: var(--cui-surface-input);
     color: var(--cui-text-hint);
   }
   .cui-commandmenu-search-input {
     appearance: none;
     flex: 1;
     min-width: 0;
-    height: var(--cui-commandmenu-search-height);
+    height: var(--cui-commandmenu-row-height);
     padding: 0;
     border: 0;
     outline: none;
     background: transparent;
     color: var(--cui-text-input);
     font: inherit;
-    font-size: max(var(--cui-font-size-sm), var(--cui-field-text-minimum, 0px));
+    font-size: var(--cui-font-size-md);
   }
   .cui-commandmenu-search-input::placeholder {
     color: var(--cui-text-hint);
@@ -84,7 +145,7 @@
     padding: 0;
     list-style: none;
     outline: none;
-    max-height: calc(6 * var(--cui-control-height-sm) + var(--cui-space-4));
+    max-height: var(--cui-commandmenu-list-height);
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-block: var(--cui-space-2);
@@ -104,7 +165,7 @@
     display: flex;
     align-items: center;
     gap: var(--cui-space-2);
-    min-height: var(--cui-control-height-sm);
+    min-height: var(--cui-commandmenu-row-height);
     padding: 0 var(--cui-space-3);
     border-radius: var(--cui-radius-nav);
     color: var(--cui-text-dialog);
@@ -114,7 +175,19 @@
     outline: none;
   }
   .cui-commandmenu-item[data-highlighted] {
-    background: var(--cui-surface-input);
+    background: var(--cui-surface-field-hover);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cui-commandmenu-next,
+    .cui-commandmenu-back > svg {
+      transition: transform var(--cui-motion-duration-fast) var(--cui-motion-ease-out);
+    }
+    .cui-commandmenu-item:not([data-disabled]):hover > .cui-commandmenu-next {
+      transform: translateX(var(--cui-space-0-5));
+    }
+    .cui-commandmenu-back:hover > svg {
+      transform: translateX(calc(-1 * var(--cui-space-0-5)));
+    }
   }
   .cui-commandmenu-item:is([data-disabled], :disabled) {
     opacity: 0.4;
@@ -167,11 +240,148 @@
     font-size: var(--cui-font-size-sm);
   }
   @media (max-width: 768px) {
-    .cui-commandmenu-search-input {
-      font-size: var(--cui-font-size-md);
-    }
     .cui-commandmenu-hint {
       display: none;
     }
+  }
+  .cui-commandmenu-content.cui-commandmenu-multiline {
+    --cui-commandmenu-list-height: calc(6 * (var(--cui-commandmenu-row-height) + var(--cui-space-4)) + var(--cui-space-6));
+  }
+  .cui-commandmenu-multiline .cui-commandmenu-text {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+    gap: var(--cui-space-0-5);
+    padding-block: var(--cui-space-2);
+  }
+  .cui-commandmenu-multiline .cui-commandmenu-item-description {
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  @media (max-width: 768px) {
+    .cui-commandmenu-split .cui-commandmenu-results {
+      flex-direction: column;
+      max-height: none;
+    }
+    .cui-commandmenu-split .cui-commandmenu-listbox {
+      flex: 1 1 auto;
+    }
+    .cui-commandmenu-preview {
+      flex-shrink: 0;
+      width: 100%;
+      max-height: 20dvh;
+    }
+    .cui-commandmenu-text {
+      flex: 1;
+      display: grid;
+      min-width: 0;
+      gap: var(--cui-space-0-5);
+      padding-block: var(--cui-space-2);
+    }
+    .cui-commandmenu-text .cui-commandmenu-item-description {
+      max-width: 100%;
+    }
+    .cui-commandmenu-text .cui-commandmenu-item-label {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .cui-commandmenu-item .cui-commandmenu-shortcut {
+      display: none;
+    }
+    .cui-commandmenu-search-input::placeholder {
+      text-overflow: ellipsis;
+    }
+  }
+  @media (max-width: 768px) and (max-height: 480px) {
+    .cui-commandmenu-split .cui-commandmenu-footer:not(:has(.cui-commandmenu-actions)),
+    .cui-commandmenu-split .cui-commandmenu-footer > span {
+      display: none;
+    }
+  }
+  .cui-commandmenu-body {
+    overflow: auto;
+    padding: var(--cui-space-2);
+    scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
+  }
+  .cui-commandmenu-path {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: var(--cui-space-1);
+    color: var(--cui-text-muted);
+    font-size: var(--cui-font-size-xs);
+    height: var(--cui-control-height-sm);
+  }
+  .cui-commandmenu-path button,
+  .cui-commandmenu-path [aria-current] {
+    min-width: 0;
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: inherit;
+    padding-inline: var(--cui-space-2);
+  }
+  .cui-commandmenu-path button {
+    color: var(--cui-text-muted);
+  }
+  .cui-commandmenu-path > span {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cui-space-1);
+  }
+  @media (max-width: 768px) {
+    .cui-commandmenu-path > span:nth-last-child(n + 3) {
+      display: none;
+    }
+  }
+  .cui-commandmenu-path [aria-current] {
+    background: var(--cui-surface-input);
+    border-radius: var(--cui-radius-md);
+    padding-block: var(--cui-space-1);
+    font-weight: var(--cui-font-weight-semibold);
+    color: var(--cui-text-default);
+  }
+  .cui-commandmenu-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cui-space-3);
+    padding: var(--cui-space-2) var(--cui-space-3);
+    font-size: var(--cui-font-size-xs);
+    color: var(--cui-text-muted);
+  }
+  .cui-commandmenu-footer:has(.cui-commandmenu-actions) {
+    padding: 0 var(--cui-space-2) var(--cui-space-2);
+    row-gap: var(--cui-space-2);
+    flex-shrink: 0;
+  }
+  .cui-commandmenu-body .cui-commandmenu-footer {
+    position: sticky;
+    bottom: calc(-1 * var(--cui-space-2));
+    background: var(--cui-surface-dialog);
+    margin-block: var(--cui-space-2) calc(-1 * var(--cui-space-2));
+    padding: var(--cui-space-2) 0;
+  }
+  .cui-commandmenu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--cui-space-2);
+    margin-inline-start: auto;
+  }
+  .cui-commandmenu-footer > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cui-space-1);
   }
 }

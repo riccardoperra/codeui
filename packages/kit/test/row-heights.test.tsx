@@ -68,8 +68,8 @@ describe.each([
 				</div>
 			);
 		});
-		await expectRows(container, ".cui-commandmenu-search", 1, height);
-		await expectRows(container, ".cui-commandmenu-item", 2, height);
+		await expectRows(container, ".cui-commandmenu-search", 1, height + 4);
+		await expectRows(container, ".cui-commandmenu-item", 2, height + 4);
 	});
 
 	it("sizes DropdownMenu rows", async () => {
