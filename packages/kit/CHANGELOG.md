@@ -1,5 +1,18 @@
 # @codeui/solid
 
+## 0.8.0
+
+### Minor Changes
+
+- 3560bc3: Obsidian now separates raised islands and fields more clearly on a black page. Import `iris.css` and set `data-cui-palette="iris"` for a lavender palette in light and dark modes. Use `Island` and the optional `IslandContent` for panels with automatic styles. Plain HTML consumers can import `@codeui/styles/island.css` and use the helpers in `@codeui/styles/island`.
+- 86fbe93: Add a headless command palette with reactive action sources, nested pages, and custom results. Register pages with `registerPage` and read the shared query or navigate from a component with `useCommandPalette()`. CommandPalette shares CommandMenu's keyboard and focus behavior and adds a keycap footer.
+
+### Patch Changes
+
+- Updated dependencies [3560bc3]
+- Updated dependencies [86fbe93]
+  - @codeui/styles@0.8.0
+
 ## 0.7.1
 
 ### Patch Changes
