@@ -1,5 +1,6 @@
 export const content: string = "cui-commandmenu-content";
 export const empty: string = "cui-commandmenu-empty";
+export const footer: string = "cui-commandmenu-footer";
 export const group: string = "cui-commandmenu-group";
 export const groupLabel: string = "cui-commandmenu-group-label";
 export const hint: string = "cui-commandmenu-hint";

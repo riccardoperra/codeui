@@ -21,6 +21,7 @@
     padding: var(--cui-space-2);
     gap: var(--cui-space-1);
     transform: translateX(-50%);
+    font-family: var(--cui-font-family-sans);
     font-size: var(--cui-font-size-sm);
     animation: none;
 
@@ -173,5 +174,48 @@
     .cui-commandmenu-hint {
       display: none;
     }
+  }
+  .cui-commandmenu-body {
+    overflow: auto;
+    padding: var(--cui-space-2);
+    scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
+  }
+  .cui-commandmenu-path {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--cui-space-1);
+    color: var(--cui-text-muted);
+    font-size: var(--cui-font-size-xs);
+    overflow-wrap: anywhere;
+  }
+  .cui-commandmenu-path > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cui-space-1);
+  }
+  @media (max-width: 768px) {
+    .cui-commandmenu-path > span:nth-last-child(n + 3) {
+      display: none;
+    }
+  }
+  .cui-commandmenu-path [aria-current] {
+    padding-inline: var(--cui-space-2);
+    font-weight: var(--cui-font-weight-semibold);
+    color: var(--cui-text-default);
+  }
+  .cui-commandmenu-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cui-space-3);
+    padding: var(--cui-space-1) var(--cui-space-3);
+    font-size: var(--cui-font-size-xs);
+    color: var(--cui-text-muted);
+  }
+  .cui-commandmenu-footer > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cui-space-1);
   }
 }

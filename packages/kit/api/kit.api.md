@@ -1209,6 +1209,7 @@ export declare const trigger: string;
 ```ts
 export declare const content: string;
 export declare const empty: string;
+export declare const footer: string;
 export declare const group: string;
 export declare const groupLabel: string;
 export declare const hint: string;
@@ -3439,6 +3440,7 @@ export declare const commandMenuParts: {
     readonly itemIndicator: "commandmenu-item-indicator";
     readonly shortcut: "commandmenu-shortcut";
     readonly empty: "commandmenu-empty";
+    readonly footer: "commandmenu-footer";
 };
 export type CommandMenuPart = keyof typeof commandMenuParts;
 export type CommandMenuClasses = Partial<Record<CommandMenuPart, string>>;
@@ -4918,21 +4920,15 @@ export {};
 ```ts
 import type { DialogContentProps } from "@kobalte/core/dialog";
 import { type JSX } from "@solidjs/web";
+import { type CommandEntry, type CommandGroup, type CommandPaletteState } from "./createCommandPalette.js";
 import * as P from "../../parts/command-menu.js";
-export type CommandItem = {
-    /** Unique across the items. */
-    id: string;
-    /** The plain text the default filter searches. */
-    textValue: string;
+export { filterCommandItems } from "./createCommandPalette.js";
+export type CommandItem = CommandEntry & {
     label: JSX.Element;
     description?: JSX.Element;
     /** A visual before the label, such as an icon or a theme swatch. */
     leading?: JSX.Element;
     shortcut?: JSX.Element;
-    /** Consecutive items with the same group and section share a heading. */
-    group?: string;
-    section?: string;
-    disabled?: boolean;
     /** Marks the item that matches the current value with a check. */
     current?: boolean;
 };
@@ -4964,8 +4960,18 @@ export type CommandMenuProps<T extends CommandItem> = {
     /** Portal target. Defaults to the document body. */
     mount?: HTMLElement;
 };
-/** Keeps the items whose text, group, section or plain-text description contain every word of the query. */
-export declare function filterCommandItems<T extends CommandItem>(items: readonly T[], query: string): readonly T[];
+export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<CommandMenuProps<T>, "items" | "query" | "onQueryChange" | "filter"> & {
+    palette: CommandPaletteState<T, Page>;
+    backLabel?: string;
+    pageLabel?: (page: Page) => string;
+    header?: JSX.Element;
+    footer?: JSX.Element;
+    /** Replaces the search and results, for example with a form. */
+    body?: JSX.Element;
+    renderItem?: (item: T) => JSX.Element;
+    renderGroup?: (group: CommandGroup<T>) => JSX.Element;
+};
+export declare function CommandPalette<T extends CommandItem, Page = string>(props: CommandPaletteProps<T, Page>): JSX.Element;
 /**
  * A searchable list of commands in a dialog, for a shortcut such as Cmd+K
  * that the app binds. Moving the highlight previews through
@@ -4976,6 +4982,60 @@ export declare function filterCommandItems<T extends CommandItem>(items: readonl
 export declare function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>): JSX.Element;
 export { CommandMenuParts, commandMenuStyles } from "../../parts/command-menu.js";
 export type { CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../../parts/command-menu.js";
+```
+
+## components/CommandMenu/createCommandPalette.d.ts
+
+```ts
+export type CommandEntry = {
+    /** Unique across all sources on the page. */
+    id: string;
+    textValue: string;
+    /** Adjacent entries with the same group and section share a heading. */
+    group?: string;
+    section?: string;
+    disabled?: boolean;
+};
+export type CommandPaletteOptions<T extends CommandEntry, Page> = {
+    root: Page;
+    items: (page: Page) => readonly T[];
+    pageFor?: (item: T) => Page | undefined;
+    filter?: (items: readonly T[], query: string, page: Page) => readonly T[];
+    /** Cap rendered results after filtering. */
+    limit?: number;
+};
+/** Keeps entries matching every word, in source order. */
+export declare function filterCommandItems<T extends CommandEntry>(items: readonly T[], query: string): readonly T[];
+export declare function createCommandPalette<T extends CommandEntry, Page = string>(options: CommandPaletteOptions<T, Page>): {
+    page: import("solid-js").SourceAccessor<Page>;
+    path: import("solid-js").SourceAccessor<{
+        page: Page;
+    }[]>;
+    query: import("solid-js").SourceAccessor<string>;
+    items: import("solid-js").SourceAccessor<readonly T[]>;
+    groups: import("solid-js").SourceAccessor<CommandGroup<T>[]>;
+    pageFor: (item: T) => Page | undefined;
+    count: () => number;
+    canGoBack: () => boolean;
+    highlightedId: () => string | undefined;
+    highlight(id: string | undefined): void;
+    setQuery(query: string): void;
+    push: (page: Page) => void;
+    replace(page: Page): void;
+    popTo(index: number): void;
+    back(): void;
+    reset(): void;
+    select(item: T, run: (item: T) => void): void;
+    register(source: CommandPaletteOptions<T, Page>["items"]): () => void;
+};
+export type CommandPaletteState<T extends CommandEntry, Page = string> = ReturnType<typeof createCommandPalette<T, Page>>;
+export type CommandGroup<T extends CommandEntry> = {
+    key: string;
+    group?: string;
+    section?: string;
+    items: T[];
+};
+export declare function groupCommandItems<T extends CommandEntry>(items: readonly T[]): CommandGroup<T>[];
 ```
 
 ## components/ContextMenu/ContextMenu.d.ts
@@ -7600,6 +7660,7 @@ type EngineKeys = "options" | "optionValue" | "optionTextValue" | "optionLabel" 
  * list is always shown, so the engine has no open state or popup of its own.
  */
 export type EngineProps<Option, OptGroup = never> = Pick<K.ComboboxRootOptions<Option, OptGroup>, EngineKeys> & {
+    restoreFocusKey?: () => string | undefined;
     /**
      * Called with the option under the highlight each time it changes, from the
      * keyboard or the pointer, and with `undefined` when nothing is highlighted.
@@ -7649,6 +7710,8 @@ export type ItemIndicatorProps<T extends ValidComponent = "div"> = K.ComboboxIte
 export declare function ItemIndicator<T extends ValidComponent = "div">(props: PolymorphicProps<T, ItemIndicatorProps<T>>): JSX.Element;
 export type ShortcutProps = ComponentProps<"span">;
 export declare function Shortcut(props: ShortcutProps): JSX.Element;
+export type FooterProps = ComponentProps<"div">;
+export declare function Footer(props: FooterProps): JSX.Element;
 export type EmptyProps = ComponentProps<"div">;
 /** Rendered only while no option matches the query. */
 export declare function Empty(props: EmptyProps): JSX.Element;
@@ -7673,6 +7736,7 @@ export declare const CommandMenuParts: {
     ItemIndicator: typeof ItemIndicator;
     Shortcut: typeof Shortcut;
     Empty: typeof Empty;
+    Footer: typeof Footer;
 };
 ```
 
@@ -8596,8 +8660,10 @@ export type { ComboboxProps, ComboboxClasses, ComboboxOption, ComboboxOptionsCon
 ## ready/command-menu.d.ts
 
 ```ts
-export { CommandMenu, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
-export type { CommandItem, CommandMenuProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
+export { CommandMenu, CommandPalette, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
+export type { CommandItem, CommandMenuProps, CommandPaletteProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
+export { createCommandPalette } from "../components/CommandMenu/createCommandPalette.js";
+export type { CommandEntry, CommandGroup, CommandPaletteOptions, CommandPaletteState, } from "../components/CommandMenu/createCommandPalette.js";
 ```
 
 ## ready/context-menu.d.ts

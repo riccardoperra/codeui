@@ -670,7 +670,8 @@
       "itemDescription": "commandmenu-item-description",
       "itemIndicator": "commandmenu-item-indicator",
       "shortcut": "commandmenu-shortcut",
-      "empty": "commandmenu-empty"
+      "empty": "commandmenu-empty",
+      "footer": "commandmenu-footer"
     },
     "commandMenuStyles": {
       "trigger": {
@@ -723,10 +724,14 @@
       },
       "empty": {
         "default": "cui-commandmenu-empty"
+      },
+      "footer": {
+        "default": "cui-commandmenu-footer"
       }
     },
     "content": "cui-commandmenu-content",
     "empty": "cui-commandmenu-empty",
+    "footer": "cui-commandmenu-footer",
     "group": "cui-commandmenu-group",
     "groupLabel": "cui-commandmenu-group-label",
     "hint": "cui-commandmenu-hint",

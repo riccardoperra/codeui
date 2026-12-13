@@ -1,24 +1,36 @@
 import type { DialogContentProps } from "@kobalte/core/dialog";
-import { createEffect, createMemo, createSignal, createUniqueId, Show, untrack } from "solid-js";
+import {
+	createEffect,
+	createMemo,
+	createSignal,
+	createUniqueId,
+	For,
+	Show,
+	untrack,
+} from "solid-js";
 import { type JSX } from "@solidjs/web";
+import { Button } from "../Button/Button";
+import { Kbd } from "../Kbd/Kbd";
+import {
+	filterCommandItems,
+	groupCommandItems,
+	type CommandEntry,
+	type CommandGroup,
+	type CommandPaletteState,
+} from "./createCommandPalette";
+import { NextIcon } from "../../icons/NextIcon";
 import { CheckIcon } from "../../icons/CheckIcon";
 import * as P from "../../parts/command-menu";
 import { mergeClasses } from "../../utils/css";
 
-export type CommandItem = {
-	/** Unique across the items. */
-	id: string;
-	/** The plain text the default filter searches. */
-	textValue: string;
+export { filterCommandItems } from "./createCommandPalette";
+
+export type CommandItem = CommandEntry & {
 	label: JSX.Element;
 	description?: JSX.Element;
 	/** A visual before the label, such as an icon or a theme swatch. */
 	leading?: JSX.Element;
 	shortcut?: JSX.Element;
-	/** Consecutive items with the same group and section share a heading. */
-	group?: string;
-	section?: string;
-	disabled?: boolean;
 	/** Marks the item that matches the current value with a check. */
 	current?: boolean;
 };
@@ -52,54 +64,76 @@ export type CommandMenuProps<T extends CommandItem> = {
 	mount?: HTMLElement;
 };
 
-type CommandGroup<T extends CommandItem> = {
-	key: string;
-	group?: string;
-	section?: string;
-	leading: boolean;
-	items: T[];
+export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<
+	CommandMenuProps<T>,
+	"items" | "query" | "onQueryChange" | "filter"
+> & {
+	palette: CommandPaletteState<T, Page>;
+	backLabel?: string;
+	pageLabel?: (page: Page) => string;
+	header?: JSX.Element;
+	footer?: JSX.Element;
+	/** Replaces the search and results, for example with a form. */
+	body?: JSX.Element;
+	renderItem?: (item: T) => JSX.Element;
+	renderGroup?: (group: CommandGroup<T>) => JSX.Element;
 };
 
-function haystack(item: CommandItem) {
-	const description = typeof item.description === "string" ? item.description : "";
-	return [item.textValue, item.group, item.section, description].join(" ").toLowerCase();
-}
-
-/** Keeps the items whose text, group, section or plain-text description contain every word of the query. */
-export function filterCommandItems<T extends CommandItem>(
-	items: readonly T[],
-	query: string,
+export function CommandPalette<T extends CommandItem, Page = string>(
+	props: CommandPaletteProps<T, Page>,
 ) {
-	const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-	if (words.length === 0) return items;
-	return items.filter(item => {
-		const text = haystack(item);
-		return words.every(word => text.includes(word));
-	});
+	return <Menu {...props} items={props.palette.items()} query={props.palette.query()} />;
 }
 
-function groupItems<T extends CommandItem>(items: readonly T[]) {
-	const ids = new Set<string>();
-	const groups: CommandGroup<T>[] = [];
-	for (const item of items) {
-		if (ids.has(item.id))
-			throw new Error(`[codeui] CommandMenu item id "${item.id}" is not unique`);
-		ids.add(item.id);
-		const last = groups.at(-1);
-		if (last && last.group === item.group && last.section === item.section) {
-			last.items.push(item);
-			last.leading ||= item.leading != null;
-			continue;
-		}
-		groups.push({
-			key: `group:${groups.length}`,
-			group: item.group,
-			section: item.section,
-			leading: item.leading != null,
-			items: [item],
-		});
-	}
-	return groups;
+function PagePath<T extends CommandItem, Page>(
+	props: Pick<
+		CommandPaletteProps<T, Page>,
+		"palette" | "pageLabel" | "backLabel" | "title"
+	>,
+) {
+	const palette = props.palette;
+	return (
+		<div class="cui-commandmenu-path">
+			<Show
+				when={props.pageLabel}
+				fallback={
+					<>
+						<Button size="sm" variant="secondary" ghost onClick={palette.back}>
+							← {props.backLabel ?? "Back"}
+						</Button>
+						<span aria-current="page">{props.title}</span>
+					</>
+				}
+			>
+				{label => (
+					<For each={palette.path()}>
+						{(entry, index) => {
+							const distance = () => palette.path().length - 1 - index();
+							return (
+								<Show
+									when={distance() > 0}
+									fallback={<span aria-current="page">{label()(entry.page)}</span>}
+								>
+									<span>
+										<Button
+											size="sm"
+											variant="secondary"
+											ghost
+											onClick={() => palette.popTo(index())}
+										>
+											{distance() === 1 ? "← " : ""}
+											{label()(entry.page)}
+										</Button>
+										<span aria-hidden="true">/</span>
+									</span>
+								</Show>
+							);
+						}}
+					</For>
+				)}
+			</Show>
+		</div>
+	);
 }
 
 function SearchIcon() {
@@ -122,10 +156,12 @@ function SearchIcon() {
 
 function ControlledQuery(props: { value: string | undefined }) {
 	const context = P.useCommandMenuContext();
-	createEffect(() => ({ value: props.value, engineValue: context.inputValue() }), ({ value, engineValue }) => {
-		if (value !== undefined && value !== engineValue)
-			context.setInputValue(value);
-	});
+	createEffect(
+		() => ({ value: props.value, engineValue: context.inputValue() }),
+		({ value, engineValue }) => {
+			if (value !== undefined && value !== engineValue) context.setInputValue(value);
+		},
+	);
 	return null;
 }
 
@@ -137,31 +173,77 @@ function ControlledQuery(props: { value: string | undefined }) {
  * close and starts every open with an empty query.
  */
 export function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>) {
+	return <Menu {...props} />;
+}
+
+function Menu<T extends CommandItem, Page>(
+	props: CommandMenuProps<T> & Partial<CommandPaletteProps<T, Page>>,
+) {
+	const palette = props.palette;
+	const footer = createMemo(() => (props.open ? props.footer : undefined));
+	const body = createMemo(() => {
+		const content = props.open ? props.body : undefined;
+		return content === false ? undefined : content;
+	});
+	let input: HTMLInputElement | undefined;
+	let list: HTMLUListElement | undefined;
+	let custom: HTMLDivElement | undefined;
+	const offsets = new WeakMap<object, number>();
+	if (palette) {
+		createEffect(
+			palette.path,
+			path => {
+				queueMicrotask(() => {
+					if (custom?.isConnected) {
+						const target =
+							custom.querySelector<HTMLElement>("[autofocus]") ??
+							custom.querySelector<HTMLElement>(
+								"input:enabled:not([type=hidden]), textarea:enabled, select:enabled, button:enabled",
+							);
+						(target ?? custom).focus({ preventScroll: true });
+					} else if (input?.isConnected) {
+						input.focus({ preventScroll: true });
+						if (list) list.scrollTop = offsets.get(path.at(-1)!) ?? 0;
+					}
+				});
+			},
+			{ defer: true },
+		);
+	}
 	const classes = (part: P.CommandMenuPart) => props.classes?.[part];
 	const titleId = createUniqueId();
 	const [ownQuery, setOwnQuery] = createSignal("");
 	const query = () => props.query ?? ownQuery();
-	const groups = createMemo(() =>
-		groupItems((props.filter ?? filterCommandItems)(props.items, query())),
+	const groups = createMemo(
+		() =>
+			palette?.groups() ??
+			groupCommandItems((props.filter ?? filterCommandItems)(props.items, query())),
 	);
 	// Throw a duplicate id here, before the dialog opens around an error.
-	untrack(groups);
+	if (!palette) untrack(groups);
 	const hasLeading = createMemo(
-		() => new Set(groups().flatMap(group => (group.leading ? group.items : []))),
+		() =>
+			new Set(
+				groups().flatMap(group =>
+					group.items.some(item => item.leading != null) ? group.items : [],
+				),
+			),
 	);
 	let closedByMenu = false;
 	let highlighted: T | undefined;
 	const reportHighlight = (item: T | undefined) => {
 		if (highlighted === item) return;
 		highlighted = item;
+		if (item) palette?.highlight(item.id);
 		props.onHighlightChange?.(item);
 	};
 
 	const end = (selected?: T) => {
 		props.onBeforeClose?.();
 		if (!selected) props.onCancel?.();
+		palette?.reset();
 		setOwnQuery("");
-		if (props.query) props.onQueryChange?.("");
+		if (!palette && props.query) props.onQueryChange?.("");
 	};
 	const close = (selected?: T) => {
 		closedByMenu = true;
@@ -187,41 +269,57 @@ export function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>) {
 				<P.Content<T, CommandGroup<T>>
 					class={mergeClasses(props.class, classes("content"))}
 					aria-labelledby={titleId}
-					options={groups()}
+					options={body() == null ? groups() : []}
 					optionValue="id"
 					optionTextValue="textValue"
 					optionDisabled="disabled"
 					optionGroupChildren="items"
 					defaultFilter={() => true}
 					onInputChange={value => {
+						if (palette) {
+							if (value !== palette.query()) palette.setQuery(value);
+							return;
+						}
 						setOwnQuery(value);
 						props.onQueryChange?.(value);
 					}}
 					onHighlightChange={reportHighlight}
-					onEscapeKeyDown={() => reportHighlight(undefined)}
-					onSelect={close}
+					restoreFocusKey={palette?.highlightedId}
+					onEscapeKeyDown={event => {
+						if (palette?.canGoBack()) {
+							event.preventDefault();
+							palette.back();
+						} else reportHighlight(undefined);
+					}}
+					onSelect={item => (palette ? palette.select(item, close) : close(item))}
 					onCloseAutoFocus={props.onCloseAutoFocus}
-					sectionComponent={node => (
-						<Show when={node.section.rawValue.group}>
-							{group => (
-								<P.Group class={classes("group")}>
-									<P.GroupLabel class={classes("groupLabel")}>
-										<Show
-											when={
-												node.section.rawValue.section !== group() &&
-												node.section.rawValue.section
-											}
-										>
-											{section => <>{section()} / </>}
-										</Show>
-										{group()}
-									</P.GroupLabel>
-								</P.Group>
-							)}
-						</Show>
-					)}
+					sectionComponent={node => {
+						const group = node.section.rawValue;
+						const label =
+							group.section && group.group && group.section !== group.group
+								? `${group.section} / ${group.group}`
+								: (group.group ?? group.section);
+						if (!label && !props.renderGroup) return null;
+						return (
+							<P.Group class={classes("group")}>
+								<P.GroupLabel class={classes("groupLabel")}>
+									{props.renderGroup ? props.renderGroup(group) : label}
+								</P.GroupLabel>
+							</P.Group>
+						);
+					}}
 					itemComponent={node => {
 						const item = node.item.rawValue;
+						if (props.renderItem)
+							return (
+								<P.Item
+									item={node.item}
+									class={classes("item")}
+									aria-label={item.textValue}
+								>
+									{props.renderItem(item)}
+								</P.Item>
+							);
 						return (
 							<P.Item item={node.item} class={classes("item")}>
 								<Show when={hasLeading().has(item)}>
@@ -241,6 +339,13 @@ export function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>) {
 								<Show when={item.shortcut}>
 									<P.Shortcut class={classes("shortcut")}>{item.shortcut}</P.Shortcut>
 								</Show>
+								<Show when={palette?.pageFor(item) !== undefined}>
+									<NextIcon
+										aria-hidden="true"
+										size="1rem"
+										style={{ color: "var(--cui-text-hint)" }}
+									/>
+								</Show>
 							</P.Item>
 						);
 					}}
@@ -249,20 +354,85 @@ export function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>) {
 					<P.Title id={titleId} class={classes("title")}>
 						{props.title}
 					</P.Title>
-					<P.Search class={classes("search")}>
-						<SearchIcon />
-						<P.SearchInput
-							aria-labelledby={titleId}
-							placeholder={props.placeholder}
-							class={classes("searchInput")}
+					<Show when={palette?.canGoBack()}>
+						<PagePath
+							palette={palette!}
+							pageLabel={props.pageLabel}
+							backLabel={props.backLabel}
+							title={props.title}
 						/>
-						<Show when={props.hint}>
-							{hint => <P.Hint class={classes("hint")}>{hint()}</P.Hint>}
+					</Show>
+					<Show when={body() == null}>
+						<P.Search class={classes("search")}>
+							<SearchIcon />
+							<P.SearchInput
+								ref={element => {
+									input = element;
+								}}
+								aria-labelledby={titleId}
+								placeholder={props.placeholder}
+								onKeyDown={event => {
+									if (
+										event.key === "Backspace" &&
+										!event.isComposing &&
+										!event.repeat &&
+										event.currentTarget.value === "" &&
+										palette?.canGoBack()
+									) {
+										event.preventDefault();
+										palette.back();
+									}
+								}}
+								class={classes("searchInput")}
+							/>
+							<Show when={props.hint}>
+								{hint => <P.Hint class={classes("hint")}>{hint()}</P.Hint>}
+							</Show>
+						</P.Search>
+						{props.header}
+						<P.Listbox
+							aria-labelledby={titleId}
+							class={classes("listbox")}
+							ref={element => {
+								list = element;
+							}}
+							onScroll={event => {
+								if (palette)
+									offsets.set(palette.path().at(-1)!, event.currentTarget.scrollTop);
+							}}
+						/>
+						<Show when={props.emptyContent}>
+							{emptyContent => (
+								<P.Empty class={classes("empty")}>{emptyContent()}</P.Empty>
+							)}
 						</Show>
-					</P.Search>
-					<P.Listbox aria-labelledby={titleId} class={classes("listbox")} />
-					<Show when={props.emptyContent}>
-						{emptyContent => <P.Empty class={classes("empty")}>{emptyContent()}</P.Empty>}
+					</Show>
+					<Show when={body() != null}>
+						<div
+							ref={element => {
+								custom = element;
+							}}
+							tabindex={-1}
+							class="cui-commandmenu-body"
+						>
+							{body()}
+						</div>
+					</Show>
+					<Show
+						when={palette && footer() === undefined && body() == null}
+						fallback={footer()}
+					>
+						<P.Footer class={classes("footer")}>
+							<span>
+								<Kbd size="md">↑</Kbd> <Kbd size="md">↓</Kbd> Navigate
+							</span>
+							<span>
+								<Kbd size="md">Enter</Kbd> Select
+							</span>
+							<span>
+								<Kbd size="md">Esc</Kbd> {palette?.canGoBack() ? "Back" : "Close"}
+							</span>
+						</P.Footer>
 					</Show>
 				</P.Content>
 			</P.Portal>
