@@ -131,7 +131,7 @@ Type a name that matches nothing, such as "kiwi". `emptyContent` renders while n
 
 ### Highlighted
 
-The highlighted row gets the field fill and primary text. It is neutral, never an accent fill. `Item` carries `data-highlighted` while it has the highlight, and `onHighlightChange` reports it. The pointer moves the highlight the same way as the arrow keys, so a preview follows both.
+The highlighted row uses the stronger field hover fill and primary text. Search shares the panel background so the highlight stands out. It is neutral, never an accent fill. `Item` carries `data-highlighted` while it has the highlight, and `onHighlightChange` reports it. The pointer moves the highlight the same way as the arrow keys, so a preview follows both.
 
 ### Disabled item
 
@@ -335,16 +335,17 @@ The menu reads these custom properties. See [tokens](/docs/foundations/tokens) f
 | `--cui-shadow-dialog` | Panel shadow, through the dialog panel |
 | `--cui-text-dialog` | Item text |
 | `--cui-radius-command` | Panel corners |
-| `--cui-radius-lg` | Search field corners |
 | `--cui-radius-nav` | Item corners |
-| `--cui-surface-input` | Search field fill and the highlighted row |
+| `--cui-surface-input` | Current page badge |
+| `--cui-surface-field-hover` | Highlighted row |
 | `--cui-text-input` | Query text |
 | `--cui-text-hint` | Placeholder, search icon, hint, group labels, leading visuals, descriptions, shortcuts, and the empty message |
 | `--cui-action-brand-base` | The check of the current item |
 | `--cui-surface-scroll-thumb` | List scrollbar |
-| `--cui-space-1` to `--cui-space-5` | Padding, gaps, and the leading box |
-| `--cui-control-height-sm` | Search field and result rows (32px compact, 36px comfortable, 40px touch) |
-| `--cui-font-size-xs`, `--cui-font-size-sm`, `--cui-font-size-md` | Labels, results and query. The query uses `md` at 768px and below to prevent zoom on focus. |
+| `--cui-space-1` to `--cui-space-6` | Padding, gaps, and the leading box |
+| `--cui-control-height-sm` | Back button and page path |
+| `--cui-control-height-md` | Search field and result rows (38px compact, 44px comfortable, 50px touch) |
+| `--cui-font-size-xs`, `--cui-font-size-sm`, `--cui-font-size-md` | Labels, results and query. The query uses `md` at every width. |
 | `--cui-font-weight-semibold` | Group labels |
 
 ## Composition examples
