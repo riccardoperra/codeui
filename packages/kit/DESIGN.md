@@ -222,6 +222,8 @@ The header has no bar. It is the first row of islands, and its edges align with 
 
 Default buttons, fields and segmented tracks use `--cui-radius-md` (12px). Smaller controls and nested segments keep tighter corners.
 
+Iris sets `--cui-radius-scale` to `0.875` in both modes. Its default controls have 10.5px corners and its groups have 14px corners.
+
 Every radius except `none` and `full` is its value times `--cui-radius-scale` (default `1`). A theme changes the shape with the scale, not by editing radii one by one, so the ratios between levels hold. At scale `0` the corners are square; the 4px floor applies to Inkstone only.
 
 ### 5.2 Elevation

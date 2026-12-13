@@ -1,0 +1,9 @@
+{
+  "$description": "Iris, both modes. Corners a step tighter than Inkstone.",
+  "radius": {
+    "scale": {
+      "$type": "number",
+      "$value": 0.875
+    }
+  }
+}

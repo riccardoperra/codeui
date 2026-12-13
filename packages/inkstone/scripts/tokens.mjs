@@ -18,6 +18,7 @@ export const palettes = {
 	obsidian: { dark: "obsidian" },
 	iris: { light: "iris-light", dark: "iris-dark" },
 };
+const sharedPaletteTokens = ["action.brand.base", "radius.scale"];
 
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 const cssName = keys =>
@@ -174,9 +175,10 @@ export async function generateTokens(root) {
 		}
 		const light = valueIn("light");
 		const dark = valueIn("dark");
-		// Keep the shared brand base a string in themeValues when only a palette changes it.
+		// A shared value only a palette changes stays a string in themeValues and is set on :root
+		// alone, so an override there reaches every theme scope.
 		const scoped = dark !== light ||
-			(name !== "action.brand.base" && resolver.dependsOn(name).direct.includes("theme"));
+			(!sharedPaletteTokens.includes(name) && resolver.dependsOn(name).direct.includes("theme"));
 		const publicKeys = keys[0] === "space" ? [keys[0], keys[1].replace("-", ".")] : keys;
 		assign(values, publicKeys, scoped ? { dark, light } : light);
 		for (const [palette, contexts] of Object.entries(palettes))
@@ -270,7 +272,10 @@ export function renderTheme(
 		darkMedia(rule(rootDark, assignments("dark", true), "dark")),
 		rule(darkScope, assignments("dark", true), "dark"),
 		rule(lightScope, assignments("light", true), "light"),
-		rule("[data-cui-palette]", { "--cui-focus-color": "var(--cui-accent-focus)" }),
+		rule("[data-cui-palette]", {
+			"--cui-focus-color": "var(--cui-accent-focus)",
+			...derivedRadius(cssName),
+		}),
 		`@supports ${relativeColorSupport} {\n${[
 			rule(rootLight, derivedColors("light", cssName)),
 			darkMedia(rule(rootDark, derivedColors("dark", cssName))),

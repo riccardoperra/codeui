@@ -33,12 +33,18 @@
         ],
         "iris-light": [
           {
+            "$ref": "./iris.tokens.json"
+          },
+          {
             "$ref": "./iris-light.tokens.json"
           }
         ],
         "iris-dark": [
           {
             "$ref": "./dark.tokens.json"
+          },
+          {
+            "$ref": "./iris.tokens.json"
           },
           {
             "$ref": "./iris-dark.tokens.json"
