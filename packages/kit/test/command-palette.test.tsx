@@ -311,3 +311,42 @@ it("previews only the active result and keeps long descriptions readable on phon
 		await page.viewport(1024, 768);
 	}
 });
+
+it("keeps labels still while pointer hover nudges the navigation arrows", async () => {
+	const { input } = await setup();
+	const dialog = screen.getByRole("dialog");
+	const row = screen.getByRole("option", { name: "New project" });
+	for (const [density, height] of [
+		["compact", 36],
+		["touch", 44],
+		["comfortable", 40],
+	] as const) {
+		dialog.dataset.cuiDensity = density;
+		expect(input.getBoundingClientRect().height).toBe(height);
+		expect(row.getBoundingClientRect().height).toBe(height);
+	}
+	const motion = matchMedia(
+		"(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+	).matches;
+	const label = row.querySelector("[data-cui=commandmenu-item-label]")!;
+	const left = label.getBoundingClientRect().left;
+	const arrow = row.querySelector("svg")!;
+	const offset = (icon: SVGElement) => {
+		const transform = getComputedStyle(icon).transform;
+		return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m41;
+	};
+	await userEvent.hover(input);
+	await waitFor(() => expect(offset(arrow)).toBe(0));
+	await userEvent.keyboard("{ArrowDown}");
+	expect(arrow.getAnimations()).toHaveLength(0);
+	await userEvent.hover(row);
+	await waitFor(() => expect(offset(arrow)).toBe(motion ? 2 : 0));
+	expect(label.getBoundingClientRect().left).toBe(left);
+	await userEvent.hover(input);
+	await waitFor(() => expect(offset(arrow)).toBe(0));
+	await userEvent.keyboard("{Enter}");
+	const back = await screen.findByRole("button", { name: "Back" });
+	await userEvent.hover(back);
+	await waitFor(() => expect(offset(back.querySelector("svg")!)).toBe(motion ? -2 : 0));
+	await expectFocus(input);
+});

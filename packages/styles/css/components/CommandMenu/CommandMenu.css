@@ -9,7 +9,8 @@
   /* The Solid panel also carries Dialog's base class. */
   .cui-commandmenu-content,
   .cui-dialog-panel.cui-commandmenu-content {
-    --cui-commandmenu-list-height: calc(6 * var(--cui-control-height-md) + var(--cui-space-6));
+    --cui-commandmenu-row-height: calc(var(--cui-control-height-sm) + var(--cui-space-1));
+    --cui-commandmenu-list-height: calc(6 * var(--cui-commandmenu-row-height) + var(--cui-space-6));
     --cui-dialog-panel-radius: var(--cui-component-command-menu-content-panel-radius);
     position: fixed;
     left: 50%;
@@ -112,8 +113,7 @@
     align-items: center;
     flex-shrink: 0;
     gap: var(--cui-space-3);
-    --cui-commandmenu-search-height: var(--cui-control-height-md);
-    min-height: var(--cui-commandmenu-search-height);
+    min-height: var(--cui-commandmenu-row-height);
     padding: 0 var(--cui-space-3);
     color: var(--cui-text-hint);
   }
@@ -121,7 +121,7 @@
     appearance: none;
     flex: 1;
     min-width: 0;
-    height: var(--cui-commandmenu-search-height);
+    height: var(--cui-commandmenu-row-height);
     padding: 0;
     border: 0;
     outline: none;
@@ -165,7 +165,7 @@
     display: flex;
     align-items: center;
     gap: var(--cui-space-2);
-    min-height: var(--cui-control-height-md);
+    min-height: var(--cui-commandmenu-row-height);
     padding: 0 var(--cui-space-3);
     border-radius: var(--cui-radius-nav);
     color: var(--cui-text-dialog);
@@ -176,6 +176,18 @@
   }
   .cui-commandmenu-item[data-highlighted] {
     background: var(--cui-surface-field-hover);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cui-commandmenu-next,
+    .cui-commandmenu-back > svg {
+      transition: transform var(--cui-motion-duration-fast) var(--cui-motion-ease-out);
+    }
+    .cui-commandmenu-item:not([data-disabled]):hover > .cui-commandmenu-next {
+      transform: translateX(var(--cui-space-0-5));
+    }
+    .cui-commandmenu-back:hover > svg {
+      transform: translateX(calc(-1 * var(--cui-space-0-5)));
+    }
   }
   .cui-commandmenu-item:is([data-disabled], :disabled) {
     opacity: 0.4;
@@ -233,7 +245,7 @@
     }
   }
   .cui-commandmenu-content.cui-commandmenu-multiline {
-    --cui-commandmenu-list-height: calc(6 * (var(--cui-control-height-md) + var(--cui-space-4)) + var(--cui-space-6));
+    --cui-commandmenu-list-height: calc(6 * (var(--cui-commandmenu-row-height) + var(--cui-space-4)) + var(--cui-space-6));
   }
   .cui-commandmenu-multiline .cui-commandmenu-text {
     flex: 1;

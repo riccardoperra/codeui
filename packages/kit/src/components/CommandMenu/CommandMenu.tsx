@@ -357,6 +357,7 @@ function Menu<T extends CommandItem, Page>(
 								</Show>
 								<Show when={palette?.pageFor(item) !== undefined}>
 									<NextIcon
+										class="cui-commandmenu-next"
 										aria-hidden="true"
 										size="1rem"
 										style={{ color: "var(--cui-text-hint)" }}

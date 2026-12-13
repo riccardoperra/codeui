@@ -121,7 +121,7 @@ Each item can carry a `group`, a `section`, a `leading` visual, a `description`,
 
 ### Open and closed
 
-`open` is required and controlled. `onOpenChange` reports every request to open or close. Every open starts with an empty query and the highlight on the first enabled item. The menu opens and closes without animation, and moving the highlight from the keyboard has no animation either. A menu that opens many times a session from the keyboard should not make people wait.
+`open` is required and controlled. `onOpenChange` reports every request to open or close. Every open starts with an empty query and the highlight on the first enabled item. The menu opens and closes without animation, and moving the highlight from the keyboard has no animation either. On hover, the page chevron and back arrow move 2px in the direction of travel over 120ms. Touch and reduced motion keep both arrows still.
 
 ### Empty
 
@@ -344,7 +344,7 @@ The menu reads these custom properties. See [tokens](/docs/foundations/tokens) f
 | `--cui-surface-scroll-thumb` | List scrollbar |
 | `--cui-space-1` to `--cui-space-6` | Padding, gaps, and the leading box |
 | `--cui-control-height-sm` | Back button and page path |
-| `--cui-control-height-md` | Search field and result rows (38px compact, 44px comfortable, 50px touch) |
+| `--cui-control-height-sm` + `--cui-space-1` | Search field and standard rows (36px compact, 40px comfortable, 44px touch) |
 | `--cui-font-size-xs`, `--cui-font-size-sm`, `--cui-font-size-md` | Labels, results and query. The query uses `md` at every width. |
 | `--cui-font-weight-semibold` | Group labels |
 
