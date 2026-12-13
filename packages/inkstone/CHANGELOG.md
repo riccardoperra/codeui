@@ -1,5 +1,11 @@
 # @codeui/inkstone
 
+## 0.5.0
+
+### Minor Changes
+
+- 3560bc3: Obsidian now separates raised islands and fields more clearly on a black page. Import `iris.css` and set `data-cui-palette="iris"` for a lavender palette in light and dark modes. Use `Island` and the optional `IslandContent` for panels with automatic styles. Plain HTML consumers can import `@codeui/styles/island.css` and use the helpers in `@codeui/styles/island`.
+
 ## 0.4.1
 
 ### Patch Changes
