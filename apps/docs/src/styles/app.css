@@ -128,3 +128,36 @@ html > body[data-scroll-locked] {
 .html-source .html-attr { --shiki-light: #6f42c1; --shiki-dark: #b392f0; }
 .html-source .html-value { --shiki-light: #032f62; --shiki-dark: #9ecbff; }
 .html-source .html-comment { --shiki-light: #6a737d; --shiki-dark: #959da5; }
+
+.docs-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.docs-select > select {
+  appearance: none;
+  width: 100%;
+  padding-inline-end: calc(var(--cui-space-3) + var(--cui-space-4) + var(--cui-space-2));
+}
+
+.docs-select > svg {
+  position: absolute;
+  inset-inline-end: var(--cui-space-3);
+  width: var(--cui-space-4);
+  height: var(--cui-space-4);
+  color: var(--cui-text-muted);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .docs-select > select {
+    appearance: auto;
+    padding-inline-end: var(--cui-space-2);
+  }
+
+  .docs-select > svg {
+    display: none;
+  }
+}

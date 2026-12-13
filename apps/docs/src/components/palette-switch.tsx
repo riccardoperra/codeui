@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { ThemeSwitch, type ThemeSwitchProps } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
+import { DocsSelect } from '@/components/docs-select';
 
 const palettes = { inkstone: 'Inkstone', obsidian: 'Obsidian', iris: 'Iris' };
 export type Palette = keyof typeof palettes;
@@ -42,7 +43,7 @@ export function ThemeAndPaletteSwitch(props: ThemeSwitchProps) {
   return (
     <div className="inline-flex items-center gap-1.5">
       <ThemeSwitch {...props} />
-      <select
+      <DocsSelect
         aria-label="Palette"
         className="h-10 rounded-lg bg-fd-secondary px-2 text-sm focus-visible:outline-2 focus-visible:outline-fd-ring pointer-fine:h-8"
         value={!dark && palette === 'obsidian' ? 'inkstone' : palette}
@@ -51,7 +52,7 @@ export function ThemeAndPaletteSwitch(props: ThemeSwitchProps) {
         {Object.entries(palettes).map(([value, name]) =>
           value !== 'obsidian' || dark ? <option key={value} value={value}>{name}</option> : null,
         )}
-      </select>
+      </DocsSelect>
     </div>
   );
 }

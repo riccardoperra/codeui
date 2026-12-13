@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Btn, Field, Float, Island, Page, Row } from './mocks';
+import { DocsSelect } from '@/components/docs-select';
 
 export function PaletteComparison() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -9,13 +10,13 @@ export function PaletteComparison() {
       <div className="palette-comparison__controls">
         <label>
           Theme
-          <select
+          <DocsSelect
             value={theme}
             onChange={(event) => setTheme(event.target.value === 'dark' ? 'dark' : 'light')}
           >
             <option value="light">Light</option>
             <option value="dark">Dark</option>
-          </select>
+          </DocsSelect>
         </label>
       </div>
       <div

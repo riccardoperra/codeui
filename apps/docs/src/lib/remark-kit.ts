@@ -190,7 +190,7 @@ export function remarkKit() {
 					children[i] = { ...node, position: undefined, attributes: [matrix ? expressionAttribute('ramps', data.ramps) : expressionAttribute('data', data)] };
 					continue;
 				}
-				if (node.type === 'mdxJsxFlowElement' && ['PaletteComparison', 'TokenFlow'].includes(node.name ?? '')) {
+				if (node.type === 'mdxJsxFlowElement' && ['IslandComparison', 'PaletteComparison', 'TokenFlow'].includes(node.name ?? '')) {
 					replaceSource(file, node as never, '');
 					children[i] = { ...node, position: undefined };
 					continue;

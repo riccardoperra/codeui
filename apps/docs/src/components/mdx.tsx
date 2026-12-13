@@ -12,6 +12,7 @@ import { TokenFlow } from './token-flow';
 import { Do, DoDont, Dont, Figure } from './inkstone/frame';
 import * as InkArt from './inkstone/art';
 import * as InkFigures from './inkstone/figures';
+import { IslandComparison } from './inkstone/island-comparison';
 import { PaletteComparison } from './inkstone/palette-comparison';
 import { ColourPalette, PaletteMatrix } from './inkstone/colour-palette';
 import { cn } from '@/lib/cn';
@@ -49,6 +50,7 @@ export function getMDXComponents(components?: MDXComponents) {
     Dont,
     ...InkArt,
     ...InkFigures,
+    IslandComparison,
     PaletteComparison,
     ColourPalette,
     PaletteMatrix,
