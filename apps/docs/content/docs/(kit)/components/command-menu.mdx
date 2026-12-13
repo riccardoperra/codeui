@@ -27,6 +27,40 @@ Three callbacks make the preview work:
 
 `onCancel` runs after `onBeforeClose` when the menu closes without a selection. That covers Escape, a click outside, and the app setting `open` to `false`. Use it to revert work that `onBeforeClose` does not cover, or to report that nothing changed.
 
+## Add pages and action sources
+
+Use `CommandPalette` when an action needs another choice. Open the palette, choose New thread, then choose Create project. Press Escape to return to the project list. The demo keeps the result on this page.
+
+<SolidDemo name="command-menu/pages" />
+
+`createCommandPalette` owns the page stack. Pass a root page, a function that reads its items, and a `pageFor` function. Return a destination to open a page or `undefined` to run the selected command. The dialog stays open between pages. Backspace in an empty search or Escape restores the previous search, highlight, and scroll position. At the root, Escape closes the dialog. Closing clears the stack.
+
+Use `palette.register(page => items)` to contribute commands from a plugin or another component. The function can read signals. Pass the returned disposer to `onCleanup` to remove that source. Each page needs unique item IDs across all sources. Adjacent items with the same section and group share a heading.
+
+- Pass `pageLabel` to show the path and jump to a parent page. On phones the path shows the immediate parent and the current page. Without labels the palette shows Back and the current title.
+- Use `header` for scope controls and `footer` to replace the keyboard hints. Pass `null` to hide the footer.
+- Use `renderGroup(group)` and `renderItem(item)` to display file names, counts, or matching lines. The palette keeps the option wrapper and keyboard handling. Keep controls outside options.
+- Use `body` for a form or another custom view. Return `undefined` on list pages. The path stays visible above the form.
+- Use `limit` to cap the rows after filtering. `palette.count()` includes every match. Show the count and prompt people to narrow their search when results exceed the limit. For server-ranked data, provide `filter: items => items` and read `palette.query()` in your data loader.
+
+### Use the controller alone
+
+Import from `@codeui/solid/command-menu/state` to avoid loading components or CSS. Entries need only `id` and `textValue`. Use `palette.groups()` for grouped results, `palette.setQuery(text)` to search, and `palette.select(item, run)` to navigate or run an enabled command. Your view owns focus and keyboard events. Use `groupCommandItems(items)` to group an existing array without creating a controller.
+
+Use `push(page)` to add a step and `replace(page)` to change the current step. Read `path()` to render the stack. Each entry has a stable identity and a `page` value, so two visits to the same page can keep separate state. Call `back()` to return one step or `popTo(index)` to jump to a zero-based path index. Call `reset()` to start again at the root.
+
+```ts
+import { createCommandPalette } from "@codeui/solid/command-menu/state";
+
+const palette = createCommandPalette({
+  root: "home",
+  items: page => page === "home"
+    ? [{ id: "files", textValue: "Go to file" }]
+    : [{ id: "index.ts", textValue: "index.ts", group: "src" }],
+  pageFor: item => item.id === "files" ? "files" : undefined,
+});
+```
+
 ## Anatomy
 
 <Anatomy demo="command-menu/anatomy" />
@@ -52,6 +86,7 @@ Three callbacks make the preview work:
 | `ItemIndicator` | `div` | `itemIndicator` | `commandmenu-item-indicator` | `aria-hidden` |
 | `Shortcut` | `span` | `shortcut` | `commandmenu-shortcut` | none |
 | `Empty` | `div` | `empty` | `commandmenu-empty` | `status` |
+| `Footer` | `div` | `footer` | `commandmenu-footer` | none |
 
 The ready `CommandMenu` renders every part except `Trigger` and `Overlay`. The app opens the menu from its own shortcut, and the menu has no scrim so the content behind it stays visible as the preview.
 
@@ -113,7 +148,7 @@ Each entry in `items` is a `CommandItem`.
 
 ## Styled parts API
 
-Import the parts from `@codeui/solid/command-menu/parts`. Use them when the ready component cannot express your layout, such as a footer row or a custom item.
+Import the parts from `@codeui/solid/command-menu/parts`. Use them when the ready component cannot express your layout, such as a virtualized list.
 
 <SolidDemo name="command-menu/parts" />
 
@@ -138,6 +173,10 @@ Without a `Trigger`, focus returns on close to the element that had it when the 
 ### `Empty`
 
 Renders a `div` with `role="status"` only while no option matches the query. It takes the props of a `div`.
+
+### `Footer`
+
+Use `Footer` after the listbox to keep key hints visible as the results scroll. It accepts native div props.
 
 ### `Group`
 

@@ -68,6 +68,7 @@ export default function CommandMenuAnatomy() {
 								</M.Search>
 								<M.Listbox aria-label="Commands" />
 								<M.Empty>No command matches</M.Empty>
+								{index() === 0 ? <M.Footer>Press Enter to run a command</M.Footer> : null}
 							</M.Content>
 						</div>
 					</M.Root>

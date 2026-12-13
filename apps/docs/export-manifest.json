@@ -493,7 +493,14 @@
 			"ColorChannel": "components/color-picker#colorpicker",
 			"ColorSpace": "components/color-picker#colorpicker",
 			"parseColor": "components/color-picker#colorpicker",
-			"tryParseColor": "components/color-picker#colorpicker"
+			"tryParseColor": "components/color-picker#colorpicker",
+			"CommandEntry": "components/command-menu#use-the-controller-alone",
+			"CommandGroup": "components/command-menu#use-the-controller-alone",
+			"CommandPaletteOptions": "components/command-menu#use-the-controller-alone",
+			"CommandPaletteState": "components/command-menu#use-the-controller-alone",
+			"createCommandPalette": "components/command-menu#use-the-controller-alone",
+			"CommandPalette": "components/command-menu#add-pages-and-action-sources",
+			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources"
 		},
 		"@codeui/solid/accordion/parts": {
 			"AccordionClasses": "components/accordion#anatomy",
@@ -654,7 +661,9 @@
 			"TitleProps": "components/command-menu#title",
 			"Trigger": "components/command-menu#trigger",
 			"TriggerProps": "components/command-menu#trigger",
-			"useCommandMenuContext": "components/command-menu#usecommandmenucontext"
+			"useCommandMenuContext": "components/command-menu#usecommandmenucontext",
+			"Footer": "components/command-menu#footer",
+			"FooterProps": "components/command-menu#footer"
 		},
 		"@codeui/solid/dialog/parts": {
 			"Body": "components/dialog#body",
@@ -1027,7 +1036,14 @@
 			"CommandMenuProps": "components/command-menu#commandmenu",
 			"commandMenuStyles": "components/command-menu#commandmenustyles",
 			"CommandMenuStyles": "components/command-menu#commandmenustyles",
-			"filterCommandItems": "utilities/options-and-collections#filtercommanditems"
+			"filterCommandItems": "utilities/options-and-collections#filtercommanditems",
+			"CommandEntry": "components/command-menu#use-the-controller-alone",
+			"CommandGroup": "components/command-menu#use-the-controller-alone",
+			"CommandPaletteOptions": "components/command-menu#use-the-controller-alone",
+			"CommandPaletteState": "components/command-menu#use-the-controller-alone",
+			"createCommandPalette": "components/command-menu#use-the-controller-alone",
+			"CommandPalette": "components/command-menu#add-pages-and-action-sources",
+			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources"
 		},
 		"@codeui/solid/dialog": {
 			"Dialog": "components/dialog#dialog",
@@ -1802,6 +1818,15 @@
 			"ColorWheel": "components/color-wheel#colorwheel",
 			"ColorWheelProps": "components/color-wheel#colorwheel",
 			"useColorWheelContext": "components/color-wheel#colorwheel"
+		},
+		"@codeui/solid/command-menu/state": {
+			"CommandEntry": "components/command-menu#use-the-controller-alone",
+			"CommandGroup": "components/command-menu#use-the-controller-alone",
+			"CommandPaletteOptions": "components/command-menu#use-the-controller-alone",
+			"CommandPaletteState": "components/command-menu#use-the-controller-alone",
+			"createCommandPalette": "components/command-menu#use-the-controller-alone",
+			"filterCommandItems": "utilities/options-and-collections#filtercommanditems",
+			"groupCommandItems": "components/command-menu#use-the-controller-alone"
 		}
 	}
 }
