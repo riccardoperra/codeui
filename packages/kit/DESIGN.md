@@ -406,6 +406,7 @@ No border; field fill, radius 12, padding 12; a 68px preview well (radius 8) ove
   <!-- 2026-11-26: "il padding-top di skills etc mi sembra troppo, alleggeriamolo" -->
 - The key hints sit in a footer row of keycaps (`↑↓ Navigate`, `↵ Run`, `esc Close`), not in the input row.
   <!-- 2026-11-26: "Mi piace tantissimo questo dropdown fatto cosi per lo slash menu" -->
+- Keep page actions at the end of the footer, outside the scrolling content. On forms, keep the Escape hint on the left and align the primary action with the field’s right edge.
 - Place the icon before the name. Short descriptions go on the right. Longer descriptions can wrap to two lines below the name. On phones, move descriptions below the name, wrap the name to two lines and hide per-row shortcuts.
 - Use a hover card for short details that need no permanent space. An optional preview follows the highlight beside the results, below them on phones. The split layout can grow to 56rem. The preview scrolls independently and leaves focus in search.
 

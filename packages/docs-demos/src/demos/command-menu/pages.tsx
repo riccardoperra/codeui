@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onCleanup } from "solid-js";
+import { createEffect, createSignal, createUniqueId, onCleanup } from "solid-js";
 import {
 	Button,
 	CommandPalette,
@@ -105,6 +105,7 @@ function ThreadRow(props: { item: Action; highlightedId?: string }) {
 export default function PagesDemo() {
 	const [open, setOpen] = createSignal(false);
 	const [result, setResult] = createSignal("");
+	const projectForm = createUniqueId();
 	const palette = createCommandPalette<Action, Page>({
 		root: "home",
 		items: page => {
@@ -160,9 +161,17 @@ export default function PagesDemo() {
 								: item.textValue,
 						)
 					}
+					footerActions={
+						palette.page() === "create" && (
+							<Button variant="primary" type="submit" form={projectForm}>
+								Create project
+							</Button>
+						)
+					}
 					body={
 						palette.page() === "create" ? (
 							<form
+								id={projectForm}
 								onSubmit={event => {
 									event.preventDefault();
 									const name = String(
@@ -174,10 +183,7 @@ export default function PagesDemo() {
 									}
 								}}
 							>
-								<Stack gap="3">
-									<TextField label="Project name" name="project" required />
-									<Button type="submit">Create project</Button>
-								</Stack>
+								<TextField label="Project name" name="project" required />
 							</form>
 						) : undefined
 					}

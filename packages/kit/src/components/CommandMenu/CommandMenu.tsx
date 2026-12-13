@@ -78,7 +78,10 @@ export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<
 	backLabel?: string;
 	pageLabel?: (page: Page) => string;
 	header?: JSX.Element;
+	/** Replaces the entire footer, including actions. Pass null to hide it. */
 	footer?: JSX.Element;
+	/** End-aligned controls beside the default key hints, including on custom pages. */
+	footerActions?: JSX.Element;
 	/** Replaces the search and results, for example with a form. */
 	body?: JSX.Element;
 	renderItem?: (item: T) => JSX.Element;
@@ -186,6 +189,9 @@ function Menu<T extends CommandItem, Page>(
 ) {
 	const palette = props.palette;
 	const footer = createMemo(() => (props.open ? props.footer : undefined));
+	const actions = createMemo(() =>
+		props.open && footer() === undefined ? props.footerActions : undefined,
+	);
 	const body = createMemo(() => {
 		const content = props.open ? props.body : undefined;
 		return content === false ? undefined : content;
@@ -473,19 +479,24 @@ function Menu<T extends CommandItem, Page>(
 						</div>
 					</Show>
 					<Show
-						when={palette && footer() === undefined && body() == null}
+						when={palette && footer() === undefined && (body() == null || actions())}
 						fallback={footer()}
 					>
 						<P.Footer class={classes("footer")}>
-							<span>
-								<Kbd size="md">↑</Kbd> <Kbd size="md">↓</Kbd> Navigate
-							</span>
-							<span>
-								<Kbd size="md">Enter</Kbd> Select
-							</span>
+							<Show when={body() == null}>
+								<span>
+									<Kbd size="md">↑</Kbd> <Kbd size="md">↓</Kbd> Navigate
+								</span>
+								<span>
+									<Kbd size="md">Enter</Kbd> Select
+								</span>
+							</Show>
 							<span>
 								<Kbd size="md">Esc</Kbd> {palette?.canGoBack() ? "Back" : "Close"}
 							</span>
+							<Show when={actions()}>
+								{controls => <div class="cui-commandmenu-actions">{controls()}</div>}
+							</Show>
 						</P.Footer>
 					</Show>
 				</P.Content>

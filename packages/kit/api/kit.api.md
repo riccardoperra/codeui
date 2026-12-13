@@ -4973,7 +4973,10 @@ export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<Com
     backLabel?: string;
     pageLabel?: (page: Page) => string;
     header?: JSX.Element;
+    /** Replaces the entire footer, including actions. Pass null to hide it. */
     footer?: JSX.Element;
+    /** End-aligned controls beside the default key hints, including on custom pages. */
+    footerActions?: JSX.Element;
     /** Replaces the search and results, for example with a form. */
     body?: JSX.Element;
     renderItem?: (item: T) => JSX.Element;

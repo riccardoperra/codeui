@@ -300,7 +300,8 @@
     }
   }
   @media (max-width: 768px) and (max-height: 480px) {
-    .cui-commandmenu-split .cui-commandmenu-footer {
+    .cui-commandmenu-split .cui-commandmenu-footer:not(:has(.cui-commandmenu-actions)),
+    .cui-commandmenu-split .cui-commandmenu-footer > span {
       display: none;
     }
   }
@@ -357,6 +358,19 @@
     padding: var(--cui-space-2) var(--cui-space-3);
     font-size: var(--cui-font-size-xs);
     color: var(--cui-text-muted);
+  }
+  .cui-commandmenu-footer:has(.cui-commandmenu-actions) {
+    padding: 0 var(--cui-space-2) var(--cui-space-2);
+    row-gap: var(--cui-space-2);
+    flex-shrink: 0;
+  }
+  .cui-commandmenu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--cui-space-2);
+    margin-inline-start: auto;
   }
   .cui-commandmenu-footer > span {
     display: inline-flex;

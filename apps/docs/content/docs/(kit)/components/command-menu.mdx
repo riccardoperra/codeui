@@ -38,10 +38,36 @@ Use `CommandPalette` when an action needs another choice. Open the palette, choo
 Use `palette.register(page => items)` to contribute commands from a plugin or another component. The function can read signals. Pass the returned disposer to `onCleanup` to remove that source. Each page needs unique item IDs across all sources. Adjacent items with the same section and group share a heading.
 
 - On a nested list, the search icon becomes a back button. Set a scoped placeholder such as “Search threads…”. Pass `pageLabel` to name the destination and show a clickable path above search from the third level onward. The badge marks the current page. Phones show only the parent and current page.
-- Use `header` for scope controls and `footer` to replace the keyboard hints. Pass `null` to hide the footer.
+- Use `header` for scope controls. Pass buttons to `footerActions` to keep them beside the keyboard hints. A custom `footer` replaces the whole row, including actions. Pass `footer={null}` to hide it.
 - Use `renderGroup(group)` and `renderItem(item)` to display file names, counts, or matching lines. The palette keeps the option wrapper and keyboard handling. Keep controls outside options.
 - Use `body` for a form or another custom view. Return `undefined` on list pages. The path stays visible above the form.
 - Use `limit` to cap the rows after filtering. `palette.count()` includes every match. Show the count and prompt people to narrow their search when results exceed the limit. For server-ranked data, provide `filter: items => items` and read `palette.query()` in your data loader.
+
+### Actions on a form page
+
+Choose **New thread → Create project** in the demo. The form scrolls inside `body`. Its submit button stays in the footer, aligned with the right edge of the field. Only the Escape hint remains on a form page.
+
+Give the form a unique ID with `createUniqueId()` and point the button’s `form` attribute at it. Enter and a click both run native validation and the same submit handler.
+
+```tsx
+const formId = createUniqueId();
+
+<CommandPalette
+  palette={palette}
+  open={open()}
+  onOpenChange={setOpen}
+  title="Projects"
+  onSelect={runCommand}
+  body={palette.page() === "create" && (
+    <form id={formId} onSubmit={createProject}>
+      <TextField name="project" label="Project name" required />
+    </form>
+  )}
+  footerActions={palette.page() === "create" && (
+    <Button variant="primary" type="submit" form={formId}>Create project</Button>
+  )}
+/>
+```
 
 ### Placement and details
 

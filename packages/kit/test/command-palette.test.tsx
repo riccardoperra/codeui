@@ -350,3 +350,64 @@ it("keeps labels still while pointer hover nudges the navigation arrows", async 
 	await waitFor(() => expect(offset(back.querySelector("svg")!)).toBe(motion ? -2 : 0));
 	await expectFocus(input);
 });
+
+it("keeps actions outside the scrolling body and submits its form by click or Enter", async () => {
+	const palette = createCommandPalette({ root: "home", items: () => actions });
+	const submit = vi.fn();
+	const [hidden, setHidden] = createSignal(false);
+	render(() => (
+		<CommandPalette
+			palette={palette}
+			open
+			title="Projects"
+			onOpenChange={() => {}}
+			onSelect={() => {}}
+			footer={hidden() ? null : undefined}
+			footerActions={
+				palette.page() === "create" ? (
+					<button type="submit" form="new-project">
+						Create project
+					</button>
+				) : (
+					<button onClick={() => palette.push("create")}>Add project</button>
+				)
+			}
+			body={
+				palette.page() === "create" && (
+					<form
+						id="new-project"
+						onSubmit={event => {
+							event.preventDefault();
+							submit();
+						}}
+					>
+						<input aria-label="Project name" required />
+					</form>
+				)
+			}
+		/>
+	));
+	await expectFocus(screen.getByRole("combobox"));
+	const add = screen.getByRole("button", { name: "Add project" });
+	expect(add.closest("[data-cui=commandmenu-footer]")).toHaveTextContent("Navigate");
+	await userEvent.click(add);
+	const input = screen.getByLabelText("Project name");
+	await expectFocus(input);
+	const create = screen.getByRole("button", { name: "Create project" });
+	const footer = create.closest("[data-cui=commandmenu-footer]");
+	expect(footer).toHaveTextContent("Back");
+	expect(footer).not.toHaveTextContent("Navigate");
+	expect(create.closest("form")).toBeNull();
+	await userEvent.click(create);
+	expect(submit).not.toHaveBeenCalled();
+	await expectFocus(input);
+	await userEvent.keyboard("CodeUI{Enter}");
+	expect(submit).toHaveBeenCalledTimes(1);
+	await userEvent.click(create);
+	expect(submit).toHaveBeenCalledTimes(2);
+	await userEvent.keyboard("{Escape}");
+	await expectFocus(screen.getByRole("combobox"));
+	expect(create).not.toBeInTheDocument();
+	flush(() => setHidden(true));
+	expect(document.querySelector("[data-cui=commandmenu-footer]")).toBeNull();
+});
