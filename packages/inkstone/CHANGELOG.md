@@ -1,5 +1,11 @@
 # @codeui/inkstone
 
+## 0.6.1
+
+### Patch Changes
+
+- d519c42: Iris now uses deeper violet backgrounds in dark mode and softer lavender in light mode. Neutral controls have clearer hover and pressed states. The radius scale is now 0.875 in both modes, which tightens corners while keeping pills round.
+
 ## 0.6.0
 
 ### Minor Changes
