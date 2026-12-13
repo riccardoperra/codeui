@@ -37,7 +37,7 @@ Use `CommandPalette` when an action needs another choice. Open the palette, choo
 
 Use `palette.register(page => items)` to contribute commands from a plugin or another component. The function can read signals. Pass the returned disposer to `onCleanup` to remove that source. Each page needs unique item IDs across all sources. Adjacent items with the same section and group share a heading.
 
-- Pass `pageLabel` to show the path and jump to a parent page. On phones the path shows the immediate parent and the current page. Without labels the palette shows Back and the current title.
+- On a nested list, the search icon becomes a back button. Set a scoped placeholder such as “Search threads…”. Pass `pageLabel` to name the destination and show a clickable path above search from the third level onward. The badge marks the current page. Phones show only the parent and current page.
 - Use `header` for scope controls and `footer` to replace the keyboard hints. Pass `null` to hide the footer.
 - Use `renderGroup(group)` and `renderItem(item)` to display file names, counts, or matching lines. The palette keeps the option wrapper and keyboard handling. Keep controls outside options.
 - Use `body` for a form or another custom view. Return `undefined` on list pages. The path stays visible above the form.
@@ -45,11 +45,13 @@ Use `palette.register(page => items)` to contribute commands from a plugin or an
 
 ### Placement and details
 
-Both `CommandMenu` and `CommandPalette` accept `placement="top"`, `"center"` or `"bottom"`. Omit it for bottom centre on desktop and top centre on phones. Use `"top"` for multi-page palettes. The path appears below search so the input stays put as you navigate.
+Both `CommandMenu` and `CommandPalette` accept `placement="top"`, `"center"` or `"bottom"`. Omit it for bottom centre on desktop and top centre on phones. Use `"top"` for multi-page palettes. The field stays in place as results change. On desktop, deeper paths extend above the field when space allows.
 
 Set `descriptionLines={2}` to wrap descriptions below the label. On phones, labels can wrap to two lines, descriptions always sit below them and row shortcuts are hidden. Use a short placeholder such as “Search…” on narrow screens.
 
-Choose Switch thread in the demo to try `renderPreview`. It receives the highlighted item and moves below the results on phones. Keep the preview read-only so people can continue typing. Clear the prop on pages that do not need a preview.
+Choose Switch thread in the demo. Hover over a thread or use the arrow keys and pause. A [HoverCard](/docs/components/hover-card) shows the details without widening the palette. Escape dismisses the card first. The demo uses `renderItem` and `palette.highlightedId()` to keep focus in search.
+
+For a persistent preview such as file contents, pass `renderPreview`. It receives the highlighted item and moves below the results on phones. Keep the preview read-only so people can continue typing. Clear the prop on pages that do not need a preview.
 
 ### Use the controller alone
 

@@ -230,12 +230,26 @@ it("anchors the search field across filtering and page changes and respects expl
 	await expectFocus(input);
 	const dialog = screen.getByRole("dialog");
 	const bounds = () => dialog.getBoundingClientRect();
-	const y = input.getBoundingClientRect().top;
+	const { x, y } = input.getBoundingClientRect();
 	expect(bounds().left + bounds().width / 2).toBe(innerWidth / 2);
 	expect(bounds().top).toBeLessThan(innerHeight / 4);
 	await userEvent.keyboard("new{Enter}");
 	await screen.findByRole("option", { name: "CodeUI" });
 	expect(input.getBoundingClientRect().top).toBe(y);
+	expect(input.getBoundingClientRect().left).toBe(x);
+	expect(dialog.querySelector("[aria-current=page]")).toBeNull();
+	expect(screen.getByRole("button", { name: /Back.*home/ })).toBeVisible();
+	flush(() => palette.push("files"));
+	await tick();
+	const current = screen.getByText("files");
+	expect(current).toHaveAttribute("aria-current", "page");
+	expect(current.getBoundingClientRect().bottom).toBeLessThan(
+		input.getBoundingClientRect().top,
+	);
+	expect(input.getBoundingClientRect().top).toBe(y);
+	await userEvent.click(screen.getByRole("button", { name: "projects" }));
+	await expectFocus(input);
+	expect(palette.page()).toBe("projects");
 	expect(dialog.getAnimations()).toHaveLength(0);
 	await userEvent.keyboard("{Escape}");
 	expect(input.getBoundingClientRect().top).toBe(y);

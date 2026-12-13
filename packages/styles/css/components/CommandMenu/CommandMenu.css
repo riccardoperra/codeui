@@ -45,8 +45,19 @@
       --cui-commandmenu-offset: var(--cui-space-2);
     }
   }
-  .cui-commandmenu-top .cui-commandmenu-search {
-    order: -1;
+  @media (width > 768px) {
+    .cui-commandmenu-top.cui-commandmenu-with-path {
+      --cui-commandmenu-offset: max(
+        var(--cui-space-2),
+        calc(min(18dvh, 10rem) - var(--cui-control-height-sm) - var(--cui-space-1))
+      );
+    }
+  }
+  .cui-commandmenu-search .cui-commandmenu-back {
+    width: var(--cui-commandmenu-search-height);
+    padding: 0;
+    margin-inline: calc((var(--cui-space-4) - var(--cui-commandmenu-search-height)) / 2);
+    color: var(--cui-text-muted);
   }
   .cui-commandmenu-content.cui-commandmenu-center {
     top: 50%;
@@ -295,13 +306,27 @@
   .cui-commandmenu-path {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-shrink: 0;
     gap: var(--cui-space-1);
     color: var(--cui-text-muted);
     font-size: var(--cui-font-size-xs);
-    overflow-wrap: anywhere;
+    height: var(--cui-control-height-sm);
+  }
+  .cui-commandmenu-path button,
+  .cui-commandmenu-path [aria-current] {
+    min-width: 0;
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: inherit;
+    padding-inline: var(--cui-space-2);
+  }
+  .cui-commandmenu-path button {
+    color: var(--cui-text-muted);
   }
   .cui-commandmenu-path > span {
+    min-width: 0;
     display: inline-flex;
     align-items: center;
     gap: var(--cui-space-1);
@@ -312,7 +337,9 @@
     }
   }
   .cui-commandmenu-path [aria-current] {
-    padding-inline: var(--cui-space-2);
+    background: var(--cui-surface-input);
+    border-radius: var(--cui-radius-md);
+    padding-block: var(--cui-space-1);
     font-weight: var(--cui-font-weight-semibold);
     color: var(--cui-text-default);
   }

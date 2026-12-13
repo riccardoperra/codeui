@@ -1,10 +1,15 @@
-import { createSignal, onCleanup } from "solid-js";
+import { createEffect, createSignal, onCleanup } from "solid-js";
 import {
 	Button,
 	CommandPalette,
 	createCommandPalette,
 	type CommandItem,
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
+	HoverCardGroup,
 	Stack,
+	Text,
 	TextField,
 } from "@codeui/solid";
 
@@ -57,6 +62,46 @@ const titles = {
 	create: "Create a project",
 };
 
+function ThreadRow(props: { item: Action; highlightedId?: string }) {
+	const [open, setOpen] = createSignal(false);
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const cancel = () => clearTimeout(timer);
+	createEffect(
+		() => props.highlightedId,
+		(id, previous) => {
+			if (id !== props.item.id) setOpen(false);
+			else if (previous) timer = setTimeout(() => setOpen(true), 500);
+			return cancel;
+		},
+	);
+	return (
+		<HoverCard gutter={28} open={open()} onOpenChange={setOpen}>
+			<HoverCardTrigger
+				as="span"
+				onPointerLeave={cancel}
+				style={{
+					flex: "1",
+					"align-self": "stretch",
+					display: "flex",
+					"align-items": "center",
+				}}
+			>
+				{props.item.label}
+			</HoverCardTrigger>
+			<HoverCardContent>
+				<Stack gap="2">
+					<Text weight="semibold">{props.item.label}</Text>
+					<Text>
+						{props.item.id === "Review keyboard shortcuts"
+							? "Check whether Escape returns to the previous page."
+							: "Keep the highlighted file in view when more results arrive."}
+					</Text>
+				</Stack>
+			</HoverCardContent>
+		</HoverCard>
+	);
+}
+
 export default function PagesDemo() {
 	const [open, setOpen] = createSignal(false);
 	const [result, setResult] = createSignal("");
@@ -86,59 +131,58 @@ export default function PagesDemo() {
 				Open palette
 			</Button>
 			<span role="status">{result()}</span>
-			<CommandPalette
-				palette={palette}
-				placement="top"
-				descriptionLines={2}
-				renderPreview={
-					palette.page() === "threads"
-						? item => (
-								<Stack gap="2">
-									<strong>{item.label}</strong>
-									<span>
-										{item.id === "Review keyboard shortcuts"
-											? "Check whether Escape returns to the previous page."
-											: "Keep the highlighted file in view when more results arrive."}
-									</span>
+			<HoverCardGroup>
+				<CommandPalette
+					palette={palette}
+					placement="top"
+					descriptionLines={2}
+					renderItem={
+						palette.page() === "threads"
+							? item => <ThreadRow item={item} highlightedId={palette.highlightedId()} />
+							: undefined
+					}
+					open={open()}
+					onOpenChange={setOpen}
+					title={titles[palette.page()]}
+					pageLabel={page => titles[page]}
+					placeholder={
+						palette.page() === "projects"
+							? "Choose a project"
+							: palette.page() === "threads"
+								? "Search threads…"
+								: "Search commands…"
+					}
+					emptyContent="No matches. Try a different search."
+					onSelect={item =>
+						setResult(
+							item.group === "Projects"
+								? `New thread in ${item.textValue}`
+								: item.textValue,
+						)
+					}
+					body={
+						palette.page() === "create" ? (
+							<form
+								onSubmit={event => {
+									event.preventDefault();
+									const name = String(
+										new FormData(event.currentTarget).get("project"),
+									).trim();
+									if (name) {
+										setResult(`New thread in ${name}`);
+										setOpen(false);
+									}
+								}}
+							>
+								<Stack gap="3">
+									<TextField label="Project name" name="project" required />
+									<Button type="submit">Create project</Button>
 								</Stack>
-							)
-						: undefined
-				}
-				open={open()}
-				onOpenChange={setOpen}
-				title={titles[palette.page()]}
-				pageLabel={page => titles[page]}
-				placeholder={palette.page() === "projects" ? "Choose a project" : "Search…"}
-				emptyContent="No matches. Try a different search."
-				onSelect={item =>
-					setResult(
-						item.group === "Projects"
-							? `New thread in ${item.textValue}`
-							: item.textValue,
-					)
-				}
-				body={
-					palette.page() === "create" ? (
-						<form
-							onSubmit={event => {
-								event.preventDefault();
-								const name = String(
-									new FormData(event.currentTarget).get("project"),
-								).trim();
-								if (name) {
-									setResult(`New thread in ${name}`);
-									setOpen(false);
-								}
-							}}
-						>
-							<Stack gap="3">
-								<TextField label="Project name" name="project" required />
-								<Button type="submit">Create project</Button>
-							</Stack>
-						</form>
-					) : undefined
-				}
-			/>
+							</form>
+						) : undefined
+					}
+				/>
+			</HoverCardGroup>
 		</Stack>
 	);
 }

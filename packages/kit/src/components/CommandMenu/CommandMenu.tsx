@@ -105,7 +105,7 @@ function PagePath<T extends CommandItem, Page>(
 				fallback={
 					<>
 						<Button size="sm" variant="secondary" ghost onClick={palette.back}>
-							← {props.backLabel ?? "Back"}
+							{props.backLabel ?? "Back"}
 						</Button>
 						<span aria-current="page">{props.title}</span>
 					</>
@@ -127,10 +127,9 @@ function PagePath<T extends CommandItem, Page>(
 											ghost
 											onClick={() => palette.popTo(index())}
 										>
-											{distance() === 1 ? "← " : ""}
 											{label()(entry.page)}
 										</Button>
-										<span aria-hidden="true">/</span>
+										<NextIcon aria-hidden="true" size="0.875rem" />
 									</span>
 								</Show>
 							);
@@ -191,6 +190,8 @@ function Menu<T extends CommandItem, Page>(
 		const content = props.open ? props.body : undefined;
 		return content === false ? undefined : content;
 	});
+	const listPath = () =>
+		body() == null && props.pageLabel && palette && palette.path().length > 2;
 	let input: HTMLInputElement | undefined;
 	let list: HTMLUListElement | undefined;
 	let custom: HTMLDivElement | undefined;
@@ -278,6 +279,7 @@ function Menu<T extends CommandItem, Page>(
 						classes("content"),
 						props.placement && `cui-commandmenu-${props.placement}`,
 						props.descriptionLines === 2 && "cui-commandmenu-multiline",
+						listPath() && "cui-commandmenu-with-path",
 						props.renderPreview && body() == null && "cui-commandmenu-split",
 					)}
 					aria-labelledby={titleId}
@@ -368,7 +370,7 @@ function Menu<T extends CommandItem, Page>(
 					<P.Title id={titleId} class={classes("title")}>
 						{props.title}
 					</P.Title>
-					<Show when={palette?.canGoBack()}>
+					<Show when={palette?.canGoBack() && (body() != null || listPath())}>
 						<PagePath
 							palette={palette!}
 							pageLabel={props.pageLabel}
@@ -378,7 +380,35 @@ function Menu<T extends CommandItem, Page>(
 					</Show>
 					<Show when={body() == null}>
 						<P.Search class={classes("search")}>
-							<SearchIcon />
+							<Show when={palette?.canGoBack()} fallback={<SearchIcon />}>
+								<Button
+									class="cui-commandmenu-back"
+									size="sm"
+									variant="secondary"
+									ghost
+									onClick={() => palette!.back()}
+								>
+									<span class="cui-commandmenu-title">
+										{props.backLabel ?? "Back"}
+										<Show when={palette?.path().at(-2)}>
+											{parent => <> {props.pageLabel?.(parent().page)}</>}
+										</Show>
+									</span>
+									<svg
+										width="16"
+										height="16"
+										viewBox="0 0 16 16"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M14 8H2m5-5L2 8l5 5" />
+									</svg>
+								</Button>
+							</Show>
 							<P.SearchInput
 								ref={element => {
 									input = element;
