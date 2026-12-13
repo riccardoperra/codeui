@@ -4,13 +4,27 @@ import irisCss from "@codeui/styles/iris.css?inline";
 import obsidianCss from "@codeui/styles/obsidian.css?inline";
 import { cdp } from "vitest/browser";
 import { themeValues } from "../src/foundation/theme-values";
-import { normalizeHex } from "./color";
+import { contrast, normalizeHex } from "./color";
+
+const standardCorners = ["12px", "16px", "9999px"];
+const irisCorners = ["10.5px", "14px", "9999px"];
+
+function corners(element: Element) {
+	const box = document.createElement("span");
+	box.style.borderRadius = "var(--cui-radius-md) var(--cui-radius-card) var(--cui-radius-full)";
+	element.append(box);
+	const style = getComputedStyle(box);
+	const result = [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius];
+	box.remove();
+	return result;
+}
 
 const read = (element: Element) => {
 	const style = getComputedStyle(element);
 	const value = (name: string) => style.getPropertyValue(name).trim();
 	expect(value("--cui-focus-color")).toBe(value("--cui-accent-focus"));
 	return {
+		corners: corners(element),
 		brand: value("--cui-action-brand-base"),
 		selection: value("--cui-accent-selection"),
 		page: value("--cui-surface-panel"),
@@ -20,6 +34,7 @@ const read = (element: Element) => {
 	};
 };
 const inkstone = (mode: "light" | "dark") => ({
+	corners: standardCorners,
 	brand: "#0076cf",
 	selection: "#0076cf",
 	page: themeValues.surface.panel[mode],
@@ -30,9 +45,9 @@ const inkstone = (mode: "light" | "dark") => ({
 const EXPECTED = {
 	"Inkstone light": inkstone("light"),
 	"Inkstone dark": inkstone("dark"),
-	Obsidian: { brand: "#0076cf", selection: "#0076cf", page: "#000000", island: "#141414", field: "#292929", edge: "#292929" },
-	"Iris light": { brand: "#7c60de", selection: "#7c60de", page: "#f3f2ff", island: "#eae8fe", field: "#dfdcfa", edge: "#0000" },
-	"Iris dark": { brand: "#7c60de", selection: "#7c60de", page: "#242232", island: "#191825", field: "#2c293d", edge: "#0000" },
+	Obsidian: { corners: standardCorners, brand: "#0076cf", selection: "#0076cf", page: "#000000", island: "#141414", field: "#292929", edge: "#292929" },
+	"Iris light": { corners: irisCorners, brand: "#7c60de", selection: "#7c60de", page: "#f6f4ff", island: "#ece9fa", field: "#e0dcf3", edge: "#0000" },
+	"Iris dark": { corners: irisCorners, brand: "#7c60de", selection: "#7c60de", page: "#1d1b28", island: "#12111b", field: "#2e2a3c", edge: "#0000" },
 };
 type Look = keyof typeof EXPECTED;
 
@@ -99,6 +114,34 @@ describe.each([
 	});
 	beforeAll(() => document.head.append(...styles));
 	afterAll(() => styles.forEach(style => style.remove()));
+
+	it("allows a custom radius scale on Iris and keeps pills round", () => {
+		expect(themeValues.radius.scale).toBe("1");
+		expect(render(`<div ${dark} ${iris} style="--cui-radius-scale: 0"></div>`).corners).toEqual(["0px", "0px", "9999px"]);
+	});
+
+	it("inherits a custom scale through a theme scope", () => {
+		const markup = `<div style="--cui-radius-scale: 0.5"><div ${dark} ${probe}></div></div>`;
+		expect(render(markup).corners).toEqual(["6px", "8px", "9999px"]);
+	});
+
+	it.each(["dark", "light"])("keeps Iris neutral states distinct and readable in %s mode", mode => {
+		const host = document.createElement("div");
+		host.dataset.cuiPalette = "iris";
+		host.dataset.cuiTheme = mode;
+		document.body.append(host);
+		const style = getComputedStyle(host);
+		const neutral = (state: string) => style.getPropertyValue(`--cui-action-neutral-${state}`).trim();
+		const fills = ["base", "hover", "active"].map(neutral);
+		const label = neutral("text");
+		host.remove();
+
+		const reference = mode === "dark" ? "#000" : "#fff";
+		for (const [index, fill] of fills.entries()) {
+			expect(contrast(label, fill)).toBeGreaterThanOrEqual(4.5);
+			if (index > 0) expect(contrast(fill, reference)).toBeGreaterThan(contrast(fills[index - 1]!, reference));
+		}
+	});
 
 	it.each(cases)("%s", (_, markup, look) => {
 		expect(render(markup)).toEqual(EXPECTED[look]);

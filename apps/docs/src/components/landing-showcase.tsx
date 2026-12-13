@@ -7,7 +7,7 @@ import { useSolidDemo } from './solid-demo';
 type ThemeChoice = Palette | 'custom';
 
 const inkstone = { accent: '#0076cf', radius: 1 };
-const iris = { accent: '#7c60de', radius: 1 };
+const iris = { accent: '#7c60de', radius: 0.875 };
 
 function brandText(hex: string) {
   const channels = [1, 3, 5].map(offset => {
@@ -139,7 +139,7 @@ export function LandingShowcase() {
                 type="range"
                 min="0"
                 max="1.5"
-                step="0.05"
+                step="0.025"
                 value={visible.radius}
                 onChange={event => changeRadius(event.currentTarget.valueAsNumber)}
               />
