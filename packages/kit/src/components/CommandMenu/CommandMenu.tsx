@@ -74,24 +74,45 @@ export type CommandMenuProps<T extends CommandItem> = {
 
 export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<
 	CommandMenuProps<T>,
-	"items" | "query" | "onQueryChange" | "filter"
-> & {
-	palette: CommandPaletteState<T, Page>;
-	backLabel?: string;
-	pageLabel?: (page: Page) => string;
-	header?: JSX.Element;
-	/** Replaces the default list footer. Pass null to hide it. */
-	footer?: JSX.Element;
-	/** Replaces the search and results, for example with a form. */
-	body?: JSX.Element;
-	renderItem?: (item: T) => JSX.Element;
-	renderGroup?: (group: CommandGroup<T>) => JSX.Element;
-};
+	| "items"
+	| "query"
+	| "onQueryChange"
+	| "filter"
+	| "open"
+	| "onOpenChange"
+	| "title"
+	| "onSelect"
+> &
+	(
+		| { open: boolean; onOpenChange: (open: boolean) => void }
+		| { open?: undefined; onOpenChange?: undefined }
+	) & {
+		title?: JSX.Element;
+		onSelect?: (item: T) => void;
+		palette: CommandPaletteState<T, Page>;
+		backLabel?: string;
+		pageLabel?: (page: Page) => string;
+		header?: JSX.Element;
+		/** Replaces the default list footer. Pass null to hide it. */
+		footer?: JSX.Element;
+		/** Replaces the search and results, for example with a form. */
+		body?: JSX.Element;
+		renderItem?: (item: T) => JSX.Element;
+		renderGroup?: (group: CommandGroup<T>) => JSX.Element;
+	};
 
 const PaletteContext = createContext<{
+	controller: unknown;
 	canGoBack: () => boolean;
 	footerClass: () => string | undefined;
 }>();
+
+/** The nearest palette controller and a close action that respects controlled open state. */
+export function useCommandPalette<T extends CommandItem = CommandItem, Page = string>() {
+	const context = useContext(PaletteContext);
+	if (!context) throw new Error("[codeui] useCommandPalette requires a CommandPalette");
+	return context.controller as CommandPaletteState<T, Page> & { close: () => void };
+}
 
 /** Place inside a custom page or form to keep actions beside the Escape hint. */
 export function CommandPaletteFooter(props: {
@@ -124,14 +145,39 @@ export function CommandPaletteFooter(props: {
 export function CommandPalette<T extends CommandItem, Page = string>(
 	props: CommandPaletteProps<T, Page>,
 ) {
+	const palette = props.palette;
+	const active = palette.currentPage;
+	const setOpen = (next: boolean) => (props.onOpenChange ?? palette.setOpen)(next);
+	const controller = {
+		...palette,
+		isOpen: () => props.open ?? palette.isOpen(),
+		setOpen,
+		close: () => setOpen(false),
+	};
+	const pageLabel = (page: Page) => palette.getPage(page)?.title ?? String(page);
 	return (
 		<PaletteContext
 			value={{
-				canGoBack: props.palette.canGoBack,
+				controller,
+				canGoBack: palette.canGoBack,
 				footerClass: () => props.classes?.footer,
 			}}
 		>
-			<Menu {...props} items={props.palette.items()} query={props.palette.query()} />
+			<Menu
+				{...props}
+				open={controller.isOpen()}
+				onOpenChange={setOpen}
+				title={active()?.title ?? props.title ?? "Commands"}
+				pageLabel={props.pageLabel ?? (active() ? pageLabel : undefined)}
+				placeholder={active()?.placeholder ?? props.placeholder}
+				items={palette.items()}
+				query={palette.query()}
+				emptyContent={
+					active()?.search && active()?.component ? undefined : props.emptyContent
+				}
+				renderItem={active()?.renderItem ?? props.renderItem}
+				onSelect={active()?.onSelect ?? props.onSelect}
+			/>
 		</PaletteContext>
 	);
 }
@@ -227,12 +273,30 @@ export function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>) {
 }
 
 function Menu<T extends CommandItem, Page>(
-	props: CommandMenuProps<T> & Partial<CommandPaletteProps<T, Page>>,
+	props: Omit<CommandMenuProps<T>, "onSelect"> &
+		Partial<Omit<CommandPaletteProps<T, Page>, "open" | "onOpenChange">>,
 ) {
 	const palette = props.palette;
 	const footer = createMemo(() => (props.open ? props.footer : undefined));
+	const instance = createMemo(() => {
+		if (!props.open || !palette) return;
+		const definition = palette.currentPage();
+		if (!definition?.component) return;
+		// Two visits to the same component get separate owners and cleanup.
+		return {
+			frame: palette.path().at(-1),
+			Component: definition.component,
+			search: definition.search,
+		};
+	});
 	const body = createMemo(() => {
-		const content = props.open ? props.body : undefined;
+		if (!props.open) return;
+		if (palette?.currentPage()) {
+			const page = instance();
+			if (!page || page.search) return;
+			return <page.Component />;
+		}
+		const content = props.body;
 		return content === false ? undefined : content;
 	});
 	const listPath = () =>
@@ -298,15 +362,16 @@ function Menu<T extends CommandItem, Page>(
 		if (!palette && props.query) props.onQueryChange?.("");
 	};
 	const close = (selected?: T) => {
+		const select = props.onSelect;
 		closedByMenu = true;
 		end(selected);
 		props.onOpenChange(false);
-		if (selected) props.onSelect(selected);
+		if (selected) select?.(selected);
 	};
 	createEffect(
 		() => props.open,
-		(open, wasOpen) => {
-			if (wasOpen && !open && !closedByMenu) end();
+		open => {
+			if (!open && !closedByMenu) end();
 			closedByMenu = false;
 		},
 		{ defer: true },
@@ -480,6 +545,9 @@ function Menu<T extends CommandItem, Page>(
 							</Show>
 						</P.Search>
 						{props.header}
+						<Show when={instance()?.search && instance()} keyed>
+							{page => <page.Component />}
+						</Show>
 						<div class="cui-commandmenu-results">
 							<P.Listbox
 								aria-labelledby={titleId}

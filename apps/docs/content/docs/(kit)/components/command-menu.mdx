@@ -29,18 +29,93 @@ Three callbacks make the preview work:
 
 ## Add pages and action sources
 
-Use `CommandPalette` when an action needs another choice. Open the palette, choose New thread, then choose Create project. Press Escape to return to the project list. The demo keeps the result on this page.
+Open the palette and choose **Search files**. Type `app` to search the demo files, then press Escape to return to the commands. Try **New thread → Create project** to open a form. The demo keeps the result on this page.
 
 <SolidDemo name="command-menu/pages" />
 
-`createCommandPalette` owns the page stack. Pass a root page, a function that reads its items, and a `pageFor` function. Return a destination to open a page or `undefined` to run the selected command. The dialog stays open between pages. Backspace in an empty search or Escape restores the previous search, highlight, and scroll position. At the root, Escape closes the dialog. Closing clears the stack.
+### Register a page
 
-Use `palette.register(page => items)` to contribute commands from a plugin or another component. The function can read signals. Pass the returned disposer to `onCleanup` to remove that source. Each page needs unique item IDs across all sources. Adjacent items with the same section and group share a heading.
+A feature can contribute both a command and its destination. The parent renders the palette once. `pageFor` returns the page to push, or `undefined` for a command that should run immediately.
 
-- On a nested list, the search icon becomes a back button. Set a scoped placeholder such as “Search threads…”. Pass `pageLabel` to name the destination and show a clickable path above search from the third level onward. The badge marks the current page. Phones show only the parent and current page.
+```tsx
+import { CommandPalette, createCommandPalette, type CommandItem } from "@codeui/solid";
+
+type Page = "home" | "files" | "create";
+type Action = CommandItem & { next?: Page };
+
+const palette = createCommandPalette<Action, Page>({
+  root: "home",
+  pageFor: action => action.next,
+});
+
+palette.registerPage("home", {
+  title: "Commands",
+  placeholder: "Search commands…",
+  items: () => [
+    { id: "search", label: "Search files", textValue: "Search files", next: "files" },
+    { id: "new", label: "Create project", textValue: "Create project", next: "create" },
+  ],
+});
+
+// Open from a button or your app's shortcut with palette.setOpen(true).
+<CommandPalette palette={palette} placement="top" />
+```
+
+`registerPage(key, definition)` registers a destination. Each key must be unique. For a feature with its own lifetime, pass the returned disposer to `onCleanup`. Removing a page in the active path returns to its parent and removes deeper steps. `currentPage()` reads the active definition and `getPage(key)` looks one up.
+
+Use `palette.register(page => items)` to contribute rows to an existing page. It returns a separate disposer. Items from the controller, page and registered sources appear in that order. Each page needs unique item IDs across all sources. Adjacent items with the same section and group share a heading.
+
+A page can supply `items`, `filter`, `renderItem` and `onSelect`. The page filter takes precedence over the controller filter. The page selection handler runs after close and takes precedence over the palette’s `onSelect`. Backspace in an empty search or Escape restores the previous query, highlight and scroll position. Escape at the root closes the palette and resets the stack.
+
+### Search files asynchronously
+
+Set `search: true` to keep the same textbox and keyboard-controlled list. The component mounts between them and can show loading, error and empty states. It owns these messages while mounted, so the palette hides its generic `emptyContent`. The live demo simulates a delayed response with sample paths. For a server, pass the query and an abort signal to your file loader.
+
+```tsx
+import { createEffect, createSignal, onCleanup } from "solid-js";
+import { useCommandPalette } from "@codeui/solid";
+
+palette.registerPage("files", {
+  title: "Search files",
+  placeholder: "Find a file…",
+  component: FileSearchPage,
+  search: true,
+  filter: items => items,
+  onSelect: item => openFile(item.id),
+});
+
+function FileSearchPage() {
+  const page = useCommandPalette<Action, Page>();
+  const [files, setFiles] = createSignal<Action[]>([]);
+  const [status, setStatus] = createSignal("Searching…");
+  onCleanup(page.register(key => key === "files" ? files() : []));
+
+  createEffect(page.query, query => {
+    const request = new AbortController();
+    setFiles([]);
+    setStatus("Searching…");
+    searchFiles(query, request.signal).then((paths: string[]) => {
+      if (request.signal.aborted) return;
+      setFiles(paths.map(path => ({ id: path, label: path, textValue: path })));
+      setStatus(paths.length ? "" : "No files found");
+    }).catch(() => {
+      if (!request.signal.aborted) setStatus("Search failed. Try again.");
+    });
+    return () => request.abort();
+  });
+
+  return <span role="status">{status()}</span>;
+}
+```
+
+`useCommandPalette()` reads the nearest palette. Use `query()` inside a reactive computation so typing triggers a new request. The effect cleanup cancels work on the next query or when the page unmounts. The identity filter preserves server ranking. Use `highlightedId()` for row details, `back()` to return one step and `close()` to dismiss the palette.
+
+### Customize a list
+
+- On a nested list, the search icon becomes a back button. Set a scoped placeholder such as “Search threads…”. Registered titles label the clickable path above search from the third level onward. Pass `pageLabel` to override the labels. The badge marks the current page. Phones show only the parent and current page.
 - Use `header` for scope controls. On list pages, pass `<CommandPaletteFooter navigation>…</CommandPaletteFooter>` to `footer` to add actions beside the default hints. Pass `footer={null}` to hide the default footer.
 - Use `renderGroup(group)` and `renderItem(item)` to display file names, counts, or matching lines. The palette keeps the option wrapper and keyboard handling. Keep controls outside options.
-- Use `body` for a form or another custom view. Return `undefined` on list pages. The path stays visible above the form.
+- For pages without a registered definition, `body` can still supply a custom view. Return `undefined` on list pages.
 - Use `limit` to cap the rows after filtering. `palette.count()` includes every match. Show the count and prompt people to narrow their search when results exceed the limit. For server-ranked data, provide `filter: items => items` and read `palette.query()` in your data loader.
 
 ### Actions on a form page
@@ -48,9 +123,19 @@ Use `palette.register(page => items)` to contribute commands from a plugin or an
 Choose **New thread → Create project** in the demo. The page owns its fields, validation and footer. Place `CommandPaletteFooter` last inside the form. It keeps the actions visible as the form scrolls and shows the Escape hint for the current page. Enter and a click both use the same submit handler.
 
 ```tsx
+palette.registerPage("create", {
+  title: "Create project",
+  component: CreateProjectPage,
+});
+
 function CreateProjectPage() {
+  const page = useCommandPalette();
   return (
-    <form onSubmit={createProject}>
+    <form onSubmit={event => {
+      event.preventDefault();
+      createProject(new FormData(event.currentTarget));
+      page.close();
+    }}>
       <TextField name="project" label="Project name" required />
       <CommandPaletteFooter>
         <Button variant="primary" type="submit">Create project</Button>
@@ -58,15 +143,6 @@ function CreateProjectPage() {
     </form>
   );
 }
-
-<CommandPalette
-  palette={palette}
-  open={open()}
-  onOpenChange={setOpen}
-  title="Projects"
-  onSelect={runCommand}
-  body={palette.page() === "create" && <CreateProjectPage />}
-/>
 ```
 
 ### Placement and details
@@ -147,7 +223,7 @@ Each item can carry a `group`, a `section`, a `leading` visual, a `description`,
 
 ### Open and closed
 
-`open` is required and controlled. `onOpenChange` reports every request to open or close. Every open starts with an empty query and the highlight on the first enabled item. The menu opens and closes without animation, and moving the highlight from the keyboard has no animation either. On hover, the page chevron and back arrow move 2px in the direction of travel over 120ms. Touch and reduced motion keep both arrows still.
+`CommandMenu` requires `open` and `onOpenChange`. `CommandPalette` can use the same pair or let the controller own visibility with `palette.isOpen()` and `palette.setOpen(true)`. Every open starts with an empty query and the highlight on the first enabled item. The menu opens and closes without animation, and moving the highlight from the keyboard has no animation either. On hover, the page chevron and back arrow move 2px in the direction of travel over 120ms. Touch and reduced motion keep both arrows still.
 
 ### Empty
 
@@ -165,7 +241,7 @@ A disabled item carries `data-disabled` and `aria-disabled="true"`. It shows at 
 
 ### Controlled query
 
-Pass `query` and `onQueryChange` to own the search text, for example to fetch results from a server. On close, the menu calls `onQueryChange("")` so the next open starts empty. The [run commands](/docs/patterns/run-commands) pattern shows a full example.
+For `CommandPalette`, read `palette.query()` and call `palette.setQuery(text)`. For `CommandMenu`, pass `query` and `onQueryChange` to own the search text, for example to fetch results from a server. On close, the menu calls `onQueryChange("")` so the next open starts empty. The [run commands](/docs/patterns/run-commands) pattern shows a full example.
 
 ## API reference [#ready-api]
 

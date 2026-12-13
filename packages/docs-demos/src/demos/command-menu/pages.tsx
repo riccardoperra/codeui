@@ -1,9 +1,10 @@
-import { createEffect, createSignal, onCleanup } from "solid-js";
+import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import {
 	Button,
 	CommandPalette,
 	CommandPaletteFooter,
 	createCommandPalette,
+	useCommandPalette,
 	type CommandItem,
 	HoverCard,
 	HoverCardContent,
@@ -14,7 +15,7 @@ import {
 	TextField,
 } from "@codeui/solid";
 
-type Page = "home" | "projects" | "create" | "threads";
+type Page = "home" | "projects" | "create" | "threads" | "files";
 type Action = CommandItem & { next?: Page };
 
 const actions: Action[] = [
@@ -33,6 +34,14 @@ const actions: Action[] = [
 		group: "Actions",
 		next: "threads",
 		description: "Find a recent conversation",
+	},
+	{
+		id: "files",
+		textValue: "Search files",
+		label: "Search files",
+		group: "Actions",
+		next: "files",
+		description: "Find a file by name or path",
 	},
 	{
 		id: "settings",
@@ -56,25 +65,50 @@ const projects: Action[] = [
 		group: "Projects",
 	})),
 ];
-const titles = {
-	home: "Commands",
-	threads: "Switch thread",
-	projects: "New thread",
-	create: "Create a project",
-};
+const paths = [
+	"src/index.ts",
+	"src/app.tsx",
+	"src/app.css",
+	"test/app.test.ts",
+	"README.md",
+];
 
-function ThreadRow(props: { item: Action; highlightedId?: string }) {
+function FileSearchPage() {
+	const palette = useCommandPalette<Action, Page>();
+	const [files, setFiles] = createSignal<Action[]>([]);
+	const [pending, setPending] = createSignal(false);
+	onCleanup(palette.register(page => (page === "files" ? files() : [])));
+	createEffect(palette.query, query => {
+		setFiles([]);
+		setPending(true);
+		// Simulate a remote search. Cancel the previous request on input or unmount.
+		const timer = setTimeout(() => {
+			setFiles(
+				paths
+					.filter(path => path.toLowerCase().includes(query.trim().toLowerCase()))
+					.map(path => ({ id: path, label: path, textValue: path, group: "Files" })),
+			);
+			setPending(false);
+		}, 250);
+		return () => clearTimeout(timer);
+	});
+	return (
+		<Show when={pending() || !files().length}>
+			<Text role="status">{pending() ? "Searching…" : "No files found"}</Text>
+		</Show>
+	);
+}
+
+function ThreadRow(props: { item: Action }) {
+	const palette = useCommandPalette<Action, Page>();
 	const [open, setOpen] = createSignal(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const cancel = () => clearTimeout(timer);
-	createEffect(
-		() => props.highlightedId,
-		(id, previous) => {
-			if (id !== props.item.id) setOpen(false);
-			else if (previous) timer = setTimeout(() => setOpen(true), 500);
-			return cancel;
-		},
-	);
+	createEffect(palette.highlightedId, (id, previous) => {
+		if (id !== props.item.id) setOpen(false);
+		else if (previous) timer = setTimeout(() => setOpen(true), 500);
+		return cancel;
+	});
 	return (
 		<HoverCard gutter={28} open={open()} onOpenChange={setOpen}>
 			<HoverCardTrigger
@@ -104,12 +138,15 @@ function ThreadRow(props: { item: Action; highlightedId?: string }) {
 }
 
 function CreateProjectPage(props: { onCreate: (name: string) => void }) {
+	const palette = useCommandPalette();
 	return (
 		<form
 			onSubmit={event => {
 				event.preventDefault();
 				const name = String(new FormData(event.currentTarget).get("project")).trim();
-				if (name) props.onCreate(name);
+				if (!name) return;
+				props.onCreate(name);
+				palette.close();
 			}}
 		>
 			<TextField label="Project name" name="project" required />
@@ -123,31 +160,55 @@ function CreateProjectPage(props: { onCreate: (name: string) => void }) {
 }
 
 export default function PagesDemo() {
-	const [open, setOpen] = createSignal(false);
 	const [result, setResult] = createSignal("");
 	const palette = createCommandPalette<Action, Page>({
 		root: "home",
-		items: page => {
-			if (page === "projects") return projects;
-			return page === "home" ? actions : [];
-		},
 		pageFor: action => action.next,
 	});
-	const remove = palette.register(page =>
-		page === "threads"
-			? ["Review keyboard shortcuts", "Fix search results"].map(name => ({
-					id: name,
-					label: name,
-					textValue: name,
-					group: "Threads",
-				}))
-			: [],
-	);
-	onCleanup(remove);
+	const select = (item: Action) => setResult(item.textValue);
+	palette.registerPage("home", {
+		title: "Commands",
+		placeholder: "Search commands…",
+		items: () => actions,
+		onSelect: select,
+	});
+	palette.registerPage("projects", {
+		title: "New thread",
+		placeholder: "Choose a project",
+		items: () => projects,
+		onSelect: item => setResult(`New thread in ${item.textValue}`),
+	});
+	palette.registerPage("create", {
+		title: "Create a project",
+		component: () => (
+			<CreateProjectPage onCreate={name => setResult(`New thread in ${name}`)} />
+		),
+	});
+	palette.registerPage("threads", {
+		title: "Switch thread",
+		placeholder: "Search threads…",
+		items: () =>
+			["Review keyboard shortcuts", "Fix search results"].map(name => ({
+				id: name,
+				label: name,
+				textValue: name,
+				group: "Threads",
+			})),
+		renderItem: item => <ThreadRow item={item} />,
+		onSelect: select,
+	});
+	palette.registerPage("files", {
+		title: "Search files",
+		placeholder: "Find a file…",
+		search: true,
+		component: FileSearchPage,
+		filter: items => items,
+		onSelect: select,
+	});
 
 	return (
 		<Stack gap="3" align="start">
-			<Button variant="secondary" onClick={() => setOpen(true)}>
+			<Button variant="secondary" onClick={() => palette.setOpen(true)}>
 				Open palette
 			</Button>
 			<span role="status">{result()}</span>
@@ -156,40 +217,7 @@ export default function PagesDemo() {
 					palette={palette}
 					placement="top"
 					descriptionLines={2}
-					renderItem={
-						palette.page() === "threads"
-							? item => <ThreadRow item={item} highlightedId={palette.highlightedId()} />
-							: undefined
-					}
-					open={open()}
-					onOpenChange={setOpen}
-					title={titles[palette.page()]}
-					pageLabel={page => titles[page]}
-					placeholder={
-						palette.page() === "projects"
-							? "Choose a project"
-							: palette.page() === "threads"
-								? "Search threads…"
-								: "Search commands…"
-					}
 					emptyContent="No matches. Try a different search."
-					onSelect={item =>
-						setResult(
-							item.group === "Projects"
-								? `New thread in ${item.textValue}`
-								: item.textValue,
-						)
-					}
-					body={
-						palette.page() === "create" && (
-							<CreateProjectPage
-								onCreate={name => {
-									setResult(`New thread in ${name}`);
-									setOpen(false);
-								}}
-							/>
-						)
-					}
 				/>
 			</HoverCardGroup>
 		</Stack>

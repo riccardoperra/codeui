@@ -4968,7 +4968,15 @@ export type CommandMenuProps<T extends CommandItem> = {
     /** Portal target. Defaults to the document body. */
     mount?: HTMLElement;
 };
-export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<CommandMenuProps<T>, "items" | "query" | "onQueryChange" | "filter"> & {
+export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<CommandMenuProps<T>, "items" | "query" | "onQueryChange" | "filter" | "open" | "onOpenChange" | "title" | "onSelect"> & ({
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+} | {
+    open?: undefined;
+    onOpenChange?: undefined;
+}) & {
+    title?: JSX.Element;
+    onSelect?: (item: T) => void;
     palette: CommandPaletteState<T, Page>;
     backLabel?: string;
     pageLabel?: (page: Page) => string;
@@ -4979,6 +4987,10 @@ export type CommandPaletteProps<T extends CommandItem, Page = string> = Omit<Com
     body?: JSX.Element;
     renderItem?: (item: T) => JSX.Element;
     renderGroup?: (group: CommandGroup<T>) => JSX.Element;
+};
+/** The nearest palette controller and a close action that respects controlled open state. */
+export declare function useCommandPalette<T extends CommandItem = CommandItem, Page = string>(): CommandPaletteState<T, Page> & {
+    close: () => void;
 };
 /** Place inside a custom page or form to keep actions beside the Escape hint. */
 export declare function CommandPaletteFooter(props: {
@@ -5001,6 +5013,7 @@ export type { CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "..
 ## components/CommandMenu/createCommandPalette.d.ts
 
 ```ts
+import type { JSX } from "@solidjs/web";
 export type CommandEntry = {
     /** Unique across all sources on the page. */
     id: string;
@@ -5010,9 +5023,20 @@ export type CommandEntry = {
     section?: string;
     disabled?: boolean;
 };
+export type CommandPalettePage<T extends CommandEntry> = {
+    title: string;
+    placeholder?: string;
+    /** A component owns the whole page by default. With search it renders above the list. */
+    component?: () => JSX.Element;
+    search?: boolean;
+    items?: () => readonly T[];
+    filter?: (items: readonly T[], query: string) => readonly T[];
+    renderItem?: (item: T) => JSX.Element;
+    onSelect?: (item: T) => void;
+};
 export type CommandPaletteOptions<T extends CommandEntry, Page> = {
     root: Page;
-    items: (page: Page) => readonly T[];
+    items?: (page: Page) => readonly T[];
     pageFor?: (item: T) => Page | undefined;
     filter?: (items: readonly T[], query: string, page: Page) => readonly T[];
     /** Cap rendered results after filtering. */
@@ -5020,7 +5044,13 @@ export type CommandPaletteOptions<T extends CommandEntry, Page> = {
 };
 /** Keeps entries matching every word, in source order. */
 export declare function filterCommandItems<T extends CommandEntry>(items: readonly T[], query: string): readonly T[];
-export declare function createCommandPalette<T extends CommandEntry, Page = string>(options: CommandPaletteOptions<T, Page>): {
+export declare function createCommandPalette<T extends CommandEntry = CommandEntry & {
+    label: JSX.Element;
+}, Page = string>(options: CommandPaletteOptions<T, Page>): {
+    isOpen: import("solid-js").SourceAccessor<boolean>;
+    setOpen(open: boolean): void;
+    getPage: (key: Page) => CommandPalettePage<T> | undefined;
+    currentPage: import("solid-js").SourceAccessor<CommandPalettePage<T> | undefined>;
     page: import("solid-js").SourceAccessor<Page>;
     path: import("solid-js").SourceAccessor<{
         page: Page;
@@ -5039,8 +5069,9 @@ export declare function createCommandPalette<T extends CommandEntry, Page = stri
     popTo(index: number): void;
     back(): void;
     reset(): void;
-    select(item: T, run: (item: T) => void): void;
-    register(source: CommandPaletteOptions<T, Page>["items"]): () => void;
+    select(item: T, run?: ((item: T) => void) | undefined): void;
+    registerPage(key: Page, definition: CommandPalettePage<T>): () => void;
+    register(source: (page: Page) => readonly T[]): () => void;
 };
 export type CommandPaletteState<T extends CommandEntry, Page = string> = ReturnType<typeof createCommandPalette<T, Page>>;
 export type CommandGroup<T extends CommandEntry> = {
@@ -8677,10 +8708,10 @@ export type { ComboboxProps, ComboboxClasses, ComboboxOption, ComboboxOptionsCon
 ## ready/command-menu.d.ts
 
 ```ts
-export { CommandMenu, CommandPalette, CommandPaletteFooter, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
+export { CommandMenu, CommandPalette, CommandPaletteFooter, useCommandPalette, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
 export type { CommandItem, CommandMenuProps, CommandPaletteProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
 export { createCommandPalette } from "../components/CommandMenu/createCommandPalette.js";
-export type { CommandEntry, CommandGroup, CommandPaletteOptions, CommandPaletteState, } from "../components/CommandMenu/createCommandPalette.js";
+export type { CommandEntry, CommandGroup, CommandPaletteOptions, CommandPalettePage, CommandPaletteState, } from "../components/CommandMenu/createCommandPalette.js";
 ```
 
 ## ready/context-menu.d.ts

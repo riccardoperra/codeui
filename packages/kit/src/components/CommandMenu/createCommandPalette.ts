@@ -1,4 +1,5 @@
 import { createMemo, createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export type CommandEntry = {
 	/** Unique across all sources on the page. */
@@ -10,9 +11,21 @@ export type CommandEntry = {
 	disabled?: boolean;
 };
 
+export type CommandPalettePage<T extends CommandEntry> = {
+	title: string;
+	placeholder?: string;
+	/** A component owns the whole page by default. With search it renders above the list. */
+	component?: () => JSX.Element;
+	search?: boolean;
+	items?: () => readonly T[];
+	filter?: (items: readonly T[], query: string) => readonly T[];
+	renderItem?: (item: T) => JSX.Element;
+	onSelect?: (item: T) => void;
+};
+
 export type CommandPaletteOptions<T extends CommandEntry, Page> = {
 	root: Page;
-	items: (page: Page) => readonly T[];
+	items?: (page: Page) => readonly T[];
 	pageFor?: (item: T) => Page | undefined;
 	filter?: (items: readonly T[], query: string, page: Page) => readonly T[];
 	/** Cap rendered results after filtering. */
@@ -51,20 +64,28 @@ function filterByText<T>(
 	});
 }
 
-export function createCommandPalette<T extends CommandEntry, Page = string>(
-	options: CommandPaletteOptions<T, Page>,
-) {
+export function createCommandPalette<
+	T extends CommandEntry = CommandEntry & { label: JSX.Element },
+	Page = string,
+>(options: CommandPaletteOptions<T, Page>) {
 	const root = () => createFrame(options.root);
+	const [isOpen, setVisible] = createSignal(false);
+	const [pages, setPages] = createSignal(new Map<Page, CommandPalettePage<T>>(), {
+		ownedWrite: true,
+	});
 	const [stack, setStack] = createSignal([root()]);
-	const [sources, setSources] = createSignal<
-		Array<CommandPaletteOptions<T, Page>["items"]>
-	>([], { ownedWrite: true });
+	const [sources, setSources] = createSignal<Array<(page: Page) => readonly T[]>>([], {
+		ownedWrite: true,
+	});
 	const frame = () => stack().at(-1)!;
 	const path = createMemo(() => stack().map(entry => entry.location));
 	const page = createMemo(() => frame().location.page);
 	const query = createMemo(() => frame().query());
+	const getPage = (key: Page) => pages().get(key);
+	const currentPage = createMemo(() => getPage(page()));
 	const entries = createMemo(() => {
-		const items = [...options.items(page())];
+		const items = [...(options.items?.(page()) ?? [])];
+		for (const item of currentPage()?.items?.() ?? []) items.push(item);
 		for (const source of sources()) for (const item of source(page())) items.push(item);
 		const ids = new Set<string>();
 		for (const item of items) {
@@ -75,6 +96,8 @@ export function createCommandPalette<T extends CommandEntry, Page = string>(
 	});
 	const index = createMemo(() => entries().map(commandText));
 	const matches = createMemo(() => {
+		const filter = currentPage()?.filter;
+		if (filter) return filter(entries(), query());
 		if (options.filter) return options.filter(entries(), query(), page());
 		const texts = index();
 		return filterByText(entries(), query(), (_, i) => texts[i]);
@@ -90,6 +113,12 @@ export function createCommandPalette<T extends CommandEntry, Page = string>(
 
 	const pageFor = (item: T) => options.pageFor?.(item);
 	return {
+		isOpen,
+		setOpen(open: boolean) {
+			setVisible(open);
+		},
+		getPage,
+		currentPage,
 		page,
 		path,
 		query,
@@ -124,14 +153,36 @@ export function createCommandPalette<T extends CommandEntry, Page = string>(
 		reset() {
 			setStack([root()]);
 		},
-		select(item: T, run: (item: T) => void) {
+		select(item: T, run = currentPage()?.onSelect) {
 			if (item.disabled) return;
 			const destination = pageFor(item);
-			if (destination === undefined) return run(item);
+			if (destination === undefined) return run?.(item);
 			frame().highlight(item.id);
 			push(destination);
 		},
-		register(source: CommandPaletteOptions<T, Page>["items"]) {
+		registerPage(key: Page, definition: CommandPalettePage<T>) {
+			setPages(prev => {
+				if (prev.has(key))
+					throw new Error(`[codeui] Duplicate command page "${String(key)}"`);
+				return new Map(prev).set(key, definition);
+			});
+			let disposed = false;
+			return () => {
+				if (disposed) return;
+				disposed = true;
+				setPages(prev => {
+					const next = new Map(prev);
+					next.delete(key);
+					return next;
+				});
+				setStack(prev => {
+					const index = prev.findIndex(entry => entry.location.page === key);
+					if (index < 0) return prev;
+					return index === 0 ? [root()] : prev.slice(0, index);
+				});
+			};
+		},
+		register(source: (page: Page) => readonly T[]) {
 			const read = (page: Page) => source(page);
 			setSources(prev => [...prev, read]);
 			return () => {

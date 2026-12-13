@@ -5,6 +5,7 @@ import {
 	CommandPalette,
 	CommandPaletteFooter,
 	createCommandPalette,
+	useCommandPalette,
 } from "../src/ready/command-menu";
 import { expectDismissed, expectFocus, press, tick } from "./helpers";
 
@@ -423,4 +424,118 @@ it("keeps page actions inside their own form and submits by click or Enter", asy
 	expect(create).not.toBeInTheDocument();
 	flush(() => setHidden(true));
 	expect(document.querySelector("[data-cui=commandmenu-footer]")).toBeNull();
+});
+
+it("registers independent pages, rejects duplicate keys and unwinds a disposed ancestor", () => {
+	const palette = createCommandPalette({ root: "home" });
+	const remove = palette.registerPage("projects", {
+		title: "Projects",
+		items: () => actions,
+	});
+	flush(() => palette.push("projects"));
+	expect(palette.items()).toEqual(actions);
+	expect(() => palette.registerPage("projects", { title: "Duplicate" })).toThrow(
+		/Duplicate command page/,
+	);
+	flush(() => palette.push("settings"));
+	flush(remove);
+	expect(palette.page()).toBe("home");
+	expect(palette.getPage("projects")).toBeUndefined();
+	flush(() => {
+		palette.registerPage("projects", { title: "Replacement" });
+		remove();
+	});
+	expect(palette.getPage("projects")?.title).toBe("Replacement");
+});
+
+it("uses the same textbox for a registered search and ignores results after leaving", async () => {
+	type Item = ReturnType<typeof entry>;
+	const palette = createCommandPalette<Item>({
+		root: "home",
+		pageFor: item => (item.id === "Search files" ? "files" : undefined),
+	});
+	const selected = vi.fn();
+	const disposed = vi.fn();
+	const [files, setFiles] = createSignal<Item[]>([]);
+	function Files() {
+		const page = useCommandPalette<Item>();
+		onCleanup(page.register(key => (key === "files" ? files() : [])));
+		onCleanup(disposed);
+		return <span role="status">{page.query()}</span>;
+	}
+	palette.registerPage("home", { title: "Commands", items: () => actions });
+	palette.registerPage("files", {
+		title: "Files",
+		placeholder: "Search files",
+		search: true,
+		component: Files,
+		filter: items => items,
+		onSelect: selected,
+	});
+	palette.setOpen(true);
+	render(() => <CommandPalette palette={palette} />);
+	const input = await screen.findByRole("combobox");
+	await expectFocus(input);
+	await userEvent.keyboard("search{Enter}");
+	await waitFor(() => expect(input).toHaveAttribute("placeholder", "Search files"));
+	await expectFocus(input);
+	await userEvent.keyboard("abc");
+	expect(screen.getByRole("status")).toHaveTextContent("abc");
+	flush(() => setFiles([entry("remote.ts")]));
+	await screen.findByRole("option", { name: "remote.ts" });
+	await userEvent.keyboard("{Escape}");
+	await waitFor(() => expect(input).toHaveValue("search"));
+	expect(disposed).toHaveBeenCalledTimes(1);
+	flush(() => setFiles([entry("late.ts")]));
+	expect(palette.items()).toEqual([entry("Search files")]);
+	await userEvent.keyboard("{Enter}");
+	await screen.findByRole("option", { name: "late.ts" });
+	await userEvent.keyboard("{Enter}");
+	await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+	expect(selected).toHaveBeenCalledExactlyOnceWith(entry("late.ts"));
+	expect(palette.isOpen()).toBe(false);
+	expect(disposed).toHaveBeenCalledTimes(2);
+});
+
+it("lets registered custom pages own their form and close a controlled palette", async () => {
+	const palette = createCommandPalette({
+		root: "home",
+		items: () => actions,
+		pageFor: () => "form",
+	});
+	const [open, setOpen] = createSignal(true);
+	function Form() {
+		const page = useCommandPalette();
+		expect(page.isOpen()).toBe(true);
+		return (
+			<form
+				onSubmit={event => {
+					event.preventDefault();
+					page.close();
+				}}
+			>
+				<input aria-label="Name" />
+				<CommandPaletteFooter>
+					<button type="submit">Save</button>
+				</CommandPaletteFooter>
+			</form>
+		);
+	}
+	palette.registerPage("form", { title: "Add project", component: Form });
+	render(() => (
+		<CommandPalette
+			palette={palette}
+			open={open()}
+			onOpenChange={setOpen}
+			title="Commands"
+		/>
+	));
+	await expectFocus(await screen.findByRole("combobox"));
+	await userEvent.keyboard("{Enter}");
+	await expectFocus(await screen.findByLabelText("Name"));
+	expect(screen.queryByRole("combobox")).toBeNull();
+	expect(screen.getByRole("dialog", { name: "Add project" })).toHaveTextContent("Back");
+	await userEvent.keyboard("{Enter}");
+	await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+	await waitFor(() => expect(palette.page()).toBe("home"));
 });

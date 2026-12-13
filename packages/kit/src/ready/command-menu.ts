@@ -2,6 +2,7 @@ export {
 	CommandMenu,
 	CommandPalette,
 	CommandPaletteFooter,
+	useCommandPalette,
 	CommandMenuParts,
 	commandMenuStyles,
 	filterCommandItems,
@@ -21,5 +22,6 @@ export type {
 	CommandEntry,
 	CommandGroup,
 	CommandPaletteOptions,
+	CommandPalettePage,
 	CommandPaletteState,
 } from "../components/CommandMenu/createCommandPalette";

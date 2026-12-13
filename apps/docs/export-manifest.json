@@ -496,10 +496,12 @@
 			"tryParseColor": "components/color-picker#colorpicker",
 			"CommandEntry": "components/command-menu#use-the-controller-alone",
 			"CommandGroup": "components/command-menu#use-the-controller-alone",
+			"CommandPalettePage": "components/command-menu#register-a-page",
 			"CommandPaletteOptions": "components/command-menu#use-the-controller-alone",
 			"CommandPaletteState": "components/command-menu#use-the-controller-alone",
 			"createCommandPalette": "components/command-menu#use-the-controller-alone",
 			"CommandPalette": "components/command-menu#add-pages-and-action-sources",
+			"useCommandPalette": "components/command-menu#search-files-asynchronously",
 			"CommandPaletteFooter": "components/command-menu#actions-on-a-form-page",
 			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources"
 		},
@@ -1042,10 +1044,12 @@
 			"filterCommandItems": "utilities/options-and-collections#filtercommanditems",
 			"CommandEntry": "components/command-menu#use-the-controller-alone",
 			"CommandGroup": "components/command-menu#use-the-controller-alone",
+			"CommandPalettePage": "components/command-menu#register-a-page",
 			"CommandPaletteOptions": "components/command-menu#use-the-controller-alone",
 			"CommandPaletteState": "components/command-menu#use-the-controller-alone",
 			"createCommandPalette": "components/command-menu#use-the-controller-alone",
 			"CommandPalette": "components/command-menu#add-pages-and-action-sources",
+			"useCommandPalette": "components/command-menu#search-files-asynchronously",
 			"CommandPaletteFooter": "components/command-menu#actions-on-a-form-page",
 			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources"
 		},
@@ -1826,6 +1830,7 @@
 		"@codeui/solid/command-menu/state": {
 			"CommandEntry": "components/command-menu#use-the-controller-alone",
 			"CommandGroup": "components/command-menu#use-the-controller-alone",
+			"CommandPalettePage": "components/command-menu#register-a-page",
 			"CommandPaletteOptions": "components/command-menu#use-the-controller-alone",
 			"CommandPaletteState": "components/command-menu#use-the-controller-alone",
 			"createCommandPalette": "components/command-menu#use-the-controller-alone",
