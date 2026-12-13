@@ -1,0 +1,153 @@
+{
+  "$description": "Iris, light mode: pastel lavender. Every neutral role moves from the grey ramp to the iris ramp; brand and status colours stay.",
+  "surface": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{palette.iris.150}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{palette.iris.50}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": "{palette.iris.50}"
+    },
+    "inputAccent": {
+      "$type": "color",
+      "$value": "{palette.iris.50}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.iris.250}"
+    },
+    "fieldHover": {
+      "$type": "color",
+      "$value": "{palette.iris.300}"
+    },
+    "menuHover": {
+      "$type": "color",
+      "$value": "{palette.iris.250}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.iris.50}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    },
+    "scrollThumb": {
+      "$type": "color",
+      "$value": "{palette.iris.350}"
+    },
+    "scrollThumbHover": {
+      "$type": "color",
+      "$value": "{palette.iris.400}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{palette.iris.300}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{palette.iris.50}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{palette.iris.600}"
+    }
+  },
+  "text": {
+    "default": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{palette.iris.650}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{palette.iris.650}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    },
+    "dialogTitle": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    },
+    "hint": {
+      "$type": "color",
+      "$value": "{palette.iris.650}"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{palette.iris.600}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{palette.iris.400}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    },
+    "panelMuted": {
+      "$type": "color",
+      "$value": "{palette.iris.650}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    }
+  },
+  "action": {
+    "neutral": {
+      "active": {
+        "$type": "color",
+        "$value": "{palette.iris.350}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{palette.iris.250}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.iris.300}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{palette.iris.950}"
+      }
+    }
+  },
+  "border": {
+    "dialogTitle": {
+      "$type": "color",
+      "$value": "{palette.iris.300}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{palette.iris.300}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.iris.300}"
+    }
+  }
+}

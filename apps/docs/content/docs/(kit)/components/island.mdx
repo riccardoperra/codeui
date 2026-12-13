@@ -1,0 +1,94 @@
+---
+title: Island
+description: Group content on a panel with optional padding.
+---
+
+## When to use
+
+Use `Island` for a workspace, sidebar, or nested group. It supplies the background and rounded corners. It leaves spacing and scrolling to you.
+
+## Live demo
+
+Change the docs theme below to try the same layout with your preferred palette.
+
+<SolidDemo name="island/basic" backdrop="contrast" />
+
+## Ready API
+
+### When to add padding
+
+Put a list, toolbar, or editor directly in the island if it already handles spacing. Use `IslandContent` around just the part that needs padding. In this example the toolbar reaches both edges.
+
+```tsx
+import { Island, IslandContent, Stack } from "@codeui/solid";
+
+<Island as="aside" aria-label="Files">
+  <Toolbar />
+  <IslandContent>
+    <Stack gap="3">{files}</Stack>
+  </IslandContent>
+</Island>
+```
+
+Both components load their CSS automatically. You can also import them from `@codeui/solid/island`.
+
+## Anatomy
+
+<Anatomy demo="island/anatomy" />
+
+| Export | Element | `data-cui` |
+| --- | --- | --- |
+| `Island` | `div` | `island` |
+| `IslandContent` | `div` | `island-content` |
+
+`islandParts` holds the markers for `root` and `content`. `IslandPart` is the union of those keys.
+
+## Variants
+
+| Variant | Use | Fill |
+| --- | --- | --- |
+| `default` | Main panel or sidebar | `--cui-surface-canvas` |
+| `inset` | Recessed group | `--cui-surface-panel` |
+| `raised` | Group that stands out inside the panel | `--cui-surface-dialog` |
+
+The default island uses the 22px command radius and the palette's inner edge. Both nested variants use the 16px card radius. Elevation changes the fill without adding a drop shadow or a stacking context.
+
+## API reference
+
+### Island
+
+`IslandProps` accepts the props of the element given in `as`, including `ref` and `style`. The root renders its children directly.
+
+<PropsTable name="Island" />
+
+### IslandContent
+
+`IslandContentProps` accepts the same native attributes. The default padding is `--cui-space-4` (16px). Use `padding="3"` for `--cui-space-3` (12px). Use [Stack](/docs/components/stack) for gaps between children.
+
+<PropsTable name="IslandContent" />
+
+## Styled parts API
+
+```tsx
+import * as Island from "@codeui/solid/island/parts";
+
+<Island.Root variant="raised">
+  <Island.Content padding="3">Project settings</Island.Content>
+</Island.Root>
+```
+
+### Root
+
+`Root` and `RootProps` are the parts names for `Island` and `IslandProps`.
+
+### Content
+
+`Content` and `ContentProps` are the parts names for `IslandContent` and `IslandContentProps`. Content needs no parent context.
+
+### islandStyles
+
+`islandStyles.root()` and `islandStyles.content()` return the class names. For classes and attributes together, use the [CSS helpers](/docs/css/components/island).
+
+## Accessibility
+
+Use `as="main"` for the main workspace or `as="aside"` for a sidebar. Label landmarks when more than one has the same role. Neither part changes focus or keyboard behaviour.

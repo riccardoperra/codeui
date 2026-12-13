@@ -96,26 +96,26 @@ The kit's tokens were named before the carved layout existed. `--cui-surface-can
 
 ## Obsidian, the black palette
 
-Obsidian is a second dark palette for apps that want a black interface. It lives next to Inkstone: an app loads it once and the user picks it, as [Theming](/docs/css/theming#obsidian) shows. It keeps every Inkstone rule except two, and it keeps the Inkstone text colours.
+[Obsidian](/docs/css/theming#obsidian) keeps the page pure black in dark mode. The island sits above it. This makes the gap between panels visible even when the sidebar and workspace share a fill.
 
-Offer Obsidian in dark mode when choosing a palette separately. A full-page theme preview can switch to dark mode when you select Obsidian.
-
-| Level    | Inkstone dark | Obsidian  |
-| -------- | ------------- | --------- |
+| Level    | Inkstone dark | Obsidian |
+| -------- | ------------- | -------- |
 | Page     | `#1c1c1c`     | `#000000` |
-| Island   | `#111111`     | `#0c0c0c` and a `#1c1c1c` edge |
+| Island   | `#111111`     | `#1c1c1c` |
 | Inset    | `#1c1c1c`     | `#000000` |
-| Field    | `#292929`     | `#1c1c1c` |
-| Hover    | `#373737`     | `#252525` |
-| Floating | `#252525`     | `#111111` and its ring |
+| Field    | `#292929`     | `#292929` |
+| Hover    | `#373737`     | `#373737` |
+| Floating | `#252525`     | `#252525` |
 
-**Islands are raised.** A black page leaves no room to carve an island darker than it, so Obsidian islands sit one step above the page. The open section inside an island goes back down to the page black, so the inset is still carved.
+Obsidian uses `gray.500` (`#9b9b9b`) for tertiary text on fields.
 
-**Islands have an edge.** Between `#000` and `#0c0c0c` a fill change is not enough to see an island, so a 1px `--cui-border-island` traces it. Fields, rows and cards stay borderless.
+Use [Island](/docs/components/island) for each panel. Its inner edge uses `--cui-border-island`, which is transparent outside Obsidian. Use `variant="inset"` to return to the page colour or `variant="raised"` for the dialog fill. Reserve drop shadows for floating controls.
 
-On these surfaces, primary text reaches 15–19:1 and secondary text 7–9:1. Obsidian came out of a comparison of four black palettes in the kit Storybook: a Vercel-like palette with hairlines everywhere, a raised palette with no lines, a carved palette with black islands, and this mix. The maintainer liked all three and asked for one theme that mixes them.
+## Iris, the lavender palette
 
-Neutrals come from the shared grey ramp. The page and island blacks sit below its darkest step, `gray.950`, which Gosfuig cannot extend, so they are raw values in `tokens/obsidian.tokens.json`.
+[Iris](/docs/css/theming#iris) uses a pale lavender page in light mode and muted violet in dark mode. In both modes the islands sit below the page, as they do in Inkstone. The tint carries through to fields, menus, and selected rows. Blue still marks focus and primary actions.
+
+<HtmlDemo name="theming/palettes" />
 
 ## Text has two working tones
 
@@ -136,7 +136,7 @@ Use tertiary text for captions on the page, an island or a field. Keep the disab
 
 ## Light mode is one grey family
 
-Both modes use the 16-step achromatic ramp shown above. The light page uses `gray.100`, the island uses `gray.150`, and the field uses `gray.250`. In dark mode those roles use `gray.900`, `gray.950`, and `gray.750`.
+Both modes use the 19-step achromatic ramp shown above. The light page uses `gray.100`, the island uses `gray.150`, and the field uses `gray.250`. In dark mode those roles use `gray.900`, `gray.950`, and `gray.750`.
 
 The off switch track uses `gray.600` in light mode and `gray.550` in dark mode. It reaches 3:1 against the white thumb and at least 4:1 against a field in either theme.
 

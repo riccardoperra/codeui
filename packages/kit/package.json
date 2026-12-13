@@ -88,6 +88,7 @@
 		"./package.json": "./package.json",
 		"./docs/*": "./docs/*",
 		"./obsidian.css": "./dist/obsidian.css",
+		"./iris.css": "./dist/iris.css",
 		"./tokens": {
 			"solid": {
 				"types": "./dist/types/tokens.d.ts",
@@ -100,6 +101,20 @@
 			"require": {
 				"types": "./dist/types-cjs/tokens.d.cts",
 				"default": "./dist/cjs/tokens.cjs"
+			}
+		},
+		"./island": {
+			"solid": {
+				"types": "./dist/types/ready/island.d.ts",
+				"default": "./dist/source/ready/island.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/island.d.ts",
+				"default": "./dist/esm/ready/island.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/island.d.cts",
+				"default": "./dist/cjs/ready/island.cjs"
 			}
 		},
 		"./stack": {
@@ -380,6 +395,20 @@
 			"require": {
 				"types": "./dist/types-cjs/parts/popover.d.cts",
 				"default": "./dist/cjs/parts/popover.cjs"
+			}
+		},
+		"./island/parts": {
+			"solid": {
+				"types": "./dist/types/parts/island.d.ts",
+				"default": "./dist/source/parts/island.jsx"
+			},
+			"import": {
+				"types": "./dist/types/parts/island.d.ts",
+				"default": "./dist/esm/parts/island.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/parts/island.d.cts",
+				"default": "./dist/cjs/parts/island.cjs"
 			}
 		},
 		"./stack/parts": {
@@ -1570,6 +1599,9 @@
 			"tokens": [
 				"dist/types/tokens.d.ts"
 			],
+			"island": [
+				"dist/types/ready/island.d.ts"
+			],
 			"stack": [
 				"dist/types/ready/stack.d.ts"
 			],
@@ -1629,6 +1661,9 @@
 			],
 			"popover/parts": [
 				"dist/types/parts/popover.d.ts"
+			],
+			"island/parts": [
+				"dist/types/parts/island.d.ts"
 			],
 			"stack/parts": [
 				"dist/types/parts/stack.d.ts"

@@ -54,6 +54,8 @@ export const families = [
 				'Horizontal and vertical, a sidebar with px limits, collapsible panels, keyboard resizing, handle line in island layouts.'),
 			component('settings-row', 'SettingsRow', 'Settings rows with a label, a description, and a control, grouped on islands.', '14', ['SettingsRow', 'SettingsGroup', 'createSettingsRowProps'], 'settings',
 				'inline and wide, compactControl stacking below 900px, markers, pictures, details, controlId labels, disabled controls, long labels, styled parts and createSettingsRowProps.'),
+			component('island', 'Island', 'Group content on a panel with optional padding.', '05', ['Island', 'IslandContent'], 'island',
+				'Default, inset and raised surfaces, optional content padding and native elements.'),
 			component('stack', 'Stack', 'A flex container that spaces its children with token gaps.', '05', ['Stack'], 'stack',
 				'Row and column, wrap, align start, center, end, stretch, baseline, justify start, center, end, between, around, evenly. Every Gap value.'),
 			component('table', 'Table', 'A native table with Inkstone styles.', '05', ['Table', 'TableScrollArea'], 'table',

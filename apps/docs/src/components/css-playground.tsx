@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { htmlDemos, type FrameDensity, type FrameTheme } from '@/lib/html-demos';
 import { CssFrame } from './html-demo';
+import { DocsSelect } from '@/components/docs-select';
 
 const DEFAULT_PRESET = 'playground/starter';
 
@@ -80,25 +81,25 @@ export function CssPlayground() {
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-xs text-fd-muted-foreground">
           Preset
-          <select className={control} value={preset} onChange={(e) => choose(e.target.value)}>
+          <DocsSelect className={control} value={preset} onChange={(e) => choose(e.target.value)}>
             {options}
-          </select>
+          </DocsSelect>
         </label>
         <label className="flex flex-col gap-1 text-xs text-fd-muted-foreground">
           Theme
-          <select className={control} value={theme} onChange={(e) => setTheme(e.target.value as FrameTheme | 'docs')}>
+          <DocsSelect className={control} value={theme} onChange={(e) => setTheme(e.target.value as FrameTheme | 'docs')}>
             <option value="docs">Follow docs</option>
             <option value="dark">Dark</option>
             <option value="light">Light</option>
-          </select>
+          </DocsSelect>
         </label>
         <label className="flex flex-col gap-1 text-xs text-fd-muted-foreground">
           Density
-          <select className={control} value={density} onChange={(e) => setDensity(e.target.value as FrameDensity)}>
+          <DocsSelect className={control} value={density} onChange={(e) => setDensity(e.target.value as FrameDensity)}>
             <option value="comfortable">Comfortable</option>
             <option value="compact">Compact</option>
             <option value="touch">Touch</option>
-          </select>
+          </DocsSelect>
         </label>
         <div className="ms-auto flex gap-2">
           <button type="button" className={`${control} disabled:opacity-50`} disabled={!dirty} onClick={() => choose(preset)}>

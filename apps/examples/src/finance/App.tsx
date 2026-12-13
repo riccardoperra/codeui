@@ -1,4 +1,4 @@
-import { Button, type CommandItem, CommandMenu, createSelectOptions, createToaster, IconButton, Kbd, SegmentedControl, SegmentedControlItem, Select, Sheet, Text, Toaster } from "@codeui/solid";
+import { Button, type CommandItem, CommandMenu, createSelectOptions, createToaster, IconButton, Island, Kbd, SegmentedControl, SegmentedControlItem, Select, Sheet, Text, Toaster } from "@codeui/solid";
 import PanelRight from "@lucide/solid/icons/panel-right";
 import Plus from "@lucide/solid/icons/plus";
 import Search from "@lucide/solid/icons/search";
@@ -8,7 +8,7 @@ import { ExampleMenu } from "../shared/ExampleMenu";
 import { modKey, onModK } from "../shared/hotkey";
 import { createIsPhone } from "../shared/media";
 import { createControlSize } from "../shared/size";
-import { setTheme, theme, type Theme } from "../shared/theme";
+import { previewTheme, setTheme, theme, type Theme } from "../shared/theme";
 import { AddTransaction } from "./AddTransaction";
 import { type Account, accounts, type PeriodId, periods } from "./data";
 import { createLedger, LedgerContext } from "./ledger";
@@ -55,7 +55,7 @@ export function App() {
 			label: value === "dark" ? "Dark theme" : "Light theme",
 			group: "Theme",
 			current: theme() === value,
-			preview: () => setTheme(value),
+			preview: () => previewTheme(value),
 			run: () => setTheme(value),
 		})),
 	];
@@ -65,7 +65,7 @@ export function App() {
 		if (!saved) return;
 		ledger.setAccount(saved.account);
 		ledger.setPeriod(saved.period);
-		setTheme(saved.theme);
+		previewTheme(saved.theme);
 	};
 	const openCommands = () => {
 		saved = { account: ledger.account(), period: ledger.period(), theme: theme() };
@@ -124,7 +124,7 @@ export function App() {
 					<ExampleMenu slug="finance" />
 				</header>
 				<div class="fin-body">
-					<main class="ex-island ex-scroll fin-main">
+					<Island as="main" class="ex-scroll fin-main">
 						<div class="fin-toolbar">
 							<Text as="h1" size="md" weight="semibold">
 								Overview
@@ -142,11 +142,11 @@ export function App() {
 							<Categories />
 						</div>
 						<Transactions />
-					</main>
+					</Island>
 					<Show when={!isPhone()}>
-						<aside class="ex-island ex-scroll fin-side" aria-label="Planning">
+						<Island as="aside" class="ex-scroll fin-side" aria-label="Planning">
 							<Planning />
-						</aside>
+						</Island>
 					</Show>
 				</div>
 			</div>

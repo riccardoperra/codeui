@@ -9,6 +9,8 @@ import {
 	DropdownMenuPortal,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
+	Island,
+	IslandContent,
 	Kbd,
 	NumberField,
 	SegmentedControl,
@@ -18,8 +20,7 @@ import {
 	Switch,
 	TextField,
 } from "@codeui/solid";
-import { createEffect, createSignal, For, onCleanup } from "solid-js";
-import { type JSX } from "@solidjs/web";
+import { createEffect, createSignal, For, onCleanup, onSettled } from "solid-js";
 
 const meta = {
 	title: "DesignSystem/Themes",
@@ -31,6 +32,7 @@ type Story = StoryObj<typeof meta>;
 const palettes = [
 	{ value: "inkstone", label: "Inkstone" },
 	{ value: "obsidian", label: "Obsidian" },
+	{ value: "iris", label: "Iris" },
 ] as const;
 type Palette = (typeof palettes)[number]["value"];
 
@@ -56,25 +58,6 @@ function resolve(token: string) {
 	return value;
 }
 
-function Island(props: { children: JSX.Element; style?: JSX.CSSProperties; label?: string }) {
-	return (
-		<section
-			aria-label={props.label}
-			style={{
-				background: "var(--cui-surface-canvas)",
-				"box-shadow": "inset 0 0 0 var(--cui-border-width) var(--cui-border-island)",
-				"border-radius": "var(--cui-radius-command)",
-				padding: "var(--cui-space-3)",
-				"box-sizing": "border-box",
-				"min-height": 0,
-				...props.style,
-			}}
-		>
-			{props.children}
-		</section>
-	);
-}
-
 /** The user's content: the only colourful thing on screen. */
 function CodeCard() {
 	const lines: [string, string][][] = [
@@ -91,7 +74,9 @@ function CodeCard() {
 		<div
 			style={{
 				background: "linear-gradient(135deg, #ff7a59 0%, #c850c0 50%, #4158d0 100%)",
-				padding: "56px",
+				padding: "clamp(12px, 5vw, 56px)",
+				"max-width": "100%",
+				"box-sizing": "border-box",
 				"border-radius": "12px",
 			}}
 		>
@@ -103,7 +88,7 @@ function CodeCard() {
 					"font-family": "var(--cui-font-family-mono)",
 					"font-size": "14px",
 					"line-height": 1.7,
-					"min-width": "460px",
+					overflow: "auto",
 					"box-shadow": "0 20px 60px #0007",
 				}}
 			>
@@ -139,30 +124,30 @@ const texts = [
 ];
 
 /** Live swatches with the contrast of each text tone on each surface, read from the active theme. */
-function Swatches(props: { version: string }) {
+function Swatches() {
 	const [rows, setRows] = createSignal<{ name: string; bg: string; cells: { name: string; fg: string; ratio: number }[] }[]>([]);
-	createEffect(
-		() => props.version,
-		() => {
-			requestAnimationFrame(() =>
-				setRows(
-					roles.map(role => {
-						const bg = resolve(role.token);
-						return {
-							name: role.name,
-							bg,
-							cells: texts.map(t => {
-								const fg = resolve(t.token);
-								return { name: t.name, fg, ratio: contrast(fg, bg) };
-							}),
-						};
-					}),
-				),
-			);
-		},
-	);
+	onSettled(() => {
+		const update = () => {
+			const colors = texts.map(text => ({ name: text.name, fg: resolve(text.token) }));
+			setRows(roles.map(role => {
+				const bg = resolve(role.token);
+				return {
+					name: role.name,
+					bg,
+					cells: colors.map(text => ({ ...text, ratio: contrast(text.fg, bg) })),
+				};
+			}));
+		};
+		const observer = new MutationObserver(update);
+		observer.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ["data-cui-theme", "data-cui-palette"],
+		});
+		update();
+		return () => observer.disconnect();
+	});
 	return (
-		<div style={{ display: "grid", "grid-template-columns": "repeat(5, 1fr)", gap: "var(--cui-space-1-5)" }}>
+		<div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(140px, 1fr))", gap: "var(--cui-space-1-5)" }}>
 			<For each={rows()}>
 				{row => (
 					<div
@@ -205,14 +190,14 @@ function Swatches(props: { version: string }) {
 	);
 }
 
-/** Switches the palette the way an app does: `data-cui-palette` on the root, with both palettes loaded. */
+/** Switches the palette the way an app does: `data-cui-palette` on the root. */
 function Lab(props: { initial: Palette }) {
 	const [palette, setPalette] = createSignal<Palette>(props.initial);
 	const root = document.documentElement;
 	const previous = root.getAttribute("data-cui-palette");
 
 	createEffect(palette, p => {
-		if (p === "obsidian") root.setAttribute("data-cui-palette", "obsidian");
+		if (p !== "inkstone") root.setAttribute("data-cui-palette", p);
 		else root.removeAttribute("data-cui-palette");
 	});
 	onCleanup(() => {
@@ -238,6 +223,7 @@ function Lab(props: { initial: Palette }) {
 				style={{
 					display: "flex",
 					"align-items": "center",
+					"flex-wrap": "wrap",
 					gap: "var(--cui-space-2)",
 					"min-height": "36px",
 					padding: "0 var(--cui-space-2)",
@@ -279,15 +265,21 @@ function Lab(props: { initial: Palette }) {
 				</Button>
 			</header>
 
+			<style>{`
+				.theme-lab-panels { grid-template-columns: minmax(0, 1fr) 360px; }
+				@media (max-width: 768px) {
+					.theme-lab-panels { grid-template-columns: minmax(0, 1fr); }
+				}
+			`}</style>
 			<div
+				class="theme-lab-panels"
 				style={{
 					display: "grid",
-					"grid-template-columns": "1fr 360px",
 					gap: "var(--cui-space-1-5)",
 					"min-height": "560px",
 				}}
 			>
-				<Island label="Canvas" style={{ display: "grid", "place-items": "center", position: "relative" }}>
+				<Island as="section" aria-label="Canvas" style={{ padding: "var(--cui-space-3)", display: "grid", "grid-template-columns": "minmax(0, 1fr)", "place-items": "center", position: "relative", "min-height": "480px" }}>
 					<CodeCard />
 					<div
 						style={{
@@ -315,7 +307,7 @@ function Lab(props: { initial: Palette }) {
 					</div>
 				</Island>
 
-				<Island label="Settings" style={{ overflow: "auto", display: "flex", "flex-direction": "column", gap: "var(--cui-space-3)" }}>
+				<Island as="section" aria-label="Settings" style={{ padding: "var(--cui-space-3)", "min-height": 0, overflow: "auto", display: "flex", "flex-direction": "column", gap: "var(--cui-space-3)" }}>
 					<Accordion
 						aria-label="Editor settings"
 						defaultValue="frame"
@@ -359,12 +351,15 @@ function Lab(props: { initial: Palette }) {
 				</Island>
 			</div>
 
-			<Island label="Palette" style={{ padding: "var(--cui-space-3)" }}>
-				<Swatches version={palette()} />
+			<Island as="section" aria-label="Palette">
+				<IslandContent padding="3">
+					<Swatches />
+				</IslandContent>
 			</Island>
 		</div>
 	);
 }
 
 export const Inkstone: Story = { render: () => <Lab initial="inkstone" /> };
+export const Iris: Story = { render: () => <Lab initial="iris" /> };
 export const Obsidian: Story = { render: () => <Lab initial="obsidian" /> };

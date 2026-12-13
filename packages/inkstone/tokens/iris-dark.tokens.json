@@ -1,0 +1,153 @@
+{
+  "$description": "Iris, dark mode: muted dusk. Applied over the Inkstone dark theme; brand and status colours stay.",
+  "surface": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{palette.iris.950}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{palette.iris.750}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": "{palette.iris.850}"
+    },
+    "inputAccent": {
+      "$type": "color",
+      "$value": "{palette.iris.650}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.iris.750}"
+    },
+    "fieldHover": {
+      "$type": "color",
+      "$value": "{palette.iris.700}"
+    },
+    "menuHover": {
+      "$type": "color",
+      "$value": "{palette.iris.700}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.iris.850}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.iris.900}"
+    },
+    "scrollThumb": {
+      "$type": "color",
+      "$value": "{palette.iris.650}"
+    },
+    "scrollThumbHover": {
+      "$type": "color",
+      "$value": "{palette.iris.600}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{palette.iris.700}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{palette.iris.850}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{palette.iris.550}"
+    }
+  },
+  "text": {
+    "default": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{palette.iris.450}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{palette.iris.450}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    },
+    "dialogTitle": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    },
+    "hint": {
+      "$type": "color",
+      "$value": "{palette.iris.450}"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{palette.iris.500}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{palette.iris.600}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    },
+    "panelMuted": {
+      "$type": "color",
+      "$value": "{palette.iris.450}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{palette.iris.100}"
+    }
+  },
+  "action": {
+    "neutral": {
+      "active": {
+        "$type": "color",
+        "$value": "{palette.iris.650}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{palette.iris.750}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.iris.700}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{palette.iris.100}"
+      }
+    }
+  },
+  "border": {
+    "dialogTitle": {
+      "$type": "color",
+      "$value": "{palette.iris.750}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{palette.iris.850}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.iris.700}"
+    }
+  }
+}

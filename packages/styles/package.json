@@ -375,6 +375,17 @@
         "default": "./dist/cjs/spinner.cjs"
       }
     },
+    "./island.css": "./dist/island.css",
+    "./island": {
+      "import": {
+        "types": "./dist/types/island.d.ts",
+        "default": "./dist/esm/island.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/island.d.cts",
+        "default": "./dist/cjs/island.cjs"
+      }
+    },
     "./stack.css": "./dist/stack.css",
     "./stack": {
       "import": {
@@ -927,6 +938,7 @@
     },
     "./all.css": "./dist/all.css",
     "./obsidian.css": "./dist/obsidian.css",
+    "./iris.css": "./dist/iris.css",
     "./internal/components/Accordion/Accordion.css": {
       "import": {
         "types": "./dist/types/internal/components/Accordion/Accordion.css.d.ts",
@@ -1629,6 +1641,9 @@
       ],
       "spinner": [
         "dist/types/spinner.d.ts"
+      ],
+      "island": [
+        "dist/types/island.d.ts"
       ],
       "stack": [
         "dist/types/stack.d.ts"

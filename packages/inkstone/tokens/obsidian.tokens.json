@@ -6,9 +6,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0
         ],
         "hex": "#000000"
       },
@@ -16,90 +16,22 @@
     },
     "canvas": {
       "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.047058823529411764,
-          0.047058823529411764,
-          0.047058823529411764
-        ],
-        "hex": "#0c0c0c"
-      },
-      "$description": "Islands: one step above the page. Below the darkest step of the shared grey ramp (950), which Gosfuig cannot extend."
-    },
-    "input": {
-      "$type": "color",
-      "$value": "{palette.gray.900}"
-    },
-    "toolbar": {
-      "$type": "color",
-      "$value": "{palette.gray.900}"
-    },
-    "fieldHover": {
-      "$type": "color",
-      "$value": "{palette.gray.850}"
-    },
-    "menuHover": {
-      "$type": "color",
-      "$value": "{palette.gray.850}"
-    },
-    "secondary": {
-      "$type": "color",
-      "$value": "{palette.gray.850}"
-    },
-    "menu": {
-      "$type": "color",
-      "$value": "{palette.gray.950}"
-    },
-    "dialog": {
-      "$type": "color",
-      "$value": "{palette.gray.950}"
-    },
-    "toast": {
-      "$type": "color",
-      "$value": "{palette.gray.950}"
-    },
-    "scrollThumb": {
-      "$type": "color",
-      "$value": "{palette.gray.700}"
-    },
-    "scrollThumbHover": {
-      "$type": "color",
-      "$value": "{palette.gray.650}"
+      "$value": "{palette.gray.900}",
+      "$description": "Islands: raised above the black page, on the grey Inkstone dark uses for its page."
     }
   },
-  "action": {
-    "neutral": {
-      "base": {
-        "$type": "color",
-        "$value": "{palette.gray.900}"
-      },
-      "hover": {
-        "$type": "color",
-        "$value": "{palette.gray.850}"
-      },
-      "active": {
-        "$type": "color",
-        "$value": "{palette.gray.750}"
-      }
+  "text": {
+    "tertiary": {
+      "$type": "color",
+      "$value": "{palette.gray.500}",
+      "$description": "One step lighter than Inkstone dark, to reach 4.5:1 on a field."
     }
   },
   "border": {
     "island": {
       "$type": "color",
-      "$value": "{palette.gray.900}"
-    },
-    "divider": {
-      "$type": "color",
-      "$value": "{palette.gray.900}"
-    },
-    "dialogTitle": {
-      "$type": "color",
-      "$value": "{palette.gray.900}"
-    },
-    "menu": {
-      "$type": "color",
-      "$value": "{palette.gray.850}"
+      "$value": "{palette.gray.750}",
+      "$description": "The island edge: the field grey, one step above the island."
     }
   }
 }

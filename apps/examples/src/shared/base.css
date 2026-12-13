@@ -1,5 +1,5 @@
 @import "@fontsource-variable/jetbrains-mono/wght.css";
-/* Obsidian, the optional black palette. It applies only under data-cui-palette="obsidian". */
+@import "@codeui/solid/iris.css";
 @import "@codeui/solid/obsidian.css";
 
 /* The kit's family name is "Inter var", so the face is declared under that name. */
@@ -60,17 +60,12 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
-/*
- * Inkstone layout (DESIGN.md §8): the page is the lighter surface, with an 8px inset and an 8px
- * gap between islands. The header has no bar: it is the first row, and its edges align with the
- * islands below.
- */
 .ex-page {
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr);
-	gap: var(--cui-space-2);
+	gap: var(--cui-space-1-5);
 	height: 100dvh;
-	padding: var(--cui-space-2);
+	padding: var(--cui-space-1-5);
 }
 
 .ex-header {
@@ -108,12 +103,8 @@ body {
 	color: var(--cui-text-default);
 }
 
-.ex-island {
+.ex-page .cui-island {
 	min-width: 0;
-	border-radius: var(--cui-radius-command);
-	background: var(--cui-surface-canvas);
-	/* Transparent in Inkstone; Obsidian traces islands on its black page. */
-	box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
 }
 
 .ex-scroll {

@@ -2,7 +2,7 @@
 .fin-body {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 360px;
-	gap: var(--cui-space-2);
+	gap: var(--cui-space-1-5);
 	min-height: 0;
 }
 

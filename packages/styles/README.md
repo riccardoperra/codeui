@@ -39,6 +39,12 @@ Add the native `disabled` attribute to disable the button. Native controls also 
 
 `theme.css` sizes every element with a `cui-` class, and its `::before` and `::after`, with `box-sizing: border-box`. A control's height then includes its padding and border without a page reset, so controls of the same size line up. The rule sits in `@layer cui.base` at zero specificity, so any application style overrides it.
 
+## Group content
+
+Load `theme.css` and `island.css`, or `all.css`. Apply `.cui-island` to the panel and `.cui-island-content` to any section that needs padding. The `@codeui/styles/island` entry exports `islandStyleProps.root()` and `islandStyleProps.content()` for custom markup.
+
+Load `@codeui/styles/obsidian.css` for a black page in dark mode or `@codeui/styles/iris.css` for lavender in both modes. Set `data-cui-palette="obsidian"` or `data-cui-palette="iris"` on the theme scope. Remove the attribute to return to Inkstone.
+
 ## Use class helpers
 
 Each component has a JavaScript entry with its class helpers. Set the variant attributes on the element that receives the class.
@@ -140,6 +146,8 @@ When CSS supports a named default, the helper emits that value and bare markup r
 | `@codeui/styles/table` | `tableStyleProps()` | `size` `sm`, `md` (default `md`) · `striped` boolean |
 | `@codeui/styles/resizable` | `resizableStyleProps()` | `orientation` `horizontal`, `vertical` (default `horizontal`) |
 | `@codeui/styles/avatar` | `avatarStyleProps()` | `size` `xs`, `sm`, `md`, `lg` (default `xs`) · `unassigned` boolean |
+| `@codeui/styles/island` | `islandStyleProps()` (root) | `variant` `default`, `inset`, `raised` (default `default`) |
+| `@codeui/styles/island` | `islandStyleProps.content()` | `padding` `3`, `4` (default `4`) |
 
 <!-- appearance:end -->
 

@@ -1687,6 +1687,47 @@
     },
     "track": "cui-spinner-track"
   },
+  "island": {
+    "content": {
+      "default": "cui-island-content"
+    },
+    "islandParts": {
+      "root": "island",
+      "content": "island-content"
+    },
+    "islandStyleProps": {
+      "default": {
+        "class": "cui-island",
+        "data-cui": "island",
+        "data-variant": "default"
+      },
+      "root": {
+        "default": {
+          "class": "cui-island",
+          "data-cui": "island",
+          "data-variant": "default"
+        }
+      },
+      "content": {
+        "default": {
+          "class": "cui-island-content",
+          "data-cui": "island-content",
+          "data-padding": "4"
+        }
+      }
+    },
+    "islandStyles": {
+      "root": {
+        "default": "cui-island"
+      },
+      "content": {
+        "default": "cui-island-content"
+      }
+    },
+    "root": {
+      "default": "cui-island"
+    }
+  },
   "stack": {
     "root": {
       "default": "cui-stack"
@@ -3967,6 +4008,55 @@
             "unassigned"
           ],
           "marker": "avatarParts.root"
+        }
+      }
+    },
+    "island": {
+      "variants": {
+        "variant": {
+          "kind": "enum",
+          "values": [
+            "default",
+            "inset",
+            "raised"
+          ],
+          "base": {
+            "value": "default",
+            "class": "cui-island"
+          },
+          "default": "default"
+        },
+        "padding": {
+          "kind": "enum",
+          "values": [
+            "3",
+            "4"
+          ],
+          "base": {
+            "value": "4",
+            "class": "cui-island-content"
+          },
+          "default": "4"
+        }
+      },
+      "parts": {
+        "root": {
+          "classes": [
+            "islandStyles.root()"
+          ],
+          "options": [
+            "variant"
+          ],
+          "marker": "islandParts.root"
+        },
+        "content": {
+          "classes": [
+            "islandStyles.content()"
+          ],
+          "options": [
+            "padding"
+          ],
+          "marker": "islandParts.content"
         }
       }
     }

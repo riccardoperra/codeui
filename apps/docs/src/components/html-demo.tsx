@@ -1,3 +1,4 @@
+import { DemoPreview } from './demo-preview';
 import { useEffect, useRef, useState } from 'react';
 import {
   frameDocument,
@@ -21,7 +22,7 @@ type CssFrameProps = {
 };
 
 /**
- * Renders HTML in a sandboxed iframe that loads only `@codeui/styles/all.css`. The sandbox has no
+ * Renders HTML in a sandboxed iframe that loads the component and palette stylesheets. The sandbox has no
  * `allow-scripts`, so nothing in the frame can run JavaScript.
  */
 export function CssFrame({ html, theme, density, minHeight = 96, title, className }: CssFrameProps) {
@@ -38,7 +39,7 @@ export function CssFrame({ html, theme, density, minHeight = 96, title, classNam
     return observeDocsTheme(setDocsTheme);
   }, []);
 
-  // The frame follows the docs dark palette (Obsidian or Inkstone) without reloading.
+  // The frame follows the docs palette without reloading.
   useEffect(() => {
     const sync = () => copyPalette(ref.current?.contentDocument);
     const observer = new MutationObserver(sync);
@@ -83,7 +84,8 @@ export function CssFrame({ html, theme, density, minHeight = 96, title, classNam
       srcDoc={srcDoc ?? undefined}
       onLoad={onLoad}
       className={className}
-      style={{ display: 'block', width: '100%', height, border: 0, colorScheme: 'normal' }}
+      // A mismatched scheme makes browsers paint an opaque canvas behind the transparent document.
+      style={{ display: 'block', width: '100%', height, border: 0, colorScheme: resolvedTheme ?? 'normal' }}
     />
   );
 }
@@ -103,14 +105,15 @@ export function HtmlDemo({
   name,
   minHeight,
   width,
-}: { name: string; minHeight?: number; width?: 'compact' }) {
+  backdrop,
+}: { name: string; backdrop?: 'contrast'; minHeight?: number; width?: 'compact' }) {
   const html = htmlDemos[name];
   if (html === undefined) throw new Error(`Unknown HTML demo: ${name}`);
   return (
     <>
-      <div className="html-demo-preview not-prose my-6 overflow-hidden rounded-2xl bg-fd-card" data-width={width}>
+      <DemoPreview className="html-demo-preview overflow-hidden" width={width} backdrop={backdrop}>
         <CssFrame html={html} minHeight={minHeight} title={`${name} demo`} />
-      </div>
+      </DemoPreview>
       <HtmlSource name={name} source={html} />
     </>
   );

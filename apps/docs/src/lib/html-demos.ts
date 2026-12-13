@@ -1,4 +1,5 @@
 import allCssUrl from '@codeui/styles/all.css?url';
+import irisCssUrl from '@codeui/styles/iris.css?url';
 import obsidianCssUrl from '@codeui/styles/obsidian.css?url';
 
 /**
@@ -36,7 +37,7 @@ body {
 
 /**
  * A complete HTML document for an `<iframe srcdoc>`. It links `@codeui/styles/all.css` and the
- * opt-in Obsidian palette and nothing else, so a demo proves the markup works without the kit or any framework.
+ * opt-in palettes and nothing else, so a demo proves the markup works without the kit or any framework.
  */
 export function frameDocument(body: string, options: { theme: FrameTheme; density?: FrameDensity }) {
   const density = options.density && options.density !== 'comfortable' ? ` data-cui-density="${options.density}"` : '';
@@ -47,6 +48,7 @@ export function frameDocument(body: string, options: { theme: FrameTheme; densit
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="${new URL(allCssUrl, location.href).href}" />
 <link rel="stylesheet" href="${new URL(obsidianCssUrl, location.href).href}" />
+<link rel="stylesheet" href="${new URL(irisCssUrl, location.href).href}" />
 <style>${frameStyles}</style>
 </head>
 <body>

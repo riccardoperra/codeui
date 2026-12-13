@@ -30,6 +30,19 @@
           {
             "$ref": "./obsidian.tokens.json"
           }
+        ],
+        "iris-light": [
+          {
+            "$ref": "./iris-light.tokens.json"
+          }
+        ],
+        "iris-dark": [
+          {
+            "$ref": "./dark.tokens.json"
+          },
+          {
+            "$ref": "./iris-dark.tokens.json"
+          }
         ]
       }
     }

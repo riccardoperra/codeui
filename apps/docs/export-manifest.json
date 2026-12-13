@@ -3,6 +3,7 @@
 	"ignore": {
 		"@codeui/solid/package.json": "Package metadata, not a user utility.",
 		"@codeui/solid/obsidian.css": "Stylesheet documented in CSS Theming under Obsidian.",
+		"@codeui/solid/iris.css": "Stylesheet documented in CSS Theming under Iris.",
 		"@codeui/solid/docs/*": "The kit docs as Markdown, described in the kit README."
 	},
 	"review": {
@@ -159,6 +160,13 @@
 			"SliderVariants": "components/slider#variants",
 			"Spinner": "components/spinner#spinner",
 			"SpinnerProps": "components/spinner#spinner",
+			"IslandPart": "components/island#anatomy",
+			"islandParts": "components/island#anatomy",
+			"islandStyles": "components/island#islandstyles",
+			"Island": "components/island#island",
+			"IslandProps": "components/island#island",
+			"IslandContent": "components/island#islandcontent",
+			"IslandContentProps": "components/island#islandcontent",
 			"Stack": "components/stack#stack",
 			"StackClasses": "components/stack#anatomy",
 			"StackPart": "components/stack#anatomy",
@@ -861,6 +869,15 @@
 			"Track": "components/spinner#track",
 			"TrackProps": "components/spinner#track"
 		},
+		"@codeui/solid/island/parts": {
+			"IslandPart": "components/island#anatomy",
+			"islandParts": "components/island#anatomy",
+			"islandStyles": "components/island#islandstyles",
+			"Root": "components/island#root",
+			"RootProps": "components/island#root",
+			"Content": "components/island#content",
+			"ContentProps": "components/island#content"
+		},
 		"@codeui/solid/stack/parts": {
 			"Gap": "components/stack#stack",
 			"Root": "components/stack#root",
@@ -1157,6 +1174,15 @@
 		"@codeui/solid/spinner": {
 			"Spinner": "components/spinner#spinner",
 			"SpinnerProps": "components/spinner#spinner"
+		},
+		"@codeui/solid/island": {
+			"IslandPart": "components/island#anatomy",
+			"islandParts": "components/island#anatomy",
+			"islandStyles": "components/island#islandstyles",
+			"Island": "components/island#island",
+			"IslandProps": "components/island#island",
+			"IslandContent": "components/island#islandcontent",
+			"IslandContentProps": "components/island#islandcontent"
 		},
 		"@codeui/solid/stack": {
 			"Gap": "components/stack#stack",

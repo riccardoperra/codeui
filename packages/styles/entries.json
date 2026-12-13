@@ -250,6 +250,13 @@
 		"dependencies": [],
 		"helpers": "parts/spinner.ts"
 	},
+	"island": {
+		"modules": [
+			"components/Island/Island.css.ts"
+		],
+		"dependencies": [],
+		"helpers": "parts/island.ts"
+	},
 	"stack": {
 		"modules": [
 			"components/Stack/Stack.css.ts"

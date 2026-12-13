@@ -7,6 +7,16 @@ description: "A flex container that spaces its children with token gaps."
 
 Use `Stack` to lay out a group of siblings in one row or one column with a gap from the space scale. It covers the layout work inside a panel: a title over its description, a row of buttons, a label and its control. `Stack` adds no color, padding or border, so it stays invisible and only places its children.
 
+Use [Island](/docs/components/island) for the panel fill. Wrap the stack in `IslandContent` when you need padding around the group.
+
+```tsx
+<Island as="aside">
+  <IslandContent>
+    <Stack gap="3">{tasks}</Stack>
+  </IslandContent>
+</Island>
+```
+
 ## When to choose another component
 
 - Use CSS grid in your own class when you need two axes, such as a form with aligned label and value columns. `Stack` is one-dimensional.

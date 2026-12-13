@@ -5,10 +5,25 @@ import { badgeStyleProps } from "@codeui/styles/badge";
 import { button, buttonStyleProps } from "@codeui/styles/button";
 import { dialogStyleProps } from "@codeui/styles/dialog";
 import { iconButtonStyleProps } from "@codeui/styles/iconbutton";
+import { islandStyleProps } from "@codeui/styles/island";
 import { stackStyleProps } from "@codeui/styles/stack";
 import { switchStyleProps } from "@codeui/styles/switch";
 
 describe("published appearance helpers", () => {
+	it("keeps island appearance and content spacing on separate elements", () => {
+		expect(islandStyleProps()).toEqual(islandStyleProps.root());
+		expect(islandStyleProps.root({ variant: "inset" })).toEqual({
+			class: "cui-island",
+			"data-cui": "island",
+			"data-variant": "inset",
+		});
+		expect(islandStyleProps.content({ class: "body" })).toEqual({
+			class: "cui-island-content body",
+			"data-cui": "island-content",
+			"data-padding": "4",
+		});
+	});
+
 	it("preserves Button's base classes, default size and boolean attributes", () => {
 		expect(buttonStyleProps({ class: "checkout", block: true, pill: false })).toEqual({
 			class: `${button()} checkout`,

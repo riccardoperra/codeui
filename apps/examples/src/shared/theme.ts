@@ -11,38 +11,49 @@ const [theme, setThemeSignal] = createSignal<Theme>(read());
 
 export { theme };
 
-export function setTheme(next: Theme) {
+export function previewTheme(next: Theme) {
 	document.documentElement.setAttribute("data-cui-theme", next);
+	setThemeSignal(next);
+}
+
+export function setTheme(next: Theme) {
+	previewTheme(next);
 	try {
 		localStorage.setItem(storageKey, next);
 	} catch {
 		// Private windows can refuse storage. The theme still applies to this visit.
 	}
-	setThemeSignal(next);
 }
 
 export const toggleTheme = () => setTheme(theme() === "dark" ? "light" : "dark");
 
-export type Palette = "inkstone" | "obsidian";
+export const palettes = [
+	{ value: "inkstone", label: "Inkstone", description: "Matte grey with recessed islands" },
+	{ value: "obsidian", label: "Obsidian", description: "Raised islands on pure black" },
+	{ value: "iris", label: "Iris", description: "Soft lavender surfaces" },
+] as const;
+export type Palette = (typeof palettes)[number]["value"];
 
-// The dark palette. Obsidian changes only dark mode, so the menu offers it only there.
 const paletteKey = "palette";
-
-const [palette, setPaletteSignal] = createSignal<Palette>(
-	document.documentElement.getAttribute("data-cui-palette") === "obsidian" ? "obsidian" : "inkstone",
-);
+const initial = document.documentElement.getAttribute("data-cui-palette");
+const [palette, setPaletteSignal] = createSignal<Palette>(palettes.find(item => item.value === initial)?.value ?? "inkstone");
 
 export { palette };
 
-export function setPalette(next: Palette) {
-	if (next === "obsidian") document.documentElement.setAttribute("data-cui-palette", "obsidian");
+export const availablePalettes = () => palettes.filter(item => item.value !== "obsidian" || theme() === "dark");
+export const activePalette = () => theme() === "light" && palette() === "obsidian" ? "inkstone" : palette();
+
+export function previewPalette(next: Palette) {
+	if (next !== "inkstone") document.documentElement.setAttribute("data-cui-palette", next);
 	else document.documentElement.removeAttribute("data-cui-palette");
+	setPaletteSignal(next);
+}
+
+export function setPalette(next: Palette) {
+	previewPalette(next);
 	try {
 		localStorage.setItem(paletteKey, next);
 	} catch {
 		// Private windows can refuse storage. The palette still applies to this visit.
 	}
-	setPaletteSignal(next);
 }
-
-export const togglePalette = () => setPalette(palette() === "obsidian" ? "inkstone" : "obsidian");
