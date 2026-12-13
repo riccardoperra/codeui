@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import Link from 'fumadocs-core/link';
 import { useTheme } from 'fumadocs-ui/provider/base';
 import { setPalette, usePalette, type Palette } from './palette-switch';
@@ -7,6 +7,8 @@ import { useSolidDemo } from './solid-demo';
 type ThemeChoice = Palette | 'custom';
 
 const inkstone = { accent: '#0076cf', radius: 1 };
+const iris = { accent: '#7c60de', radius: 1 };
+
 function brandText(hex: string) {
   const channels = [1, 3, 5].map(offset => {
     const value = Number.parseInt(hex.slice(offset, offset + 2), 16) / 255;
@@ -29,28 +31,28 @@ export function LandingShowcase() {
   const { resolvedTheme, setTheme } = useTheme();
   const palette = usePalette();
   const [custom, setCustom] = useState(false);
-  const [settings, setSettings] = useState({ accent: '#8055cb', radius: 0.65 });
+  const [settings, setSettings] = useState({ accent: '#8055cb', radius: 0 });
   const [copyStatus, setCopyStatus] = useState('');
   const code = useRef<HTMLElement>(null);
 
   const selection = custom ? 'custom' : palette === 'obsidian' && resolvedTheme !== 'dark' ? 'inkstone' : palette;
-  const visible = custom ? settings : inkstone;
+  const visible = custom ? settings : selection === 'iris' ? iris : inkstone;
   const { accent, radius } = settings;
-  const overrides = {
-    '--cui-action-brand-base': accent,
-    '--cui-action-brand-text': brandText(accent),
-    '--cui-radius-scale': String(radius),
-  };
+  const overrides = useMemo(
+    () => ({
+      '--cui-action-brand-base': accent,
+      '--cui-action-brand-text': brandText(accent),
+      '--cui-radius-scale': String(radius),
+      '--cui-island-gap': '0px',
+    }),
+    [accent, radius],
+  );
   const css = themeCss(selection, overrides);
 
   useEffect(() => {
     if (!custom) return;
     const style = document.documentElement.style;
-    const entries = [
-      ['--cui-action-brand-base', accent],
-      ['--cui-action-brand-text', brandText(accent)],
-      ['--cui-radius-scale', String(radius)],
-    ];
+    const entries = Object.entries(overrides);
     const previous = entries.map(([name]) => [
       name,
       style.getPropertyValue(name),
@@ -63,7 +65,7 @@ export function LandingShowcase() {
         else style.removeProperty(name);
       }
     };
-  }, [custom, accent, radius]);
+  }, [custom, overrides]);
 
   function choose(next: ThemeChoice) {
     setCopyStatus('');

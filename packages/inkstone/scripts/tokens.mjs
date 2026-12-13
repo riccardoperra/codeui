@@ -174,7 +174,9 @@ export async function generateTokens(root) {
 		}
 		const light = valueIn("light");
 		const dark = valueIn("dark");
-		const scoped = dark !== light || resolver.dependsOn(name).direct.includes("theme");
+		// Keep the shared brand base a string in themeValues when only a palette changes it.
+		const scoped = dark !== light ||
+			(name !== "action.brand.base" && resolver.dependsOn(name).direct.includes("theme"));
 		const publicKeys = keys[0] === "space" ? [keys[0], keys[1].replace("-", ".")] : keys;
 		assign(values, publicKeys, scoped ? { dark, light } : light);
 		for (const [palette, contexts] of Object.entries(palettes))
@@ -268,11 +270,15 @@ export function renderTheme(
 		darkMedia(rule(rootDark, assignments("dark", true), "dark")),
 		rule(darkScope, assignments("dark", true), "dark"),
 		rule(lightScope, assignments("light", true), "light"),
+		rule("[data-cui-palette]", { "--cui-focus-color": "var(--cui-accent-focus)" }),
 		`@supports ${relativeColorSupport} {\n${[
 			rule(rootLight, derivedColors("light", cssName)),
 			darkMedia(rule(rootDark, derivedColors("dark", cssName))),
 			rule(darkScope, derivedColors("dark", cssName)),
 			rule(lightScope, derivedColors("light", cssName)),
+			...["light", "dark"].flatMap(mode =>
+				inMode(mode, "[data-cui-palette]", derivedColors(mode, cssName)),
+			),
 		].join("\n")}\n}`,
 	].join("\n");
 	const media = [

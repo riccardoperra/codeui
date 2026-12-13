@@ -9,7 +9,10 @@ import { normalizeHex } from "./color";
 const read = (element: Element) => {
 	const style = getComputedStyle(element);
 	const value = (name: string) => style.getPropertyValue(name).trim();
+	expect(value("--cui-focus-color")).toBe(value("--cui-accent-focus"));
 	return {
+		brand: value("--cui-action-brand-base"),
+		selection: value("--cui-accent-selection"),
 		page: value("--cui-surface-panel"),
 		island: normalizeHex(value("--cui-surface-canvas")),
 		field: value("--cui-surface-input"),
@@ -17,6 +20,8 @@ const read = (element: Element) => {
 	};
 };
 const inkstone = (mode: "light" | "dark") => ({
+	brand: "#0076cf",
+	selection: "#0076cf",
 	page: themeValues.surface.panel[mode],
 	island: themeValues.surface.canvas[mode],
 	field: themeValues.surface.input[mode],
@@ -25,9 +30,9 @@ const inkstone = (mode: "light" | "dark") => ({
 const EXPECTED = {
 	"Inkstone light": inkstone("light"),
 	"Inkstone dark": inkstone("dark"),
-	Obsidian: { page: "#000000", island: "#141414", field: "#292929", edge: "#292929" },
-	"Iris light": { page: "#f3f2ff", island: "#eae8fe", field: "#dfdcfa", edge: "#0000" },
-	"Iris dark": { page: "#242232", island: "#191825", field: "#2c293d", edge: "#0000" },
+	Obsidian: { brand: "#0076cf", selection: "#0076cf", page: "#000000", island: "#141414", field: "#292929", edge: "#292929" },
+	"Iris light": { brand: "#7c60de", selection: "#7c60de", page: "#f3f2ff", island: "#eae8fe", field: "#dfdcfa", edge: "#0000" },
+	"Iris dark": { brand: "#7c60de", selection: "#7c60de", page: "#242232", island: "#191825", field: "#2c293d", edge: "#0000" },
 };
 type Look = keyof typeof EXPECTED;
 

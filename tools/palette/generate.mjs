@@ -34,7 +34,8 @@ function docsCss() {
 		Object.entries(themes).map(([theme, roles]) => {
 			const { selector, dark } = docsThemes[theme];
 			const text = roles["text.default"];
-			const link = ["blue", dark ? "300" : "700"];
+			const [brand] = roles["action.brand.base"];
+			const link = [brand, dark ? "300" : "700"];
 			const onLink = ["gray", dark ? "950" : "50"];
 			for (const surface of surfaceRoles) {
 				checkContrast(
@@ -71,8 +72,8 @@ function docsCss() {
 					"--color-fd-accent-foreground": text,
 					"--color-fd-ring": roles["accent.focus"],
 					"--cui-docs-action-brand-base": roles["action.brand.base"],
-					"--cui-docs-action-brand-hover": ["blue", "600"],
-					"--cui-docs-action-brand-active": ["blue", "700"],
+					"--cui-docs-action-brand-hover": [brand, "600"],
+					"--cui-docs-action-brand-active": [brand, "700"],
 				},
 			];
 		}),
