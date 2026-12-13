@@ -70,6 +70,7 @@ const rampLabels = {
 	orange: "Caution orange",
 	green: "Success green",
 	iris: "Iris lavender",
+	violet: "Iris violet",
 };
 
 const palette = resolvePalette(parsePaletteSpec(config));

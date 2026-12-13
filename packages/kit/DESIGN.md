@@ -19,7 +19,7 @@ In Inkstone, the interface is the stone and the user's work is the ink. The inte
 | **Carved**                            | stacked      | Islands use fill for depth. Only Obsidian raises them above a black page.                       |
 | **Matte**                             | glossy       | No glass, blur, gradients or glow on the interface. Colour and effects belong to the user's content.  |
 | **The work moves, controls respond**  | lively       | The content changes smoothly. Controls answer in 120ms or not at all. The keyboard is never animated.  |
-| **One signal**                        | colourful    | Neutral or softly tinted surfaces. One blue for focus, selection, "on", "new" and the single primary action.              |
+| **One signal**                        | colourful    | Neutral or softly tinted surfaces. One accent for focus, selection, "on", "new" and the single primary action.              |
 | **Roomy**                             | dense        | 36px controls, a 360px panel, one open section. Fewer things, each easy to hit.                       |
 | **Exact**                             | approximate  | Concentric radii, tabular numbers, reserved widths. Nothing shifts by a pixel.                         |
 
@@ -81,7 +81,7 @@ Use `Island` for the outer panel. It supplies the fill, radius and inner edge. T
 - Use `--cui-border-island` (§2.5) on the island only. It is transparent in Inkstone and Iris.
 - The page and inset fall below gray.950. Main sits between gray.950 and gray.900.
 
-**Iris** uses pale lavender in light mode and muted violet in dark mode. Load `@codeui/solid/iris.css` and set `data-cui-palette="iris"`. It keeps Inkstone's recessed islands and blue accent. Use the same semantic roles in both modes. Keep the tint in the palette definition.
+**Iris** uses pale lavender in light mode and muted violet in dark mode. Load `@codeui/solid/iris.css` and set `data-cui-palette="iris"`. It keeps Inkstone's recessed islands and uses violet for the accent. The primary fill is `#7c60de` in both modes. Use the same semantic roles in both modes. Keep the tint in the palette definition.
 
 ### 2.2 Text
 
@@ -116,11 +116,11 @@ The accent is never a surface or a large fill. It has five uses:
 - A selected row in a list, menu or nav uses field fill and primary text. The command menu uses the stronger neutral field hover fill against its floating surface. Never an accent fill.
 - "On" uses the soft wash. "Do" uses the filled button. Two same-shaped blue controls side by side read as one.
 - Accent on user content must not read as semantic red or green.
-- The shared brand fill is `#0076cf` in both themes. Hover uses `#0068b9` and active uses `#004f8e`. White labels reach 4.7:1, 5.7:1, and 8.4:1 in those states. The filled button, checked controls, progress indicator and active tab share the base.
-- The focus ring uses `--cui-accent-focus`, `#63b3ed` in dark mode and `#0068b9` in light mode.
-- Links and labels on the 15% wash use `--cui-action-brand-soft-text`, `#63b3ed` in dark mode and `#004f8e` in light mode.
+- The Inkstone and Obsidian brand fill is `#0076cf` in both themes. Hover uses `#0068b9` and active uses `#004f8e`. White labels reach 4.7:1, 5.7:1, and 8.4:1 in those states. The filled button, checked controls, progress indicator and active tab share the base.
+- The focus ring uses `--cui-accent-focus`. Inkstone and Obsidian use `#63b3ed` in dark mode and Inkstone uses `#0068b9` in light mode. Iris uses `#bbaaff` in dark mode and `#694cc5` in light mode.
+- Links and labels on the 15% wash use `--cui-action-brand-soft-text`. In Inkstone this is `#63b3ed` in dark mode and `#004f8e` in light mode.
 - `--cui-accent-selection` is kept for compatibility and equals the brand base. No kit component reads it; use `--cui-action-brand-base`.
-- The other brand and accent tokens are relative colors computed from `--cui-action-brand-base`: the same OKLCH steps that take `#0076cf` to each value above. A theme changes the brand with the base alone. Browsers without relative colors keep the fixed values. Contrast is checked for the Inkstone blue only; a theme with another base checks its own.
+- The other brand and accent tokens are relative colors computed from `--cui-action-brand-base`: the same OKLCH steps that take `#0076cf` to each value above. A theme changes the brand with the base alone. Browsers without relative colors keep the fixed values. Check contrast for each palette’s base.
 
 ### 2.4 Status
 

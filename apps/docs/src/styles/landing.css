@@ -113,7 +113,7 @@
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr) max-content;
   align-items: center;
   gap: var(--cui-space-3);
-  margin-bottom: var(--cui-space-2);
+  margin-bottom: var(--cui-island-gap, var(--cui-space-2));
   padding: var(--cui-space-2);
   border-radius: var(--cui-radius-card);
 }
@@ -217,12 +217,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: var(--cui-space-1-5);
+  gap: var(--cui-island-gap, var(--cui-space-1-5));
 }
 
 .landing-column {
   display: grid;
-  gap: var(--cui-space-1-5);
+  gap: var(--cui-island-gap, var(--cui-space-1-5));
   min-width: 0;
 }
 
@@ -365,7 +365,7 @@
 .landing-outputs a {
   min-width: 0;
   padding: var(--cui-space-2);
-  border-radius: max(4px, calc(var(--cui-radius-md) - var(--cui-space-2)));
+  border-radius: calc(var(--cui-radius-md) - var(--cui-space-2));
   background: var(--cui-surface-canvas);
   font-size: var(--cui-font-size-caption);
   text-align: start;
@@ -403,7 +403,7 @@
 .landing-swatches i {
   width: 9px;
   height: 20px;
-  border-radius: max(2px, calc(var(--cui-radius-badge) / 2));
+  border-radius: calc(var(--cui-radius-badge) / 2);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent);
 }
 

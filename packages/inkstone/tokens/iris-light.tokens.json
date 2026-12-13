@@ -1,5 +1,5 @@
 {
-  "$description": "Iris, light mode: pastel lavender. Every neutral role moves from the grey ramp to the iris ramp; brand and status colours stay.",
+  "$description": "Iris, light mode. Lavender surfaces and a violet accent.",
   "surface": {
     "canvas": {
       "$type": "color",
@@ -134,6 +134,12 @@
         "$type": "color",
         "$value": "{palette.iris.950}"
       }
+    },
+    "brand": {
+      "base": {
+        "$type": "color",
+        "$value": "{palette.violet.500}"
+      }
     }
   },
   "border": {
@@ -148,6 +154,12 @@
     "menu": {
       "$type": "color",
       "$value": "{palette.iris.300}"
+    }
+  },
+  "accent": {
+    "focus": {
+      "$type": "color",
+      "$value": "{palette.violet.600}"
     }
   }
 }

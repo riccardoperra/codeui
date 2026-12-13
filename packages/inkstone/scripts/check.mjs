@@ -48,7 +48,11 @@ const inkstoneValues = {};
 (function collect(references, values) {
 	for (const [key, reference] of Object.entries(references)) {
 		if (typeof reference !== "string") collect(reference, values[key]);
-		else if (typeof values[key] === "object") inkstoneValues[/^var\((--[\w-]+)\)$/.exec(reference)[1]] = values[key];
+		else {
+			const value = values[key];
+			inkstoneValues[/^var\((--[\w-]+)\)$/.exec(reference)[1]] =
+				typeof value === "string" ? { light: value, dark: value } : value;
+		}
 	}
 })(tokens, themeValues);
 const declarations = block => Object.fromEntries([...block.matchAll(/(--cui-[\w-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]));
@@ -71,13 +75,18 @@ const obsidianShades = {
 	"surface.inset": "#0c0c0c",
 	"surface.canvas": "#141414",
 };
+function checkIris(path, value) {
+	if (path === "action.brand.base") assert.equal(value, "{palette.violet.500}");
+	else if (path === "accent.focus") assert.match(value, /^\{palette\.violet\.\d+\}$/);
+	else assert.match(value, /^\{palette\.iris\.\d+\}$/, `Iris ${path} uses the iris ramp`);
+}
 const sources = {
 	obsidian: (path, value) =>
 		typeof value === "string"
 			? assert.match(value, /^\{palette\.gray\.\d+\}$/, `obsidian ${path} uses the grey ramp`)
 			: assert.equal(value.hex, obsidianShades[path], `obsidian ${path} must use an approved island shade`),
-	"iris-light": (path, value) => assert.match(String(value), /^\{palette\.iris\.\d+\}$/, `iris-light ${path} uses the iris ramp`),
-	"iris-dark": (path, value) => assert.match(String(value), /^\{palette\.iris\.\d+\}$/, `iris-dark ${path} uses the iris ramp`),
+	"iris-light": checkIris,
+	"iris-dark": checkIris,
 };
 /** Obsidian raises its islands above a black page; Iris carves them like Inkstone. `depth` is the least island-to-page contrast. */
 const islands = { obsidian: { raised: true, depth: 1.13 }, iris: { raised: false, depth: 1.05 } };
@@ -118,7 +127,7 @@ for (const [name, contexts] of Object.entries(palettes)) {
 				const actual = wcag(value(token), value(surfaces[surface]));
 				assert(actual >= minimum, `${name} ${mode} ${token} on ${surface} is ${actual.toFixed(2)}:1 (expected ${minimum}:1)`);
 			}
-		const brand = themeValues.action.brand;
+		const brand = { base: value("action-brand-base"), text: value("action-brand-text") };
 		assert(wcag(value("surface-track"), brand.text) >= 3, `${name} ${mode} switch track against its thumb`);
 		assert(wcag(brand.text, brand.base) >= 4.5, `${name} ${mode} brand label`);
 		for (const surface of [...resting, "floating"])
