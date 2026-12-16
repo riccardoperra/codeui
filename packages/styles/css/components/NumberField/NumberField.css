@@ -28,7 +28,8 @@
   .cui-numberfield-group:is(:hover, :focus-within) .cui-numberfield-controls {
     display: flex;
   }
-  .cui-numberfield-control-button {
+  /* Scoped to outrank .cui-button's size, which may load after this file. */
+  .cui-numberfield-controls .cui-numberfield-control-button {
     appearance: none;
     border: 0;
     background: transparent;
