@@ -1,5 +1,13 @@
 # @codeui/solid
 
+## 0.9.3
+
+### Patch Changes
+
+- c906e58: Keep the NumberField step buttons at their control size when `button.css` loads after `numberfield.css`. They had grown to a full 36px Button and overflowed the input.
+- Updated dependencies [c906e58]
+  - @codeui/styles@0.9.3
+
 ## 0.9.2
 
 ### Patch Changes
