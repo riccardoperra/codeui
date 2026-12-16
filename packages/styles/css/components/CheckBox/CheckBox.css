@@ -39,6 +39,7 @@
   }
   .cui-checkbox-control {
     position: relative;
+    flex-shrink: 0;
     height: var(--cui-checkbox-size);
     width: var(--cui-checkbox-size);
     overflow: hidden;
