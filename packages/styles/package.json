@@ -14,7 +14,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "node scripts/appearance.mjs && tsc --noEmit",
-    "check": "node scripts/check.mjs && node scripts/check-control-height.mjs",
+    "check": "node scripts/check.mjs && node scripts/check-control-height.mjs && node scripts/check-numberfield-controls.mjs",
     "test": "node scripts/check.mjs && vitest run test/appearance.test.ts"
   },
   "dependencies": {
