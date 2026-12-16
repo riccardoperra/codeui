@@ -1,5 +1,11 @@
 # @codeui/styles
 
+## 0.9.2
+
+### Patch Changes
+
+- 04cf8e6: Keep the Checkbox control square when its description wraps.
+
 ## 0.9.1
 
 ### Patch Changes
