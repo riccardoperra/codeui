@@ -118,7 +118,7 @@ describe("Table", () => {
 		expect(height(screen.getByRole("row"))).toBeGreaterThan(36);
 	});
 
-	it("fills the header and, when striped, every second body row", () => {
+	it("sets the body rows on one card, and fills every second row when striped", () => {
 		render(() => (
 			<>
 				<Releases />
@@ -127,15 +127,17 @@ describe("Table", () => {
 		));
 		const [plain, striped] = screen.getAllByRole("table");
 		const header = within(plain).getByRole("columnheader", { name: "Version" });
-		expect(fill(header)).not.toBe(transparent);
-		for (const cell of within(plain).getAllByRole("rowheader"))
-			expect(fill(cell)).toBe(transparent);
+		expect(fill(plain)).not.toBe(transparent);
+		expect(fill(header)).toBe(transparent);
+		const [card, ...rest] = within(plain).getAllByRole("rowheader").map(fill);
+		expect(card).not.toBe(transparent);
+		expect(card).not.toBe(fill(plain));
+		for (const cell of rest) expect(cell).toBe(card);
 
 		const [first, second, third] = within(striped).getAllByRole("rowheader").map(fill);
-		expect(first).toBe(transparent);
-		expect(second).not.toBe(transparent);
-		expect(second).not.toBe(fill(header));
-		expect(third).toBe(transparent);
+		expect(first).toBe(card);
+		expect(second).not.toBe(card);
+		expect(third).toBe(card);
 	});
 
 	it("uses tabular numbers", () => {
@@ -212,7 +214,7 @@ describe("Table", () => {
 		expect(getComputedStyle(within(native).getByText("b")).paddingInlineStart).toBe(
 			"1px",
 		);
-		expect(fill(within(kit).getByText("d"))).toBe(transparent);
+		expect(fill(within(kit).getByText("d"))).toBe(fill(within(kit).getByText("c")));
 		for (const row of within(kit).getAllByRole("row")) expect(height(row)).toBe(36);
 	});
 });
