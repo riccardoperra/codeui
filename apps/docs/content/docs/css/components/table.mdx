@@ -35,17 +35,17 @@ The root styles its own `caption`, `thead`, `tbody`, `tfoot`, `tr`, `th` and `td
 
 <HtmlDemo name="table/striped" />
 
-`data-striped` gives even body rows a half-strength field fill.
+`data-striped` mixes a half-strength field fill into even body rows.
 
 ### Scroll area
 
 <HtmlDemo name="table/scroll" />
 
-Wrap a wide table in the scroll area. It scrolls horizontally and clips to the row radius. Give it `role="region"`, an accessible name and `tabindex="0"`, so keyboard users can focus it and scroll with the arrow keys. It shows the focus ring on `:focus-visible`.
+Wrap a wide table in the scroll area. It scrolls horizontally and clips to the table's 12px radius. Give it `role="region"`, an accessible name and `tabindex="0"`, so keyboard users can focus it and scroll with the arrow keys. It shows the focus ring on `:focus-visible`.
 
 ## States
 
-The table has no state attributes. Header cells use the field fill with muted 12px text. Body rows have no fill and no lines. Their first and last cells take the 10px row radius, so a striped fill, or one you add, reads as one rounded row. Numbers use tabular figures.
+The table has no state attributes. The table is a recessed well with the island fill, a 12px radius and 4px padding. Header cells sit on the well with muted text. Body rows form one card inside it, with the group fill, a 1px divider edge, a 1px line between rows and an 8px radius, concentric with the well. Footer rows sit on the well in semibold text. The caption sits below the rows, inside the well, in muted 12px text. Numbers use tabular figures.
 
 Cells inherit the start alignment. Set `text-align: end` on numeric columns, or use the `align` attribute, which the CSS respects.
 

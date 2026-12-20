@@ -1,8 +1,11 @@
 @layer cui.components {
   .cui-table {
     width: 100%;
+    padding: var(--cui-space-1);
     border-collapse: separate;
     border-spacing: 0;
+    border-radius: var(--cui-radius-md);
+    background-color: var(--cui-surface-canvas);
     font-family: var(--cui-font-family-sans);
     font-size: var(--cui-font-size-caption);
     line-height: var(--cui-font-line-height-normal);
@@ -10,9 +13,17 @@
     text-align: start;
     color: var(--cui-text-default);
 
+    &:has(> caption) {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
     & > caption {
-      caption-side: top;
-      padding-block-end: var(--cui-space-2);
+      caption-side: bottom;
+      padding: var(--cui-space-2) var(--cui-space-4) var(--cui-space-3);
+      border-end-start-radius: var(--cui-radius-md);
+      border-end-end-radius: var(--cui-radius-md);
+      background-color: var(--cui-surface-canvas);
       font-size: var(--cui-font-size-xs);
       line-height: var(--cui-font-line-height-xs);
       text-align: start;
@@ -39,31 +50,45 @@
     }
 
     & > thead > tr > :is(th, td) {
-      background-color: var(--cui-surface-input);
-      font-size: var(--cui-font-size-xs);
-      font-weight: var(--cui-font-weight-semibold);
-      line-height: var(--cui-font-line-height-xs);
       color: var(--cui-text-muted);
     }
 
-    & > thead > tr:first-child > :first-child,
+    & > tfoot > tr > :is(th, td) {
+      font-weight: var(--cui-font-weight-semibold);
+    }
+
+    /* Body rows form one card: a raised fill, a hairline edge and a line between rows. */
+    & > tbody > tr > :is(th, td) {
+      background-color: var(--cui-surface-group);
+      border-block-start: var(--cui-border-width) solid var(--cui-border-divider);
+    }
+
+    & > tbody > tr:last-child > :is(th, td) {
+      border-block-end: var(--cui-border-width) solid var(--cui-border-divider);
+    }
+
     & > tbody > tr > :first-child {
-      border-start-start-radius: var(--cui-radius-nav);
+      border-inline-start: var(--cui-border-width) solid var(--cui-border-divider);
     }
 
-    & > thead > tr:first-child > :last-child,
     & > tbody > tr > :last-child {
-      border-start-end-radius: var(--cui-radius-nav);
+      border-inline-end: var(--cui-border-width) solid var(--cui-border-divider);
     }
 
-    & > thead > tr:last-child > :first-child,
-    & > tbody > tr > :first-child {
-      border-end-start-radius: var(--cui-radius-nav);
+    & > tbody:first-of-type > tr:first-child > :first-child {
+      border-start-start-radius: calc(var(--cui-radius-md) - var(--cui-space-1));
     }
 
-    & > thead > tr:last-child > :last-child,
-    & > tbody > tr > :last-child {
-      border-end-end-radius: var(--cui-radius-nav);
+    & > tbody:first-of-type > tr:first-child > :last-child {
+      border-start-end-radius: calc(var(--cui-radius-md) - var(--cui-space-1));
+    }
+
+    & > tbody:last-of-type > tr:last-child > :first-child {
+      border-end-start-radius: calc(var(--cui-radius-md) - var(--cui-space-1));
+    }
+
+    & > tbody:last-of-type > tr:last-child > :last-child {
+      border-end-end-radius: calc(var(--cui-radius-md) - var(--cui-space-1));
     }
   }
   :where(.cui-table) {
@@ -82,14 +107,14 @@
     }
 
     &[data-striped] > tbody > tr:nth-child(even) > :is(th, td) {
-      background-color: color-mix(in srgb, var(--cui-surface-input) 50%, transparent);
+      background-color: color-mix(in srgb, var(--cui-surface-input) 50%, var(--cui-surface-group));
     }
   }
   .cui-table-scroll-area {
     display: block;
     max-width: 100%;
     overflow-x: auto;
-    border-radius: var(--cui-radius-nav);
+    border-radius: var(--cui-radius-md);
     scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
 
     &:focus-visible {
