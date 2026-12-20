@@ -1,5 +1,18 @@
 # @codeui/solid
 
+## 0.10.0
+
+### Minor Changes
+
+- 3f09d51: Restyle `Table` as a carved well. The table now has the island fill, a 12px radius and 4px padding. Body rows form one card with the group fill, a hairline edge and a line between rows. Header cells lose their field fill and keep muted text. Footer rows are semibold. The caption moves below the rows, inside the well.
+
+### Patch Changes
+
+- c906e58: Keep the NumberField step buttons at their control size when `button.css` loads after `numberfield.css`. They had grown to a full 36px Button and overflowed the input.
+- Updated dependencies [c906e58]
+- Updated dependencies [3f09d51]
+  - @codeui/styles@0.10.0
+
 ## 0.9.2
 
 ### Patch Changes
