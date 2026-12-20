@@ -12,6 +12,11 @@
     font-variant-numeric: tabular-nums;
     text-align: start;
     color: var(--cui-text-default);
+    --cui-table-dir: 1;
+
+    &:dir(rtl) {
+      --cui-table-dir: -1;
+    }
 
     &:has(> caption) {
       border-end-start-radius: 0;
@@ -57,22 +62,31 @@
       font-weight: var(--cui-font-weight-semibold);
     }
 
-    /* Body rows form one card: a raised fill, a hairline edge and a line between rows. */
+    /* Body rows form one card: a raised fill, a hairline edge and a line between rows.
+       Inset shadows draw the lines, so rows keep the control height. */
     & > tbody > tr > :is(th, td) {
+      --cui-table-line: var(--cui-border-width);
+      --cui-table-edge-bottom: 0 0 transparent;
+      --cui-table-edge-start: 0 0 transparent;
+      --cui-table-edge-end: 0 0 transparent;
       background-color: var(--cui-surface-group);
-      border-block-start: var(--cui-border-width) solid var(--cui-border-divider);
+      box-shadow:
+        inset 0 var(--cui-table-line) var(--cui-border-divider),
+        var(--cui-table-edge-bottom),
+        var(--cui-table-edge-start),
+        var(--cui-table-edge-end);
     }
 
     & > tbody > tr:last-child > :is(th, td) {
-      border-block-end: var(--cui-border-width) solid var(--cui-border-divider);
+      --cui-table-edge-bottom: inset 0 calc(-1 * var(--cui-table-line)) var(--cui-border-divider);
     }
 
     & > tbody > tr > :first-child {
-      border-inline-start: var(--cui-border-width) solid var(--cui-border-divider);
+      --cui-table-edge-start: inset calc(var(--cui-table-dir) * var(--cui-table-line)) 0 var(--cui-border-divider);
     }
 
     & > tbody > tr > :last-child {
-      border-inline-end: var(--cui-border-width) solid var(--cui-border-divider);
+      --cui-table-edge-end: inset calc(-1 * var(--cui-table-dir) * var(--cui-table-line)) 0 var(--cui-border-divider);
     }
 
     & > tbody:first-of-type > tr:first-child > :first-child {
