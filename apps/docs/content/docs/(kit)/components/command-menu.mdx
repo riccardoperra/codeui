@@ -287,6 +287,10 @@ Without a `Trigger`, focus returns on close to the element that had it when the 
 
 Renders a `div` with `role="status"` only while no option matches the query. It takes the props of a `div`.
 
+### `Engine`
+
+`Engine` connects `SearchInput` and `Listbox` when you supply your own container. It accepts `EngineProps` and renders its children inline. Handle selection in `onSelect` and close the container there. `Content` already includes `Engine`.
+
 ### `Footer`
 
 Use `Footer` after the listbox to keep key hints visible as the results scroll. It accepts native div props.

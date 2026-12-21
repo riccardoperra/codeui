@@ -8901,7 +8901,7 @@ export * as dropdownMenuStyles from "../components/Dropdown/Dropdown.css.js";
 ## ready/dropdown-picker.d.ts
 
 ```ts
-export { DropdownPicker, type DropdownPickerContentProps } from "../components/DropdownPicker/DropdownPicker.js";
+export { DropdownPicker, type DropdownPickerContentProps, } from "../components/DropdownPicker/DropdownPicker.js";
 ```
 
 ## ready/file-field.d.ts

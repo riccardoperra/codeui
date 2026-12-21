@@ -5,48 +5,120 @@ description: "A button that opens a searchable list of choices."
 
 ## When to use
 
-Use `DropdownPicker` to switch projects, accounts, or filters. The button shows the current choice. The search field appears when the popover opens.
+Use `DropdownPicker` to choose one value from a searchable list. The button shows the current selection. Opening it reveals the search field and the available options.
 
-Use [Combobox](/docs/components/combobox) when the text field should stay visible. Use [DropdownMenu](/docs/components/dropdown-menu) to run actions.
+## When to choose another component
 
-## Choose a project
+| Component | Use it when | The deciding difference |
+| --- | --- | --- |
+| [Select](/docs/components/select) | People can scan the options without typing. | The button opens a list without a search field. |
+| [Combobox](/docs/components/combobox) | People should be able to start typing immediately. | The text field stays on the page. |
+| [Listbox](/docs/components/listbox) | People need to compare options at a glance. | The list stays visible. |
+| [DropdownMenu](/docs/components/dropdown-menu) | Each row runs an action. | Choosing a row invokes the action. |
+
+## Live demo
 
 <SolidDemo name="dropdown-picker/basic" />
 
-Pass your project objects directly to `DropdownPicker.Content`. Set `optionValue` to a unique key and `optionTextValue` to the name people search for. Use `renderOption` to add an icon. The picker supplies the checkmark.
+## Anatomy
 
-## Compose a picker
+<Anatomy demo="dropdown-picker/anatomy" />
 
-For a list of strings, each string supplies both the value and the label.
+| Part | Renders | `data-cui` | Role |
+| --- | --- | --- | --- |
+| `Root` | No DOM of its own | None | None |
+| `Trigger` | `button` | `popover-trigger` | Button |
+| `Content` | Portalled `div` | `popover-content` | Dialog |
+| `Search` | `input` inside a `div` | `commandmenu-search-input` | Combobox |
+| `Listbox` | `ul` | `commandmenu-listbox` | Listbox |
+| Option | `li` | `commandmenu-item` | Option |
+| `ItemLabel` | `div` | `commandmenu-item-label` | None |
+| Selection check | `div` | `commandmenu-item-indicator` | None |
+| `Footer` | `div` | `commandmenu-footer` | None |
 
-```tsx
-import { createSignal } from "solid-js";
-import { Button, DropdownPicker } from "@codeui/solid";
+`Content` renders the option rows and the selection check. Use `renderOption` to change the contents of each row.
 
-function ProjectPicker() {
-	const projects = ["All projects", "CodeUI", "CodeImage"];
-	const [project, setProject] = createSignal(projects[0]);
+## Variants
 
-	return (
-		<DropdownPicker.Root>
-			<DropdownPicker.Trigger as={Button}>{project()}</DropdownPicker.Trigger>
-			<DropdownPicker.Content
-				title="Choose a project"
-				options={projects}
-				value={project()}
-				onChange={setProject}
-			>
-				<DropdownPicker.Search placeholder="Search projects…" />
-				<DropdownPicker.Listbox />
-				<DropdownPicker.Empty>No projects found</DropdownPicker.Empty>
-			</DropdownPicker.Content>
-		</DropdownPicker.Root>
-	);
-}
-```
+### String options
 
-`DropdownPicker.Root` controls placement and visibility. Pass `open` and `onOpenChange` to control visibility yourself. `DropdownPicker.Content` opens in a portal. Its `title` names the popover, search field, and listbox. Add `DropdownPicker.Footer` after the listbox to keep a hint visible while the options scroll.
+The [live demo](#live-demo) uses an array of strings. Each string supplies the value, visible label and searchable text.
 
-## Keyboard
+### Object options
 
-Enter or Space on the trigger opens the picker and focuses search. The arrow keys move the highlight past disabled options. The check stays on the current value. Enter or a click chooses the highlighted option and calls `onChange`. Escape closes the picker without changing the value. The next search starts empty.
+<SolidDemo name="dropdown-picker/object-options" />
+
+Search for “GBP” or “pound”. Both find the same option because `optionTextValue` includes the currency name and code. The button displays only the code. `optionValue` identifies the selected object by that code, even when the options come from a fresh request.
+
+## States
+
+### Selection and highlight
+
+Pass the selected option as `value` and update it in `onChange`. Pass `null` to start with no selection. Moving the highlight leaves the check on the selected row until the user chooses another option.
+
+### Disabled and empty
+
+`optionDisabled` keeps unavailable options visible and skips them during keyboard navigation. `Empty` appears when no options match. The next time the picker opens, the search starts empty.
+
+### Open and closed
+
+`Root` manages visibility by default. Set `defaultOpen` to start open, or pass `open` and `onOpenChange` to control visibility.
+
+## API reference [#ready-api]
+
+### `DropdownPicker`
+
+Import `DropdownPicker` from `@codeui/solid` or `@codeui/solid/dropdown-picker`. Configure placement and visibility on `DropdownPicker.Root`.
+
+<PropsTable name="DropdownPickerRoot" />
+
+### `DropdownPickerContentProps`
+
+`DropdownPickerContentProps<T>` describes the props of `DropdownPicker.Content`. The type parameter `T` represents one option.
+
+<PropsTable name="DropdownPickerContent" />
+
+## Styled parts API
+
+Access the parts on `DropdownPicker` directly.
+
+| Part | Usage |
+| --- | --- |
+| `Trigger` | Renders a native button. Pass `as={Button}` or a custom component that forwards the props and ref to its button. |
+| `Search` | Accepts input props such as `placeholder`. Filters by a match anywhere in the option text. |
+| `Listbox` | Displays matching options and scrolls independently of search. |
+| `Leading`, `ItemLabel`, `ItemDescription` | Compose a custom row inside `renderOption` with an optional icon and supporting text. |
+| `Empty` | Announces the message with `role="status"` when the list is empty. |
+| `Footer` | Keeps a hint visible below the scrolling list. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Enter or Space on the trigger | Opens the picker and focuses search. |
+| Up or Down arrow | Moves the highlight between enabled options. |
+| Enter in search | Chooses the highlighted option and closes the popover. |
+| Escape | Closes the popover without changing the selection. |
+
+### ARIA and focus
+
+`title` names the dialog, search field and listbox. Give an icon-only trigger its own accessible name. Focus stays on the search field while the arrow keys move the highlight. The selected option has `aria-selected="true"`. Selection and Escape return focus to the trigger.
+
+## SSR notes
+
+The trigger renders on the server. An initially open picker moves its panel to the portal target during hydration.
+
+## Theming hooks
+
+Pass a `class` to `Content` to style the panel. Scope row styles to that class using the [anatomy markers](#anatomy). The panel mounts under `document.body` by default, so a selector on the trigger’s parent will usually miss it.
+
+## Composition examples
+
+Inside a [Dialog](/docs/components/dialog), pass the dialog panel element to `Content` as `mount`. This keeps the list inside the dialog’s focus scope.
+
+## Related
+
+- [Popover](/docs/components/popover) for placement and focus behavior.
+- [Combobox](/docs/components/combobox) for an editable field with suggestions.
