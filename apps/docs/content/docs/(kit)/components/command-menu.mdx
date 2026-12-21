@@ -27,16 +27,6 @@ Three callbacks make the preview work:
 
 `onCancel` runs after `onBeforeClose` when the menu closes without a selection. That covers Escape, a click outside, and the app setting `open` to `false`. Use it to revert work that `onBeforeClose` does not cover, or to report that nothing changed.
 
-## Open a searchable dropdown
-
-Use `CommandDropdown` to search within a button’s list of choices. It opens next to the button and focuses the search field.
-
-<SolidDemo name="command-menu/dropdown" />
-
-Pass a `PopoverTrigger` as `trigger`. Set `as={Button}` to use a CodeUI button. Each `CommandItem` has a unique `id`, a visible `label`, and a `textValue` for search. Use `leading` for an icon.
-
-Set `current` on the active project to show a check. The arrow keys move the highlight without changing that project. Enter or a click calls `onSelect` with the chosen item. Escape closes the dropdown without changing the selection.
-
 ## Add pages and action sources
 
 Open the palette and choose **Search files**. Type `app` to search the demo files, then press Escape to return to the commands. Try **New thread → Create project** to open a form. The demo keeps the result on this page.

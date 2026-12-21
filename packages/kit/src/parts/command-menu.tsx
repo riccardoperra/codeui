@@ -167,17 +167,12 @@ function HighlightAdapter<Option>(props: {
  * enabled option and moves back to it whenever the query changes.
  */
 export function Content<Option, OptGroup = never>(props: ContentProps<Option, OptGroup>) {
-	const others = omit(props, ...engineKeys, "children");
+	const others = omit(props, ...engineKeys, "class", "children");
 	return (
-		<Panel {...others}>
+		<Dialog.Content {...others} {...partAttributes("content", props)}>
 			<Engine<Option, OptGroup> {...props} />
-		</Panel>
+		</Dialog.Content>
 	);
-}
-
-export function Panel(props: Omit<ContentProps<unknown>, keyof EngineProps<unknown>>) {
-	const others = omit(props, "class");
-	return <Dialog.Content {...others} {...partAttributes("content", props)} />;
 }
 
 export function Engine<Option, OptGroup = never>(

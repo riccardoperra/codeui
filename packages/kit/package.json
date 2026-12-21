@@ -202,6 +202,20 @@
 				"default": "./dist/cjs/ready/combobox.cjs"
 			}
 		},
+		"./picker": {
+			"solid": {
+				"types": "./dist/types/ready/picker.d.ts",
+				"default": "./dist/source/ready/picker.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/picker.d.ts",
+				"default": "./dist/esm/ready/picker.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/picker.d.cts",
+				"default": "./dist/cjs/ready/picker.cjs"
+			}
+		},
 		"./command-menu": {
 			"solid": {
 				"types": "./dist/types/ready/command-menu.d.ts",
@@ -1634,6 +1648,9 @@
 			],
 			"combobox": [
 				"dist/types/ready/combobox.d.ts"
+			],
+			"picker": [
+				"dist/types/ready/picker.d.ts"
 			],
 			"command-menu": [
 				"dist/types/ready/command-menu.d.ts"

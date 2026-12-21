@@ -36,6 +36,7 @@
     "time-field",
     "checkbox",
     "combobox",
+    "picker",
     "number-field",
     "option-card",
     "radio-list",

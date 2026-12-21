@@ -1,5 +1,4 @@
 export {
-	CommandDropdown,
 	CommandMenu,
 	CommandPalette,
 	CommandPaletteFooter,
@@ -11,7 +10,6 @@ export {
 
 export type {
 	CommandItem,
-	CommandDropdownProps,
 	CommandMenuProps,
 	CommandPaletteProps,
 	CommandMenuClasses,

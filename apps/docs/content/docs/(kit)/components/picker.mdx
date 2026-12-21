@@ -1,0 +1,52 @@
+---
+title: "Picker"
+description: "A button that opens a searchable list of choices."
+---
+
+## When to use
+
+Use `Picker` to switch projects, accounts, or filters. The button shows the current choice. The search field appears when the popover opens.
+
+Use [Combobox](/docs/components/combobox) when the text field should stay visible. Use [DropdownMenu](/docs/components/dropdown-menu) to run actions.
+
+## Choose a project
+
+<SolidDemo name="picker/basic" />
+
+Pass your project objects directly to `Picker.Content`. Set `optionValue` to a unique key and `optionTextValue` to the name people search for. Use `renderOption` to add an icon. The picker supplies the checkmark.
+
+## Compose a picker
+
+For a list of strings, each string supplies both the value and the label.
+
+```tsx
+import { createSignal } from "solid-js";
+import { Button, Picker } from "@codeui/solid";
+
+function ProjectPicker() {
+	const projects = ["All projects", "CodeUI", "CodeImage"];
+	const [project, setProject] = createSignal(projects[0]);
+
+	return (
+		<Picker.Root>
+			<Picker.Trigger as={Button}>{project()}</Picker.Trigger>
+			<Picker.Content
+				title="Choose a project"
+				options={projects}
+				value={project()}
+				onChange={setProject}
+			>
+				<Picker.Search placeholder="Search projects…" />
+				<Picker.Listbox />
+				<Picker.Empty>No projects found</Picker.Empty>
+			</Picker.Content>
+		</Picker.Root>
+	);
+}
+```
+
+`Picker.Root` controls placement and visibility. Pass `open` and `onOpenChange` to control visibility yourself. `Picker.Content` opens in a portal. Its `title` names the popover, search field, and listbox. Add `Picker.Footer` after the listbox to keep a hint visible while the options scroll.
+
+## Keyboard
+
+Enter or Space on the trigger opens the picker and focuses search. The arrow keys move the highlight past disabled options. The check stays on the current value. Enter or a click chooses the highlighted option and calls `onChange`. Escape closes the picker without changing the value. The next search starts empty.

@@ -1,23 +1,35 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
-import { Button, CommandDropdown, PopoverTrigger } from "../src";
+import { Button, Picker } from "../src";
 import { expectDismissed, expectFocus, press } from "./helpers";
 
 afterEach(cleanup);
 
-function renderDropdown() {
+function renderPicker() {
 	const selected: string[] = [];
+	const projects = [
+		{ id: "all", name: "All projects" },
+		{ id: "old", name: "Code archive", disabled: true },
+		{ id: "kit", name: "CodeUI" },
+	];
 	render(() => (
-		<CommandDropdown
-			trigger={<PopoverTrigger as={Button}>Projects</PopoverTrigger>}
-			title="Choose a project"
-			items={[
-				{ id: "all", textValue: "All projects", label: "All projects", current: true },
-				{ id: "old", textValue: "Code archive", label: "Code archive", disabled: true },
-				{ id: "kit", textValue: "CodeUI", label: "CodeUI" },
-			]}
-			emptyContent="No projects found"
-			onSelect={item => selected.push(item.id)}
-		/>
+		<Picker.Root>
+			<Picker.Trigger as={Button}>Projects</Picker.Trigger>
+			<Picker.Content
+				title="Choose a project"
+				options={projects}
+				optionValue="id"
+				optionTextValue="name"
+				optionDisabled="disabled"
+				value={{ ...projects[0] }}
+				onChange={item => selected.push(item.id)}
+				renderOption={item => <strong>{item.name}</strong>}
+			>
+				<Picker.Search placeholder="Search projects…" />
+				<Picker.Listbox />
+				<Picker.Empty>No projects found</Picker.Empty>
+				<Picker.Footer>Choose one project</Picker.Footer>
+			</Picker.Content>
+		</Picker.Root>
 	));
 	const trigger = screen.getByRole("button", { name: "Projects" });
 	async function open() {
@@ -31,7 +43,7 @@ function renderDropdown() {
 }
 
 it("moves past disabled projects and commits once on Enter", async () => {
-	const { open, trigger, selected } = renderDropdown();
+	const { open, trigger, selected } = renderPicker();
 	const input = await open();
 	expect(screen.getByRole("listbox", { name: "Choose a project" })).toBeVisible();
 	press("ArrowDown");
@@ -42,7 +54,7 @@ it("moves past disabled projects and commits once on Enter", async () => {
 		),
 	);
 	expect(screen.getByRole("option", { name: "All projects" })).toHaveAttribute(
-		"aria-current",
+		"aria-selected",
 		"true",
 	);
 	expect(selected).toEqual([]);
@@ -53,10 +65,11 @@ it("moves past disabled projects and commits once on Enter", async () => {
 });
 
 it("clears the search after Escape and filters again on reopen", async () => {
-	const { open, trigger, selected } = renderDropdown();
+	const { open, trigger, selected } = renderPicker();
 	const input = await open();
 	fireEvent.input(input, { target: { value: "missing" } });
 	expect(await screen.findByText("No projects found")).toBeVisible();
+	expect(screen.getByText("Choose one project")).toBeVisible();
 	press("Escape");
 	await expectDismissed(input);
 	await expectFocus(trigger);

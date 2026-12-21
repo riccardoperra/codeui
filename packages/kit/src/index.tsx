@@ -95,6 +95,7 @@ export * from "./ready/progress";
 export * from "./ready/combobox";
 
 export * from "./ready/command-menu";
+export * from "./ready/picker";
 
 export * from "./ready/option-card";
 

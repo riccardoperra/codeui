@@ -4998,7 +4998,6 @@ export {};
 import type { DialogContentProps } from "@kobalte/core/dialog";
 import { type JSX } from "@solidjs/web";
 import { type CommandEntry, type CommandGroup, type CommandPaletteState } from "./createCommandPalette.js";
-import * as Popover from "../../parts/popover.js";
 import * as P from "../../parts/command-menu.js";
 export { filterCommandItems } from "./createCommandPalette.js";
 export type CommandItem = CommandEntry & {
@@ -5082,15 +5081,6 @@ export declare function CommandPalette<T extends CommandItem, Page = string>(pro
  * close and starts every open with an empty query.
  */
 export declare function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>): JSX.Element;
-export type CommandDropdownProps<T extends CommandItem> = Pick<CommandMenuProps<T>, "class" | "classes" | "items" | "onSelect" | "placeholder" | "emptyContent" | "filter" | "onHighlightChange" | "mount"> & {
-    /** A PopoverTrigger, optionally rendered as a Button. */
-    trigger: JSX.Element;
-    title: string;
-    placement?: Popover.RootProps["placement"];
-    open?: boolean;
-    onOpenChange?: (open: boolean) => void;
-};
-export declare function CommandDropdown<T extends CommandItem>(props: CommandDropdownProps<T>): JSX.Element;
 export { CommandMenuParts, commandMenuStyles } from "../../parts/command-menu.js";
 export type { CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../../parts/command-menu.js";
 ```
@@ -6305,6 +6295,43 @@ export declare const PasswordInput: typeof PasswordInputComposite & {
     Indicator: typeof Indicator;
     Description: typeof Description;
     ErrorMessage: typeof ErrorMessage;
+};
+export {};
+```
+
+## components/Picker/Picker.d.ts
+
+```ts
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ComboboxRootOptions } from "@kobalte/core/combobox";
+import type { JSX } from "@solidjs/web";
+import * as P from "../../parts/command-menu.js";
+import * as Popover from "../../parts/popover.js";
+export type PickerContentProps<T> = Pick<ComboboxRootOptions<T, never>, "optionValue" | "optionTextValue" | "optionDisabled"> & {
+    options: readonly T[];
+    value?: Exclude<T, null> | null;
+    onChange: (option: T) => void;
+    renderOption?: (option: T) => JSX.Element;
+    title: string;
+    children: JSX.Element;
+    class?: string;
+    mount?: HTMLElement;
+};
+declare function Root(props: Popover.RootProps): JSX.Element;
+declare function Content<T>(props: PickerContentProps<T>): JSX.Element;
+declare function Search(props: PolymorphicProps<"input", P.SearchInputProps>): JSX.Element;
+declare function Listbox(props: PolymorphicProps<"ul", P.ListboxProps>): JSX.Element;
+export declare const Picker: {
+    Root: typeof Root;
+    Trigger: typeof Popover.Trigger;
+    Content: typeof Content;
+    Search: typeof Search;
+    Listbox: typeof Listbox;
+    Leading: typeof P.Leading;
+    ItemLabel: typeof P.ItemLabel;
+    ItemDescription: typeof P.ItemDescription;
+    Empty: typeof P.Empty;
+    Footer: typeof P.Footer;
 };
 export {};
 ```
@@ -7541,6 +7568,7 @@ export * from "./ready/slider.js";
 export * from "./ready/progress.js";
 export * from "./ready/combobox.js";
 export * from "./ready/command-menu.js";
+export * from "./ready/picker.js";
 export * from "./ready/option-card.js";
 export * from "./ready/accordion.js";
 export * from "./ready/settings.js";
@@ -7817,7 +7845,6 @@ export type ContentProps<Option, OptGroup = never> = Omit<KDialogContentProps, "
  * enabled option and moves back to it whenever the query changes.
  */
 export declare function Content<Option, OptGroup = never>(props: ContentProps<Option, OptGroup>): JSX.Element;
-export declare function Panel(props: Omit<ContentProps<unknown>, keyof EngineProps<unknown>>): JSX.Element;
 export declare function Engine<Option, OptGroup = never>(engine: ParentProps<EngineProps<Option, OptGroup>>): JSX.Element;
 export type TitleProps<T extends ValidComponent = "h2"> = KDialogTitleProps<T>;
 export declare function Title<T extends ValidComponent = "h2">(props: PolymorphicProps<T, TitleProps<T>>): JSX.Element;
@@ -8821,8 +8848,8 @@ export type { ComboboxProps, ComboboxClasses, ComboboxOption, ComboboxOptionsCon
 ## ready/command-menu.d.ts
 
 ```ts
-export { CommandDropdown, CommandMenu, CommandPalette, CommandPaletteFooter, useCommandPalette, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
-export type { CommandItem, CommandDropdownProps, CommandMenuProps, CommandPaletteProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
+export { CommandMenu, CommandPalette, CommandPaletteFooter, useCommandPalette, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
+export type { CommandItem, CommandMenuProps, CommandPaletteProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
 export { createCommandPalette } from "../components/CommandMenu/createCommandPalette.js";
 export type { CommandEntry, CommandGroup, CommandPaletteOptions, CommandPalettePage, CommandPaletteState, } from "../components/CommandMenu/createCommandPalette.js";
 ```
@@ -8971,6 +8998,12 @@ export { Pagination, type PaginationProps } from "../components/Pagination/Pagin
 
 ```ts
 export * from "../components/PasswordInput/PasswordInput.js";
+```
+
+## ready/picker.d.ts
+
+```ts
+export { Picker, type PickerContentProps } from "../components/Picker/Picker.js";
 ```
 
 ## ready/popover.d.ts

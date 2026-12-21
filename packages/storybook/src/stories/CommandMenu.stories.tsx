@@ -3,8 +3,6 @@ import { expect, within } from "storybook/test";
 import {
 	Button,
 	type CommandItem,
-	CommandDropdown,
-	PopoverTrigger,
 	CommandMenu,
 	CommandMenuParts,
 	icons,
@@ -219,41 +217,4 @@ export const Open: Story = {
 export const Empty: Story = {
 	tags: ["!autodocs"],
 	render: () => <Ready defaultOpen query="kiwi" />,
-};
-
-export const Dropdown: Story = {
-	render: () => {
-		const projects = Array.from({ length: 40 }, (_, index) => `Project ${index + 1}`);
-		const [current, setCurrent] = createSignal(projects[0]);
-		const [open, setOpen] = createSignal(false);
-		return (
-			<CommandDropdown
-				trigger={
-					<PopoverTrigger as={Button} variant="secondary">
-						{current()}
-					</PopoverTrigger>
-				}
-				open={open()}
-				onOpenChange={setOpen}
-				title="Choose a project"
-				placeholder="Search projects…"
-				items={projects.map(name => ({
-					id: name,
-					label: name,
-					textValue: name,
-					current: name === current(),
-				}))}
-				emptyContent="No projects found"
-				onSelect={item => setCurrent(item.id)}
-			/>
-		);
-	},
-	play: async ({ canvasElement, userEvent }) => {
-		const trigger = within(canvasElement).getByRole("button", { name: "Project 1" });
-		await userEvent.click(trigger);
-		const list = await within(document.body).findByRole("listbox");
-		await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
-		await userEvent.click(within(list).getByRole("option", { name: "Project 2" }));
-		await expect(trigger).toHaveTextContent("Project 2");
-	},
 };
