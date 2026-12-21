@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@solidjs/testing-library";
 import { Button, DropdownPicker } from "../src";
 import { expectDismissed, expectFocus, press } from "./helpers";
 
@@ -81,4 +81,47 @@ it("clears the search after Escape and filters again on reopen", async () => {
 	fireEvent.click(screen.getByRole("option", { name: "CodeUI" }));
 	await expectDismissed(reopened);
 	expect(selected).toEqual(["kit"]);
+});
+
+it.each([
+	["compact", 32],
+	["comfortable", 36],
+	["touch", 40],
+] as const)("aligns search and option columns at %s density", async (density, height) => {
+	render(() => (
+		<DropdownPicker.Root open>
+			<DropdownPicker.Trigger>Currency</DropdownPicker.Trigger>
+			<DropdownPicker.Content
+				data-cui-density={density}
+				title="Currency"
+				options={["EUR", "USD"]}
+				value="USD"
+				onChange={() => {}}
+				renderOption={code => (
+					<>
+						<DropdownPicker.Leading>{code === "EUR" ? "€" : "$"}</DropdownPicker.Leading>
+						<DropdownPicker.ItemLabel>
+							{code === "EUR" ? "Euro" : "US dollar"}
+						</DropdownPicker.ItemLabel>
+						<DropdownPicker.ItemDescription>{code}</DropdownPicker.ItemDescription>
+					</>
+				)}
+			>
+				<DropdownPicker.Search />
+				<DropdownPicker.Listbox />
+			</DropdownPicker.Content>
+		</DropdownPicker.Root>
+	));
+	const input = await screen.findByRole("combobox");
+	await expectFocus(input);
+	const list = within(screen.getByRole("listbox"));
+	const bounds = (text: string) => list.getByText(text).getBoundingClientRect();
+	const icon = input.parentElement!.querySelector("svg")!.getBoundingClientRect();
+	expect(input.getBoundingClientRect().height).toBe(height);
+	for (const row of screen.getAllByRole("option")) {
+		expect(row.getBoundingClientRect().height).toBe(height);
+	}
+	expect(bounds("€").left + bounds("€").width / 2).toBe(icon.left + icon.width / 2);
+	expect(bounds("Euro").left).toBe(input.getBoundingClientRect().left);
+	expect(bounds("EUR").right).toBeCloseTo(bounds("USD").right, 3);
 });

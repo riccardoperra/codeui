@@ -5434,6 +5434,7 @@ export type DropdownPickerContentProps<T> = Pick<ComboboxRootOptions<T, never>, 
     children: JSX.Element;
     class?: string;
     mount?: HTMLElement;
+    "data-cui-density"?: "compact" | "comfortable" | "touch";
 };
 declare function Root(props: Popover.RootProps): JSX.Element;
 declare function Content<T>(props: DropdownPickerContentProps<T>): JSX.Element;

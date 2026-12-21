@@ -53,6 +53,9 @@ export const notes = {
 			default: "document.body",
 			description: "Portal destination for the popover.",
 		},
+		"data-cui-density": {
+			description: "Overrides the density inherited from the portal target.",
+		},
 		class: { description: "Class applied to the popover panel." },
 		children: {
 			description: "Search field, listbox and optional empty message and footer.",

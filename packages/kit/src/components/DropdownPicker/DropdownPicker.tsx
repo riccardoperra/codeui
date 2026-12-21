@@ -21,6 +21,7 @@ export type DropdownPickerContentProps<T> = Pick<
 	children: JSX.Element;
 	class?: string;
 	mount?: HTMLElement;
+	"data-cui-density"?: "compact" | "comfortable" | "touch";
 };
 
 const TitleId = createContext<string>();
@@ -45,6 +46,7 @@ function Content<T>(props: DropdownPickerContentProps<T>) {
 		<Popover.Portal mount={props.mount}>
 			<Popover.Content
 				class={mergeClasses("cui-dropdown-picker-content", props.class)}
+				data-cui-density={props["data-cui-density"]}
 				aria-labelledby={titleId}
 			>
 				<span id={titleId} class="cui-commandmenu-title">
