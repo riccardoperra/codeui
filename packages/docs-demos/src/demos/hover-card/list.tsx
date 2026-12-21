@@ -64,7 +64,7 @@ export default function HoverCardListDemo() {
 	return (
 		<Text as="p">
 			Codex is working on{" "}
-			<HoverCard>
+			<HoverCard shared={false}>
 				<HoverCardTrigger as={Link} href="#tasks">
 					5 tasks
 				</HoverCardTrigger>

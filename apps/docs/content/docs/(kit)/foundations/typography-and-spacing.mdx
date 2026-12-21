@@ -102,16 +102,18 @@ The table shows comfortable density. Most controls default to `sm`. Density adju
 
 Heights round to the nearest 2px. Without an explicit setting, devices with a coarse pointer use touch density. Other devices use comfortable density.
 
-Set the attribute on `<html>` to include menus and popovers that render in a portal under `<body>`. The **Page density** switch in component demos does this until you leave the page.
-
-```html
-<html data-cui-density="compact">
-```
-
-To change only part of a page, set the attribute on a container. A popup mounted outside that container inherits the density of its own parent.
+Set the attribute on a container to change only the controls inside it. The **Demo density** switch affects just the current example, including its popups.
 
 ```tsx
 <div data-cui-density="touch">
   <Button>Continue</Button>
 </div>
+```
+
+A popup mounted outside the container inherits its own parent’s density. To keep it in sync, mount it inside the container or set the same attribute on the popup.
+
+For a page-wide setting, put the attribute on `<html>`. This includes menus and popovers mounted under `<body>`.
+
+```html
+<html data-cui-density="compact">
 ```

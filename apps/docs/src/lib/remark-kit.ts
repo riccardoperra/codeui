@@ -161,7 +161,6 @@ export function remarkKit() {
 		const where = path.relative(docsDir, file.path ?? 'unknown file');
 		let tables: Record<string, { rows: Row[] }> | undefined;
 		const demos = new Set<string>();
-		let hasPageDensity = false;
 		const visit = async (parent: Node) => {
 			const children = parent.children;
 			if (!children) return;
@@ -232,8 +231,6 @@ export function remarkKit() {
 					const name = attribute(node, 'name');
 					const demo = path.join(demosDir, `${name}.tsx`);
 					const density = node.attributes?.some(a => a.name === 'density');
-					if (density && hasPageDensity) throw new Error(`${where}: only one demo can control page density.`);
-					if (density) hasPageDensity = true;
 					if (!name || !existsSync(demo)) throw new Error(`${where}: <SolidDemo name="${name}" /> has no file at packages/docs-demos/src/demos/${name}.tsx.`);
 					if (demos.has(name)) throw new Error(`${where}: <SolidDemo name="${name}" /> appears twice. Hydration needs one name per page.`);
 					demos.add(name);
@@ -246,7 +243,7 @@ export function remarkKit() {
 							parser: 'typescript', printWidth: 80, arrowParens: 'avoid',
 						})).trimEnd();
 						const hint = density
-							? 'Set `data-cui-density` on `<html>` to try `compact`, `comfortable` or `touch` across the page.\n\n'
+							? 'Set `data-cui-density` on the example container to try `compact`, `comfortable` or `touch`. Apply the same value to popups mounted outside it.\n\n'
 							: '';
 						replaceSource(file, node as never, hint + fence(name, source));
 						const code = { type: 'code', lang: 'tsx', meta: `title="${name}.tsx"`, value: source };

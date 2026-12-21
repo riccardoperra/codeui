@@ -43,25 +43,19 @@ export function useSolidDemo(name: string, onMount?: (host: HTMLElement) => void
 const densities = ['compact', 'comfortable', 'touch'] as const;
 type Density = (typeof densities)[number];
 
-function PageDensity() {
+function DemoDensity({ host }: { host: RefObject<HTMLDivElement | null> }) {
   const name = useId();
   const [density, setDensity] = useState<Density>('comfortable');
 
   useEffect(() => {
-    // Portals mount outside the demo, so the control and its popup need a common ancestor.
-    const root = document.documentElement;
-    const previous = root.dataset.cuiDensity;
-    const initial = densities.find(value => value === previous);
-    setDensity(initial ?? (matchMedia('(pointer: coarse)').matches ? 'touch' : 'comfortable'));
-    return () => {
-      if (previous === undefined) delete root.dataset.cuiDensity;
-      else root.dataset.cuiDensity = previous;
-    };
-  }, []);
+    const stage = host.current!;
+    const scale = Number(getComputedStyle(stage).getPropertyValue('--cui-density'));
+    setDensity(scale === 1.125 ? 'touch' : scale === 0.875 ? 'compact' : 'comfortable');
+  }, [host]);
 
   return (
     <div className="demo-density">
-      <span id={name}>Page density</span>
+      <span id={name}>Demo density</span>
       <div role="radiogroup" aria-labelledby={name}>
         {densities.map(value => (
           <label key={value}>
@@ -71,7 +65,7 @@ function PageDensity() {
               value={value}
               checked={density === value}
               onChange={() => {
-                document.documentElement.dataset.cuiDensity = value;
+                host.current!.dataset.cuiDensity = value;
                 setDensity(value);
               }}
             />
@@ -99,9 +93,9 @@ export function SolidDemo({ name, width, backdrop, density }: SolidDemoProps) {
   const demo = useSolidDemo(name);
   return (
     <DemoPreview className="solid-demo-preview" width={width} backdrop={backdrop}>
-      {density && <PageDensity key={name} />}
+      {density && <DemoDensity key={name} host={demo.host.ref} />}
       {demo.hydration}
-      <div {...demo.host} className="solid-demo-stage" />
+      <div key={name} {...demo.host} data-density-demo={density || undefined} className="solid-demo-stage" />
     </DemoPreview>
   );
 }
