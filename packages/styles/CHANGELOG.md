@@ -1,5 +1,16 @@
 # @codeui/styles
 
+## 0.11.0
+
+### Minor Changes
+
+- ba0dd8f: Add the optional Opal palette for light and dark mode. Import `opal.css` from your CodeUI package and set `data-cui-palette="opal"` on the document or a subtree.
+
+### Patch Changes
+
+- Updated dependencies [ba0dd8f]
+  - @codeui/inkstone@0.7.0
+
 ## 0.10.0
 
 ### Minor Changes
