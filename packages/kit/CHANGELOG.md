@@ -1,5 +1,16 @@
 # @codeui/solid
 
+## 0.12.0
+
+### Minor Changes
+
+- db0884d: Add `DropdownPicker` for choosing a value from a searchable popover. Compose the trigger, search field, listbox, empty state, and optional footer.
+
+### Patch Changes
+
+- Updated dependencies [db0884d]
+  - @codeui/styles@0.12.0
+
 ## 0.11.0
 
 ### Minor Changes
