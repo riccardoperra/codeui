@@ -36,7 +36,15 @@ export function LandingShowcase() {
   const code = useRef<HTMLElement>(null);
 
   const selection = custom ? 'custom' : palette === 'obsidian' && resolvedTheme !== 'dark' ? 'inkstone' : palette;
-  const visible = custom ? settings : selection === 'iris' ? iris : inkstone;
+  const presets = {
+    inkstone,
+    obsidian: inkstone,
+    iris,
+    opal: { accent: '#6b60e0', radius: 1 },
+    custom: settings,
+  };
+  const visible = presets[selection];
+  const packaged = selection !== 'inkstone' && selection !== 'custom';
   const { accent, radius } = settings;
   const overrides = useMemo(
     () => ({
@@ -163,7 +171,7 @@ export function LandingShowcase() {
           >
             <h3 id="landing-css-title">Theme CSS</h3>
             <p>
-              {selection === 'obsidian' || selection === 'iris'
+              {packaged
                 ? `Set data-cui-palette="${selection}" on your theme scope.`
                 : selection === 'custom'
                   ? 'Apply this class to your theme scope.'
@@ -176,7 +184,7 @@ export function LandingShowcase() {
               <Link
                 className="landing-link"
                 href={
-                  selection === 'obsidian' || selection === 'iris'
+                  packaged
                     ? `/docs/css/theming#${selection}`
                     : '/docs/foundations/theming#override-tokens-with-plain-css'
                 }
@@ -400,6 +408,12 @@ const paletteCards = [
     id: 'iris',
     name: 'Iris',
     description: 'Lavender in light and dark',
+    swatches: ['var(--cui-surface-panel)', 'var(--cui-surface-input)', 'var(--cui-action-brand-base)'],
+  },
+  {
+    id: 'opal',
+    name: 'Opal',
+    description: 'Cool greys with an indigo accent',
     swatches: ['var(--cui-surface-panel)', 'var(--cui-surface-input)', 'var(--cui-action-brand-base)'],
   },
   {

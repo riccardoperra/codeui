@@ -1,6 +1,7 @@
 /// <reference types="@vitest/browser-playwright" />
 import "@codeui/styles/theme.css";
 import irisCss from "@codeui/styles/iris.css?inline";
+import opalCss from "@codeui/styles/opal.css?inline";
 import obsidianCss from "@codeui/styles/obsidian.css?inline";
 import { cdp } from "vitest/browser";
 import { themeValues } from "../src/foundation/theme-values";
@@ -43,6 +44,8 @@ const inkstone = (mode: "light" | "dark") => ({
 	edge: themeValues.border.island[mode],
 });
 const EXPECTED = {
+	"Opal light": { corners: standardCorners, brand: "#6b60e0", selection: "#6b60e0", page: "#f7f8fa", island: "#eef0f4", field: "#e5e7ee", edge: "#0000" },
+	"Opal dark": { corners: standardCorners, brand: "#6b60e0", selection: "#6b60e0", page: "#222328", island: "#191a1e", field: "#28292e", edge: "#0000" },
 	"Inkstone light": inkstone("light"),
 	"Inkstone dark": inkstone("dark"),
 	Obsidian: { corners: standardCorners, brand: "#0076cf", selection: "#0076cf", page: "#000000", island: "#141414", field: "#292929", edge: "#292929" },
@@ -65,6 +68,7 @@ const dark = 'data-cui-theme="dark"';
 const light = 'data-cui-theme="light"';
 const obsidian = 'data-cui-palette="obsidian"';
 const iris = 'data-cui-palette="iris"';
+const opal = 'data-cui-palette="opal"';
 const probe = 'id="probe"';
 
 const cases: [name: string, markup: string, look: Look][] = [
@@ -78,6 +82,11 @@ const cases: [name: string, markup: string, look: Look][] = [
 	["a light scope inside an Obsidian dark scope", `<div ${dark} ${obsidian}><div ${light} ${probe}></div></div>`, "Inkstone light"],
 	["an Obsidian subtree inside a nested light scope stays light", `<div ${dark}><div ${light}><div ${obsidian} ${probe}></div></div></div>`, "Inkstone light"],
 	["an Obsidian subtree inside a nested dark scope turns black", `<div ${light}><div ${dark}><div ${obsidian} ${probe}></div></div></div>`, "Obsidian"],
+
+	["Opal inside Iris restores standard corners", `<div ${dark} ${iris}><div ${opal} ${probe}></div></div>`, "Opal dark"],
+	["Iris inside Opal restores lavender surfaces", `<div ${light} ${opal}><div ${iris} ${probe}></div></div>`, "Iris light"],
+	["a light scope inside dark Opal", `<div ${dark} ${opal}><div ${light} ${probe}></div></div>`, "Opal light"],
+	["a dark scope inside light Opal", `<div ${light} ${opal}><div ${dark} ${probe}></div></div>`, "Opal dark"],
 
 	["a dark scope that picks Iris", `<div ${dark} ${iris}></div>`, "Iris dark"],
 	["a light scope that picks Iris", `<div ${light} ${iris}></div>`, "Iris light"],
@@ -104,8 +113,8 @@ const cases: [name: string, markup: string, look: Look][] = [
 ];
 
 describe.each([
-	["Obsidian loaded first", [obsidianCss, irisCss]],
-	["Iris loaded first", [irisCss, obsidianCss]],
+	["Obsidian loaded first", [obsidianCss, irisCss, opalCss]],
+	["Opal loaded first", [opalCss, irisCss, obsidianCss]],
 ])("%s", (_, sheets) => {
 	const styles = sheets.map(css => {
 		const style = document.createElement("style");
@@ -143,6 +152,23 @@ describe.each([
 		}
 	});
 
+	it.each(["dark", "light"])("limits Opal status colours to its own %s scope", mode => {
+		const host = document.createElement("div");
+		host.dataset.cuiTheme = mode;
+		host.innerHTML = `<section ${opal}><div ${iris}></div></section>`;
+		document.body.append(host);
+		const status = (element: Element) => {
+			const style = getComputedStyle(element);
+			return ["caution", "success", "danger"].map(role => style.getPropertyValue(`--cui-action-${role}-base`).trim());
+		};
+		const section = host.firstElementChild!;
+		const colours = status(section);
+		const nested = status(section.firstElementChild!);
+		host.remove();
+		expect(colours).toEqual(["#de83a1", "#a8cb60", "#bf4645"]);
+		expect(nested).toEqual([themeValues.action.caution.base, themeValues.action.success.base, themeValues.action.danger.base]);
+	});
+
 	it.each(cases)("%s", (_, markup, look) => {
 		expect(render(markup)).toEqual(EXPECTED[look]);
 	});
@@ -157,6 +183,9 @@ describe.each([
 			["data-cui-palette", "obsidian", "Obsidian"],
 			["data-cui-palette", "iris", "Iris dark"],
 			["data-cui-theme", "light", "Iris light"],
+			["data-cui-palette", "opal", "Opal light"],
+			["data-cui-theme", "dark", "Opal dark"],
+			["data-cui-theme", "light", "Opal light"],
 			["data-cui-palette", "obsidian", "Inkstone light"],
 			["data-cui-theme", "dark", "Obsidian"],
 			["data-cui-palette", null, "Inkstone dark"],
@@ -171,8 +200,8 @@ describe.each([
 	});
 
 	describe.each([
-		["dark", { obsidian: "Obsidian", iris: "Iris dark", none: "Inkstone dark" }],
-		["light", { obsidian: "Inkstone light", iris: "Iris light", none: "Inkstone light" }],
+		["dark", { obsidian: "Obsidian", iris: "Iris dark", opal: "Opal dark", none: "Inkstone dark" }],
+		["light", { obsidian: "Inkstone light", iris: "Iris light", opal: "Opal light", none: "Inkstone light" }],
 	] as const)("without a theme scope, in system %s mode", (scheme, looks) => {
 		const root = document.documentElement;
 		beforeAll(() =>
@@ -183,14 +212,14 @@ describe.each([
 		afterAll(() => cdp().send("Emulation.setEmulatedMedia", { features: [] }));
 		afterEach(() => root.removeAttribute("data-cui-palette"));
 
-		it.each(["obsidian", "iris"] as const)("the root picks %s", palette => {
+		it.each(["obsidian", "iris", "opal"] as const)("the root picks %s", palette => {
 			expect(read(root)).toEqual(EXPECTED[looks.none]);
 			root.setAttribute("data-cui-palette", palette);
 			expect(read(root)).toEqual(EXPECTED[looks[palette]]);
 			expect(render("<p></p>")).toEqual(EXPECTED[looks[palette]]);
 		});
 
-		it.each(["obsidian", "iris"] as const)("a subtree picks %s", palette => {
+		it.each(["obsidian", "iris", "opal"] as const)("a subtree picks %s", palette => {
 			expect(render(`<div data-cui-palette="${palette}"><p ${probe}></p></div>`)).toEqual(EXPECTED[looks[palette]]);
 			expect(read(root)).toEqual(EXPECTED[looks.none]);
 		});

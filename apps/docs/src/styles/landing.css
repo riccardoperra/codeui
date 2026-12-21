@@ -110,7 +110,7 @@
 
 .landing-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr) max-content;
+  grid-template-columns: minmax(0, 410px) minmax(0, 1fr) max-content;
   align-items: center;
   gap: var(--cui-space-3);
   margin-bottom: var(--cui-island-gap, var(--cui-space-2));
@@ -120,7 +120,8 @@
 
 .landing-theme-choices {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max-content, 1fr);
   gap: var(--cui-space-1);
   min-inline-size: 0;
   margin: 0;
@@ -487,13 +488,16 @@
   }
 }
 
-@container (max-width: 760px) {
+@container (max-width: 840px) {
   .landing-toolbar {
     grid-template-columns: minmax(0, 1fr) max-content;
   }
   .landing-theme-choices {
     grid-column: 1 / -1;
   }
+}
+
+@container (max-width: 760px) {
   .landing-flow {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -514,5 +518,12 @@
 
   .landing-css-trigger {
     justify-self: start;
+  }
+}
+
+@container (max-width: 320px) {
+  .landing-theme-choices {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

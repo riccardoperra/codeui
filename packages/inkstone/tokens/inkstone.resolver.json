@@ -49,6 +49,19 @@
           {
             "$ref": "./iris-dark.tokens.json"
           }
+        ],
+        "opal-dark": [
+          {
+            "$ref": "./dark.tokens.json"
+          },
+          {
+            "$ref": "./opal-dark.tokens.json"
+          }
+        ],
+        "opal-light": [
+          {
+            "$ref": "./opal-light.tokens.json"
+          }
         ]
       }
     }

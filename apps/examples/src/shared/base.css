@@ -1,6 +1,7 @@
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 @import "@codeui/solid/iris.css";
 @import "@codeui/solid/obsidian.css";
+@import "@codeui/solid/opal.css";
 
 /* The kit's family name is "Inter var", so the face is declared under that name. */
 @font-face {

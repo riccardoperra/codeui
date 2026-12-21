@@ -5,6 +5,7 @@
 @import '@codeui/docs-demos/style.css';
 @import '@codeui/styles/table.css';
 @import '@codeui/styles/iris.css';
+@import '@codeui/styles/opal.css';
 @import '@codeui/styles/obsidian.css';
 @import '../../.generated/inkstone-docs.css';
 @import './inkstone.css';
@@ -128,6 +129,13 @@ html > body[data-scroll-locked] {
 .html-source .html-attr { --shiki-light: #6f42c1; --shiki-dark: #b392f0; }
 .html-source .html-value { --shiki-light: #032f62; --shiki-dark: #9ecbff; }
 .html-source .html-comment { --shiki-light: #6a737d; --shiki-dark: #959da5; }
+
+[data-cui-palette='opal'] .html-source {
+  .html-tag { --shiki-light: var(--color-fd-primary); --shiki-dark: var(--color-fd-primary); }
+  .html-attr { --shiki-light: #066386; --shiki-dark: #71cdfc; }
+  .html-value { --shiki-light: var(--cui-docs-code-string); --shiki-dark: var(--cui-docs-code-string); }
+  .html-comment { --shiki-light: var(--cui-text-muted); --shiki-dark: var(--cui-text-muted); }
+}
 
 .docs-select {
   position: relative;

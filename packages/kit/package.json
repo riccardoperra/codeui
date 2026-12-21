@@ -89,6 +89,7 @@
 		"./docs/*": "./docs/*",
 		"./obsidian.css": "./dist/obsidian.css",
 		"./iris.css": "./dist/iris.css",
+		"./opal.css": "./dist/opal.css",
 		"./tokens": {
 			"solid": {
 				"types": "./dist/types/tokens.d.ts",

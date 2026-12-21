@@ -117,6 +117,10 @@ Use [Island](/docs/components/island) for each panel. Its inner edge uses `--cui
 
 [Iris](/docs/css/theming#iris) uses a pale lavender page in light mode and muted violet in dark mode. In both modes the islands sit below the page, as they do in Inkstone. In dark mode, the page is `#1d1b28` and the islands are `#12111b`. Neutral controls get lighter on hover and lighter again when pressed. In light mode, each step gets darker. Violet marks focus and primary actions. The primary fill is `#7c60de` in both modes.
 
+## Opal, the cool grey palette
+
+[Opal](/docs/css/theming#opal) adapts [Blume by chrislaupama](https://t3themes.com/themes/blume/) to Inkstone. In dark mode, the page is `#222328` and the islands are `#191a1e`. In light mode, the page is `#f7f8fa` and the islands are `#eef0f4`. Indigo marks focus and primary actions. The primary fill is `#6b60e0` in both modes. Gosfuig generates the intermediate shades between the colours fixed in `inkstone.palette.json`.
+
 <HtmlDemo name="theming/palettes" />
 
 ## Text has two working tones
@@ -190,7 +194,7 @@ The hover, active, soft, focus and selection colours follow `--cui-action-brand-
 
 Danger, caution and success mark states the user must notice: an error, a destructive confirmation, a failed export. They do not decorate anything and are not used to label categories. Danger fills only the confirm button of a destructive dialog, and an error always pairs its colour with an icon.
 
-Toghen resolves the status tokens from the Gosfuig ramps. Danger uses red, caution uses orange, and success uses green. Each fill uses step `500` at rest, `600` on hover, and `700` when active. Error text uses `red.600` in Light and `red.300` in Dark to keep at least 4.5:1 contrast on a field.
+Toghen resolves the status tokens from the Gosfuig ramps. Opal uses coral for danger, rose for caution, and lime for success. The other palettes use red, orange, and green. In Inkstone, each fill uses step `500` at rest, `600` on hover, and `700` when active. Error text uses `red.600` in Light and `red.300` in Dark to keep at least 4.5:1 contrast on a field.
 
 When you override a status `base` token, its hover and active colours follow through CSS relative colours.
 

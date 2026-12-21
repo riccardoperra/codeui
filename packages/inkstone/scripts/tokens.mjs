@@ -17,8 +17,15 @@ const controlDensities = {
 export const palettes = {
 	obsidian: { dark: "obsidian" },
 	iris: { light: "iris-light", dark: "iris-dark" },
+	opal: { light: "opal-light", dark: "opal-dark" },
 };
-const sharedPaletteTokens = ["action.brand.base", "radius.scale"];
+const sharedPaletteTokens = [
+	"action.brand.base",
+	"action.danger.base",
+	"action.caution.base",
+	"action.success.base",
+	"radius.scale",
+];
 
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 const cssName = keys =>

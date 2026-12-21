@@ -80,6 +80,17 @@ function checkIris(path, value) {
 	else if (path === "accent.focus") assert.match(value, /^\{palette\.violet\.\d+\}$/);
 	else assert.match(value, /^\{palette\.iris\.\d+\}$/, `Iris ${path} uses the iris ramp`);
 }
+function checkOpal(path, value) {
+	const family = {
+		"action.brand.base": "periwinkle",
+		"accent.focus": "periwinkle",
+		"action.caution.base": "rose",
+		"action.success.base": "lime",
+		"action.danger.base": "coral",
+		"text.danger": "coral",
+	}[path] ?? "opal";
+	assert(value.startsWith(`{palette.${family}.`), `Opal ${path} uses the ${family} ramp`);
+}
 const sources = {
 	obsidian: (path, value) =>
 		typeof value === "string"
@@ -87,9 +98,14 @@ const sources = {
 			: assert.equal(value.hex, obsidianShades[path], `obsidian ${path} must use an approved island shade`),
 	"iris-light": checkIris,
 	"iris-dark": checkIris,
+	"opal-light": checkOpal,
+	"opal-dark": checkOpal,
 };
-/** Obsidian raises its islands above a black page; Iris carves them like Inkstone. `depth` is the least island-to-page contrast. */
-const islands = { obsidian: { raised: true, depth: 1.13 }, iris: { raised: false, depth: 1.05 } };
+const islands = {
+	obsidian: { raised: true, depth: 1.13 },
+	iris: { raised: false, depth: 1.05 },
+	opal: { raised: false, depth: 1.05 },
+};
 const surfaces = { page: "surface-panel", island: "surface-canvas", group: "surface-group", inset: "surface-inset", field: "surface-input", floating: "surface-dialog", hover: "surface-field-hover" };
 const everywhere = Object.keys(surfaces);
 const resting = ["page", "island", "group", "inset", "field"];
@@ -150,5 +166,5 @@ for (const [name, contexts] of Object.entries(palettes)) {
 const pkg = JSON.parse(await read("@codeui/inkstone/package.json"));
 assert.equal(pkg.dependencies, undefined);
 assert.equal(pkg.peerDependencies, undefined);
-console.log(`Verified Inkstone theme CSS, the ${Object.keys(palettes).join(" and ")} palettes, standalone token data, and ESM/CJS exports.`);
+console.log(`Verified Inkstone theme CSS, the ${Object.keys(palettes).join(", ")} palettes, standalone token data, and ESM/CJS exports.`);
 console.log(measured.join("\n"));

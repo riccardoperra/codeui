@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { ThemeSwitch, type ThemeSwitchProps } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { DocsSelect } from '@/components/docs-select';
 
-const palettes = { inkstone: 'Inkstone', obsidian: 'Obsidian', iris: 'Iris' };
+const palettes = { inkstone: 'Inkstone', obsidian: 'Obsidian', iris: 'Iris', opal: 'Opal' };
 export type Palette = keyof typeof palettes;
 
 /** The examples app keeps the palette under the same key, so a visitor keeps it between the two. */
@@ -11,7 +11,7 @@ export const paletteKey = 'palette';
 const root = () => document.documentElement;
 function read(): Palette {
   const value = root().getAttribute('data-cui-palette');
-  return value === 'obsidian' || value === 'iris' ? value : 'inkstone';
+  return value === 'obsidian' || value === 'iris' || value === 'opal' ? value : 'inkstone';
 }
 const isDark = () => root().classList.contains('dark');
 /** Fumadocs marks dark mode with the `dark` class; the palette is `data-cui-palette`. */

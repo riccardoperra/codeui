@@ -32,7 +32,7 @@ import { type SectionId, usePulse } from "./pulse";
 /** The command menu lists the same sections. `terms` is what the search field matches. */
 export const sections: { id: SectionId; name: string; icon: () => JSX.Element; terms: string }[] = [
 	{ id: "general", name: "General", icon: () => <SlidersHorizontal size={16} />, terms: "workspace name week starts on compare previous range" },
-	{ id: "appearance", name: "Appearance", icon: () => <PaletteIcon size={16} />, terms: "theme dark light palette inkstone obsidian iris" },
+	{ id: "appearance", name: "Appearance", icon: () => <PaletteIcon size={16} />, terms: "theme dark light palette inkstone obsidian iris opal" },
 	{ id: "notifications", name: "Notifications", icon: () => <Bell size={16} />, terms: "email weekly digest alerts signup trial payment cancellation" },
 	{ id: "members", name: "Members", icon: () => <Users size={16} />, terms: "invite people role admin owner remove" },
 ];

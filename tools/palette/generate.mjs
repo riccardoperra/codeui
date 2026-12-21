@@ -26,13 +26,15 @@ const docsThemes = {
 	obsidian: { selector: ":root.dark[data-cui-palette=obsidian]", dark: true },
 	"iris-light": { selector: ":root:not(.dark)[data-cui-palette=iris]", dark: false },
 	"iris-dark": { selector: ":root.dark[data-cui-palette=iris]", dark: true },
+	"opal-light": { selector: ":root:not(.dark)[data-cui-palette=opal]", dark: false, codeString: ["lime", "750"] },
+	"opal-dark": { selector: ":root.dark[data-cui-palette=opal]", dark: true, codeString: ["lime", "300"] },
 };
 
 function docsCss() {
 	assert.deepEqual(Object.keys(docsThemes), Object.keys(themes), "Every theme has a docs selector");
 	return colourCss(
 		Object.entries(themes).map(([theme, roles]) => {
-			const { selector, dark } = docsThemes[theme];
+			const { selector, dark, codeString } = docsThemes[theme];
 			const text = roles["text.default"];
 			const [brand] = roles["action.brand.base"];
 			const link = [brand, dark ? "300" : "700"];
@@ -72,6 +74,7 @@ function docsCss() {
 					"--color-fd-accent-foreground": text,
 					"--color-fd-ring": roles["accent.focus"],
 					"--cui-docs-action-brand-base": roles["action.brand.base"],
+					...(codeString && { "--cui-docs-code-string": codeString }),
 					"--cui-docs-action-brand-hover": [brand, "600"],
 					"--cui-docs-action-brand-active": [brand, "700"],
 				},
