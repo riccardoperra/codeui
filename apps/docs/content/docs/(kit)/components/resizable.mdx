@@ -8,16 +8,16 @@ description: Panels in a row or a column, split by handles the user drags to res
 Use Resizable when the user decides how much room two areas get: a sidebar next to a conversation, an editor over a console.
 The user drags a handle, or focuses it and uses the arrow keys.
 
-## When to choose another component
-
-- [Stack](/docs/components/stack) lays out fixed areas. Use it when the sizes are yours to choose, not the user's.
-- [Sheet](/docs/components/sheet) is the side panel on a phone. Resizing needs a fine pointer or a keyboard, so swap to a sheet at 768px and below.
-
 ## Live demo
 
 <SolidDemo name="resizable/basic" />
 
 Put `ResizablePanel`s in `Resizable`, with a `ResizableHandle` between each pair. Give the root a size: a height for a row, and both a width and a height for a column.
+
+## When to choose another component
+
+- [Stack](/docs/components/stack) lays out fixed areas. Use it when the sizes are yours to choose, not the user's.
+- [Sheet](/docs/components/sheet) is the side panel on a phone. Resizing needs a fine pointer or a keyboard, so swap to a sheet at 768px and below.
 
 ## Anatomy
 

@@ -32,8 +32,8 @@ const todo = text => {
 /** The component page template. Order and wording follow the docs plan, section 2. */
 const componentSections = [
 	['When to use', 'One short paragraph: the job this component does in an app.'],
+	['Live demo', 'Render packages/docs-demos/src/demos/PAGE/basic.tsx with <SolidDemo name="PAGE/basic" />. Add the density flag to one demo if its controls respond to data-cui-density. View code shows the source.'],
 	['When to choose another component', 'Name the nearest alternatives and the deciding difference, such as Select versus Combobox.'],
-	['Live demo', 'Add packages/docs-demos/src/demos/PAGE/basic.tsx and render it with a SolidDemo named PAGE/basic. The build prints the demo source under it.'],
 	['Anatomy', 'Table with columns Export, Renders, `classes` key, `data-cui`, Role. Root and Portal without DOM get none. Copy data-cui names from the source, never derive them from export names.'],
 	['Variants', 'One named demo per variant axis or distinct mode, each a SolidDemo named PAGE/AXIS. Use a size gallery, not every combination.'],
 	['States', 'Only the states this component supports: disabled, readOnly, required, invalid, empty, loading, selected, open, controlled. Never invent states for presentational components.'],

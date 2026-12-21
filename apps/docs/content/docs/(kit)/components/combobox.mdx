@@ -5,7 +5,13 @@ description: "A text input that filters a list of options as the user types."
 
 ## When to use
 
-Use `Combobox` when the user picks one value from a list that is too long to scan, such as the snippet language or the editor font. The user types a few letters, the list narrows, and Enter selects.
+Use `Combobox` to choose a value by typing into a field. The list narrows as you type. Selecting an option puts its label in the field.
+
+## Live demo
+
+Try typing `script` at each density. The field and the matching rows share the same height at the default size.
+
+<SolidDemo name="combobox/basic" density />
 
 ## When to choose another component
 
@@ -13,12 +19,9 @@ Use `Combobox` when the user picks one value from a list that is too long to sca
 | --- | --- | --- |
 | [Select](/docs/components/select) | The list is short and the user knows the names. | A button opens the list. No typing. Supports multiple selection. |
 | `Combobox` | The list is long enough to need search. | A text input filters the list and holds one value. |
+| [DropdownPicker](/docs/components/dropdown-picker) | People need search only while choosing. | A button opens a list with a search field inside it. |
 | [Listbox](/docs/components/listbox) | The options stay visible on the page. | No input, no trigger, and no popover. |
 | [CommandMenu](/docs/components/command-menu) | The user searches for an action to run, such as Export as PNG. | A dialog that runs a command and keeps no value. |
-
-## Live demo
-
-<SolidDemo name="combobox/basic" />
 
 ## Anatomy
 

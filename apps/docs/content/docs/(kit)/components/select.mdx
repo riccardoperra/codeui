@@ -5,7 +5,15 @@ description: "A button that opens a list of options and shows the chosen one."
 
 ## When to use
 
-Use `Select` when the user picks from a list of options they know by name, such as the editor font, the export format, or the pixel ratio. The list fits on screen without search.
+Use `Select` when people can choose from a list without searching. The trigger shows the current selection and opens the list.
+
+## Live demo
+
+Change the density, then open the list. The trigger and its options resize together.
+
+<SolidDemo name="select/basic" density />
+
+Use a visible `label` or set `aria-label` for the trigger. Pass `value` and `onChange` to control the selection. A cleared single selection yields `null`. With `multiple`, the selected values are an array. For object options, see [`createSelectOptions`](#object-options-with-createselectoptions).
 
 ## When to choose another component
 
@@ -13,17 +21,12 @@ Use `Select` when the user picks from a list of options they know by name, such 
 | --- | --- | --- |
 | `Select` | The user picks one or more values from a short list. | A button opens a list. No typing. |
 | [Combobox](/docs/components/combobox) | The list is long enough that the user wants to search it. | A text input filters the list as the user types. |
+| [DropdownPicker](/docs/components/dropdown-picker) | People need search only while choosing. | A button opens a list with a search field inside it. |
 | [Listbox](/docs/components/listbox) | The options stay visible on the page, such as a sidebar list. | No trigger and no popover. |
 | [CommandMenu](/docs/components/command-menu) | The user runs an action, such as Export as PNG. | A dialog that runs a command and keeps no value. |
 | [SegmentedControl](/docs/components/segmented-control) | There are two to four short options. | All options are visible at once. |
 
 Inkstone puts Select after segmented controls, switches, and option cards. Inside a modal dialog, prefer those controls over Select. See [Choosing a control](/docs/design/patterns).
-
-## Live demo
-
-<SolidDemo name="select/basic" />
-
-Use a visible `label` or set `aria-label` for the trigger. Pass `value` and `onChange` to control the selection. A cleared single selection yields `null`. With `multiple`, the selected values are an array. For object options, see [`createSelectOptions`](#object-options-with-createselectoptions).
 
 ## Anatomy
 

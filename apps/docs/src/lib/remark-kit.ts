@@ -161,6 +161,7 @@ export function remarkKit() {
 		const where = path.relative(docsDir, file.path ?? 'unknown file');
 		let tables: Record<string, { rows: Row[] }> | undefined;
 		const demos = new Set<string>();
+		let hasPageDensity = false;
 		const visit = async (parent: Node) => {
 			const children = parent.children;
 			if (!children) return;
@@ -230,6 +231,9 @@ export function remarkKit() {
 				if (node.type === 'mdxJsxFlowElement' && node.name === 'SolidDemo') {
 					const name = attribute(node, 'name');
 					const demo = path.join(demosDir, `${name}.tsx`);
+					const density = node.attributes?.some(a => a.name === 'density');
+					if (density && hasPageDensity) throw new Error(`${where}: only one demo can control page density.`);
+					if (density) hasPageDensity = true;
 					if (!name || !existsSync(demo)) throw new Error(`${where}: <SolidDemo name="${name}" /> has no file at packages/docs-demos/src/demos/${name}.tsx.`);
 					if (demos.has(name)) throw new Error(`${where}: <SolidDemo name="${name}" /> appears twice. Hydration needs one name per page.`);
 					demos.add(name);
@@ -241,8 +245,18 @@ export function remarkKit() {
 						const source = (await format(readFileSync(demo, 'utf8'), {
 							parser: 'typescript', printWidth: 80, arrowParens: 'avoid',
 						})).trimEnd();
-						replaceSource(file, node as never, fence(name, source));
-						children.splice(i + 1, 0, { type: 'code', lang: 'tsx', meta: `title="${name}.tsx"`, value: source });
+						const hint = density
+							? 'Set `data-cui-density` on `<html>` to try `compact`, `comfortable` or `touch` across the page.\n\n'
+							: '';
+						replaceSource(file, node as never, hint + fence(name, source));
+						const code = { type: 'code', lang: 'tsx', meta: `title="${name}.tsx"`, value: source };
+						children.splice(i + 1, 0, where.includes(path.join('(kit)', 'components')) ? {
+							type: 'mdxJsxFlowElement', name: 'details', attributes: [],
+							children: [
+								{ type: 'mdxJsxFlowElement', name: 'summary', attributes: [], children: [{ type: 'text', value: 'View code' }] },
+								code,
+							],
+						} : code);
 						i++;
 					}
 					continue;

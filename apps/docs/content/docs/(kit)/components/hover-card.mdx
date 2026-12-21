@@ -10,16 +10,16 @@ It opens when the pointer rests on the trigger, when the trigger gets keyboard f
 
 A hover card is supplementary. Never put the only path to an action or to information inside it. The card never takes focus, so a keyboard user cannot reach a button inside it. Keep the same details reachable from the page the link opens.
 
-## When to choose another component
-
-- [Tooltip](/docs/components/tooltip) names a control in a few words. A hover card holds a few lines of rich content.
-- [Popover](/docs/components/popover) opens on click, takes focus, and can hold buttons and fields. Use it when the user has to act on the content.
-
 ## Live demo
 
 <SolidDemo name="hover-card/basic" />
 
 Put `HoverCardTrigger` and `HoverCardContent` in `HoverCard`. Hover the link, or move focus to it with Tab.
+
+## When to choose another component
+
+- [Tooltip](/docs/components/tooltip) names a control in a few words. A hover card holds a few lines of rich content.
+- [Popover](/docs/components/popover) opens on click, takes focus, and can hold buttons and fields. Use it when the user has to act on the content.
 
 ## Anatomy
 
@@ -82,7 +82,9 @@ A hover card inside the content of another one gets a surface of its own, withou
 
 ### List of entries
 
-<SolidDemo name="hover-card/list" />
+Choose a density, then hover over **5 tasks** or focus the link to compare row heights.
+
+<SolidDemo name="hover-card/list" density />
 
 Use `HoverCardList` and `HoverCardItem` to list tasks, files or members. Each entry is one line: a state icon, a short identifier, then the title, truncated. Show nesting with `depth`, which indents the entry 16px per level, not with tree lines. Drop a prefix every entry shares. A finished entry shows no icon, and the icon slot stays so the identifiers line up.
 

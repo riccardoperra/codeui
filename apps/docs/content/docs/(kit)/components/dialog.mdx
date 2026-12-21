@@ -8,21 +8,21 @@ description: A modal window over the page, for a decision that blocks the user.
 Use a dialog for settings, or for a decision the user must make before they continue, such as deleting a snippet.
 The dialog traps focus, puts a scrim behind the panel, and returns focus to the opener when it closes.
 
+## Live demo
+
+<SolidDemo name="dialog/basic" density />
+
+`Dialog` renders the overlay, the panel, and a header with the title and a close button.
+Provide your own trigger and control the dialog with `open` and `onOpenChange`.
+Put the body in `DialogPanelContent` and the actions in `DialogPanelFooter`. Close and Confirm sit on the right.
+Pass `icon` to place a decorative icon before the title.
+
 ## When to choose another component
 
 - [Popover](/docs/components/popover) picks a value for one row. It has no scrim and does not block the page.
 - [Sheet](/docs/components/sheet) holds a panel on a phone.
 - [Command menu](/docs/components/command-menu) finds an action by name.
 - For an action the user can undo, skip the dialog. Run the action and offer undo in a [toast](/docs/components/toast).
-
-## Live demo
-
-<SolidDemo name="dialog/basic" />
-
-`Dialog` renders the overlay, the panel, and a header with the title and a close button.
-Provide your own trigger and control the dialog with `open` and `onOpenChange`.
-Put the body in `DialogPanelContent` and the actions in `DialogPanelFooter`. Close and Confirm sit on the right.
-Pass `icon` to place a decorative icon before the title.
 
 ## Anatomy
 

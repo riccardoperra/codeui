@@ -7,15 +7,15 @@ description: "Settings rows with a label, a description, and a control, grouped 
 
 Use `SettingsRow` for one preference in a settings dialog or panel: a title, a one-line description, and the control that changes it. Use `SettingsGroup` to put related rows under one heading on one island, as in a settings dialog's Interface, Colours, and Sidebar groups.
 
+## Live demo
+
+<SolidDemo name="settings-row/basic" density />
+
+`SettingsGroup` renders a heading and an island. Each `SettingsRow` puts its label and description on the left and its control on the right. Pass the control as a function child to receive the `aria-labelledby` and `aria-describedby` props that connect the row text to the control.
+
 ## When to choose another component
 
 Use a field's own `label` and `description` when the field stands alone in a form, as in [TextField](/docs/components/text-field) or [Switch](/docs/components/switch). Use [OptionCard](/docs/components/option-card) inside a wide row when a preview helps people choose. Settings navigation, search, and deep links belong to your app. The kit has no section component.
-
-## Live demo
-
-<SolidDemo name="settings-row/basic" />
-
-`SettingsGroup` renders a heading and an island. Each `SettingsRow` puts its label and description on the left and its control on the right. Pass the control as a function child to receive the `aria-labelledby` and `aria-describedby` props that connect the row text to the control.
 
 ## Anatomy
 

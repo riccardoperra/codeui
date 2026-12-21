@@ -90,4 +90,28 @@ Fields, buttons and other controls with a `size` prop take their height from `--
 | `md` | `--cui-control-height-md` | `44px` |
 | `lg` | `--cui-control-height-lg` | `52px` |
 
-The table shows comfortable density. Controls default to `sm`. Comfortable is the default density. Compact multiplies heights by 0.875, and touch multiplies them by 1.125. Heights round to the nearest 2px. A coarse pointer selects touch density automatically. Set `data-cui-density="compact|comfortable|touch"` on an element to set density for its subtree. Font sizes stay tied to the control size.
+## Density
+
+The table shows comfortable density. Most controls default to `sm`. Density adjusts their height without changing the `size` prop.
+
+| `data-cui-density` | Scale | Default `sm` height |
+| --- | --- | --- |
+| `compact` | 0.875 | 32px |
+| `comfortable` | 1 | 36px |
+| `touch` | 1.125 | 40px |
+
+Heights round to the nearest 2px. Without an explicit setting, devices with a coarse pointer use touch density. Other devices use comfortable density.
+
+Set the attribute on `<html>` to include menus and popovers that render in a portal under `<body>`. The **Page density** switch in component demos does this until you leave the page.
+
+```html
+<html data-cui-density="compact">
+```
+
+To change only part of a page, set the attribute on a container. A popup mounted outside that container inherits the density of its own parent.
+
+```tsx
+<div data-cui-density="touch">
+  <Button>Continue</Button>
+</div>
+```

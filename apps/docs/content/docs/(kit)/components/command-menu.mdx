@@ -1,31 +1,33 @@
 ---
 title: "CommandMenu"
-description: "A searchable palette of commands opened from the keyboard."
+description: "A searchable palette for finding and running actions."
 ---
 
 ## When to use
 
-Use `CommandMenu` to let people find any action, setting, or option by name and run it from the keyboard. An app has one command menu. It lists every visible action and setting, read from the same data as the controls that own them. The highlight previews a choice on the content, Enter applies it, and Escape restores what was there before.
-
-## When to choose another component
-
-- Choose [`Combobox`](/docs/components/combobox) to pick a value for one field in a form. It stays in place and keeps a selected value. `CommandMenu` floats over the app and keeps no value.
-- Choose [`DropdownMenu`](/docs/components/dropdown-menu) for a short list of actions anchored to a button, where search adds nothing.
-- Choose [`Dialog`](/docs/components/dialog) for settings or a decision that blocks. `CommandMenu` has no scrim and no buttons.
+Use `CommandMenu` to find and run actions by name. Open it from a button or a keyboard shortcut. You can preview the highlighted choice before applying it.
 
 ## Live demo
 
-<SolidDemo name="command-menu/basic" />
+Open **Change theme** and type `dr` to find Dracula. Search and result rows are 36px in compact, 40px in comfortable and 44px in touch density.
 
-The demo is a theme picker. Move the highlight with the arrow keys or the pointer and the snippet above previews that theme. Press Enter or click to apply it. Press Escape or click outside to close the menu and get the applied theme back.
+<SolidDemo name="command-menu/basic" density />
 
-Three callbacks make the preview work:
+Use the arrow keys or move the pointer to preview a theme. Press Enter to apply it or Escape to restore the previous theme.
+
+The preview uses three callbacks.
 
 - `onHighlightChange` runs each time the highlight moves, with the item under it. The demo shows that theme.
 - `onBeforeClose` runs first on every close. The demo ends the preview there.
 - `onSelect` runs only on Enter or a click, after the menu has closed. The demo applies the theme there.
 
 `onCancel` runs after `onBeforeClose` when the menu closes without a selection. That covers Escape, a click outside, and the app setting `open` to `false`. Use it to revert work that `onBeforeClose` does not cover, or to report that nothing changed.
+
+## When to choose another component
+
+- Choose [`Combobox`](/docs/components/combobox) to pick a value for one field in a form. It stays in place and keeps a selected value. `CommandMenu` floats over the app and keeps no value.
+- Choose [`DropdownMenu`](/docs/components/dropdown-menu) for a short list of actions anchored to a button, where search adds nothing.
+- Choose [`Dialog`](/docs/components/dialog) for settings or a decision that blocks. `CommandMenu` has no scrim and no buttons.
 
 ## Add pages and action sources
 

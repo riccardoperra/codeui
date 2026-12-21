@@ -8,18 +8,18 @@ description: A floating panel anchored to a trigger, for short content and quick
 Use a popover to pick a value for one row or to show short, interactive content next to the control that opened it.
 It has no scrim and does not block the page. Focus moves into the panel and returns to the trigger on close.
 
+## Live demo
+
+<SolidDemo name="popover/basic" density />
+
+`Popover` holds the open state. `PopoverTrigger` opens it. `PopoverContent` portals the panel and renders the optional title and description above its children.
+
 ## When to choose another component
 
 - [Tooltip](/docs/components/tooltip) names a control. It holds text only and cannot take focus.
 - [DropdownMenu](/docs/components/dropdown-menu) lists actions. Use it when each row runs a command.
 - [Dialog](/docs/components/dialog) holds settings or a decision that blocks the page.
 - [Select](/docs/components/select) picks one value from a list known by name.
-
-## Live demo
-
-<SolidDemo name="popover/basic" />
-
-`Popover` holds the open state. `PopoverTrigger` opens it. `PopoverContent` portals the panel and renders the optional title and description above its children.
 
 ## Anatomy
 

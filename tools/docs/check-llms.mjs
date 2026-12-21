@@ -61,6 +61,8 @@ if (page) {
 	// Draft pages may still hold authored TypeTables. Each lane's --page run fails on them.
 	console.log(`info ${leaks(full.body)} unexpanded tags left in /llms-full.txt, from draft pages`);
 
+	const picker = await get('/docs/components/dropdown-picker.md');
+	check(picker.body.includes('data-cui-density') && picker.body.includes('<DropdownPicker.Root>'), 'DropdownPicker Markdown includes density guidance and the full demo source');
 	await checkPage('components/badge');
 	await checkPage('components/dialog');
 	await checkPage('design/color');
