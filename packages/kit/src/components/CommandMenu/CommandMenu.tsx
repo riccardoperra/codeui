@@ -6,6 +6,7 @@ import {
 	createSignal,
 	createUniqueId,
 	For,
+	omit,
 	Show,
 	untrack,
 	useContext,
@@ -22,6 +23,7 @@ import {
 } from "./createCommandPalette";
 import { NextIcon } from "../../icons/NextIcon";
 import { CheckIcon } from "../../icons/CheckIcon";
+import * as Popover from "../../parts/popover";
 import * as P from "../../parts/command-menu";
 import { mergeClasses } from "../../utils/css";
 
@@ -272,9 +274,47 @@ export function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>) {
 	return <Menu {...props} />;
 }
 
+export type CommandDropdownProps<T extends CommandItem> = Pick<
+	CommandMenuProps<T>,
+	| "class"
+	| "classes"
+	| "items"
+	| "onSelect"
+	| "placeholder"
+	| "emptyContent"
+	| "filter"
+	| "onHighlightChange"
+	| "mount"
+> & {
+	/** A PopoverTrigger, optionally rendered as a Button. */
+	trigger: JSX.Element;
+	title: string;
+	placement?: Popover.RootProps["placement"];
+	open?: boolean;
+	onOpenChange?: (open: boolean) => void;
+};
+
+export function CommandDropdown<T extends CommandItem>(props: CommandDropdownProps<T>) {
+	const [open, setOpen] = createSignal(false);
+	const menu = omit(props, "trigger", "placement", "open", "onOpenChange");
+	return (
+		<Menu
+			{...menu}
+			dropdown={props}
+			open={props.open ?? open()}
+			onOpenChange={next => {
+				setOpen(next);
+				props.onOpenChange?.(next);
+			}}
+		/>
+	);
+}
+
 function Menu<T extends CommandItem, Page>(
 	props: Omit<CommandMenuProps<T>, "onSelect"> &
-		Partial<Omit<CommandPaletteProps<T, Page>, "open" | "onOpenChange">>,
+		Partial<Omit<CommandPaletteProps<T, Page>, "open" | "onOpenChange">> & {
+			dropdown?: Pick<CommandDropdownProps<T>, "trigger" | "placement">;
+		},
 ) {
 	const palette = props.palette;
 	const footer = createMemo(() => (props.open ? props.footer : undefined));
@@ -377,223 +417,265 @@ function Menu<T extends CommandItem, Page>(
 		{ defer: true },
 	);
 
+	const onOpenChange = (open: boolean) => (open ? props.onOpenChange(true) : close());
+	function Surface(surface: { children?: JSX.Element }) {
+		if (props.dropdown) {
+			return (
+				<Popover.Root
+					open={props.open}
+					onOpenChange={onOpenChange}
+					placement={props.dropdown.placement ?? "bottom-start"}
+				>
+					{props.dropdown.trigger}
+					<Popover.Portal mount={props.mount}>
+						<Popover.Content
+							class={mergeClasses(
+								"cui-commandmenu-dropdown",
+								props.class,
+								classes("content"),
+							)}
+							aria-labelledby={titleId}
+						>
+							<span
+								id={titleId}
+								class={mergeClasses("cui-commandmenu-title", classes("title"))}
+							>
+								{props.title}
+							</span>
+							{surface.children}
+						</Popover.Content>
+					</Popover.Portal>
+				</Popover.Root>
+			);
+		}
+		return (
+			<P.Root open={props.open} onOpenChange={onOpenChange}>
+				<P.Portal mount={props.mount}>
+					<P.Panel
+						class={mergeClasses(
+							props.class,
+							classes("content"),
+							props.placement && `cui-commandmenu-${props.placement}`,
+							props.descriptionLines === 2 && "cui-commandmenu-multiline",
+							listPath() && "cui-commandmenu-with-path",
+							props.renderPreview && body() == null && "cui-commandmenu-split",
+						)}
+						aria-labelledby={titleId}
+						onEscapeKeyDown={event => {
+							if (palette?.canGoBack()) {
+								event.preventDefault();
+								palette.back();
+							} else reportHighlight(undefined);
+						}}
+						onCloseAutoFocus={props.onCloseAutoFocus}
+					>
+						<P.Title id={titleId} class={classes("title")}>
+							{props.title}
+						</P.Title>
+						{surface.children}
+					</P.Panel>
+				</P.Portal>
+			</P.Root>
+		);
+	}
+
 	return (
-		<P.Root
-			open={props.open}
-			onOpenChange={open => (open ? props.onOpenChange(true) : close())}
-		>
-			<P.Portal mount={props.mount}>
-				<P.Content<T, CommandGroup<T>>
-					class={mergeClasses(
-						props.class,
-						classes("content"),
-						props.placement && `cui-commandmenu-${props.placement}`,
-						props.descriptionLines === 2 && "cui-commandmenu-multiline",
-						listPath() && "cui-commandmenu-with-path",
-						props.renderPreview && body() == null && "cui-commandmenu-split",
-					)}
-					aria-labelledby={titleId}
-					options={body() == null ? groups() : []}
-					optionValue="id"
-					optionTextValue="textValue"
-					optionDisabled="disabled"
-					optionGroupChildren="items"
-					defaultFilter={() => true}
-					onInputChange={value => {
-						if (palette) {
-							if (value !== palette.query()) palette.setQuery(value);
-							return;
-						}
-						setOwnQuery(value);
-						props.onQueryChange?.(value);
-					}}
-					onHighlightChange={reportHighlight}
-					restoreFocusKey={palette?.highlightedId}
-					onEscapeKeyDown={event => {
-						if (palette?.canGoBack()) {
-							event.preventDefault();
-							palette.back();
-						} else reportHighlight(undefined);
-					}}
-					onSelect={item => (palette ? palette.select(item, close) : close(item))}
-					onCloseAutoFocus={props.onCloseAutoFocus}
-					sectionComponent={node => {
-						const group = node.section.rawValue;
-						const label =
-							group.section && group.group && group.section !== group.group
-								? `${group.section} / ${group.group}`
-								: (group.group ?? group.section);
-						if (!label && !props.renderGroup) return null;
+		<Surface>
+			<P.Engine<T, CommandGroup<T>>
+				options={body() == null ? groups() : []}
+				optionValue="id"
+				optionTextValue="textValue"
+				optionDisabled="disabled"
+				optionGroupChildren="items"
+				defaultFilter={() => true}
+				onInputChange={value => {
+					if (palette) {
+						if (value !== palette.query()) palette.setQuery(value);
+						return;
+					}
+					setOwnQuery(value);
+					props.onQueryChange?.(value);
+				}}
+				onHighlightChange={reportHighlight}
+				restoreFocusKey={palette?.highlightedId}
+				onSelect={item => (palette ? palette.select(item, close) : close(item))}
+				sectionComponent={node => {
+					const group = node.section.rawValue;
+					const label =
+						group.section && group.group && group.section !== group.group
+							? `${group.section} / ${group.group}`
+							: (group.group ?? group.section);
+					if (!label && !props.renderGroup) return null;
+					return (
+						<P.Group class={classes("group")}>
+							<P.GroupLabel class={classes("groupLabel")}>
+								{props.renderGroup ? props.renderGroup(group) : label}
+							</P.GroupLabel>
+						</P.Group>
+					);
+				}}
+				itemComponent={node => {
+					const item = node.item.rawValue;
+					if (props.renderItem)
 						return (
-							<P.Group class={classes("group")}>
-								<P.GroupLabel class={classes("groupLabel")}>
-									{props.renderGroup ? props.renderGroup(group) : label}
-								</P.GroupLabel>
-							</P.Group>
-						);
-					}}
-					itemComponent={node => {
-						const item = node.item.rawValue;
-						if (props.renderItem)
-							return (
-								<P.Item
-									item={node.item}
-									class={classes("item")}
-									aria-label={item.textValue}
-								>
-									{props.renderItem(item)}
-								</P.Item>
-							);
-						return (
-							<P.Item item={node.item} class={classes("item")}>
-								<Show when={hasLeading().has(item)}>
-									<P.Leading class={classes("leading")}>{item.leading}</P.Leading>
-								</Show>
-								<div class="cui-commandmenu-text">
-									<P.ItemLabel class={classes("itemLabel")}>{item.label}</P.ItemLabel>
-									<Show when={item.description}>
-										<P.ItemDescription class={classes("itemDescription")}>
-											{item.description}
-										</P.ItemDescription>
-									</Show>
-								</div>
-								<Show when={item.current}>
-									<P.ItemIndicator forceMount class={classes("itemIndicator")}>
-										<CheckIcon />
-									</P.ItemIndicator>
-								</Show>
-								<Show when={item.shortcut}>
-									<P.Shortcut class={classes("shortcut")}>{item.shortcut}</P.Shortcut>
-								</Show>
-								<Show when={palette?.pageFor(item) !== undefined}>
-									<NextIcon
-										class="cui-commandmenu-next"
-										aria-hidden="true"
-										size="1rem"
-										style={{ color: "var(--cui-text-hint)" }}
-									/>
-								</Show>
+							<P.Item
+								item={node.item}
+								class={classes("item")}
+								aria-label={item.textValue}
+							>
+								{props.renderItem(item)}
 							</P.Item>
 						);
-					}}
-				>
-					<ControlledQuery value={props.query} />
-					<P.Title id={titleId} class={classes("title")}>
-						{props.title}
-					</P.Title>
-					<Show when={palette?.canGoBack() && (body() != null || listPath())}>
-						<PagePath
-							palette={palette!}
-							pageLabel={props.pageLabel}
-							backLabel={props.backLabel}
-							title={props.title}
-						/>
-					</Show>
-					<Show when={body() == null}>
-						<P.Search class={classes("search")}>
-							<Show when={palette?.canGoBack()} fallback={<SearchIcon />}>
-								<Button
-									class="cui-commandmenu-back"
-									size="sm"
-									variant="secondary"
-									ghost
-									onClick={() => palette!.back()}
-								>
-									<span class="cui-commandmenu-title">
-										{props.backLabel ?? "Back"}
-										<Show when={palette?.path().at(-2)}>
-											{parent => <> {props.pageLabel?.(parent().page)}</>}
-										</Show>
-									</span>
-									<svg
-										width="16"
-										height="16"
-										viewBox="0 0 16 16"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="1.5"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										aria-hidden="true"
-									>
-										<path d="M14 8H2m5-5L2 8l5 5" />
-									</svg>
-								</Button>
-							</Show>
-							<P.SearchInput
-								ref={element => {
-									input = element;
-								}}
-								aria-labelledby={titleId}
-								placeholder={props.placeholder}
-								onKeyDown={event => {
-									if (
-										event.key === "Backspace" &&
-										!event.isComposing &&
-										!event.repeat &&
-										event.currentTarget.value === "" &&
-										palette?.canGoBack()
-									) {
-										event.preventDefault();
-										palette.back();
-									}
-								}}
-								class={classes("searchInput")}
-							/>
-							<Show when={props.hint}>
-								{hint => <P.Hint class={classes("hint")}>{hint()}</P.Hint>}
-							</Show>
-						</P.Search>
-						{props.header}
-						<Show when={instance()?.search && instance()} keyed>
-							{page => <page.Component />}
-						</Show>
-						<div class="cui-commandmenu-results">
-							<P.Listbox
-								aria-labelledby={titleId}
-								class={classes("listbox")}
-								ref={element => {
-									list = element;
-								}}
-								onScroll={event => {
-									if (palette)
-										offsets.set(palette.path().at(-1)!, event.currentTarget.scrollTop);
-								}}
-							/>
-							<Show when={props.emptyContent}>
-								{emptyContent => (
-									<P.Empty class={classes("empty")}>{emptyContent()}</P.Empty>
-								)}
-							</Show>
-							<Show when={props.renderPreview && highlighted()} keyed>
-								{item => (
-									<P.Preview class={classes("preview")}>
-										{props.renderPreview?.(item)}
-									</P.Preview>
-								)}
-							</Show>
-						</div>
-					</Show>
-					<Show when={body() != null}>
-						<div
-							ref={element => {
-								custom = element;
-							}}
-							tabindex={-1}
-							class="cui-commandmenu-body"
+					return (
+						<P.Item
+							item={node.item}
+							class={classes("item")}
+							aria-current={item.current ? "true" : undefined}
 						>
-							{body()}
-						</div>
+							<Show when={hasLeading().has(item)}>
+								<P.Leading class={classes("leading")}>{item.leading}</P.Leading>
+							</Show>
+							<div class="cui-commandmenu-text">
+								<P.ItemLabel class={classes("itemLabel")}>{item.label}</P.ItemLabel>
+								<Show when={item.description}>
+									<P.ItemDescription class={classes("itemDescription")}>
+										{item.description}
+									</P.ItemDescription>
+								</Show>
+							</div>
+							<Show when={item.current}>
+								<P.ItemIndicator forceMount class={classes("itemIndicator")}>
+									<CheckIcon />
+								</P.ItemIndicator>
+							</Show>
+							<Show when={item.shortcut}>
+								<P.Shortcut class={classes("shortcut")}>{item.shortcut}</P.Shortcut>
+							</Show>
+							<Show when={palette?.pageFor(item) !== undefined}>
+								<NextIcon
+									class="cui-commandmenu-next"
+									aria-hidden="true"
+									size="1rem"
+									style={{ color: "var(--cui-text-hint)" }}
+								/>
+							</Show>
+						</P.Item>
+					);
+				}}
+			>
+				<ControlledQuery value={props.query} />
+				<Show when={palette?.canGoBack() && (body() != null || listPath())}>
+					<PagePath
+						palette={palette!}
+						pageLabel={props.pageLabel}
+						backLabel={props.backLabel}
+						title={props.title}
+					/>
+				</Show>
+				<Show when={body() == null}>
+					<P.Search class={classes("search")}>
+						<Show when={palette?.canGoBack()} fallback={<SearchIcon />}>
+							<Button
+								class="cui-commandmenu-back"
+								size="sm"
+								variant="secondary"
+								ghost
+								onClick={() => palette!.back()}
+							>
+								<span class="cui-commandmenu-title">
+									{props.backLabel ?? "Back"}
+									<Show when={palette?.path().at(-2)}>
+										{parent => <> {props.pageLabel?.(parent().page)}</>}
+									</Show>
+								</span>
+								<svg
+									width="16"
+									height="16"
+									viewBox="0 0 16 16"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M14 8H2m5-5L2 8l5 5" />
+								</svg>
+							</Button>
+						</Show>
+						<P.SearchInput
+							ref={element => {
+								input = element;
+							}}
+							aria-labelledby={titleId}
+							placeholder={props.placeholder}
+							onKeyDown={event => {
+								if (
+									event.key === "Backspace" &&
+									!event.isComposing &&
+									!event.repeat &&
+									event.currentTarget.value === "" &&
+									palette?.canGoBack()
+								) {
+									event.preventDefault();
+									palette.back();
+								}
+							}}
+							class={classes("searchInput")}
+						/>
+						<Show when={props.hint}>
+							{hint => <P.Hint class={classes("hint")}>{hint()}</P.Hint>}
+						</Show>
+					</P.Search>
+					{props.header}
+					<Show when={instance()?.search && instance()} keyed>
+						{page => <page.Component />}
 					</Show>
-					<Show
-						when={palette && footer() === undefined && body() == null}
-						fallback={footer()}
+					<div class="cui-commandmenu-results">
+						<P.Listbox
+							aria-labelledby={titleId}
+							class={classes("listbox")}
+							ref={element => {
+								list = element;
+							}}
+							onScroll={event => {
+								if (palette)
+									offsets.set(palette.path().at(-1)!, event.currentTarget.scrollTop);
+							}}
+						/>
+						<Show when={props.emptyContent}>
+							{emptyContent => (
+								<P.Empty class={classes("empty")}>{emptyContent()}</P.Empty>
+							)}
+						</Show>
+						<Show when={props.renderPreview && highlighted()} keyed>
+							{item => (
+								<P.Preview class={classes("preview")}>
+									{props.renderPreview?.(item)}
+								</P.Preview>
+							)}
+						</Show>
+					</div>
+				</Show>
+				<Show when={body() != null}>
+					<div
+						ref={element => {
+							custom = element;
+						}}
+						tabindex={-1}
+						class="cui-commandmenu-body"
 					>
-						<CommandPaletteFooter navigation />
-					</Show>
-				</P.Content>
-			</P.Portal>
-		</P.Root>
+						{body()}
+					</div>
+				</Show>
+				<Show
+					when={palette && footer() === undefined && body() == null}
+					fallback={footer()}
+				>
+					<CommandPaletteFooter navigation />
+				</Show>
+			</P.Engine>
+		</Surface>
 	);
 }
 

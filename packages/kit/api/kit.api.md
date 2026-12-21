@@ -4998,6 +4998,7 @@ export {};
 import type { DialogContentProps } from "@kobalte/core/dialog";
 import { type JSX } from "@solidjs/web";
 import { type CommandEntry, type CommandGroup, type CommandPaletteState } from "./createCommandPalette.js";
+import * as Popover from "../../parts/popover.js";
 import * as P from "../../parts/command-menu.js";
 export { filterCommandItems } from "./createCommandPalette.js";
 export type CommandItem = CommandEntry & {
@@ -5081,6 +5082,15 @@ export declare function CommandPalette<T extends CommandItem, Page = string>(pro
  * close and starts every open with an empty query.
  */
 export declare function CommandMenu<T extends CommandItem>(props: CommandMenuProps<T>): JSX.Element;
+export type CommandDropdownProps<T extends CommandItem> = Pick<CommandMenuProps<T>, "class" | "classes" | "items" | "onSelect" | "placeholder" | "emptyContent" | "filter" | "onHighlightChange" | "mount"> & {
+    /** A PopoverTrigger, optionally rendered as a Button. */
+    trigger: JSX.Element;
+    title: string;
+    placement?: Popover.RootProps["placement"];
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+};
+export declare function CommandDropdown<T extends CommandItem>(props: CommandDropdownProps<T>): JSX.Element;
 export { CommandMenuParts, commandMenuStyles } from "../../parts/command-menu.js";
 export type { CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../../parts/command-menu.js";
 ```
@@ -7771,6 +7781,7 @@ export declare const ComboboxParts: {
 import * as K from "@kobalte/core/combobox";
 import { type DialogContentProps as KDialogContentProps, type DialogOverlayProps as KDialogOverlayProps, type DialogPortalProps as KDialogPortalProps, type DialogRootProps as KDialogRootProps, type DialogTitleProps as KDialogTitleProps, type DialogTriggerProps as KDialogTriggerProps } from "@kobalte/core/dialog";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import { type ParentProps } from "solid-js";
 import { type ComponentProps, type JSX, type ValidComponent } from "@solidjs/web";
 export { commandMenuParts, type CommandMenuPart, type CommandMenuClasses, type CommandMenuStyles, commandMenuStyles } from "@codeui/styles/commandmenu";
 export type RootProps = KDialogRootProps;
@@ -7806,6 +7817,8 @@ export type ContentProps<Option, OptGroup = never> = Omit<KDialogContentProps, "
  * enabled option and moves back to it whenever the query changes.
  */
 export declare function Content<Option, OptGroup = never>(props: ContentProps<Option, OptGroup>): JSX.Element;
+export declare function Panel(props: Omit<ContentProps<unknown>, keyof EngineProps<unknown>>): JSX.Element;
+export declare function Engine<Option, OptGroup = never>(engine: ParentProps<EngineProps<Option, OptGroup>>): JSX.Element;
 export type TitleProps<T extends ValidComponent = "h2"> = KDialogTitleProps<T>;
 export declare function Title<T extends ValidComponent = "h2">(props: PolymorphicProps<T, TitleProps<T>>): JSX.Element;
 export type SearchProps = ComponentProps<"div">;
@@ -8808,8 +8821,8 @@ export type { ComboboxProps, ComboboxClasses, ComboboxOption, ComboboxOptionsCon
 ## ready/command-menu.d.ts
 
 ```ts
-export { CommandMenu, CommandPalette, CommandPaletteFooter, useCommandPalette, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
-export type { CommandItem, CommandMenuProps, CommandPaletteProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
+export { CommandDropdown, CommandMenu, CommandPalette, CommandPaletteFooter, useCommandPalette, CommandMenuParts, commandMenuStyles, filterCommandItems, } from "../components/CommandMenu/CommandMenu.js";
+export type { CommandItem, CommandDropdownProps, CommandMenuProps, CommandPaletteProps, CommandMenuClasses, CommandMenuPart, CommandMenuStyles, } from "../components/CommandMenu/CommandMenu.js";
 export { createCommandPalette } from "../components/CommandMenu/createCommandPalette.js";
 export type { CommandEntry, CommandGroup, CommandPaletteOptions, CommandPalettePage, CommandPaletteState, } from "../components/CommandMenu/createCommandPalette.js";
 ```

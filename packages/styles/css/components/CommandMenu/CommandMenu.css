@@ -35,6 +35,16 @@
       bottom: auto;
     }
   }
+  .cui-popover-content.cui-commandmenu-dropdown {
+    --cui-commandmenu-row-height: var(--cui-control-height-sm);
+    --cui-commandmenu-list-height: 24rem;
+    --cui-popover-content-padding: var(--cui-space-1-5);
+    box-sizing: border-box;
+    width: var(--cui-popover-content-max-width);
+    gap: var(--cui-space-1);
+    font-family: var(--cui-font-family-sans);
+    font-size: var(--cui-font-size-sm);
+  }
   .cui-commandmenu-content.cui-commandmenu-top {
     --cui-commandmenu-offset: min(18dvh, 10rem);
     top: var(--cui-commandmenu-offset);
