@@ -43,7 +43,7 @@ Add the native `disabled` attribute to disable the button. Native controls also 
 
 Load `theme.css` and `island.css`, or `all.css`. Apply `.cui-island` to the panel and `.cui-island-content` to any section that needs padding. The `@codeui/styles/island` entry exports `islandStyleProps.root()` and `islandStyleProps.content()` for custom markup.
 
-Load `@codeui/styles/obsidian.css` for a black page in dark mode or `@codeui/styles/iris.css` for lavender in both modes. Set `data-cui-palette="obsidian"` or `data-cui-palette="iris"` on the theme scope. Remove the attribute to return to Inkstone.
+Load `@codeui/styles/obsidian.css` for a black page in dark mode or `@codeui/styles/iris.css` for lavender in both modes. Set `data-cui-palette="obsidian"` or `data-cui-palette="iris"` on the theme scope. For cool greys and purple controls in both modes, load `@codeui/styles/blume.css` and set `data-cui-palette="blume"`. Remove the attribute to return to Inkstone.
 
 ## Use class helpers
 

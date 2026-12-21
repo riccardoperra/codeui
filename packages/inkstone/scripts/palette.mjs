@@ -26,12 +26,14 @@ const rolePaths = {
 
 const readTokenFile = async file =>
 	JSON.parse(await readFile(new URL(`../tokens/${file}`, import.meta.url), "utf8"));
-const [foundation, dark, obsidian, irisLight, irisDark, config] = await Promise.all([
+const [foundation, dark, obsidian, irisLight, irisDark, blumeLight, blumeDark, config] = await Promise.all([
 	readTokenFile("foundation.tokens.json"),
 	readTokenFile("dark.tokens.json"),
 	readTokenFile("obsidian.tokens.json"),
 	readTokenFile("iris-light.tokens.json"),
 	readTokenFile("iris-dark.tokens.json"),
+	readTokenFile("blume-light.tokens.json"),
+	readTokenFile("blume-dark.tokens.json"),
 	readTokenFile("inkstone.palette.json"),
 ]);
 const valueAt = (tree, path) => path.split(".").reduce((value, key) => value?.[key], tree);
@@ -46,6 +48,8 @@ export const themes = Object.fromEntries(
 		obsidian: [obsidian, dark, foundation],
 		"iris-light": [irisLight, foundation],
 		"iris-dark": [irisDark, dark, foundation],
+		"blume-light": [blumeLight, foundation],
+		"blume-dark": [blumeDark, dark, foundation],
 	}).map(
 		([mode, sources]) => [
 			mode,
@@ -71,6 +75,11 @@ const rampLabels = {
 	green: "Success green",
 	iris: "Iris lavender",
 	violet: "Iris violet",
+	blume: "Blume greys",
+	purple: "Blume purple",
+	pink: "Blume pink",
+	lime: "Blume lime",
+	coral: "Blume coral",
 };
 
 const palette = resolvePalette(parsePaletteSpec(config));
@@ -171,8 +180,8 @@ function rampUsage(leaves) {
 
 export function paletteReference() {
 	const light = tokenLeaves(foundation);
-	const lightUsage = rampUsage([...light, ...tokenLeaves(irisLight)]);
-	const darkUsage = rampUsage([...new Map([...light, ...tokenLeaves(dark)]), ...tokenLeaves(irisDark)]);
+	const lightUsage = rampUsage([...light, ...tokenLeaves(irisLight), ...tokenLeaves(blumeLight)]);
+	const darkUsage = rampUsage([...new Map([...light, ...tokenLeaves(dark)]), ...tokenLeaves(irisDark), ...tokenLeaves(blumeDark)]);
 	const swatch = (family, step) => {
 		const color = colorAt([family, step]);
 		return { id: `${family}.${step}`, hex: color.hex, oklch: oklch(color) };

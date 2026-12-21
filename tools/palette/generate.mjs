@@ -26,6 +26,8 @@ const docsThemes = {
 	obsidian: { selector: ":root.dark[data-cui-palette=obsidian]", dark: true },
 	"iris-light": { selector: ":root:not(.dark)[data-cui-palette=iris]", dark: false },
 	"iris-dark": { selector: ":root.dark[data-cui-palette=iris]", dark: true },
+	"blume-light": { selector: ":root:not(.dark)[data-cui-palette=blume]", dark: false },
+	"blume-dark": { selector: ":root.dark[data-cui-palette=blume]", dark: true },
 };
 
 function docsCss() {

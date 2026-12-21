@@ -1,6 +1,6 @@
 # @codeui/inkstone
 
-The shared Inkstone design tokens for use in any application. The package ships a CSS theme, TypeScript references and breakpoints, and DTCG token data for light and dark. At build time Gosfuig generates the grey, blue, red, orange, green, violet, and lavender ramps. Toghen resolves the semantic aliases for both modes.
+The shared Inkstone design tokens for use in any application. The package ships a CSS theme, TypeScript references and breakpoints, and DTCG token data for light and dark. At build time Gosfuig generates the colour ramps. Toghen resolves the semantic aliases for both modes.
 
 ## Use the CSS theme
 
@@ -16,7 +16,7 @@ The shared Inkstone design tokens for use in any application. The package ships 
 
 The default follows the system color preference. Set `data-cui-theme="light"` or `data-cui-theme="dark"` on the document or a subtree to choose a mode. Override shared values such as `--cui-action-brand-base` and `--cui-radius-scale` to customize the theme. CSS formulas for derived colors and radii resolve in the browser.
 
-Load `@codeui/inkstone/iris.css` and set `data-cui-palette="iris"` for lavender surfaces and a violet accent in both modes. Load `@codeui/inkstone/obsidian.css` and set `data-cui-palette="obsidian"` for a black page with raised islands in dark mode. Neither stylesheet changes the default palette until you select it.
+Load `@codeui/inkstone/iris.css` and set `data-cui-palette="iris"` for lavender surfaces and a violet accent in both modes. Load `@codeui/inkstone/obsidian.css` and set `data-cui-palette="obsidian"` for a black page with raised islands in dark mode. Load `@codeui/inkstone/blume.css` and set `data-cui-palette="blume"` for cool greys and purple controls in both modes. Each palette takes effect only when you select it.
 
 ## Read the token data
 

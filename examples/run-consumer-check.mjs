@@ -111,7 +111,7 @@ assert.equal(require("@codeui/inkstone/package.json").dependencies, undefined);
 		}
 	}
 	const resolvePacked = createRequire(join(fixtures.vite.cwd, "package.json")).resolve;
-	for (const palette of ["obsidian", "iris"]) {
+	for (const palette of ["obsidian", "iris", "blume"]) {
 		const sheets = Object.keys(tarballs).map(name =>
 			readFileSync(resolvePacked(`${name}/${palette}.css`), "utf8"),
 		);

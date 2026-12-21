@@ -1,0 +1,187 @@
+{
+  "$description": "Blume, dark mode. Cool greys and a purple accent.",
+  "surface": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{palette.blume.950}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{palette.blume.800}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": "{palette.blume.800}"
+    },
+    "inputAccent": {
+      "$type": "color",
+      "$value": "{palette.blume.650}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.blume.800}"
+    },
+    "fieldHover": {
+      "$type": "color",
+      "$value": "{palette.blume.750}"
+    },
+    "menuHover": {
+      "$type": "color",
+      "$value": "{palette.blume.750}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.blume.800}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.blume.850}"
+    },
+    "scrollThumb": {
+      "$type": "color",
+      "$value": "{palette.blume.500}"
+    },
+    "scrollThumbHover": {
+      "$type": "color",
+      "$value": "{palette.blume.450}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{palette.blume.750}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{palette.blume.800}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{palette.blume.450}"
+    }
+  },
+  "text": {
+    "default": {
+      "$type": "color",
+      "$value": "{palette.blume.200}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{palette.blume.350}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{palette.blume.350}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": "{palette.blume.200}"
+    },
+    "dialogTitle": {
+      "$type": "color",
+      "$value": "{palette.blume.200}"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{palette.blume.200}"
+    },
+    "hint": {
+      "$type": "color",
+      "$value": "{palette.blume.350}"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{palette.blume.400}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{palette.blume.500}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.blume.200}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.blume.200}"
+    },
+    "panelMuted": {
+      "$type": "color",
+      "$value": "{palette.blume.350}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.blume.200}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{palette.blume.200}"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{palette.coral.50}"
+    }
+  },
+  "action": {
+    "neutral": {
+      "active": {
+        "$type": "color",
+        "$value": "{palette.blume.700}"
+      },
+      "base": {
+        "$type": "color",
+        "$value": "{palette.blume.800}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.blume.750}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{palette.blume.200}"
+      }
+    },
+    "brand": {
+      "base": {
+        "$type": "color",
+        "$value": "{palette.purple.500}"
+      }
+    },
+    "danger": {
+      "base": {
+        "$type": "color",
+        "$value": "{palette.coral.500}"
+      }
+    },
+    "caution": {
+      "base": {
+        "$type": "color",
+        "$value": "{palette.pink.300}"
+      }
+    },
+    "success": {
+      "base": {
+        "$type": "color",
+        "$value": "{palette.lime.300}"
+      }
+    }
+  },
+  "border": {
+    "dialogTitle": {
+      "$type": "color",
+      "$value": "{palette.blume.800}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{palette.blume.800}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.blume.700}"
+    }
+  },
+  "accent": {
+    "focus": {
+      "$type": "color",
+      "$value": "{palette.purple.400}"
+    }
+  }
+}

@@ -247,7 +247,7 @@ for (const file of await files(path.join(out, "types"))) {
 	);
 }
 // The optional palettes, republished as is from Inkstone.
-const palettes = ["obsidian", "iris"];
+const palettes = ["obsidian", "iris", "blume"];
 for (const palette of palettes)
 	await writeFile(
 		path.join(out, `${palette}.css`),

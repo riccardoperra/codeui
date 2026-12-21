@@ -49,6 +49,19 @@
           {
             "$ref": "./iris-dark.tokens.json"
           }
+        ],
+        "blume-dark": [
+          {
+            "$ref": "./dark.tokens.json"
+          },
+          {
+            "$ref": "./blume-dark.tokens.json"
+          }
+        ],
+        "blume-light": [
+          {
+            "$ref": "./blume-light.tokens.json"
+          }
         ]
       }
     }
