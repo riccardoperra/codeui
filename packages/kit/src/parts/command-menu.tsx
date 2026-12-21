@@ -167,42 +167,49 @@ function HighlightAdapter<Option>(props: {
  * enabled option and moves back to it whenever the query changes.
  */
 export function Content<Option, OptGroup = never>(props: ContentProps<Option, OptGroup>) {
-	const engine = props;
 	const others = omit(props, ...engineKeys, "class", "children");
 	return (
 		<Dialog.Content {...others} {...partAttributes("content", props)}>
-			<K.Root<Option, OptGroup, typeof Passthrough>
-				as={Passthrough}
-				options={engine.options}
-				optionValue={engine.optionValue}
-				optionTextValue={engine.optionTextValue}
-				optionLabel={engine.optionLabel}
-				optionDisabled={engine.optionDisabled}
-				optionGroupChildren={engine.optionGroupChildren}
-				itemComponent={engine.itemComponent}
-				sectionComponent={engine.sectionComponent}
-				defaultFilter={engine.defaultFilter}
-				{...(engine.translations ? { translations: engine.translations } : {})}
-				virtualized={engine.virtualized}
-				keyboardDelegate={engine.keyboardDelegate}
-				open
-				value={null}
-				closeOnSelection={false}
-				noResetInputOnBlur
-				allowsEmptyCollection
-				shouldFocusWrap
-				onInputChange={engine.onInputChange}
-				onChange={option => {
-					if (option != null) engine.onSelect?.(option);
-				}}
-			>
-				<HighlightAdapter<Option>
-					restoreFocusKey={engine.restoreFocusKey}
-					onHighlightChange={engine.onHighlightChange}
-				/>
-				{props.children}
-			</K.Root>
+			<Engine<Option, OptGroup> {...props} />
 		</Dialog.Content>
+	);
+}
+
+export function Engine<Option, OptGroup = never>(
+	engine: ParentProps<EngineProps<Option, OptGroup>>,
+) {
+	return (
+		<K.Root<Option, OptGroup, typeof Passthrough>
+			as={Passthrough}
+			options={engine.options}
+			optionValue={engine.optionValue}
+			optionTextValue={engine.optionTextValue}
+			optionLabel={engine.optionLabel}
+			optionDisabled={engine.optionDisabled}
+			optionGroupChildren={engine.optionGroupChildren}
+			itemComponent={engine.itemComponent}
+			sectionComponent={engine.sectionComponent}
+			defaultFilter={engine.defaultFilter}
+			{...(engine.translations ? { translations: engine.translations } : {})}
+			virtualized={engine.virtualized}
+			keyboardDelegate={engine.keyboardDelegate}
+			open
+			value={null}
+			closeOnSelection={false}
+			noResetInputOnBlur
+			allowsEmptyCollection
+			shouldFocusWrap
+			onInputChange={engine.onInputChange}
+			onChange={option => {
+				if (option != null) engine.onSelect?.(option);
+			}}
+		>
+			<HighlightAdapter<Option>
+				restoreFocusKey={engine.restoreFocusKey}
+				onHighlightChange={engine.onHighlightChange}
+			/>
+			{engine.children}
+		</K.Root>
 	);
 }
 

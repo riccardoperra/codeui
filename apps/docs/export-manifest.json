@@ -512,7 +512,9 @@
 			"CommandPalette": "components/command-menu#add-pages-and-action-sources",
 			"useCommandPalette": "components/command-menu#search-files-asynchronously",
 			"CommandPaletteFooter": "components/command-menu#actions-on-a-form-page",
-			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources"
+			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources",
+			"DropdownPicker": "components/dropdown-picker#dropdownpicker",
+			"DropdownPickerContentProps": "components/dropdown-picker#dropdownpickercontentprops"
 		},
 		"@codeui/solid/accordion/parts": {
 			"AccordionClasses": "components/accordion#anatomy",
@@ -638,7 +640,7 @@
 			"ContentProps": "components/command-menu#content",
 			"Empty": "components/command-menu#empty",
 			"EmptyProps": "components/command-menu#empty",
-			"EngineProps": "components/command-menu#styled-parts-api",
+			"EngineProps": "components/command-menu#engine",
 			"Group": "components/command-menu#group",
 			"GroupLabel": "components/command-menu#grouplabel",
 			"GroupLabelProps": "components/command-menu#grouplabel",
@@ -677,7 +679,8 @@
 			"Footer": "components/command-menu#footer",
 			"FooterProps": "components/command-menu#footer",
 			"Preview": "components/command-menu#preview",
-			"PreviewProps": "components/command-menu#preview"
+			"PreviewProps": "components/command-menu#preview",
+			"Engine": "components/command-menu#engine"
 		},
 		"@codeui/solid/dialog/parts": {
 			"Body": "components/dialog#body",
@@ -1863,6 +1866,10 @@
 			"createCommandPalette": "components/command-menu#use-the-controller-alone",
 			"filterCommandItems": "utilities/options-and-collections#filtercommanditems",
 			"groupCommandItems": "components/command-menu#use-the-controller-alone"
+		},
+		"@codeui/solid/dropdown-picker": {
+			"DropdownPicker": "components/dropdown-picker#dropdownpicker",
+			"DropdownPickerContentProps": "components/dropdown-picker#dropdownpickercontentprops"
 		}
 	}
 }

@@ -66,6 +66,38 @@ try {
       for (const name of overflow) problems.add(`${name} overflows at ${width}px in ${theme} mode`);
     }
   }
+  // Render the same picker in three independent scopes alongside its default demo.
+  await page.evaluate(async () => {
+    const { mount } = await import('/client.js');
+    for (const density of ['compact', 'comfortable', 'touch']) {
+      const el = document.createElement('div');
+      el.dataset.cuiDensity = density;
+      document.querySelector('main').append(el);
+      await mount('dropdown-picker/basic', el, `dropdown-picker/basic-${density}`);
+    }
+  });
+  const sibling = page.locator('[data-demo="dropdown-picker/basic"] button');
+  const height = el => el.offsetHeight;
+  const original = await sibling.evaluate(height);
+  for (const [density, expected] of [['compact', 32], ['comfortable', 36], ['touch', 40]]) {
+    const picker = page.locator(`main > [data-cui-density="${density}"]`);
+    const trigger = picker.locator('button');
+    await trigger.click();
+    const row = page.getByRole('option', { name: 'English', exact: true }).first();
+    await row.waitFor({ timeout: 3000 });
+    if (await row.evaluate(height) !== expected || await trigger.evaluate(height) !== expected)
+      problems.add(`DropdownPicker trigger and popup should both use ${density} density`);
+    if (await sibling.evaluate(height) !== original) problems.add('Density escaped the picker demo');
+    if (density === 'compact') {
+      await page.getByRole('option', { name: 'French', exact: true }).click();
+      if (await trigger.innerText() !== 'French' || await sibling.innerText() !== 'English')
+        problems.add('The density picker should keep its own selection');
+    } else {
+      if (await trigger.innerText() !== 'English') problems.add(`Selection leaked into ${density}`);
+      await page.keyboard.press('Escape');
+    }
+    await row.waitFor({ state: 'hidden', timeout: 3000 });
+  }
   if (problems.size) throw new Error([...problems].join('\n'));
   console.log(`Rendered ${demos.length} live demos in both themes at three widths.`);
 } finally {

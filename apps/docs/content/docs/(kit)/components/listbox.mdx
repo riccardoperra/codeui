@@ -5,18 +5,24 @@ description: An inline collection with single or multiple selection.
 
 ## When to use
 
-Use Listbox when you need visible options that select one or more values, such as export formats or snippet languages.
-
-## When to choose another component
-
-Use [Select](/docs/components/select) for a collapsed picker. Use [Combobox](/docs/components/combobox) when you need a search field.
-Use [VirtualizedListbox](/docs/components/virtualized-listbox) for a long collection.
+Use `Listbox` to keep options visible while people choose one or more values.
 
 ## Live demo
 
 <SolidDemo name="listbox/basic" />
 
 `disallowEmptySelection` keeps a language selected. Values are collections of option keys even in single selection mode.
+
+## Density
+
+Each list has the same options. Compare the space between rows.
+
+<SolidDemo name="listbox/basic" density />
+
+## When to choose another component
+
+Use [Select](/docs/components/select) for a collapsed picker. Use [Combobox](/docs/components/combobox) when you need a search field.
+Use [VirtualizedListbox](/docs/components/virtualized-listbox) for a long collection.
 
 ## Anatomy
 

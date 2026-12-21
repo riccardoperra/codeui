@@ -5,11 +5,7 @@ description: A scrolling list that mounts only visible options and nearby rows.
 
 ## When to use
 
-Use VirtualizedListbox for hundreds of visible choices in a fixed-height scrolling area.
-
-## When to choose another component
-
-Use [Listbox](/docs/components/listbox) for a short collection or sections. Use [Combobox](/docs/components/combobox) when typing is the main way to find an option.
+Use `VirtualizedListbox` for long lists in a fixed-height area. It renders the visible options and a few nearby rows as you scroll.
 
 ## Live demo
 
@@ -20,6 +16,16 @@ Only the visible rows and overscan rows mount. The root class supplies a fixed h
 Without a bounded scroll container, virtualization cannot limit the visible window.
 
 Use `@codeui/solid/virtualized-listbox` when the control needs to render only the visible options. To customize option markup in a non-virtualized list, see [Listbox parts](/docs/components/listbox#styled-parts-api).
+
+## Density
+
+Compare how many options fit in the same space.
+
+<SolidDemo name="virtualized-listbox/basic" density />
+
+## When to choose another component
+
+Use [Listbox](/docs/components/listbox) for a short collection or sections. Use [Combobox](/docs/components/combobox) when typing is the main way to find an option.
 
 ## Anatomy
 

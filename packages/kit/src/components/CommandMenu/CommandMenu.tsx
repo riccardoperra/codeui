@@ -22,6 +22,7 @@ import {
 } from "./createCommandPalette";
 import { NextIcon } from "../../icons/NextIcon";
 import { CheckIcon } from "../../icons/CheckIcon";
+import { SearchIcon } from "../../icons/SearchIcon";
 import * as P from "../../parts/command-menu";
 import { mergeClasses } from "../../utils/css";
 
@@ -229,24 +230,6 @@ function PagePath<T extends CommandItem, Page>(
 				)}
 			</Show>
 		</div>
-	);
-}
-
-function SearchIcon() {
-	return (
-		<svg
-			width="16"
-			height="16"
-			viewBox="0 0 16 16"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.5"
-			stroke-linecap="round"
-			aria-hidden="true"
-		>
-			<circle cx="7" cy="7" r="4.25" />
-			<path d="m10.25 10.25 3.25 3.25" />
-		</svg>
 	);
 }
 

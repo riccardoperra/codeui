@@ -7,15 +7,15 @@ description: "A keycap that shows a key or a keyboard shortcut."
 
 Use `Kbd` to show one key the user can press: in running text ("Press Esc"), next to a menu item, or inside a button that has a shortcut. It renders a native `kbd` element in the mono font. One `Kbd` holds one key, so a shortcut such as ⇧⌘E is three `Kbd` elements side by side.
 
+## Live demo
+
+<SolidDemo name="kbd/basic" />
+
 ## When to choose another component
 
 - Use [`Badge`](/docs/components/badge) for a status or a tag. `Kbd` always means "a key on the keyboard".
 - Use the `rightSlot` of [`DropdownMenuItem`](/docs/components/dropdown-menu) as the place for a menu shortcut, and put `Kbd` elements inside it.
 - Use a code element in your own markup for code, paths and values. `Kbd` adds a keycap shape that code does not need.
-
-## Live demo
-
-<SolidDemo name="kbd/basic" />
 
 ## Anatomy
 

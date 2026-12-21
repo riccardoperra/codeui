@@ -7,6 +7,16 @@ description: "Short notifications that appear over the page and dismiss themselv
 
 Use a toast to confirm the result of an action the user just took, such as an export, a copy, or a save. The toast appears at a viewport edge, does not move focus, and closes on its own. The user can keep working while it is open.
 
+## Live demo
+
+<SolidDemo name="toast/basic" />
+
+`createToaster()` returns a controller. `Toaster` renders the region that shows the controller's toasts. Call `show` from any event handler.
+
+## Density
+
+<SolidDemo name="toast/basic" density="inline" />
+
 ## When to choose another component
 
 - Use [Alert](/docs/components/alert) when the message belongs to a place on the page and must stay there, such as a failed import above the file list. An alert stays until its cause is gone. A toast closes after a few seconds.
@@ -15,12 +25,6 @@ Use a toast to confirm the result of an action the user just took, such as an ex
 - Use a [Spinner](/docs/components/spinner) or a loading [Button](/docs/components/button) for progress inside a control. A toast reports progress only for work that outlives the control, such as an upload.
 
 [Show notifications](/docs/patterns/show-notifications) compares these choices with examples.
-
-## Live demo
-
-<SolidDemo name="toast/basic" />
-
-`createToaster()` returns a controller. `Toaster` renders the region that shows the controller's toasts. Call `show` from any event handler.
 
 ## Anatomy
 

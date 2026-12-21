@@ -5,8 +5,8 @@ const demos = import.meta.glob<{ default: Component }>(["./demos/*.tsx", "./demo
 
 export const hydrationScript = () => generateHydrationScript();
 
-export function renderDemo(name: string) {
+export function renderDemo(name: string, renderId = name) {
 	const demo = demos[`./demos/${name}.tsx`];
 	if (!demo) throw new Error(`Unknown demo "${name}". Add packages/docs-demos/src/demos/${name}.tsx.`);
-	return renderToString(() => <demo.default />, { renderId: name });
+	return renderToString(() => <demo.default />, { renderId });
 }

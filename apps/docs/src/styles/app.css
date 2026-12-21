@@ -77,6 +77,13 @@ html > body[data-scroll-locked] {
     background-color: var(--cui-surface-panel);
   }
 
+  .solid-demo-preview + details > summary {
+    cursor: pointer;
+    font-size: var(--cui-font-size-sm);
+    font-weight: 500;
+    color: var(--cui-text-muted);
+  }
+
   .solid-demo-stage {
     display: flex;
     flex-wrap: wrap;
@@ -85,6 +92,82 @@ html > body[data-scroll-locked] {
     gap: var(--cui-space-3);
     min-height: 10rem;
     padding: clamp(var(--cui-space-4), 4vw, var(--cui-space-8));
+  }
+
+  .solid-demo-preview:has(.density-comparison) {
+    container-type: inline-size;
+  }
+
+  .density-comparison {
+    display: grid;
+    gap: var(--cui-space-6);
+    padding: var(--cui-space-6);
+  }
+
+  .density-example {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--cui-space-3);
+    align-items: center;
+    min-width: 0;
+  }
+
+  .density-example > span {
+    color: var(--cui-text-muted);
+    font-size: var(--cui-font-size-sm);
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+
+  .density-example > .solid-demo-stage {
+    grid-column: 2;
+    justify-content: flex-start;
+    padding: 0;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .density-example > div:not(.solid-demo-stage) {
+    display: none;
+  }
+
+  .density-comparison[data-layout='inline'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .density-comparison[data-layout='inline'] .density-example {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .density-comparison[data-layout='inline'] .solid-demo-stage {
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  @container (max-width: 35rem) {
+    .density-comparison[data-layout='inline'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .density-comparison[data-layout='inline'] .density-example {
+      flex-flow: row wrap;
+      justify-content: space-between;
+    }
+
+    .density-comparison:has(.cui-otp-field) {
+      overflow-x: auto;
+      padding-inline: var(--cui-space-2);
+    }
+
+    .density-example {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .density-example > .solid-demo-stage {
+      grid-column: 1;
+    }
   }
 
   /* Block examples need a width for percentage children, but small controls stay content-sized. */

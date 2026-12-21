@@ -5,15 +5,7 @@ description: A menu of actions that opens from a trigger button.
 
 ## When to use
 
-Use a dropdown menu to offer a short list of actions behind one button, such as the export formats for a snippet.
-Each item runs a command. The menu closes after the user picks one.
-
-## When to choose another component
-
-- [Select](/docs/components/select) picks a value that stays visible in the trigger. A menu runs an action and keeps no value.
-- [Popover](/docs/components/popover) holds content that is not a list of actions, such as a form.
-- [Command menu](/docs/components/command-menu) finds any action by name across the app.
-- Inkstone does not use a menu to manage things the user is building, such as steps. Use inline controls for those.
+Use `DropdownMenu` to group related actions behind one button. Choosing an item runs the action and closes the menu.
 
 ## Live demo
 
@@ -21,6 +13,20 @@ Each item runs a command. The menu closes after the user picks one.
 
 `DropdownMenu` holds the open state. `DropdownMenuTrigger` opens it. Put `DropdownMenuContent` inside `DropdownMenuPortal`, and one `DropdownMenuItem` per action.
 Handle a choice with `onSelect` on the item.
+
+## Density
+
+Open each **Export** menu to compare the spacing between actions.
+
+<SolidDemo name="dropdown-menu/basic" density />
+
+## When to choose another component
+
+- [DropdownPicker](/docs/components/dropdown-picker) opens a searchable list to choose a value.
+- [Select](/docs/components/select) picks a value that stays visible in the trigger. A menu runs an action and keeps no value.
+- [Popover](/docs/components/popover) holds content that is not a list of actions, such as a form.
+- [Command menu](/docs/components/command-menu) finds any action by name across the app.
+- Inkstone does not use a menu to manage things the user is building, such as steps. Use inline controls for those.
 
 ## Anatomy
 

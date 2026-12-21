@@ -5417,6 +5417,44 @@ export declare function DropdownMenuTrigger<T extends ValidComponent = "div">(pr
 export declare function DropdownMenu<T extends ValidComponent = "div">(props: PolymorphicProps<T, KDropdownMenuRootProps>): import("@solidjs/web").JSX.Element;
 ```
 
+## components/DropdownPicker/DropdownPicker.d.ts
+
+```ts
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ComboboxRootOptions } from "@kobalte/core/combobox";
+import type { JSX } from "@solidjs/web";
+import * as P from "../../parts/command-menu.js";
+import * as Popover from "../../parts/popover.js";
+export type DropdownPickerContentProps<T> = Pick<ComboboxRootOptions<T, never>, "optionValue" | "optionTextValue" | "optionDisabled"> & {
+    options: readonly T[];
+    value?: Exclude<T, null> | null;
+    onChange: (option: T) => void;
+    renderOption?: (option: T) => JSX.Element;
+    title: string;
+    children: JSX.Element;
+    class?: string;
+    mount?: HTMLElement;
+    "data-cui-density"?: "compact" | "comfortable" | "touch";
+};
+declare function Root(props: Popover.RootProps): JSX.Element;
+declare function Content<T>(props: DropdownPickerContentProps<T>): JSX.Element;
+declare function Search(props: PolymorphicProps<"input", P.SearchInputProps>): JSX.Element;
+declare function Listbox(props: PolymorphicProps<"ul", P.ListboxProps>): JSX.Element;
+export declare const DropdownPicker: {
+    Root: typeof Root;
+    Trigger: typeof Popover.Trigger;
+    Content: typeof Content;
+    Search: typeof Search;
+    Listbox: typeof Listbox;
+    Leading: typeof P.Leading;
+    ItemLabel: typeof P.ItemLabel;
+    ItemDescription: typeof P.ItemDescription;
+    Empty: typeof P.Empty;
+    Footer: typeof P.Footer;
+};
+export {};
+```
+
 ## components/Field/Field.css.d.ts
 
 ```ts
@@ -7531,6 +7569,7 @@ export * from "./ready/slider.js";
 export * from "./ready/progress.js";
 export * from "./ready/combobox.js";
 export * from "./ready/command-menu.js";
+export * from "./ready/dropdown-picker.js";
 export * from "./ready/option-card.js";
 export * from "./ready/accordion.js";
 export * from "./ready/settings.js";
@@ -7771,6 +7810,7 @@ export declare const ComboboxParts: {
 import * as K from "@kobalte/core/combobox";
 import { type DialogContentProps as KDialogContentProps, type DialogOverlayProps as KDialogOverlayProps, type DialogPortalProps as KDialogPortalProps, type DialogRootProps as KDialogRootProps, type DialogTitleProps as KDialogTitleProps, type DialogTriggerProps as KDialogTriggerProps } from "@kobalte/core/dialog";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import { type ParentProps } from "solid-js";
 import { type ComponentProps, type JSX, type ValidComponent } from "@solidjs/web";
 export { commandMenuParts, type CommandMenuPart, type CommandMenuClasses, type CommandMenuStyles, commandMenuStyles } from "@codeui/styles/commandmenu";
 export type RootProps = KDialogRootProps;
@@ -7806,6 +7846,7 @@ export type ContentProps<Option, OptGroup = never> = Omit<KDialogContentProps, "
  * enabled option and moves back to it whenever the query changes.
  */
 export declare function Content<Option, OptGroup = never>(props: ContentProps<Option, OptGroup>): JSX.Element;
+export declare function Engine<Option, OptGroup = never>(engine: ParentProps<EngineProps<Option, OptGroup>>): JSX.Element;
 export type TitleProps<T extends ValidComponent = "h2"> = KDialogTitleProps<T>;
 export declare function Title<T extends ValidComponent = "h2">(props: PolymorphicProps<T, TitleProps<T>>): JSX.Element;
 export type SearchProps = ComponentProps<"div">;
@@ -8856,6 +8897,12 @@ export * from "../components/Drawer/Drawer.js";
 ```ts
 export { DropdownMenu, DropdownMenuContent, DropdownMenuPortal, DropdownMenuItem, DropdownMenuTrigger, DropdownSubMenu, DropdownSubMenuTrigger, DropdownSubMenuContent, DropdownMenuSeparator, } from "../components/Dropdown/Dropdown.js";
 export * as dropdownMenuStyles from "../components/Dropdown/Dropdown.css.js";
+```
+
+## ready/dropdown-picker.d.ts
+
+```ts
+export { DropdownPicker, type DropdownPickerContentProps, } from "../components/DropdownPicker/DropdownPicker.js";
 ```
 
 ## ready/file-field.d.ts

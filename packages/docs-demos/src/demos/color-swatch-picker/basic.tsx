@@ -4,7 +4,8 @@ import { parseColor } from "@codeui/solid/color-picker";
 export default function Demo() {
 	return (
 		<ColorSwatchPicker
-			aria-label="Export background"
+			aria-label="Background color"
+			layout="stack"
 			defaultValue={parseColor("#0076cf")}
 		>
 			<ColorSwatchPicker.Item value="#0076cf" colorName="Blue" />
