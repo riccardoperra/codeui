@@ -1,7 +1,7 @@
 import { page } from "vitest/browser";
 import "@codeui/styles/obsidian.css";
 import "@codeui/styles/iris.css";
-import "@codeui/styles/blume.css";
+import "@codeui/styles/opal.css";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { Island, IslandContent } from "../src/ready/island";
@@ -125,7 +125,7 @@ it.each(["light", "dark"])(
 		const leaf = screen.getByText("Files");
 		const group = leaf.parentElement!;
 		const main = group.parentElement!;
-		for (const palette of ["inkstone", "iris", "blume", "obsidian"]) {
+		for (const palette of ["inkstone", "iris", "opal", "obsidian"]) {
 			main.setAttribute("data-cui-palette", palette);
 			const fills = [main, group, leaf].map(el => getComputedStyle(el).backgroundColor);
 			expect(new Set(fills).size).toBe(3);

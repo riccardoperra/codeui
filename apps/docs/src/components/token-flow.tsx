@@ -14,13 +14,13 @@ const flows = {
           { name: 'Light', sources: 'Palette + foundation' },
           { name: 'Dark', sources: 'Light sources + dark overrides' },
           { name: 'Obsidian', sources: 'Dark sources + palette overrides' },
-          { name: 'Iris and Blume', sources: 'Light or dark sources + palette overrides' },
+          { name: 'Iris and Opal', sources: 'Light or dark sources + palette overrides' },
         ],
       },
       {
         title: 'Publish the artifacts',
         outputs: [
-          { name: 'Browser', sources: 'theme.css, obsidian.css, iris.css, blume.css, custom-media.css' },
+          { name: 'Browser', sources: 'theme.css, obsidian.css, iris.css, opal.css, custom-media.css' },
           { name: 'TypeScript', sources: 'tokens, themeValues, breakpoints' },
           { name: 'Design tools', sources: 'light.json, dark.json, resolver.json' },
         ],

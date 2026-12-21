@@ -102,7 +102,7 @@ export default defineConfig(({ watch }) => ({
 	dts: false,
 	clean: watch ? false : ["dist"],
 	// The optional palettes, republished as is from @codeui/styles.
-	copy: ["obsidian", "iris", "blume"].map(palette => ({
+	copy: ["obsidian", "iris", "opal"].map(palette => ({
 		from: fileURLToPath(import.meta.resolve(`@codeui/styles/${palette}.css`)),
 		to: "dist",
 	})),

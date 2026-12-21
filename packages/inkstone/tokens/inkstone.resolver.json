@@ -50,17 +50,17 @@
             "$ref": "./iris-dark.tokens.json"
           }
         ],
-        "blume-dark": [
+        "opal-dark": [
           {
             "$ref": "./dark.tokens.json"
           },
           {
-            "$ref": "./blume-dark.tokens.json"
+            "$ref": "./opal-dark.tokens.json"
           }
         ],
-        "blume-light": [
+        "opal-light": [
           {
-            "$ref": "./blume-light.tokens.json"
+            "$ref": "./opal-light.tokens.json"
           }
         ]
       }

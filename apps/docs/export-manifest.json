@@ -4,7 +4,7 @@
 		"@codeui/solid/package.json": "Package metadata, not a user utility.",
 		"@codeui/solid/obsidian.css": "Stylesheet documented in CSS Theming under Obsidian.",
 		"@codeui/solid/iris.css": "Stylesheet documented in CSS Theming under Iris.",
-		"@codeui/solid/blume.css": "Stylesheet documented in CSS Theming under Blume.",
+		"@codeui/solid/opal.css": "Stylesheet documented in CSS Theming under Opal.",
 		"@codeui/solid/docs/*": "The kit docs as Markdown, described in the kit README."
 	},
 	"review": {

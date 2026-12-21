@@ -80,16 +80,16 @@ function checkIris(path, value) {
 	else if (path === "accent.focus") assert.match(value, /^\{palette\.violet\.\d+\}$/);
 	else assert.match(value, /^\{palette\.iris\.\d+\}$/, `Iris ${path} uses the iris ramp`);
 }
-function checkBlume(path, value) {
+function checkOpal(path, value) {
 	const family = {
-		"action.brand.base": "purple",
-		"accent.focus": "purple",
-		"action.caution.base": "pink",
+		"action.brand.base": "periwinkle",
+		"accent.focus": "periwinkle",
+		"action.caution.base": "rose",
 		"action.success.base": "lime",
 		"action.danger.base": "coral",
 		"text.danger": "coral",
-	}[path] ?? "blume";
-	assert(value.startsWith(`{palette.${family}.`), `Blume ${path} uses the ${family} ramp`);
+	}[path] ?? "opal";
+	assert(value.startsWith(`{palette.${family}.`), `Opal ${path} uses the ${family} ramp`);
 }
 const sources = {
 	obsidian: (path, value) =>
@@ -98,13 +98,13 @@ const sources = {
 			: assert.equal(value.hex, obsidianShades[path], `obsidian ${path} must use an approved island shade`),
 	"iris-light": checkIris,
 	"iris-dark": checkIris,
-	"blume-light": checkBlume,
-	"blume-dark": checkBlume,
+	"opal-light": checkOpal,
+	"opal-dark": checkOpal,
 };
 const islands = {
 	obsidian: { raised: true, depth: 1.13 },
 	iris: { raised: false, depth: 1.05 },
-	blume: { raised: false, depth: 1.05 },
+	opal: { raised: false, depth: 1.05 },
 };
 const surfaces = { page: "surface-panel", island: "surface-canvas", group: "surface-group", inset: "surface-inset", field: "surface-input", floating: "surface-dialog", hover: "surface-field-hover" };
 const everywhere = Object.keys(surfaces);

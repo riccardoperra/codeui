@@ -31,7 +31,7 @@ export const palettes = [
 	{ value: "inkstone", label: "Inkstone", description: "Matte grey with recessed islands" },
 	{ value: "obsidian", label: "Obsidian", description: "Raised islands on pure black" },
 	{ value: "iris", label: "Iris", description: "Soft lavender surfaces" },
-	{ value: "blume", label: "Blume", description: "Cool greys with a violet accent" },
+	{ value: "opal", label: "Opal", description: "Cool greys with an indigo accent" },
 ] as const;
 export type Palette = (typeof palettes)[number]["value"];
 

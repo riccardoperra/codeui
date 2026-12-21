@@ -17,7 +17,7 @@ const controlDensities = {
 export const palettes = {
 	obsidian: { dark: "obsidian" },
 	iris: { light: "iris-light", dark: "iris-dark" },
-	blume: { light: "blume-light", dark: "blume-dark" },
+	opal: { light: "opal-light", dark: "opal-dark" },
 };
 const sharedPaletteTokens = [
 	"action.brand.base",

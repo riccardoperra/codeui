@@ -3,7 +3,7 @@ import appCss from '@/styles/app.css?url';
 import { RootProvider } from 'fumadocs-ui/provider/tanstack';
 
 // Mirrors the Fumadocs theme onto data-cui-theme, and applies the palette before first paint.
-const themeBridge = `(()=>{const r=document.documentElement,s=()=>r.setAttribute('data-cui-theme',r.classList.contains('dark')?'dark':'light');new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']});s();try{const p=localStorage.getItem('palette');if(p==='obsidian'||p==='iris'||p==='blume')r.setAttribute('data-cui-palette',p)}catch{}})()`;
+const themeBridge = `(()=>{const r=document.documentElement,s=()=>r.setAttribute('data-cui-theme',r.classList.contains('dark')?'dark':'light');new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']});s();try{const p=localStorage.getItem('palette');if(p==='obsidian'||p==='iris'||p==='opal')r.setAttribute('data-cui-palette',p)}catch{}})()`;
 
 export const Route = createRootRoute({
   head: () => ({

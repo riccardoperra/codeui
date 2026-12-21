@@ -40,7 +40,7 @@ export function LandingShowcase() {
     inkstone,
     obsidian: inkstone,
     iris,
-    blume: { accent: resolvedTheme === 'dark' ? '#755ae4' : '#6f57d8', radius: 1 },
+    opal: { accent: '#6b60e0', radius: 1 },
     custom: settings,
   };
   const visible = presets[selection];
@@ -411,9 +411,9 @@ const paletteCards = [
     swatches: ['var(--cui-surface-panel)', 'var(--cui-surface-input)', 'var(--cui-action-brand-base)'],
   },
   {
-    id: 'blume',
-    name: 'Blume',
-    description: 'Cool greys with a purple accent',
+    id: 'opal',
+    name: 'Opal',
+    description: 'Cool greys with an indigo accent',
     swatches: ['var(--cui-surface-panel)', 'var(--cui-surface-input)', 'var(--cui-action-brand-base)'],
   },
   {

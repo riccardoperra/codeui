@@ -43,7 +43,7 @@ Use semantic `--cui-*` tokens in component styles. Keep raw colour values and ra
 
 ### 2.1 Surfaces
 
-Inkstone, Iris and Blume carve darker islands into a lighter page. Obsidian raises them above black.
+Inkstone, Iris and Opal carve darker islands into a lighter page. Obsidian raises them above black.
 
 | Level    | Use                                                       | Dark                      | Light               | Token today                |
 | -------- | --------------------------------------------------------- | ------------------------- | ------------------- | -------------------------- |
@@ -78,12 +78,12 @@ Use `Island` for the outer panel. It supplies the fill, radius and inner edge. T
 | Floating | `#252525` + ring          |
 
 - Reserve black for the page. A recessed group stays above black, and a field stays lighter than the raised fill.
-- Use `--cui-border-island` (§2.5) on the island only. It is transparent in Inkstone, Iris and Blume.
+- Use `--cui-border-island` (§2.5) on the island only. It is transparent in Inkstone, Iris and Opal.
 - The page and inset fall below gray.950. Main sits between gray.950 and gray.900.
 
 **Iris** uses pale lavender in light mode and muted violet in dark mode. Load `@codeui/solid/iris.css` and set `data-cui-palette="iris"`. It keeps Inkstone's recessed islands and uses violet for the accent. The primary fill is `#7c60de` in both modes. Use the same semantic roles in both modes. Keep the tint in the palette definition.
 
-**Blume** uses cool greys and recessed islands in both modes. Load `@codeui/solid/blume.css` and set `data-cui-palette="blume"`. The purple primary fill is `#755ae4` in dark mode and `#6f57d8` in light mode. Blume keeps Inkstone's corner radii.
+**Opal** uses cool greys and recessed islands in both modes. Load `@codeui/solid/opal.css` and set `data-cui-palette="opal"`. The indigo primary fill is `#6b60e0` in both modes. Opal keeps Inkstone's corner radii.
 
 ### 2.2 Text
 
@@ -94,7 +94,7 @@ Use `Island` for the outer panel. It supplies the fill, radius and inner edge. T
 | Tertiary  | Captions and metadata on page, island or field only             | `#8c8c8c` | `#666666` | `--cui-text-tertiary`                    |
 | Disabled  | Unavailable controls                                            | `#666666`    | `#bbbbbb` | `--cui-text-disabled`                    |
 
-- Obsidian uses `gray.500` (`#9b9b9b`) for tertiary text so captions stay legible on a field. Iris and Blume each use their own text ramp in both modes.
+- Obsidian uses `gray.500` (`#9b9b9b`) for tertiary text so captions stay legible on a field. Iris and Opal each use their own text ramp in both modes.
 - Most text is secondary. Primary marks what matters or what is selected.
 - Hierarchy comes from tone, then weight, then size.
 - Accent text is only for links and inline text actions.
@@ -133,7 +133,7 @@ Danger, caution and success mark states the user must notice. They never decorat
 - A finished item shows no status icon and never decorates success in green. Its row keeps its time. See §9.11.
   <!-- 2026-11-25: "alcuni sembrano warning anche se sono in to test" / "questi messaggi su t3 sono warning ma da noi appaiono come messaggi normali" -->
 
-Blume uses coral for danger, pink for caution and lime for success. For the other palettes, Gosfuig generates the red, orange, and green ramps for danger, caution, and success. In Inkstone, each status fill uses step `500` for base, `600` for hover, and `700` for active. Error text uses `red.600` in Light and `red.300` in Dark to keep at least 4.5:1 contrast on a field.
+Opal uses coral for danger, rose for caution and lime for success. For the other palettes, Gosfuig generates the red, orange, and green ramps for danger, caution, and success. In Inkstone, each status fill uses step `500` for base, `600` for hover, and `700` for active. Error text uses `red.600` in Light and `red.300` in Dark to keep at least 4.5:1 contrast on a field.
 
 The hover and active colours follow a theme override of the base through CSS relative colours. `test/derived-palette.test.ts` checks the computed colours against `theme-values.ts`.
 

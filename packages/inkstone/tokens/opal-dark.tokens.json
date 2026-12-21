@@ -1,148 +1,148 @@
 {
-  "$description": "Blume, dark mode. Cool greys and a purple accent.",
+  "$description": "Opal, dark mode. Cool greys and an indigo accent.",
   "surface": {
     "canvas": {
       "$type": "color",
-      "$value": "{palette.blume.950}"
+      "$value": "{palette.opal.950}"
     },
     "toolbar": {
       "$type": "color",
-      "$value": "{palette.blume.800}"
+      "$value": "{palette.opal.800}"
     },
     "dialog": {
       "$type": "color",
-      "$value": "{palette.blume.800}"
+      "$value": "{palette.opal.800}"
     },
     "inputAccent": {
       "$type": "color",
-      "$value": "{palette.blume.650}"
+      "$value": "{palette.opal.650}"
     },
     "input": {
       "$type": "color",
-      "$value": "{palette.blume.800}"
+      "$value": "{palette.opal.800}"
     },
     "fieldHover": {
       "$type": "color",
-      "$value": "{palette.blume.750}"
+      "$value": "{palette.opal.750}"
     },
     "menuHover": {
       "$type": "color",
-      "$value": "{palette.blume.750}"
+      "$value": "{palette.opal.750}"
     },
     "menu": {
       "$type": "color",
-      "$value": "{palette.blume.800}"
+      "$value": "{palette.opal.800}"
     },
     "panel": {
       "$type": "color",
-      "$value": "{palette.blume.850}"
+      "$value": "{palette.opal.850}"
     },
     "scrollThumb": {
       "$type": "color",
-      "$value": "{palette.blume.500}"
+      "$value": "{palette.opal.500}"
     },
     "scrollThumbHover": {
       "$type": "color",
-      "$value": "{palette.blume.450}"
+      "$value": "{palette.opal.450}"
     },
     "secondary": {
       "$type": "color",
-      "$value": "{palette.blume.750}"
+      "$value": "{palette.opal.750}"
     },
     "toast": {
       "$type": "color",
-      "$value": "{palette.blume.800}"
+      "$value": "{palette.opal.800}"
     },
     "track": {
       "$type": "color",
-      "$value": "{palette.blume.450}"
+      "$value": "{palette.opal.450}"
     }
   },
   "text": {
     "default": {
       "$type": "color",
-      "$value": "{palette.blume.200}"
+      "$value": "{palette.opal.200}"
     },
     "toolbar": {
       "$type": "color",
-      "$value": "{palette.blume.350}"
+      "$value": "{palette.opal.350}"
     },
     "muted": {
       "$type": "color",
-      "$value": "{palette.blume.350}"
+      "$value": "{palette.opal.350}"
     },
     "dialog": {
       "$type": "color",
-      "$value": "{palette.blume.200}"
+      "$value": "{palette.opal.200}"
     },
     "dialogTitle": {
       "$type": "color",
-      "$value": "{palette.blume.200}"
+      "$value": "{palette.opal.200}"
     },
     "label": {
       "$type": "color",
-      "$value": "{palette.blume.200}"
+      "$value": "{palette.opal.200}"
     },
     "hint": {
       "$type": "color",
-      "$value": "{palette.blume.350}"
+      "$value": "{palette.opal.350}"
     },
     "tertiary": {
       "$type": "color",
-      "$value": "{palette.blume.400}"
+      "$value": "{palette.opal.400}"
     },
     "disabled": {
       "$type": "color",
-      "$value": "{palette.blume.500}"
+      "$value": "{palette.opal.500}"
     },
     "input": {
       "$type": "color",
-      "$value": "{palette.blume.200}"
+      "$value": "{palette.opal.200}"
     },
     "menu": {
       "$type": "color",
-      "$value": "{palette.blume.200}"
+      "$value": "{palette.opal.200}"
     },
     "panelMuted": {
       "$type": "color",
-      "$value": "{palette.blume.350}"
+      "$value": "{palette.opal.350}"
     },
     "panel": {
       "$type": "color",
-      "$value": "{palette.blume.200}"
+      "$value": "{palette.opal.200}"
     },
     "toast": {
       "$type": "color",
-      "$value": "{palette.blume.200}"
+      "$value": "{palette.opal.200}"
     },
     "danger": {
       "$type": "color",
-      "$value": "{palette.coral.50}"
+      "$value": "{palette.coral.300}"
     }
   },
   "action": {
     "neutral": {
       "active": {
         "$type": "color",
-        "$value": "{palette.blume.700}"
+        "$value": "{palette.opal.700}"
       },
       "base": {
         "$type": "color",
-        "$value": "{palette.blume.800}"
+        "$value": "{palette.opal.800}"
       },
       "hover": {
         "$type": "color",
-        "$value": "{palette.blume.750}"
+        "$value": "{palette.opal.750}"
       },
       "text": {
         "$type": "color",
-        "$value": "{palette.blume.200}"
+        "$value": "{palette.opal.200}"
       }
     },
     "brand": {
       "base": {
         "$type": "color",
-        "$value": "{palette.purple.500}"
+        "$value": "{palette.periwinkle.500}"
       }
     },
     "danger": {
@@ -154,7 +154,7 @@
     "caution": {
       "base": {
         "$type": "color",
-        "$value": "{palette.pink.300}"
+        "$value": "{palette.rose.300}"
       }
     },
     "success": {
@@ -167,21 +167,21 @@
   "border": {
     "dialogTitle": {
       "$type": "color",
-      "$value": "{palette.blume.800}"
+      "$value": "{palette.opal.800}"
     },
     "divider": {
       "$type": "color",
-      "$value": "{palette.blume.800}"
+      "$value": "{palette.opal.800}"
     },
     "menu": {
       "$type": "color",
-      "$value": "{palette.blume.700}"
+      "$value": "{palette.opal.700}"
     }
   },
   "accent": {
     "focus": {
       "$type": "color",
-      "$value": "{palette.purple.400}"
+      "$value": "{palette.periwinkle.400}"
     }
   }
 }
