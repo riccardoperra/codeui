@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { expect, waitFor, within } from "storybook/test";
-import { Button, Picker } from "@codeui/solid";
+import { Button } from "@codeui/solid";
+import { DropdownPicker } from "@codeui/solid/dropdown-picker";
 import { createSignal } from "solid-js";
 
-const meta = { title: "DesignSystem/Picker", component: Picker.Root } satisfies Meta<
-	typeof Picker.Root
->;
+const meta = {
+	title: "DesignSystem/DropdownPicker",
+	component: DropdownPicker.Root,
+} satisfies Meta<typeof DropdownPicker.Root>;
 export default meta;
 
 export const Projects: StoryObj<typeof meta> = {
@@ -14,22 +16,22 @@ export const Projects: StoryObj<typeof meta> = {
 		const [current, setCurrent] = createSignal(projects[0]);
 		const [open, setOpen] = createSignal(false);
 		return (
-			<Picker.Root open={open()} onOpenChange={setOpen}>
-				<Picker.Trigger as={Button} variant="secondary">
+			<DropdownPicker.Root open={open()} onOpenChange={setOpen}>
+				<DropdownPicker.Trigger as={Button} variant="secondary">
 					{current()}
-				</Picker.Trigger>
-				<Picker.Content
+				</DropdownPicker.Trigger>
+				<DropdownPicker.Content
 					title="Choose a project"
 					options={projects}
 					value={current()}
 					onChange={setCurrent}
 				>
-					<Picker.Search placeholder="Search projects…" />
-					<Picker.Listbox />
-					<Picker.Empty>No projects found</Picker.Empty>
-					<Picker.Footer>Current project: {current()}</Picker.Footer>
-				</Picker.Content>
-			</Picker.Root>
+					<DropdownPicker.Search placeholder="Search projects…" />
+					<DropdownPicker.Listbox />
+					<DropdownPicker.Empty>No projects found</DropdownPicker.Empty>
+					<DropdownPicker.Footer>Current project: {current()}</DropdownPicker.Footer>
+				</DropdownPicker.Content>
+			</DropdownPicker.Root>
 		);
 	},
 	play: async ({ canvasElement, userEvent }) => {

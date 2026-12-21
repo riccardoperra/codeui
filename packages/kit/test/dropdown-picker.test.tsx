@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
-import { Button, Picker } from "../src";
+import { Button, DropdownPicker } from "../src";
 import { expectDismissed, expectFocus, press } from "./helpers";
 
 afterEach(cleanup);
 
-function renderPicker() {
+function renderDropdownPicker() {
 	const selected: string[] = [];
 	const projects = [
 		{ id: "all", name: "All projects" },
@@ -12,9 +12,9 @@ function renderPicker() {
 		{ id: "kit", name: "CodeUI" },
 	];
 	render(() => (
-		<Picker.Root>
-			<Picker.Trigger as={Button}>Projects</Picker.Trigger>
-			<Picker.Content
+		<DropdownPicker.Root>
+			<DropdownPicker.Trigger as={Button}>Projects</DropdownPicker.Trigger>
+			<DropdownPicker.Content
 				title="Choose a project"
 				options={projects}
 				optionValue="id"
@@ -24,12 +24,12 @@ function renderPicker() {
 				onChange={item => selected.push(item.id)}
 				renderOption={item => <strong>{item.name}</strong>}
 			>
-				<Picker.Search placeholder="Search projects…" />
-				<Picker.Listbox />
-				<Picker.Empty>No projects found</Picker.Empty>
-				<Picker.Footer>Choose one project</Picker.Footer>
-			</Picker.Content>
-		</Picker.Root>
+				<DropdownPicker.Search placeholder="Search projects…" />
+				<DropdownPicker.Listbox />
+				<DropdownPicker.Empty>No projects found</DropdownPicker.Empty>
+				<DropdownPicker.Footer>Choose one project</DropdownPicker.Footer>
+			</DropdownPicker.Content>
+		</DropdownPicker.Root>
 	));
 	const trigger = screen.getByRole("button", { name: "Projects" });
 	async function open() {
@@ -43,7 +43,7 @@ function renderPicker() {
 }
 
 it("moves past disabled projects and commits once on Enter", async () => {
-	const { open, trigger, selected } = renderPicker();
+	const { open, trigger, selected } = renderDropdownPicker();
 	const input = await open();
 	expect(screen.getByRole("listbox", { name: "Choose a project" })).toBeVisible();
 	press("ArrowDown");
@@ -65,7 +65,7 @@ it("moves past disabled projects and commits once on Enter", async () => {
 });
 
 it("clears the search after Escape and filters again on reopen", async () => {
-	const { open, trigger, selected } = renderPicker();
+	const { open, trigger, selected } = renderDropdownPicker();
 	const input = await open();
 	fireEvent.input(input, { target: { value: "missing" } });
 	expect(await screen.findByText("No projects found")).toBeVisible();

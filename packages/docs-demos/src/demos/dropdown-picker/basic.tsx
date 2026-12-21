@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Picker } from "@codeui/solid";
+import { Button, DropdownPicker } from "@codeui/solid";
 
 const projects = [
 	{ name: "All projects", path: "M5 5h5l2 2h10v12H5z M2 9v13h14" },
@@ -12,11 +12,11 @@ export default function ProjectPicker() {
 	const [project, setProject] = createSignal(projects[0]);
 
 	return (
-		<Picker.Root>
-			<Picker.Trigger as={Button} variant="secondary">
+		<DropdownPicker.Root>
+			<DropdownPicker.Trigger as={Button} variant="secondary">
 				{project().name}
-			</Picker.Trigger>
-			<Picker.Content
+			</DropdownPicker.Trigger>
+			<DropdownPicker.Content
 				title="Choose a project"
 				options={projects}
 				optionValue="name"
@@ -25,7 +25,7 @@ export default function ProjectPicker() {
 				onChange={setProject}
 				renderOption={option => (
 					<>
-						<Picker.Leading>
+						<DropdownPicker.Leading>
 							<svg
 								width="16"
 								height="16"
@@ -39,15 +39,15 @@ export default function ProjectPicker() {
 							>
 								<path d={option.path} />
 							</svg>
-						</Picker.Leading>
-						<Picker.ItemLabel>{option.name}</Picker.ItemLabel>
+						</DropdownPicker.Leading>
+						<DropdownPicker.ItemLabel>{option.name}</DropdownPicker.ItemLabel>
 					</>
 				)}
 			>
-				<Picker.Search placeholder="Search projects…" />
-				<Picker.Listbox />
-				<Picker.Empty>No projects found. Try another name.</Picker.Empty>
-			</Picker.Content>
-		</Picker.Root>
+				<DropdownPicker.Search placeholder="Search projects…" />
+				<DropdownPicker.Listbox />
+				<DropdownPicker.Empty>No projects found. Try another name.</DropdownPicker.Empty>
+			</DropdownPicker.Content>
+		</DropdownPicker.Root>
 	);
 }

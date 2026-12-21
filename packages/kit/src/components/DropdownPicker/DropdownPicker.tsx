@@ -9,7 +9,7 @@ import * as P from "../../parts/command-menu";
 import * as Popover from "../../parts/popover";
 import { mergeClasses } from "../../utils/css";
 
-export type PickerContentProps<T> = Pick<
+export type DropdownPickerContentProps<T> = Pick<
 	ComboboxRootOptions<T, never>,
 	"optionValue" | "optionTextValue" | "optionDisabled"
 > & {
@@ -29,7 +29,7 @@ function Root(props: Popover.RootProps) {
 	return <Popover.Root {...props} placement={props.placement ?? "bottom-start"} />;
 }
 
-function Content<T>(props: PickerContentProps<T>) {
+function Content<T>(props: DropdownPickerContentProps<T>) {
 	const popover = usePopoverContext();
 	const titleId = createUniqueId();
 	const options = createMemo(() => [...props.options]);
@@ -44,7 +44,7 @@ function Content<T>(props: PickerContentProps<T>) {
 	return (
 		<Popover.Portal mount={props.mount}>
 			<Popover.Content
-				class={mergeClasses("cui-picker-content", props.class)}
+				class={mergeClasses("cui-dropdown-picker-content", props.class)}
 				aria-labelledby={titleId}
 			>
 				<span id={titleId} class="cui-commandmenu-title">
@@ -107,7 +107,7 @@ function Listbox(props: PolymorphicProps<"ul", P.ListboxProps>) {
 	return <P.Listbox aria-labelledby={title} {...props} />;
 }
 
-export const Picker = {
+export const DropdownPicker = {
 	Root,
 	Trigger: Popover.Trigger,
 	Content,

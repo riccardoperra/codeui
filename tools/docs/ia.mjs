@@ -82,7 +82,7 @@ export const families = [
 				'Five field sizes, checked, unchecked, indeterminate where inherited, required, disabled, invalid.'),
 			component('combobox', 'Combobox', 'A text input that filters a list of options as the user types.', '08', ['Combobox'], 'combobox',
 				'sm and md, open and closed, empty, required, disabled, readOnly, invalid, string and object options, helper, parts focus.'),
-			component('picker', 'Picker', 'A button that opens a searchable list of choices.', '08', ['Picker'], null,
+			component('dropdown-picker', 'DropdownPicker', 'A button that opens a searchable list of choices.', '08', ['DropdownPicker'], null,
 				'Trigger, search, listbox, empty state, custom option rendering and selection.'),
 			component('number-field', 'NumberField', 'A text field for numbers, with steppers, limits, and formatting.', '06', ['NumberField', 'NumberFieldLabel'], 'number-field',
 				'Three field themes, five sizes, min and max, precision, step, prefix and postfix, disabled, readOnly, required, invalid.'),

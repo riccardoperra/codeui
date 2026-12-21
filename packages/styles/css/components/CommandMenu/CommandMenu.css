@@ -35,7 +35,7 @@
       bottom: auto;
     }
   }
-  .cui-popover-content.cui-picker-content {
+  .cui-popover-content.cui-dropdown-picker-content {
     --cui-commandmenu-row-height: var(--cui-control-height-sm);
     --cui-commandmenu-list-height: 24rem;
     --cui-popover-content-padding: var(--cui-space-1-5);
@@ -45,7 +45,7 @@
     font-family: var(--cui-font-family-sans);
     font-size: var(--cui-font-size-sm);
   }
-  .cui-picker-content .cui-commandmenu-item-indicator {
+  .cui-dropdown-picker-content .cui-commandmenu-item-indicator {
     margin-inline-start: auto;
   }
   .cui-commandmenu-content.cui-commandmenu-top {

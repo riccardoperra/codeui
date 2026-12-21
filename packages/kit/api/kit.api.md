@@ -5417,6 +5417,43 @@ export declare function DropdownMenuTrigger<T extends ValidComponent = "div">(pr
 export declare function DropdownMenu<T extends ValidComponent = "div">(props: PolymorphicProps<T, KDropdownMenuRootProps>): import("@solidjs/web").JSX.Element;
 ```
 
+## components/DropdownPicker/DropdownPicker.d.ts
+
+```ts
+import type { PolymorphicProps } from "@kobalte/core/polymorphic";
+import type { ComboboxRootOptions } from "@kobalte/core/combobox";
+import type { JSX } from "@solidjs/web";
+import * as P from "../../parts/command-menu.js";
+import * as Popover from "../../parts/popover.js";
+export type DropdownPickerContentProps<T> = Pick<ComboboxRootOptions<T, never>, "optionValue" | "optionTextValue" | "optionDisabled"> & {
+    options: readonly T[];
+    value?: Exclude<T, null> | null;
+    onChange: (option: T) => void;
+    renderOption?: (option: T) => JSX.Element;
+    title: string;
+    children: JSX.Element;
+    class?: string;
+    mount?: HTMLElement;
+};
+declare function Root(props: Popover.RootProps): JSX.Element;
+declare function Content<T>(props: DropdownPickerContentProps<T>): JSX.Element;
+declare function Search(props: PolymorphicProps<"input", P.SearchInputProps>): JSX.Element;
+declare function Listbox(props: PolymorphicProps<"ul", P.ListboxProps>): JSX.Element;
+export declare const DropdownPicker: {
+    Root: typeof Root;
+    Trigger: typeof Popover.Trigger;
+    Content: typeof Content;
+    Search: typeof Search;
+    Listbox: typeof Listbox;
+    Leading: typeof P.Leading;
+    ItemLabel: typeof P.ItemLabel;
+    ItemDescription: typeof P.ItemDescription;
+    Empty: typeof P.Empty;
+    Footer: typeof P.Footer;
+};
+export {};
+```
+
 ## components/Field/Field.css.d.ts
 
 ```ts
@@ -6295,43 +6332,6 @@ export declare const PasswordInput: typeof PasswordInputComposite & {
     Indicator: typeof Indicator;
     Description: typeof Description;
     ErrorMessage: typeof ErrorMessage;
-};
-export {};
-```
-
-## components/Picker/Picker.d.ts
-
-```ts
-import type { PolymorphicProps } from "@kobalte/core/polymorphic";
-import type { ComboboxRootOptions } from "@kobalte/core/combobox";
-import type { JSX } from "@solidjs/web";
-import * as P from "../../parts/command-menu.js";
-import * as Popover from "../../parts/popover.js";
-export type PickerContentProps<T> = Pick<ComboboxRootOptions<T, never>, "optionValue" | "optionTextValue" | "optionDisabled"> & {
-    options: readonly T[];
-    value?: Exclude<T, null> | null;
-    onChange: (option: T) => void;
-    renderOption?: (option: T) => JSX.Element;
-    title: string;
-    children: JSX.Element;
-    class?: string;
-    mount?: HTMLElement;
-};
-declare function Root(props: Popover.RootProps): JSX.Element;
-declare function Content<T>(props: PickerContentProps<T>): JSX.Element;
-declare function Search(props: PolymorphicProps<"input", P.SearchInputProps>): JSX.Element;
-declare function Listbox(props: PolymorphicProps<"ul", P.ListboxProps>): JSX.Element;
-export declare const Picker: {
-    Root: typeof Root;
-    Trigger: typeof Popover.Trigger;
-    Content: typeof Content;
-    Search: typeof Search;
-    Listbox: typeof Listbox;
-    Leading: typeof P.Leading;
-    ItemLabel: typeof P.ItemLabel;
-    ItemDescription: typeof P.ItemDescription;
-    Empty: typeof P.Empty;
-    Footer: typeof P.Footer;
 };
 export {};
 ```
@@ -7568,7 +7568,7 @@ export * from "./ready/slider.js";
 export * from "./ready/progress.js";
 export * from "./ready/combobox.js";
 export * from "./ready/command-menu.js";
-export * from "./ready/picker.js";
+export * from "./ready/dropdown-picker.js";
 export * from "./ready/option-card.js";
 export * from "./ready/accordion.js";
 export * from "./ready/settings.js";
@@ -8898,6 +8898,12 @@ export { DropdownMenu, DropdownMenuContent, DropdownMenuPortal, DropdownMenuItem
 export * as dropdownMenuStyles from "../components/Dropdown/Dropdown.css.js";
 ```
 
+## ready/dropdown-picker.d.ts
+
+```ts
+export { DropdownPicker, type DropdownPickerContentProps } from "../components/DropdownPicker/DropdownPicker.js";
+```
+
 ## ready/file-field.d.ts
 
 ```ts
@@ -8998,12 +9004,6 @@ export { Pagination, type PaginationProps } from "../components/Pagination/Pagin
 
 ```ts
 export * from "../components/PasswordInput/PasswordInput.js";
-```
-
-## ready/picker.d.ts
-
-```ts
-export { Picker, type PickerContentProps } from "../components/Picker/Picker.js";
 ```
 
 ## ready/popover.d.ts
