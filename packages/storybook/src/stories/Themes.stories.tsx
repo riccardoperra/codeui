@@ -33,6 +33,7 @@ const palettes = [
 	{ value: "inkstone", label: "Inkstone" },
 	{ value: "obsidian", label: "Obsidian" },
 	{ value: "iris", label: "Iris" },
+	{ value: "blume", label: "Blume" },
 ] as const;
 type Palette = (typeof palettes)[number]["value"];
 
@@ -363,3 +364,4 @@ function Lab(props: { initial: Palette }) {
 export const Inkstone: Story = { render: () => <Lab initial="inkstone" /> };
 export const Iris: Story = { render: () => <Lab initial="iris" /> };
 export const Obsidian: Story = { render: () => <Lab initial="obsidian" /> };
+export const Blume: Story = { render: () => <Lab initial="blume" /> };

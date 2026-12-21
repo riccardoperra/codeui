@@ -17,7 +17,7 @@
 					theme = theme === "system" && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 				}
 				document.documentElement.setAttribute("data-cui-theme", theme);
-				if (palette === "obsidian" || palette === "iris") document.documentElement.setAttribute("data-cui-palette", palette);
+				if (["obsidian", "iris", "blume"].includes(palette)) document.documentElement.setAttribute("data-cui-palette", palette);
 			})();
 		</script>
 		<!-- The reset layer comes before the kit's, so kit rules win over it and app CSS wins over both. -->

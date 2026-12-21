@@ -5,6 +5,7 @@ import "./reset.css";
 import "@codeui/styles/theme.css";
 import "@codeui/styles/obsidian.css";
 import "@codeui/styles/iris.css";
+import "@codeui/styles/blume.css";
 import "./global.css";
 import { DocsContainer, DocsContainerProps } from "@storybook/addon-docs/blocks";
 import { createEffect, createRoot, createSignal, type FlowProps, onSettled } from "solid-js";
@@ -143,6 +144,7 @@ const preview: Preview = {
 					{ value: "inkstone", title: "Inkstone" },
 					{ value: "obsidian", title: "Obsidian" },
 					{ value: "iris", title: "Iris" },
+					{ value: "blume", title: "Blume" },
 				],
 				dynamicTitle: true,
 			},

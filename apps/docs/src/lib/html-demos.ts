@@ -1,5 +1,6 @@
 import allCssUrl from '@codeui/styles/all.css?url';
 import irisCssUrl from '@codeui/styles/iris.css?url';
+import blumeCssUrl from '@codeui/styles/blume.css?url';
 import obsidianCssUrl from '@codeui/styles/obsidian.css?url';
 
 /**
@@ -49,6 +50,7 @@ export function frameDocument(body: string, options: { theme: FrameTheme; densit
 <link rel="stylesheet" href="${new URL(allCssUrl, location.href).href}" />
 <link rel="stylesheet" href="${new URL(obsidianCssUrl, location.href).href}" />
 <link rel="stylesheet" href="${new URL(irisCssUrl, location.href).href}" />
+<link rel="stylesheet" href="${new URL(blumeCssUrl, location.href).href}" />
 <style>${frameStyles}</style>
 </head>
 <body>
