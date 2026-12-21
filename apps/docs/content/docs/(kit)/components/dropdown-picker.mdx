@@ -9,9 +9,7 @@ Use `DropdownPicker` to choose one value from a searchable list. The button show
 
 ## Live demo
 
-Choose a density, then open the picker. The search field and the rows resize together.
-
-<SolidDemo name="dropdown-picker/basic" density />
+<SolidDemo name="dropdown-picker/basic" />
 
 ## When to choose another component
 
@@ -53,6 +51,8 @@ The [live demo](#live-demo) uses an array of strings. Each string supplies the v
 Search for “GBP” or “pound”. Both find the same option because `optionTextValue` includes the currency name and code. The button displays only the code. `optionValue` identifies the selected object by that code, even when the options come from a fresh request.
 
 ### Density
+
+<SolidDemo name="dropdown-picker/basic" density="inline" />
 
 The search field and options follow the small control height. They are 32px in compact density, 36px in comfortable density and 40px in touch density. The panel inherits density from its portal target. If the trigger sits inside a local density scope, set the same `data-cui-density` on `DropdownPicker.Content` or mount the panel inside that scope.
 

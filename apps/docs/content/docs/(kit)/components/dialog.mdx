@@ -10,7 +10,7 @@ The dialog traps focus, puts a scrim behind the panel, and returns focus to the 
 
 ## Live demo
 
-<SolidDemo name="dialog/basic" density />
+<SolidDemo name="dialog/basic" />
 
 `Dialog` renders the overlay, the panel, and a header with the title and a close button.
 Provide your own trigger and control the dialog with `open` and `onOpenChange`.
@@ -81,6 +81,8 @@ The positioner keeps an 8px gutter on every side, 16px around an `export` panel,
 Both layouts align actions to the right. At 768px and below, `inset` stacks the actions. The `inline` footer stacks them in portrait and keeps a wrapping row in landscape.
 
 ### Density
+
+<SolidDemo name="dialog/basic" density="inline" />
 
 Inline dialogs use the density of their mounted subtree. Compact uses 16px panel insets and tighter vertical spacing. Comfortable and Touch use 20px insets. Touch uses larger control heights.
 Set `data-cui-density="compact"` on `Dialog` or `Content` to scope density to that panel. Dialog size still sets its width.

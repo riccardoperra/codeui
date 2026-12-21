@@ -82,9 +82,7 @@ A hover card inside the content of another one gets a surface of its own, withou
 
 ### List of entries
 
-Choose a density, then hover over **5 tasks** or focus the link to compare row heights.
-
-<SolidDemo name="hover-card/list" density />
+<SolidDemo name="hover-card/list" />
 
 Use `HoverCardList` and `HoverCardItem` to list tasks, files or members. Each entry is one line: a state icon, a short identifier, then the title, truncated. Show nesting with `depth`, which indents the entry 16px per level, not with tree lines. Drop a prefix every entry shares. A finished entry shows no icon, and the icon slot stays so the identifiers line up.
 
@@ -101,6 +99,12 @@ A click opens the card at once, without `openDelay`. On a touch screen, the firs
 ### Controlled
 
 Without `open`, the card manages its own state. To control it, pass `open` and `onOpenChange`. When another card takes over the shared surface, the card calls `onOpenChange(false)`.
+
+## Density
+
+Hover over **5 tasks** or focus the link to compare row heights.
+
+<SolidDemo name="hover-card/list" density />
 
 ## API reference [#ready-api]
 

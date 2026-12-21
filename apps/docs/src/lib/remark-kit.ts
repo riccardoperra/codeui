@@ -232,21 +232,37 @@ export function remarkKit() {
 					const demo = path.join(demosDir, `${name}.tsx`);
 					const density = node.attributes?.some(a => a.name === 'density');
 					if (!name || !existsSync(demo)) throw new Error(`${where}: <SolidDemo name="${name}" /> has no file at packages/docs-demos/src/demos/${name}.tsx.`);
-					if (demos.has(name)) throw new Error(`${where}: <SolidDemo name="${name}" /> appears twice. Hydration needs one name per page.`);
-					demos.add(name);
+					const key = density ? `${name}:density` : name;
+					if (demos.has(key)) throw new Error(`${where}: <SolidDemo name="${key}" /> appears twice. Hydration needs one name per page.`);
+					demos.add(key);
 					// A node without a position reaches the Markdown route only through replaceSource.
 					children[i] = { ...node, position: undefined };
 					if (attribute(node, 'source') === 'hidden') {
 						replaceSource(file, node as never, '');
 					} else {
-						const source = (await format(readFileSync(demo, 'utf8'), {
+						const example = density
+							? `import Example from "./${path.basename(name)}";
+
+// For portaled content, apply the same density to the popup or mount it inside its container.
+export default function DensityComparison() {
+  return (
+    <>
+      <div data-cui-density="compact"><Example /></div>
+      <div data-cui-density="comfortable"><Example /></div>
+      <div data-cui-density="touch"><Example /></div>
+    </>
+  );
+}`
+							: readFileSync(demo, 'utf8');
+						const source = (await format(example, {
 							parser: 'typescript', printWidth: 80, arrowParens: 'avoid',
 						})).trimEnd();
 						const hint = density
 							? 'Set `data-cui-density` on the example container to try `compact`, `comfortable` or `touch`. Apply the same value to popups mounted outside it.\n\n'
 							: '';
-						replaceSource(file, node as never, hint + fence(name, source));
-						const code = { type: 'code', lang: 'tsx', meta: `title="${name}.tsx"`, value: source };
+						const title = density ? `${name}-density` : name;
+						replaceSource(file, node as never, hint + fence(title, source));
+						const code = { type: 'code', lang: 'tsx', meta: `title="${title}.tsx"`, value: source };
 						children.splice(i + 1, 0, where.includes(path.join('(kit)', 'components')) ? {
 							type: 'mdxJsxFlowElement', name: 'details', attributes: [],
 							children: [

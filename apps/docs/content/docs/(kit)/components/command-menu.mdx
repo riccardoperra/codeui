@@ -9,9 +9,7 @@ Use `CommandMenu` to find and run actions by name. Open it from a button or a ke
 
 ## Live demo
 
-Open **Change theme** and type `dr` to find Dracula. Search and result rows are 36px in compact, 40px in comfortable and 44px in touch density.
-
-<SolidDemo name="command-menu/basic" density />
+<SolidDemo name="command-menu/basic" />
 
 Use the arrow keys or move the pointer to preview a theme. Press Enter to apply it or Escape to restore the previous theme.
 
@@ -22,6 +20,12 @@ The preview uses three callbacks.
 - `onSelect` runs only on Enter or a click, after the menu has closed. The demo applies the theme there.
 
 `onCancel` runs after `onBeforeClose` when the menu closes without a selection. That covers Escape, a click outside, and the app setting `open` to `false`. Use it to revert work that `onBeforeClose` does not cover, or to report that nothing changed.
+
+## Density
+
+Open **Change theme** in each example. Search and result rows are 36px in Compact, 40px in Comfortable and 44px in Touch.
+
+<SolidDemo name="command-menu/basic" density />
 
 ## When to choose another component
 

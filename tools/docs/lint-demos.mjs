@@ -14,9 +14,10 @@ const htmlDemos = path.join(root, 'apps/docs/html-demos');
 let bad = 0;
 for (const file of globSync('**/*.mdx', { cwd: content }).sort()) {
 	const seen = new Set();
-	for (const [, name] of readFileSync(path.join(content, file), 'utf8').matchAll(/<SolidDemo\s+name="([^"]+)"/g)) {
-		if (seen.has(name)) { console.log(`DUP  ${file}: ${name}`); bad++; }
-		seen.add(name);
+	for (const [tag, name] of readFileSync(path.join(content, file), 'utf8').matchAll(/<SolidDemo\s+name="([^"]+)"[^>]*>/g)) {
+		const key = /\sdensity\b/.test(tag) ? `${name}:density` : name;
+		if (seen.has(key)) { console.log(`DUP  ${file}: ${name}`); bad++; }
+		seen.add(key);
 		if (!existsSync(path.join(demos, `${name}.tsx`))) { console.log(`MISS ${file}: ${name}`); bad++; }
 	}
 	const seenHtml = new Set();

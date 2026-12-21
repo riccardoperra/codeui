@@ -9,11 +9,15 @@ Use `Select` when people can choose from a list without searching. The trigger s
 
 ## Live demo
 
-Change the density, then open the list. The trigger and its options resize together.
-
-<SolidDemo name="select/basic" density />
+<SolidDemo name="select/basic" />
 
 Use a visible `label` or set `aria-label` for the trigger. Pass `value` and `onChange` to control the selection. A cleared single selection yields `null`. With `multiple`, the selected values are an array. For object options, see [`createSelectOptions`](#object-options-with-createselectoptions).
+
+## Density
+
+Open each list to compare the trigger and option heights.
+
+<SolidDemo name="select/basic" density />
 
 ## When to choose another component
 
