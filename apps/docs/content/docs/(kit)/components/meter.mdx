@@ -13,7 +13,7 @@ Use Meter to show a measurement within a known range, such as storage used or a 
 
 ## When to choose another component
 
-Use [Progress](/docs/components/progress) for completion of an operation and [Slider](/docs/components/slider) for a value the user can change.
+Use [Progress](/docs/components/progress) for completion of an operation, [Slider](/docs/components/slider) for a value the user can change, and [SegmentBar](/docs/components/segment-bar) when the value has parts.
 
 ## Anatomy
 
@@ -26,10 +26,18 @@ Use [Progress](/docs/components/progress) for completion of an operation and [Sl
 | `ValueLabel` | `div`   | `valueLabel`  | `meter-value-label` | —       |
 | `Track`      | `div`   | `track`       | `meter-track`       | —       |
 | `Fill`       | `div`   | `fill`        | `meter-fill`        | —       |
+| `Target`     | `div`   | `target`      | `meter-target`      | —       |
+| Description  | `div`   | `description` | `meter-description` | —       |
 
 ## Variants and states
 
-Choose a range that matches the unit of the measurement. Enable showValue to display the reading next to the bar.
+Choose a range that matches the unit of the measurement. Set `showValue` to display the reading, or `valueText` to put it in your own words.
+
+`target` draws a mark on the track. Name the target in the description, because the mark is visual only.
+
+<SolidDemo name="meter/target" />
+
+From `warnAt` on, the fill turns to the caution tone and an alert icon joins the reading. Use it for a limit the user can still act on.
 
 ## API reference [#ready-api]
 
@@ -37,7 +45,7 @@ Choose a range that matches the unit of the measurement. Enable showValue to dis
 
 Import `Meter` from `@codeui/solid/meter` or `@codeui/solid`.
 
-Set minValue and maxValue for a range other than 0 to 100. showValue displays the current reading. Use getValueLabel to describe the measurement in its own units.
+Set minValue and maxValue for a range other than 0 to 100. showValue displays the current reading. Use valueText for a reading you already have as text, or getValueLabel to build one from the value and the range.
 
 <PropsTable name="Meter" />
 
@@ -57,6 +65,7 @@ Import `Meter` from `@codeui/solid/meter` and use the attached parts when you ne
 | `Meter.Label`               | Provides the visible label.                                              |
 | `Meter.ValueLabel`          | Displays the formatted value.                                            |
 | `Meter.Fill`, `Meter.Track` | Supporting parts for the visible layout.                                 |
+| `Meter.Target`              | A mark inside the track, placed by its `value`.                          |
 
 ## Styles export
 
@@ -64,7 +73,7 @@ The Solid import loads the component stylesheet. For standalone markup, import `
 
 ## Accessibility
 
-Meter exposes a meter role and carries the current value and bounds. Give it a label. The bar adds no tab stop.
+Meter exposes a meter role and carries the current value and bounds. Give it a label. The description is attached to it. Once the reading reaches `warnAt`, its text starts with `warningLabel`, so the warning is not in the colour alone. The bar adds no tab stop.
 
 ## SSR notes
 
@@ -72,16 +81,16 @@ Keep the initial value and component tree stable between the server and client.
 
 ## Theming hooks
 
-The stylesheet uses `--cui-text-default`, `--cui-font-line-height-normal`, `--cui-text-label`, `--cui-text-muted`, `--cui-radius-full`, `--cui-surface-input-accent`.
+The stylesheet uses `--cui-text-default`, `--cui-font-line-height-normal`, `--cui-text-muted`, `--cui-radius-full`, `--cui-surface-field-hover`, `--cui-action-caution-base`.
 
 See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
 
 ## Composition examples
 
-Format a 128 GB capacity using its actual units and show the formatted reading beside the bar.
+Warn before a limit is reached, and say what happens next in the description.
 
 <SolidDemo name="meter/composition" />
 
 ## Related
 
-[Progress](/docs/components/progress) · [Slider](/docs/components/slider)
+[Progress](/docs/components/progress) · [Slider](/docs/components/slider) · [SegmentBar](/docs/components/segment-bar)

@@ -2340,11 +2340,14 @@
     "trigger": "cui-menubar-trigger"
   },
   "meter": {
+    "description": "cui-meter-description",
     "fill": "cui-meter-fill",
     "label": "cui-meter-label",
     "root": "cui-meter",
+    "target": "cui-meter-target",
     "track": "cui-meter-track",
-    "valueLabel": "cui-meter-value-label"
+    "valueLabel": "cui-meter-value-label",
+    "warningIcon": "cui-meter-warning-icon"
   },
   "navigation-menu": {
     "arrow": "cui-navigation-menu-arrow",
@@ -2358,11 +2361,96 @@
     "root": "cui-separator"
   },
   "statistic": {
+    "action": "cui-statistic-action",
     "description": "cui-statistic-description",
+    "group": "cui-statistic-group",
+    "icon": "cui-statistic-icon",
     "label": "cui-statistic-label",
     "root": "cui-statistic",
+    "statisticStyleProps": {
+      "default": {
+        "class": "cui-statistic",
+        "data-cui": "statistic",
+        "data-size": "md"
+      },
+      "root": {
+        "default": {
+          "class": "cui-statistic",
+          "data-cui": "statistic",
+          "data-size": "md"
+        }
+      },
+      "trend": {
+        "default": {
+          "class": "cui-statistic-trend",
+          "data-cui": "statistic-trend",
+          "data-tone": "neutral"
+        }
+      },
+      "group": {
+        "default": {
+          "class": "cui-statistic-group",
+          "data-cui": "statistic-group",
+          "data-variant": "tiles"
+        }
+      }
+    },
     "trend": "cui-statistic-trend",
-    "value": "cui-statistic-value"
+    "trendChange": "cui-statistic-trend-change",
+    "unit": "cui-statistic-unit",
+    "value": "cui-statistic-value",
+    "visual": "cui-statistic-visual"
+  },
+  "segment-bar": {
+    "bar": "cui-segment-bar-bar",
+    "legend": "cui-segment-bar-legend",
+    "legendItem": "cui-segment-bar-legend-item",
+    "legendMark": "cui-segment-bar-legend-mark",
+    "legendValue": "cui-segment-bar-legend-value",
+    "root": "cui-segment-bar",
+    "segment": "cui-segment-bar-segment",
+    "segmentBarStyleProps": {
+      "default": {
+        "class": "cui-segment-bar-legend",
+        "data-cui": "segment-bar-legend",
+        "data-legend": "values"
+      }
+    }
+  },
+  "bar-list": {
+    "bar": "cui-bar-list-bar",
+    "item": "cui-bar-list-item",
+    "label": "cui-bar-list-label",
+    "leading": "cui-bar-list-leading",
+    "root": "cui-bar-list",
+    "value": "cui-bar-list-value"
+  },
+  "tracker": {
+    "label": "cui-tracker-label",
+    "mark": "cui-tracker-mark",
+    "marks": "cui-tracker-marks",
+    "readout": "cui-tracker-readout",
+    "root": "cui-tracker",
+    "trackerStyleProps": {
+      "default": {
+        "class": "cui-tracker-mark",
+        "data-cui": "tracker-mark",
+        "data-state": "ok"
+      }
+    }
+  },
+  "data-list": {
+    "dataListStyleProps": {
+      "default": {
+        "class": "cui-data-list",
+        "data-cui": "data-list",
+        "data-layout": "rows"
+      }
+    },
+    "item": "cui-data-list-item",
+    "label": "cui-data-list-label",
+    "root": "cui-data-list",
+    "value": "cui-data-list-value"
   },
   "steps": {
     "actions": "cui-steps-actions",
@@ -4070,6 +4158,143 @@
             "padding"
           ],
           "marker": "islandParts.content"
+        }
+      }
+    },
+    "statistic": {
+      "variants": {
+        "size": {
+          "kind": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "base": {
+            "value": "md",
+            "class": "cui-statistic-value"
+          },
+          "default": "md"
+        },
+        "tone": {
+          "kind": "enum",
+          "values": [
+            "neutral",
+            "danger"
+          ],
+          "base": {
+            "value": "neutral",
+            "class": "cui-statistic-trend"
+          },
+          "default": "neutral"
+        },
+        "variant": {
+          "kind": "enum",
+          "values": [
+            "tiles",
+            "plain"
+          ],
+          "default": "tiles"
+        }
+      },
+      "parts": {
+        "root": {
+          "classes": [
+            "root"
+          ],
+          "options": [
+            "size"
+          ],
+          "marker": "statistic"
+        },
+        "trend": {
+          "classes": [
+            "trend"
+          ],
+          "options": [
+            "tone"
+          ],
+          "marker": "statistic-trend"
+        },
+        "group": {
+          "classes": [
+            "group"
+          ],
+          "options": [
+            "variant"
+          ],
+          "marker": "statistic-group"
+        }
+      }
+    },
+    "segment-bar": {
+      "variants": {
+        "legend": {
+          "kind": "enum",
+          "values": [
+            "values",
+            "names"
+          ],
+          "default": "values"
+        }
+      },
+      "parts": {
+        "legend": {
+          "classes": [
+            "legend"
+          ],
+          "options": [
+            "legend"
+          ],
+          "marker": "segment-bar-legend"
+        }
+      }
+    },
+    "tracker": {
+      "variants": {
+        "state": {
+          "kind": "enum",
+          "values": [
+            "ok",
+            "warning",
+            "failed",
+            "none"
+          ],
+          "default": "ok"
+        }
+      },
+      "parts": {
+        "mark": {
+          "classes": [
+            "mark"
+          ],
+          "options": [
+            "state"
+          ],
+          "marker": "tracker-mark"
+        }
+      }
+    },
+    "data-list": {
+      "variants": {
+        "layout": {
+          "kind": "enum",
+          "values": [
+            "rows",
+            "columns"
+          ],
+          "default": "rows"
+        }
+      },
+      "parts": {
+        "root": {
+          "classes": [
+            "root"
+          ],
+          "options": [
+            "layout"
+          ],
+          "marker": "data-list"
         }
       }
     }

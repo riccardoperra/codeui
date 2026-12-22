@@ -1,11 +1,11 @@
 ---
 title: "Statistic"
-description: "Display a number with a label, context, and an optional trend."
+description: "Display one figure with its label, unit, trend, and context, alone or in a group."
 ---
 
 ## When to use
 
-Use Statistic to pair one metric with its label, context, and optional trend.
+Use Statistic to show one figure with its label and what the reader needs to judge it: a unit, the change since a comparison, or a short description. Use `StatisticGroup` to line several up.
 
 ## Live demo
 
@@ -13,23 +13,50 @@ Use Statistic to pair one metric with its label, context, and optional trend.
 
 ## When to choose another component
 
-Use [Meter](/docs/components/meter) when the meaningful information is where the reading falls within a fixed range.
+Use [Meter](/docs/components/meter) when the meaningful information is where the reading falls within a fixed range, and [DataList](/docs/components/data-list) for facts that are not figures.
 
 ## Anatomy
 
 <Anatomy demo="statistic/anatomy" />
 
-| Export        | Renders | `classes` key | `data-cui`              | Role |
-| ------------- | ------- | ------------- | ----------------------- | ---- |
-| `Root`        | `div`   | —             | `statistic`             | —    |
-| `Label`       | `span`  | —             | `statistic-label`       | —    |
-| `Value`       | `div`   | —             | `statistic-value`       | —    |
-| `Description` | `span`  | —             | `statistic-description` | —    |
-| `Trend`       | `div`   | —             | `statistic-trend`       | —    |
+| Export           | Renders           | `classes` key | `data-cui`              | Role    |
+| ---------------- | ----------------- | ------------- | ----------------------- | ------- |
+| `Root`           | `div` or `button` | `root`        | `statistic`             | `group` |
+| `Icon`           | `span`            | `icon`        | `statistic-icon`        | —       |
+| `Label`          | `span`            | `label`       | `statistic-label`       | —       |
+| `Action`         | `span`            | `action`      | `statistic-action`      | —       |
+| `Value`          | `div`             | `value`       | `statistic-value`       | —       |
+| `Unit`           | `span`            | `unit`        | `statistic-unit`        | —       |
+| `Trend`          | `div`             | `trend`       | `statistic-trend`       | —       |
+| `Description`    | `span`            | `description` | `statistic-description` | —       |
+| `Visual`         | `span`            | `visual`      | `statistic-visual`      | —       |
+| `StatisticGroup` | `div`             | —             | `statistic-group`       | `group` |
 
 ## Variants and states
 
-Trend can show an increase or decrease alongside the metric. State the comparison period in the description.
+### Size
+
+`size` sets the value to 14, 20 or 32 pixels. Use `lg` for the one figure a panel is about.
+
+<SolidDemo name="statistic/sizes" />
+
+### Trend
+
+A trend is neutral, because up is not always good and down is not always bad. Set `tone="danger"` only for a change the reader must notice. It adds an alert icon to the colour.
+
+A change that rounds to zero reads "No change", without an arrow. Pass `null` when there is no earlier period to compare with.
+
+### Tiles
+
+A group fills each statistic as a tile. Give a statistic an `onSelect` and it becomes a button, for example to choose what a chart shows.
+
+<SolidDemo name="statistic/group" />
+
+### Plain
+
+`variant="plain"` leaves the figures on the surface, for a row of facts inside an island.
+
+<SolidDemo name="statistic/plain" />
 
 ## API reference [#ready-api]
 
@@ -37,7 +64,7 @@ Trend can show an increase or decrease alongside the metric. State the compariso
 
 Import `Statistic` from `@codeui/solid/statistic` or `@codeui/solid`.
 
-Give value the reading, label the quantity, and description the timeframe or unit context. Use trend for the change relative to a comparison period.
+Every prop is optional. `visual` is an empty slot: the kit draws no charts, so pass the one your app draws.
 
 <PropsTable name="Statistic" />
 
@@ -45,26 +72,52 @@ Give value the reading, label the quantity, and description the timeframe or uni
 
 <PropsTable name="StatisticBehavior" />
 
+#### Trend props
+
+<PropsTable name="StatisticTrend" />
+
 See the [Kobalte API reference](https://kobalte.dev/docs/core/components/statistic) for inherited props and behavior.
+
+### `StatisticGroup`
+
+<PropsTable name="StatisticGroup" />
 
 ## Styled parts API
 
 Import `Statistic` from `@codeui/solid/statistic` and use the attached parts when you need custom markup. Styled elements accept `class`.
 
+```tsx
+<Statistic.Root>
+	<Statistic.Label>Revenue</Statistic.Label>
+	<Statistic.Value>$48,200</Statistic.Value>
+	<Statistic.Trend value={0.124} comparison="since last month" />
+	<Statistic.Visual>
+		<RevenueChart />
+	</Statistic.Visual>
+</Statistic.Root>
+```
+
 | Part                                 | Purpose                                                                  |
 | ------------------------------------ | ------------------------------------------------------------------------ |
-| `Statistic.Root`                     | Starts the component context and owns the state used by its descendants. |
-| `Statistic.Description`              | Associates supplementary information with the control.                   |
+| `Statistic.Root`                     | Lays out the parts and names the figure. Takes `size`, `selected` and `onSelect`. |
+| `Statistic.Icon`, `Statistic.Action` | Sit before and after the label, on its row.                              |
 | `Statistic.Label`                    | Provides the visible label.                                              |
-| `Statistic.Trend`, `Statistic.Value` | Supporting parts for the visible layout.                                 |
+| `Statistic.Value`, `Statistic.Unit`  | The figure: a formatted `value`, or any children.                        |
+| `Statistic.Trend`                    | The change since a comparison. Children replace the arrow and the number and stay decorative. |
+| `Statistic.Description`              | Associates supplementary information with the figure.                    |
+| `Statistic.Visual`                   | Holds a chart that your app draws.                                       |
 
 ## Styles export
 
-The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/statistic.css`. The `@codeui/styles/statistic` subpath exports class names such as `description`, `label`, `root`.
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/statistic.css`. The `@codeui/styles/statistic` subpath exports class names such as `description`, `label`, `root`. `statisticStyleProps` returns the root, trend and group with their appearance attributes.
 
 ## Accessibility
 
-The statistic is read as static content in document order. Describe the comparison period and keep the sign or trend direction available in text.
+A statistic is a group named by its label. The trend carries its direction in words, and the arrow is hidden.
+
+A selectable statistic is a button with `aria-pressed`, and its name includes the value. Do not put a control in `action` or `visual` there, because a button cannot hold another one.
+
+The value is a polite live region. For a value that changes every second, such as a timer, pass `aria-live="off"` to `Statistic.Value`.
 
 ## SSR notes
 
@@ -72,16 +125,16 @@ Keep the initial value and component tree stable between the server and client.
 
 ## Theming hooks
 
-The stylesheet uses `--cui-text-default`, `--cui-font-line-height-normal`, `--cui-text-muted`, `--cui-font-line-height-snug`, `--cui-space-1`, `--cui-font-size-caption`.
+The stylesheet uses `--cui-text-default`, `--cui-text-muted`, `--cui-text-danger`, `--cui-surface-input`, `--cui-surface-field-hover`, `--cui-accent-focus`, `--cui-radius-md`. Set `--cui-statistic-group-min` to change the narrowest column of a group.
 
 See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
 
 ## Composition examples
 
-Show a negative trend and explain which period it compares.
+Mark a change the reader must act on, and say why in the description. `formatOptions` shows the change in points instead of a percentage.
 
 <SolidDemo name="statistic/composition" />
 
 ## Related
 
-[Meter](/docs/components/meter) · [Card](/docs/components/card)
+[Meter](/docs/components/meter) · [DataList](/docs/components/data-list) · [SegmentBar](/docs/components/segment-bar) · [Card](/docs/components/card)

@@ -3,11 +3,13 @@ import { Meter } from "@codeui/solid/meter";
 export default function Demo() {
 	return (
 		<Meter
-			label="Storage used"
-			value={64}
-			maxValue={128}
-			showValue
-			getValueLabel={({ value }) => `${value} of 128 GB used`}
+			label="Seats"
+			value={47}
+			maxValue={50}
+			warnAt={45}
+			valueText="47 of 50"
+			description="Renews on January 4"
+			style={{ width: "min(100%, 20rem)" }}
 		/>
 	);
 }

@@ -622,6 +622,12 @@ export { badgeParts, type BadgePart, type BadgeClasses, type BadgeSize, type Bad
 export * from "./internal/generated-appearance/badge.js";
 ```
 
+## @codeui/styles/bar-list.d.ts
+
+```ts
+export * from "./internal/components/BarList/BarList.css.js";
+```
+
 ## @codeui/styles/breadcrumbs.d.ts
 
 ```ts
@@ -732,6 +738,13 @@ export { commandMenuParts, type CommandMenuPart, type CommandMenuClasses, type C
 
 ```ts
 export * from "./internal/components/ContextMenu/ContextMenu.css.js";
+```
+
+## @codeui/styles/data-list.d.ts
+
+```ts
+export * from "./internal/components/DataList/DataList.css.js";
+export * from "./internal/generated-appearance/data-list.js";
 ```
 
 ## @codeui/styles/date-field.d.ts
@@ -890,6 +903,10 @@ export * as meter from "./meter.js";
 export * as navigationMenu from "./navigation-menu.js";
 export * as separator from "./separator.js";
 export * as statistic from "./statistic.js";
+export * as segmentBar from "./segment-bar.js";
+export * as barList from "./bar-list.js";
+export * as tracker from "./tracker.js";
+export * as dataList from "./data-list.js";
 export * as steps from "./steps.js";
 export * as toggleButton from "./toggle-button.js";
 export * as toggleGroup from "./toggle-group.js";
@@ -976,6 +993,17 @@ export declare const avatarVars: {
 export declare const icon: string;
 export declare const label: string;
 export declare const root: () => string;
+```
+
+## @codeui/styles/internal/components/BarList/BarList.css.d.ts
+
+```ts
+export declare const bar: string;
+export declare const item: string;
+export declare const label: string;
+export declare const leading: string;
+export declare const root: string;
+export declare const value: string;
 ```
 
 ## @codeui/styles/internal/components/Breadcrumbs/Breadcrumbs.css.d.ts
@@ -1252,6 +1280,15 @@ export declare const itemIndicator: string;
 export declare const itemLabel: string;
 export declare const radioGroup: string;
 export declare const trigger: string;
+```
+
+## @codeui/styles/internal/components/DataList/DataList.css.d.ts
+
+```ts
+export declare const item: string;
+export declare const label: string;
+export declare const root: string;
+export declare const value: string;
 ```
 
 ## @codeui/styles/internal/components/DateField/DateField.css.d.ts
@@ -1537,11 +1574,14 @@ export declare const trigger: string;
 ## @codeui/styles/internal/components/Meter/Meter.css.d.ts
 
 ```ts
+export declare const description: string;
 export declare const fill: string;
 export declare const label: string;
 export declare const root: string;
+export declare const target: string;
 export declare const track: string;
 export declare const valueLabel: string;
+export declare const warningIcon: string;
 ```
 
 ## @codeui/styles/internal/components/NavigationMenu/NavigationMenu.css.d.ts
@@ -1705,6 +1745,18 @@ export declare const indicator: string;
 export declare const noResult: string;
 ```
 
+## @codeui/styles/internal/components/SegmentBar/SegmentBar.css.d.ts
+
+```ts
+export declare const bar: string;
+export declare const legend: string;
+export declare const legendItem: string;
+export declare const legendMark: string;
+export declare const legendValue: string;
+export declare const root: string;
+export declare const segment: string;
+```
+
 ## @codeui/styles/internal/components/SegmentedControl/SegmentedControl.css.d.ts
 
 ```ts
@@ -1830,11 +1882,17 @@ export declare const root: () => string;
 ## @codeui/styles/internal/components/Statistic/Statistic.css.d.ts
 
 ```ts
+export declare const action: string;
 export declare const description: string;
+export declare const group: string;
+export declare const icon: string;
 export declare const label: string;
 export declare const root: string;
 export declare const trend: string;
+export declare const trendChange: string;
+export declare const unit: string;
 export declare const value: string;
+export declare const visual: string;
 ```
 
 ## @codeui/styles/internal/components/Steps/Steps.css.d.ts
@@ -1964,6 +2022,16 @@ export declare const tooltipVars: {
 };
 export declare const trigger: string;
 export type TooltipVariants = Omit<TooltipStyleOptions, "class"> | undefined;
+```
+
+## @codeui/styles/internal/components/Tracker/Tracker.css.d.ts
+
+```ts
+export declare const label: string;
+export declare const mark: string;
+export declare const marks: string;
+export declare const readout: string;
+export declare const root: string;
 ```
 
 ## @codeui/styles/internal/foundation/breakpoints.d.ts
@@ -2458,6 +2526,20 @@ export declare const comboboxStyleProps: (options?: ComboboxStyleOptions) => {
 };
 ```
 
+## @codeui/styles/internal/generated-appearance/data-list.d.ts
+
+```ts
+export type DataListStyleOptions = {
+    class?: string;
+    layout?: "rows" | "columns";
+};
+export declare const dataListStyleProps: (options?: DataListStyleOptions) => {
+    class: string;
+    "data-cui": "data-list";
+    "data-layout": "columns" | "rows";
+};
+```
+
 ## @codeui/styles/internal/generated-appearance/dialog.d.ts
 
 ```ts
@@ -2870,6 +2952,20 @@ export declare const resizableStyleProps: (options?: ResizableStyleOptions) => {
 };
 ```
 
+## @codeui/styles/internal/generated-appearance/segment-bar.d.ts
+
+```ts
+export type SegmentBarStyleOptions = {
+    class?: string;
+    legend?: "values" | "names";
+};
+export declare const segmentBarStyleProps: (options?: SegmentBarStyleOptions) => {
+    class: string;
+    "data-cui": "segment-bar-legend";
+    "data-legend": "values" | "names";
+};
+```
+
 ## @codeui/styles/internal/generated-appearance/segmentedcontrol.d.ts
 
 ```ts
@@ -3048,6 +3144,50 @@ export declare const stackStyleProps: (options?: StackStyleOptions) => {
     "data-direction": "column" | "row";
     "data-wrap": "false" | "true";
 };
+```
+
+## @codeui/styles/internal/generated-appearance/statistic.d.ts
+
+```ts
+export type StatisticStyleOptions = {
+    class?: string;
+    size?: "sm" | "md" | "lg";
+};
+declare const root: (options?: StatisticStyleOptions) => {
+    class: string;
+    "data-cui": "statistic";
+    "data-size": "sm" | "md" | "lg";
+};
+export type StatisticTrendStyleOptions = {
+    class?: string;
+    tone?: "neutral" | "danger";
+};
+export type StatisticGroupStyleOptions = {
+    class?: string;
+    variant?: "tiles" | "plain";
+};
+export declare const statisticStyleProps: ((options?: Parameters<typeof root>[0]) => {
+    class: string;
+    "data-cui": "statistic";
+    "data-size": "sm" | "md" | "lg";
+}) & {
+    root: (options?: StatisticStyleOptions) => {
+        class: string;
+        "data-cui": "statistic";
+        "data-size": "sm" | "md" | "lg";
+    };
+    trend: (options?: StatisticTrendStyleOptions) => {
+        class: string;
+        "data-cui": "statistic-trend";
+        "data-tone": "neutral" | "danger";
+    };
+    group: (options?: StatisticGroupStyleOptions) => {
+        class: string;
+        "data-cui": "statistic-group";
+        "data-variant": "tiles" | "plain";
+    };
+};
+export {};
 ```
 
 ## @codeui/styles/internal/generated-appearance/switch.d.ts
@@ -3336,6 +3476,20 @@ export declare const tooltipStyleProps: (options?: TooltipStyleOptions) => {
     class: string;
     "data-cui": "tooltip-content";
     "data-variant": "primary" | "secondary" | undefined;
+};
+```
+
+## @codeui/styles/internal/generated-appearance/tracker.d.ts
+
+```ts
+export type TrackerStyleOptions = {
+    class?: string;
+    state?: "ok" | "warning" | "failed" | "none";
+};
+export declare const trackerStyleProps: (options?: TrackerStyleOptions) => {
+    class: string;
+    "data-cui": "tracker-mark";
+    "data-state": "none" | "warning" | "ok" | "failed";
 };
 ```
 
@@ -4122,6 +4276,13 @@ export * from "./internal/generated-appearance/resizable.js";
 export * from "./internal/components/Search/Search.css.js";
 ```
 
+## @codeui/styles/segment-bar.d.ts
+
+```ts
+export * from "./internal/components/SegmentBar/SegmentBar.css.js";
+export * from "./internal/generated-appearance/segment-bar.js";
+```
+
 ## @codeui/styles/segmentedcontrol.d.ts
 
 ```ts
@@ -4194,6 +4355,7 @@ export * from "./internal/generated-appearance/stack.js";
 
 ```ts
 export * from "./internal/components/Statistic/Statistic.css.js";
+export * from "./internal/generated-appearance/statistic.js";
 ```
 
 ## @codeui/styles/steps.d.ts
@@ -4290,6 +4452,13 @@ export * from "./internal/foundation/index.js";
 ```ts
 export * from "./internal/components/Tooltip/Tooltip.css.js";
 export * from "./internal/generated-appearance/tooltip.js";
+```
+
+## @codeui/styles/tracker.d.ts
+
+```ts
+export * from "./internal/components/Tracker/Tracker.css.js";
+export * from "./internal/generated-appearance/tracker.js";
 ```
 
 ## components/Accordion/Accordion.d.ts
@@ -4420,6 +4589,32 @@ export type BadgeProps<T extends ValidComponent = "span"> = B.RootProps<T> & {
 };
 /** A short, non-interactive status label. Set `textValue` when the content is not text. */
 export declare function Badge<T extends ValidComponent = "span">(props: PolymorphicProps<T, BadgeProps<T>>): JSX.Element;
+```
+
+## components/BarList/BarList.d.ts
+
+```ts
+import type { ComponentProps, JSX } from "@solidjs/web";
+export type BarListItem = {
+    label: string;
+    value: number;
+    /** Makes the row a link. */
+    href?: string;
+    /** Icon or avatar before the label. */
+    leading?: JSX.Element;
+};
+export type BarListPart = "root" | "item" | "bar" | "leading" | "label" | "value";
+export type BarListProps = Omit<ComponentProps<"ol">, "children"> & {
+    /** Names the list for assistive technology. */
+    label: string;
+    /** Rows in the order they show. The list does not sort them. */
+    items: readonly BarListItem[];
+    /** Formats every value. Defaults to a number in the current locale. */
+    format?: (value: number) => string;
+    classes?: Partial<Record<BarListPart, string>>;
+};
+/** A ranking. Each bar is relative to the largest item. */
+export declare function BarList(props: BarListProps): JSX.Element;
 ```
 
 ## components/Breadcrumbs/Breadcrumbs.d.ts
@@ -5191,6 +5386,31 @@ export declare const ContextMenu: typeof Root & {
     Trigger: typeof Trigger;
 };
 export type ContextMenuProps = Parameters<typeof K.Root>[0];
+export {};
+```
+
+## components/DataList/DataList.d.ts
+
+```ts
+import type { ComponentProps, JSX } from "@solidjs/web";
+export type DataListProps = ComponentProps<"dl"> & {
+    /** `rows` puts each value at the end of its row. `columns` puts it under its label. */
+    layout?: "rows" | "columns";
+};
+declare function Root(props: DataListProps): JSX.Element;
+export type DataListPart = "root" | "label" | "value";
+export type DataListItemProps = Omit<ComponentProps<"div">, "children"> & {
+    label: JSX.Element;
+    /** The value. */
+    children?: JSX.Element;
+    classes?: Partial<Record<DataListPart, string>>;
+};
+/** One label and its value. */
+declare function Item(props: DataListItemProps): JSX.Element;
+/** Name and value pairs. */
+export declare const DataList: typeof Root & {
+    Item: typeof Item;
+};
 export {};
 ```
 
@@ -6024,23 +6244,42 @@ export {};
 ```ts
 import * as K from "@kobalte/core/meter";
 import type { PolymorphicProps } from "@kobalte/core/polymorphic";
-import type { ValidComponent } from "@solidjs/web";
-import type { JSX } from "@solidjs/web";
+import type { ComponentProps, JSX, ValidComponent } from "@solidjs/web";
 declare function Fill<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MeterFillProps<T>>): JSX.Element;
 declare function Label<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.MeterLabelProps<T>>): JSX.Element;
 declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MeterRootProps<T>>): JSX.Element;
 declare function Track<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MeterTrackProps<T>>): JSX.Element;
 declare function ValueLabel<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.MeterValueLabelProps<T>>): JSX.Element;
+export type MeterTargetProps = Omit<ComponentProps<"div">, "style"> & {
+    /** Place of the mark, on the scale of the meter. */
+    value: number;
+    style?: JSX.CSSProperties;
+};
+/** A mark on the track. Name the target in the description or the value text. */
+declare function Target(props: MeterTargetProps): JSX.Element;
+export type MeterPart = "description" | "fill" | "label" | "root" | "target" | "track" | "valueLabel";
 export type MeterProps = Omit<PolymorphicProps<"div", K.MeterRootProps<"div">>, "as" | "children"> & {
     label?: JSX.Element;
+    /** Shows the reading. On by default when `valueText` is set. */
     showValue?: boolean;
-    classes?: Partial<Record<"fill" | "label" | "root" | "track" | "valueLabel", string>>;
+    /** The reading in its own words, such as "47 of 50". Also announced. */
+    valueText?: string;
+    /** Text under the track. */
+    description?: JSX.Element;
+    /** Draws a mark on the track at this value. */
+    target?: number;
+    /** From this value on, the fill turns to the caution tone and an alert icon joins the reading. */
+    warnAt?: number;
+    /** Announced before the reading once it reaches `warnAt`. */
+    warningLabel?: string;
+    classes?: Partial<Record<MeterPart, string>>;
 };
 declare function ReadyMeter(props: MeterProps): JSX.Element;
 export declare const Meter: typeof ReadyMeter & {
     Root: typeof Root;
     Fill: typeof Fill;
     Label: typeof Label;
+    Target: typeof Target;
     Track: typeof Track;
     ValueLabel: typeof ValueLabel;
 };
@@ -6570,6 +6809,33 @@ export declare const Search: typeof SearchComposite & {
 export {};
 ```
 
+## components/SegmentBar/SegmentBar.d.ts
+
+```ts
+import type { ComponentProps } from "@solidjs/web";
+export type SegmentBarItem = {
+    label: string;
+    value: number;
+    /** Colour of the segment and its legend mark. Defaults to a step of the text colour. */
+    color?: string;
+};
+export type SegmentBarPart = "root" | "bar" | "segment" | "legend" | "legendItem";
+export type SegmentBarProps = Omit<ComponentProps<"div">, "children"> & {
+    /** Names the bar for assistive technology. */
+    label: string;
+    items: readonly SegmentBarItem[];
+    /** The whole. Without it, the items add up to the whole. */
+    total?: number;
+    /** Formats every value. Defaults to a number in the current locale. */
+    format?: (value: number) => string;
+    /** What the legend lists under the bar. */
+    legend?: "values" | "names" | "none";
+    classes?: Partial<Record<SegmentBarPart, string>>;
+};
+/** The parts of one whole, or how much of a capacity each part takes. */
+export declare function SegmentBar(props: SegmentBarProps): import("@solidjs/web").JSX.Element;
+```
+
 ## components/SegmentedControl/SegmentedControl.css.d.ts
 
 ```ts
@@ -6931,31 +7197,95 @@ export { stackParts, stackStyles } from "../../parts/stack.js";
 ## components/Statistic/Statistic.d.ts
 
 ```ts
+import { type PolymorphicProps } from "@kobalte/core/polymorphic";
 import * as K from "@kobalte/core/statistic";
-import type { PolymorphicProps } from "@kobalte/core/polymorphic";
-import type { ValidComponent } from "@solidjs/web";
-import type { JSX } from "@solidjs/web";
-declare function Description<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.StatisticDescriptionProps<T>>): JSX.Element;
+import type { ComponentProps, JSX, ValidComponent } from "@solidjs/web";
+export type StatisticSize = "sm" | "md" | "lg";
+export type StatisticTrendTone = "neutral" | "danger";
+export type StatisticPart = "root" | "icon" | "label" | "action" | "value" | "unit" | "trend" | "description" | "visual";
+export type StatisticClasses = Partial<Record<StatisticPart, string>>;
+export type StatisticRootProps<T extends ValidComponent = "div"> = Omit<PolymorphicProps<T, K.StatisticRootProps<T>>, "onSelect"> & {
+    /** Size of the value. */
+    size?: StatisticSize;
+    /** Whether a selectable statistic is the current choice. */
+    selected?: boolean;
+    /** Turns the statistic into a button and receives its activation. */
+    onSelect?: () => void;
+};
+declare function Root<T extends ValidComponent = "div">(props: StatisticRootProps<T>): JSX.Element;
+type PartProps = ComponentProps<"span">;
+/** A decorative icon before the label. */
+declare function Icon(props: PartProps): JSX.Element;
 declare function Label<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.StatisticLabelProps<T>>): JSX.Element;
-declare function Root<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StatisticRootProps<T>>): JSX.Element;
-declare function Trend<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StatisticTrendProps<T>>): JSX.Element;
-declare function Value<T extends ValidComponent = "div">(props: PolymorphicProps<T, K.StatisticValueProps<T>>): JSX.Element;
-export type StatisticProps = Omit<PolymorphicProps<"div", K.StatisticRootProps<"div">>, "as" | "children"> & {
+/** A control or badge at the end of the label row. */
+declare function Action(props: PartProps): JSX.Element;
+/** The unit after a value, smaller and in secondary text. */
+declare function Unit(props: PartProps): JSX.Element;
+export type StatisticValueProps<T extends ValidComponent = "div"> = PolymorphicProps<T, K.StatisticValueProps<T>> & {
+    /** Unit shown after the value. */
+    unit?: JSX.Element;
+};
+/** The figure. `children` take any content and win over `value`. */
+declare function Value<T extends ValidComponent = "div">(props: StatisticValueProps<T>): JSX.Element;
+export type StatisticTrendTranslations = K.StatisticIntlTranslations & {
+    /** Shown when `value` is `null`. */
+    noComparison: string;
+};
+export type StatisticTrendProps<T extends ValidComponent = "div"> = Omit<PolymorphicProps<T, K.StatisticTrendProps<T>>, "value" | "translations"> & {
+    /** Change since the comparison, as a fraction by default. `null` means there is nothing to compare. */
+    value: number | null;
+    /** Text after the number, such as "since last week". */
+    comparison?: JSX.Element;
+    /** `danger` marks a change the user must notice. */
+    tone?: StatisticTrendTone;
+    translations?: Partial<StatisticTrendTranslations>;
+};
+/** The change since a comparison. `children` replace the arrow and the number. */
+declare function Trend<T extends ValidComponent = "div">(props: StatisticTrendProps<T>): JSX.Element;
+declare function Description<T extends ValidComponent = "span">(props: PolymorphicProps<T, K.StatisticDescriptionProps<T>>): JSX.Element;
+/** An empty slot for the app's own chart. The kit draws none. */
+declare function Visual(props: PartProps): JSX.Element;
+export type StatisticProps = Omit<StatisticRootProps, "as" | "children"> & {
+    icon?: JSX.Element;
     label?: JSX.Element;
-    value: number;
+    /** A control or badge at the end of the label row. */
+    action?: JSX.Element;
+    /** A number is formatted for the locale. Any other content renders as is. */
+    value?: JSX.Element;
+    unit?: JSX.Element;
     formatOptions?: Intl.NumberFormatOptions;
+    trend?: StatisticTrendProps;
     description?: JSX.Element;
-    trend?: PolymorphicProps<"div", K.StatisticTrendProps<"div">>;
-    classes?: Partial<Record<"description" | "label" | "root" | "trend" | "value", string>>;
+    /** Slot under the text, for a chart the app draws. */
+    visual?: JSX.Element;
+    /** `Statistic` parts, after the ones built from the props above. */
+    children?: JSX.Element;
+    classes?: StatisticClasses;
 };
 declare function ReadyStatistic(props: StatisticProps): JSX.Element;
+/** One figure with its label, unit, trend and context. */
 export declare const Statistic: typeof ReadyStatistic & {
     Root: typeof Root;
-    Description: typeof Description;
+    Icon: typeof Icon;
     Label: typeof Label;
-    Trend: typeof Trend;
+    Action: typeof Action;
     Value: typeof Value;
+    Unit: typeof Unit;
+    Trend: typeof Trend;
+    Description: typeof Description;
+    Visual: typeof Visual;
 };
+export type StatisticGroupProps = Omit<ComponentProps<"div">, "style"> & {
+    style?: JSX.CSSProperties;
+    /** Names the group for assistive technology. */
+    label?: string;
+    /** `tiles` gives each statistic its own fill. `plain` lays them out on the surface. */
+    variant?: "tiles" | "plain";
+    /** Narrowest a statistic gets before the row wraps. A number is in pixels. */
+    minItemWidth?: number | string;
+};
+/** Lays statistics out in equal columns and wraps them by width. */
+export declare function StatisticGroup(props: StatisticGroupProps): JSX.Element;
 export {};
 ```
 
@@ -7439,6 +7769,29 @@ export declare function Tooltip(props: TooltipProps): JSX.Element;
 export {};
 ```
 
+## components/Tracker/Tracker.d.ts
+
+```ts
+import type { ComponentProps } from "@solidjs/web";
+export type TrackerState = "ok" | "warning" | "failed" | "none";
+export type TrackerItem = {
+    state: TrackerState;
+    /** Read out for this mark. Name the time and the state, such as "3 days ago: outage". */
+    label: string;
+};
+export type TrackerPart = "root" | "label" | "readout" | "marks" | "mark";
+export type TrackerProps = Omit<ComponentProps<"div">, "children"> & {
+    label: string;
+    /** Shown until the user points at a mark, such as "99.2% uptime". */
+    summary: string;
+    /** Oldest first. */
+    items: readonly TrackerItem[];
+    classes?: Partial<Record<TrackerPart, string>>;
+};
+/** One mark per check, day or run. Point at a mark, or use the arrow keys, to read it. */
+export declare function Tracker(props: TrackerProps): import("@solidjs/web").JSX.Element;
+```
+
 ## foundation/index.d.ts
 
 ```ts
@@ -7586,6 +7939,10 @@ export * from "./ready/meter.js";
 export * from "./ready/navigation-menu.js";
 export * from "./ready/separator.js";
 export * from "./ready/statistic.js";
+export * from "./ready/segment-bar.js";
+export * from "./ready/bar-list.js";
+export * from "./ready/tracker.js";
+export * from "./ready/data-list.js";
 export * from "./ready/steps.js";
 export * from "./ready/toggle-button.js";
 export * from "./ready/toggle-group.js";
@@ -8746,6 +9103,12 @@ export { Badge } from "../components/Badge/Badge.js";
 export type { BadgeProps } from "../components/Badge/Badge.js";
 ```
 
+## ready/bar-list.d.ts
+
+```ts
+export * from "../components/BarList/BarList.js";
+```
+
 ## ready/breadcrumbs.d.ts
 
 ```ts
@@ -8859,6 +9222,12 @@ export type { CommandEntry, CommandGroup, CommandPaletteOptions, CommandPaletteP
 
 ```ts
 export * from "../components/ContextMenu/ContextMenu.js";
+```
+
+## ready/data-list.d.ts
+
+```ts
+export * from "../components/DataList/DataList.js";
 ```
 
 ## ready/date-field.d.ts
@@ -9047,6 +9416,12 @@ export * from "../components/Resizable/Resizable.js";
 export * from "../components/Search/Search.js";
 ```
 
+## ready/segment-bar.d.ts
+
+```ts
+export * from "../components/SegmentBar/SegmentBar.js";
+```
+
 ## ready/segmented-control.d.ts
 
 ```ts
@@ -9202,6 +9577,12 @@ export * from "../components/ToggleGroup/ToggleGroup.js";
 ```ts
 export { Tooltip, type TooltipProps } from "../components/Tooltip/Tooltip.js";
 export { Provider as TooltipProvider, type TooltipDefaults } from "../parts/tooltip.js";
+```
+
+## ready/tracker.d.ts
+
+```ts
+export * from "../components/Tracker/Tracker.js";
 ```
 
 ## ready/virtualized-listbox.d.ts

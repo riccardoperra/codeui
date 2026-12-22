@@ -1,5 +1,11 @@
+export const action: string = "cui-statistic-action";
 export const description: string = "cui-statistic-description";
+export const group: string = "cui-statistic-group";
+export const icon: string = "cui-statistic-icon";
 export const label: string = "cui-statistic-label";
 export const root: string = "cui-statistic";
 export const trend: string = "cui-statistic-trend";
+export const trendChange: string = "cui-statistic-trend-change";
+export const unit: string = "cui-statistic-unit";
 export const value: string = "cui-statistic-value";
+export const visual: string = "cui-statistic-visual";

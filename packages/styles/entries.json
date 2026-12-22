@@ -444,7 +444,9 @@
 		"modules": [
 			"components/Meter/Meter.css.ts"
 		],
-		"dependencies": []
+		"dependencies": [
+			"icon"
+		]
 	},
 	"navigation-menu": {
 		"modules": [
@@ -463,6 +465,32 @@
 	"statistic": {
 		"modules": [
 			"components/Statistic/Statistic.css.ts"
+		],
+		"dependencies": [
+			"icon"
+		]
+	},
+	"segment-bar": {
+		"modules": [
+			"components/SegmentBar/SegmentBar.css.ts"
+		],
+		"dependencies": []
+	},
+	"bar-list": {
+		"modules": [
+			"components/BarList/BarList.css.ts"
+		],
+		"dependencies": []
+	},
+	"tracker": {
+		"modules": [
+			"components/Tracker/Tracker.css.ts"
+		],
+		"dependencies": []
+	},
+	"data-list": {
+		"modules": [
+			"components/DataList/DataList.css.ts"
 		],
 		"dependencies": []
 	},

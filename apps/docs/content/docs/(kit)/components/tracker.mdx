@@ -1,0 +1,87 @@
+---
+title: "Tracker"
+description: "Show one mark per check, day, or run."
+---
+
+## When to use
+
+Use Tracker for the history of something that passes or fails, such as uptime by day or the last builds.
+
+## Live demo
+
+<SolidDemo name="tracker/basic" />
+
+## When to choose another component
+
+Use [Steps](/docs/components/steps) for the stages of one process, and a chart in your app when each point has a size.
+
+## Anatomy
+
+<Anatomy demo="tracker/anatomy" />
+
+| Element | Renders | `classes` key | `data-cui`        | Role                |
+| ------- | ------- | ------------- | ----------------- | ------------------- |
+| Root    | `div`   | `root`        | `tracker`         | —                   |
+| Label   | `span`  | `label`       | `tracker-label`   | —                   |
+| Readout | `span`  | `readout`     | `tracker-readout` | —                   |
+| Marks   | `div`   | `marks`       | `tracker-marks`   | `slider`, read-only |
+| Mark    | `span`  | `mark`        | `tracker-mark`    | —                   |
+
+## Variants and states
+
+Each item has a state: `ok`, `warning`, `failed` or `none` for a period without data. A worse state is taller as well as coloured. The `ok` state stays neutral, so problems stand out.
+
+<SolidDemo name="tracker/runs" />
+
+The summary shows until the reader points at a mark. Then the label of that mark takes its place.
+
+## API reference [#ready-api]
+
+### `Tracker`
+
+Import `Tracker` from `@codeui/solid/tracker` or `@codeui/solid`.
+
+<PropsTable name="Tracker" />
+
+#### Items
+
+Each entry of `items` is a `TrackerItem`. Its `state` is a `TrackerState`.
+
+<PropsTable name="TrackerItem" />
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/tracker.css`. The `@codeui/styles/tracker` subpath exports class names such as `root`, `label`, `readout`, `marks`, `mark`. `trackerStyleProps` returns a mark with its `data-state` attribute.
+
+## Accessibility
+
+The marks are one tab stop. Name the time and the state in every item label, such as "3 days ago: outage", because the label is all a screen reader gets.
+
+### Keyboard
+
+| Key                       | Action                                   |
+| ------------------------- | ---------------------------------------- |
+| `ArrowLeft`, `ArrowDown`  | Reads the mark before, from the last one |
+| `ArrowRight`, `ArrowUp`   | Reads the mark after                     |
+| `Home`, `End`             | Reads the first or the last mark         |
+| `Escape`                  | Returns to the summary                   |
+
+On a touch screen, tap a mark to read it. It stays until the focus moves on.
+
+## SSR notes
+
+The server renders the summary. Build item labels from a fixed time, not from the current clock, so the client renders the same text.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-default`, `--cui-text-muted`, `--cui-surface-canvas`, `--cui-action-caution-base`, `--cui-action-danger-base`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Show how many runs failed in the summary, and let the marks say which.
+
+## Related
+
+[Meter](/docs/components/meter) · [Statistic](/docs/components/statistic)

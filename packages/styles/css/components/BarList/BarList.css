@@ -1,0 +1,77 @@
+@layer cui.components {
+	.cui-bar-list {
+		display: grid;
+		width: 100%;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: var(--cui-space-1);
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--cui-text-default);
+		font-family: var(--cui-font-family-sans);
+		font-size: var(--cui-font-size-caption);
+		line-height: var(--cui-font-line-height-normal);
+	}
+	.cui-bar-list-item {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: center;
+		gap: var(--cui-space-2);
+		min-block-size: var(--cui-control-height-sm);
+		padding-inline: var(--cui-space-2-5);
+		border-radius: var(--cui-radius-nav);
+	}
+	/* The bar sits behind its own label. */
+	.cui-bar-list-bar {
+		position: absolute;
+		z-index: -1;
+		inset-block: 0;
+		inset-inline-start: 0;
+		border-radius: inherit;
+		background: var(--cui-surface-input);
+	}
+	.cui-bar-list-leading {
+		flex: none;
+		display: grid;
+		color: var(--cui-text-muted);
+	}
+	.cui-bar-list-label {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: inherit;
+		text-decoration: none;
+	}
+	/* The whole row is the target of its link. */
+	a.cui-bar-list-label::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+	a.cui-bar-list-label:focus-visible {
+		outline: none;
+	}
+	.cui-bar-list-item:has(> a.cui-bar-list-label:focus-visible) {
+		outline: var(--cui-focus-width) solid var(--cui-focus-color);
+		outline-offset: calc(-1 * var(--cui-focus-width));
+	}
+	.cui-bar-list-value {
+		flex: none;
+		margin-inline-start: auto;
+		padding-inline-start: var(--cui-space-1);
+		font-variant-numeric: tabular-nums;
+	}
+	@media (--cui-hover-pointer) {
+		.cui-bar-list-item:has(> a.cui-bar-list-label:hover) > .cui-bar-list-bar {
+			background: var(--cui-surface-field-hover);
+		}
+		a.cui-bar-list-label:hover {
+			text-decoration: underline;
+		}
+	}
+}

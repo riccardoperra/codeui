@@ -476,12 +476,23 @@ Work that runs while the user does something else stays visible as one control n
 - An author line is the author's mark in a rounded tile, the name in primary text, then facts in secondary text joined by " · ".
   <!-- 2026-11-24: "the rounded square was actually fine [...] short model name / reasoning" -->
 
-### 9.14 Avatar
+### 9.14 Figures
+
+A figure shows a value and what the reader needs to judge it. Use `Statistic` for one figure, `StatisticGroup` for several, `Meter` for a value in a range, `SegmentBar` for the parts of a whole, `BarList` for a ranking, `Tracker` for a history of checks and `DataList` for name and value rows.
+
+- The value is primary text at 600 in tabular figures: 14, 20 or 32px. Label, unit and context are secondary. One 32px figure per panel.
+- A trend is neutral. Its arrow gives the direction and its text the comparison. The danger tone is only for a change the user must notice, and brings an alert icon. A change that rounds to zero says "No change", without an arrow.
+- Data is neutral: a bar uses primary text, and parts use up to four steps of it (100, 70, 48 and 32%) mixed into the island. Group the rest as "Other". A colour appears only when it already means something to the reader, such as a brand.
+- A value near its limit turns to the caution tone and brings an alert icon. A failed check is taller as well as red. A passed check stays neutral.
+- Figures in tiles use field fill, radius 12 and padding 12, 6px apart. A tile that is a choice follows the option card (§9.4).
+- The kit draws no charts. `Statistic.Visual` is the slot for the app's own.
+
+### 9.15 Avatar
 
 A person is an avatar: their picture when there is one, otherwise one or two initials on a hue derived from their id, never from their name. Full radius with the §2.5 ring. The name is in the tooltip and the accessible name. Sizes come from the shared control scale (`xs` by default) and follow density. An unassigned owner is an empty dashed circle in secondary text colour. The fill is OKLCH at lightness 0.48 in dark and 0.86 in light, so the initials reach 5.5:1 and 10:1 on every hue. Use the kit `Avatar`.
 <!-- 2026-11-25: "il badge dell'utente sia piu comprensibile magari usando l'avatar [...] con le iniziali" -->
 
-### 9.15 Forms and inputs
+### 9.16 Forms and inputs
 
 - Use `--cui-space-2` (8px) between a field label, its control and its hint or error. Leave more space between fields so the hint stays with its control.
 - A setup form asks the main choice first and puts the advanced methods behind a disclosure. Each method has a one-line hint on where to find its value. An error sits under the field that caused it and clears when the method changes.

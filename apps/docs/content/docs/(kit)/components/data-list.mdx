@@ -1,0 +1,73 @@
+---
+title: "DataList"
+description: "List name and value pairs as rows or columns."
+---
+
+## When to use
+
+Use DataList for the facts around one thing, such as the region, memory and last deploy of a service.
+
+## Live demo
+
+<SolidDemo name="data-list/basic" />
+
+## When to choose another component
+
+Use [Table](/docs/components/table) to compare several things by the same facts, and [Statistic](/docs/components/statistic) when one figure is the point.
+
+## Anatomy
+
+<Anatomy demo="data-list/anatomy" />
+
+| Element         | Renders | `classes` key | `data-cui`        | Role         |
+| --------------- | ------- | ------------- | ----------------- | ------------ |
+| `DataList`      | `dl`    | —             | `data-list`       | —            |
+| `DataList.Item` | `div`   | `root`        | `data-list-item`  | —            |
+| Label           | `dt`    | `label`       | `data-list-label` | `term`       |
+| Value           | `dd`    | `value`       | `data-list-value` | `definition` |
+
+## Variants and states
+
+`layout="rows"` puts each value at the end of its row. `layout="columns"` puts it under its label and wraps by width.
+
+<SolidDemo name="data-list/columns" />
+
+## API reference [#ready-api]
+
+### `DataList`
+
+Import `DataList` from `@codeui/solid/data-list` or `@codeui/solid`.
+
+<PropsTable name="DataList" />
+
+#### `DataList.Item`
+
+A value takes any content, such as text, a badge or a link.
+
+<PropsTable name="DataListItem" />
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/data-list.css`. The `@codeui/styles/data-list` subpath exports class names such as `root`, `item`, `label`, `value`. `dataListStyleProps` returns the root with its `data-layout` attribute.
+
+## Accessibility
+
+A native description list, so assistive technology pairs each label with its value.
+
+## SSR notes
+
+DataList renders the same markup on the server and the client.
+
+## Theming hooks
+
+The stylesheet uses `--cui-text-default`, `--cui-text-muted`, `--cui-font-size-caption`, `--cui-space-4`.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Put a DataList under a [Statistic](/docs/components/statistic) for the facts behind the figure.
+
+## Related
+
+[Table](/docs/components/table) · [Statistic](/docs/components/statistic)

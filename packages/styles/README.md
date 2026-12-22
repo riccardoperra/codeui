@@ -148,6 +148,12 @@ When CSS supports a named default, the helper emits that value and bare markup r
 | `@codeui/styles/avatar` | `avatarStyleProps()` | `size` `xs`, `sm`, `md`, `lg` (default `xs`) · `unassigned` boolean |
 | `@codeui/styles/island` | `islandStyleProps()` (root) | `variant` `main`, `default`, `inset`, `raised` (default `main`) |
 | `@codeui/styles/island` | `islandStyleProps.content()` | `padding` `3`, `4` (default `4`) |
+| `@codeui/styles/statistic` | `statisticStyleProps()` (root) | `size` `sm`, `md`, `lg` (default `md`) |
+| `@codeui/styles/statistic` | `statisticStyleProps.trend()` | `tone` `neutral`, `danger` (default `neutral`) |
+| `@codeui/styles/statistic` | `statisticStyleProps.group()` | `variant` `tiles`, `plain` (default `tiles`) |
+| `@codeui/styles/segment-bar` | `segmentBarStyleProps()` | `legend` `values`, `names` (default `values`) |
+| `@codeui/styles/tracker` | `trackerStyleProps()` | `state` `ok`, `warning`, `failed`, `none` (default `ok`) |
+| `@codeui/styles/data-list` | `dataListStyleProps()` | `layout` `rows`, `columns` (default `rows`) |
 
 <!-- appearance:end -->
 
