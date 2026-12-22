@@ -705,6 +705,50 @@
         "default": "./dist/cjs/statistic.cjs"
       }
     },
+    "./segment-bar.css": "./dist/segment-bar.css",
+    "./segment-bar": {
+      "import": {
+        "types": "./dist/types/segment-bar.d.ts",
+        "default": "./dist/esm/segment-bar.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/segment-bar.d.cts",
+        "default": "./dist/cjs/segment-bar.cjs"
+      }
+    },
+    "./bar-list.css": "./dist/bar-list.css",
+    "./bar-list": {
+      "import": {
+        "types": "./dist/types/bar-list.d.ts",
+        "default": "./dist/esm/bar-list.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/bar-list.d.cts",
+        "default": "./dist/cjs/bar-list.cjs"
+      }
+    },
+    "./tracker.css": "./dist/tracker.css",
+    "./tracker": {
+      "import": {
+        "types": "./dist/types/tracker.d.ts",
+        "default": "./dist/esm/tracker.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/tracker.d.cts",
+        "default": "./dist/cjs/tracker.cjs"
+      }
+    },
+    "./data-list.css": "./dist/data-list.css",
+    "./data-list": {
+      "import": {
+        "types": "./dist/types/data-list.d.ts",
+        "default": "./dist/esm/data-list.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/data-list.d.cts",
+        "default": "./dist/cjs/data-list.cjs"
+      }
+    },
     "./steps.css": "./dist/steps.css",
     "./steps": {
       "import": {
@@ -1732,6 +1776,18 @@
       ],
       "statistic": [
         "dist/types/statistic.d.ts"
+      ],
+      "segment-bar": [
+        "dist/types/segment-bar.d.ts"
+      ],
+      "bar-list": [
+        "dist/types/bar-list.d.ts"
+      ],
+      "tracker": [
+        "dist/types/tracker.d.ts"
+      ],
+      "data-list": [
+        "dist/types/data-list.d.ts"
       ],
       "steps": [
         "dist/types/steps.d.ts"

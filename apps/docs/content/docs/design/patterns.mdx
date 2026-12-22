@@ -129,6 +129,17 @@ Work that runs while the user does something else stays visible as one control n
 - **Running work shows its time** at the end of its row, in tabular figures with a reserved width, and the time stays once the work ends.
 - **An author line** is the author's mark in a rounded tile, the name in primary text, then facts in secondary text joined by " · ".
 
+## Figures
+
+A figure shows a value and what the reader needs to judge it. [`Statistic`](/docs/components/statistic) shows one, `StatisticGroup` several, [`Meter`](/docs/components/meter) a value in a range, [`SegmentBar`](/docs/components/segment-bar) the parts of a whole, [`BarList`](/docs/components/bar-list) a ranking, [`Tracker`](/docs/components/tracker) a history of checks and [`DataList`](/docs/components/data-list) name and value rows.
+
+- **The value leads.** It is primary text at 600 in tabular figures, at 14, 20 or 32px. Label, unit and context are secondary. A panel has at most one 32px figure.
+- **A trend is neutral.** Up is good for revenue and bad for errors, so the arrow only gives the direction. The danger tone marks a change the user must notice and brings an alert icon. A change that rounds to zero says "No change", without an arrow.
+- **Data is neutral too.** A bar uses primary text, and the parts of a whole use up to four steps of it. The rest goes in "Other". A colour appears only when it already means something to the reader, such as a brand.
+- **Problems change shape as well as colour.** A value near its limit gets the caution tone and an alert icon. A failed check is taller as well as red. A passed check stays neutral, because success needs no decoration.
+- **Tiles are fields.** They use field fill, a 12px radius and 12px padding, 6px apart. A tile that is a choice is selected like an option card.
+- **The kit draws no charts.** `Statistic.Visual` is an empty slot for the one your app draws.
+
 ## Avatar
 
 A person is an avatar: their picture when there is one, otherwise one or two initials on a hue derived from their id, never from their name, so the colour does not change when the name does. Full radius with a neutral ring, so it never vanishes into its background. The name is in the tooltip and the accessible name. Sizes come from the shared control scale, and an unassigned owner is an empty dashed circle. Use the kit [`Avatar`](/docs/components/avatar); three CodeLoom features had each built their own.

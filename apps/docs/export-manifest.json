@@ -514,7 +514,36 @@
 			"CommandPaletteFooter": "components/command-menu#actions-on-a-form-page",
 			"CommandPaletteProps": "components/command-menu#add-pages-and-action-sources",
 			"DropdownPicker": "components/dropdown-picker#dropdownpicker",
-			"DropdownPickerContentProps": "components/dropdown-picker#dropdownpickercontentprops"
+			"DropdownPickerContentProps": "components/dropdown-picker#dropdownpickercontentprops",
+			"BarList": "components/bar-list#barlist",
+			"BarListItem": "components/bar-list#barlist",
+			"BarListPart": "components/bar-list#anatomy",
+			"BarListProps": "components/bar-list#barlist",
+			"DataList": "components/data-list#datalist",
+			"DataListItemProps": "components/data-list#datalist",
+			"DataListPart": "components/data-list#anatomy",
+			"DataListProps": "components/data-list#datalist",
+			"MeterPart": "components/meter#anatomy",
+			"MeterTargetProps": "components/meter#meter",
+			"SegmentBar": "components/segment-bar#segmentbar",
+			"SegmentBarItem": "components/segment-bar#segmentbar",
+			"SegmentBarPart": "components/segment-bar#anatomy",
+			"SegmentBarProps": "components/segment-bar#segmentbar",
+			"StatisticClasses": "components/statistic#anatomy",
+			"StatisticGroup": "components/statistic#statisticgroup",
+			"StatisticGroupProps": "components/statistic#statisticgroup",
+			"StatisticPart": "components/statistic#anatomy",
+			"StatisticRootProps": "components/statistic#statistic",
+			"StatisticSize": "components/statistic#variants-and-states",
+			"StatisticTrendProps": "components/statistic#statistic",
+			"StatisticTrendTone": "components/statistic#variants-and-states",
+			"StatisticTrendTranslations": "components/statistic#statistic",
+			"StatisticValueProps": "components/statistic#statistic",
+			"Tracker": "components/tracker#tracker",
+			"TrackerItem": "components/tracker#tracker",
+			"TrackerPart": "components/tracker#anatomy",
+			"TrackerProps": "components/tracker#tracker",
+			"TrackerState": "components/tracker#tracker"
 		},
 		"@codeui/solid/accordion/parts": {
 			"AccordionClasses": "components/accordion#anatomy",
@@ -1603,7 +1632,17 @@
 		},
 		"@codeui/solid/statistic": {
 			"Statistic": "components/statistic#statistic",
-			"StatisticProps": "components/statistic#statistic"
+			"StatisticProps": "components/statistic#statistic",
+			"StatisticClasses": "components/statistic#anatomy",
+			"StatisticGroup": "components/statistic#statisticgroup",
+			"StatisticGroupProps": "components/statistic#statisticgroup",
+			"StatisticPart": "components/statistic#anatomy",
+			"StatisticRootProps": "components/statistic#statistic",
+			"StatisticSize": "components/statistic#variants-and-states",
+			"StatisticTrendProps": "components/statistic#statistic",
+			"StatisticTrendTone": "components/statistic#variants-and-states",
+			"StatisticTrendTranslations": "components/statistic#statistic",
+			"StatisticValueProps": "components/statistic#statistic"
 		},
 		"@codeui/solid/breadcrumbs": {
 			"Breadcrumbs": "components/breadcrumbs#breadcrumbs",
@@ -1629,7 +1668,9 @@
 		},
 		"@codeui/solid/meter": {
 			"Meter": "components/meter#meter",
-			"MeterProps": "components/meter#meter"
+			"MeterProps": "components/meter#meter",
+			"MeterPart": "components/meter#anatomy",
+			"MeterTargetProps": "components/meter#meter"
 		},
 		"@codeui/solid/alert-dialog": {
 			"AlertDialog": "components/alert-dialog#alertdialog",
@@ -1870,6 +1911,31 @@
 		"@codeui/solid/dropdown-picker": {
 			"DropdownPicker": "components/dropdown-picker#dropdownpicker",
 			"DropdownPickerContentProps": "components/dropdown-picker#dropdownpickercontentprops"
+		},
+		"@codeui/solid/bar-list": {
+			"BarList": "components/bar-list#barlist",
+			"BarListItem": "components/bar-list#barlist",
+			"BarListPart": "components/bar-list#anatomy",
+			"BarListProps": "components/bar-list#barlist"
+		},
+		"@codeui/solid/data-list": {
+			"DataList": "components/data-list#datalist",
+			"DataListItemProps": "components/data-list#datalist",
+			"DataListPart": "components/data-list#anatomy",
+			"DataListProps": "components/data-list#datalist"
+		},
+		"@codeui/solid/segment-bar": {
+			"SegmentBar": "components/segment-bar#segmentbar",
+			"SegmentBarItem": "components/segment-bar#segmentbar",
+			"SegmentBarPart": "components/segment-bar#anatomy",
+			"SegmentBarProps": "components/segment-bar#segmentbar"
+		},
+		"@codeui/solid/tracker": {
+			"Tracker": "components/tracker#tracker",
+			"TrackerItem": "components/tracker#tracker",
+			"TrackerPart": "components/tracker#anatomy",
+			"TrackerProps": "components/tracker#tracker",
+			"TrackerState": "components/tracker#tracker"
 		}
 	}
 }

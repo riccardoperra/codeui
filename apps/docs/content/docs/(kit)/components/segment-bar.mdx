@@ -1,0 +1,76 @@
+---
+title: "SegmentBar"
+description: "Show the parts of a whole or how a capacity is used."
+---
+
+## When to use
+
+Use SegmentBar when one whole splits into a few parts, such as storage by type or traffic by source. Pass a `total` and the rest of the bar stays empty, so it reads as a capacity.
+
+## Live demo
+
+<SolidDemo name="segment-bar/basic" />
+
+## When to choose another component
+
+Use [Meter](/docs/components/meter) for one value in a range, and [BarList](/docs/components/bar-list) to compare items that do not add up to a whole.
+
+## Anatomy
+
+<Anatomy demo="segment-bar/anatomy" />
+
+| Element     | Renders | `classes` key | `data-cui`                | Role                             |
+| ----------- | ------- | ------------- | ------------------------- | -------------------------------- |
+| Root        | `div`   | `root`        | `segment-bar`             | —                                |
+| Bar         | `div`   | `bar`         | `segment-bar-bar`         | `img` without a legend of values |
+| Segment     | `span`  | `segment`     | `segment-bar-segment`     | —                                |
+| Legend      | `ul`    | `legend`      | `segment-bar-legend`      | `list`                           |
+| Legend item | `li`    | `legendItem`  | `segment-bar-legend-item` | —                                |
+
+## Variants and states
+
+`legend` lists names with values, names alone, or nothing. Without an own `color`, segments use four steps of the text colour. Show at most four parts this way and group the rest as "Other".
+
+Give an item a `color` when the colour already means something to the reader, such as a brand or a language.
+
+<SolidDemo name="segment-bar/colors" />
+
+## API reference [#ready-api]
+
+### `SegmentBar`
+
+Import `SegmentBar` from `@codeui/solid/segment-bar` or `@codeui/solid`.
+
+<PropsTable name="SegmentBar" />
+
+#### Items
+
+Each entry of `items` is a `SegmentBarItem`.
+
+<PropsTable name="SegmentBarItem" />
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/segment-bar.css`. The `@codeui/styles/segment-bar` subpath exports class names such as `root`, `bar`, `segment`, `legend`. `segmentBarStyleProps` returns the legend with its `data-legend` attribute.
+
+## Accessibility
+
+The values are said once. With `legend="values"` the bar is hidden from assistive technology and the list carries the label. With `names` or `none` the bar is an image whose name holds every part and its value.
+
+## SSR notes
+
+Keep `items` and `format` stable between the server and the client. Pass a `format` with a fixed locale when the server and the reader can differ.
+
+## Theming hooks
+
+The stylesheet uses `--cui-surface-field-hover`, `--cui-surface-canvas`, `--cui-text-default`, `--cui-text-muted`, `--cui-radius-full`. Override `--cui-segment-bar-color-1` to `--cui-segment-bar-color-4` on the root to change the default colours.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Put a SegmentBar under a large [Statistic](/docs/components/statistic) to split its total.
+
+## Related
+
+[Meter](/docs/components/meter) · [BarList](/docs/components/bar-list) · [Statistic](/docs/components/statistic)

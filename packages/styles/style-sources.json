@@ -278,6 +278,22 @@
     "foundation/cui.css.ts",
     "components/Statistic/Statistic.css.ts"
   ],
+  "components/SegmentBar/SegmentBar.css.ts": [
+    "foundation/cui.css.ts",
+    "components/SegmentBar/SegmentBar.css.ts"
+  ],
+  "components/BarList/BarList.css.ts": [
+    "foundation/cui.css.ts",
+    "components/BarList/BarList.css.ts"
+  ],
+  "components/Tracker/Tracker.css.ts": [
+    "foundation/cui.css.ts",
+    "components/Tracker/Tracker.css.ts"
+  ],
+  "components/DataList/DataList.css.ts": [
+    "foundation/cui.css.ts",
+    "components/DataList/DataList.css.ts"
+  ],
   "components/Steps/Steps.css.ts": [
     "foundation/cui.css.ts",
     "components/Steps/Steps.css.ts"

@@ -1322,6 +1322,62 @@
 				"default": "./dist/cjs/ready/statistic.cjs"
 			}
 		},
+		"./segment-bar": {
+			"solid": {
+				"types": "./dist/types/ready/segment-bar.d.ts",
+				"default": "./dist/source/ready/segment-bar.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/segment-bar.d.ts",
+				"default": "./dist/esm/ready/segment-bar.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/segment-bar.d.cts",
+				"default": "./dist/cjs/ready/segment-bar.cjs"
+			}
+		},
+		"./bar-list": {
+			"solid": {
+				"types": "./dist/types/ready/bar-list.d.ts",
+				"default": "./dist/source/ready/bar-list.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/bar-list.d.ts",
+				"default": "./dist/esm/ready/bar-list.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/bar-list.d.cts",
+				"default": "./dist/cjs/ready/bar-list.cjs"
+			}
+		},
+		"./tracker": {
+			"solid": {
+				"types": "./dist/types/ready/tracker.d.ts",
+				"default": "./dist/source/ready/tracker.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/tracker.d.ts",
+				"default": "./dist/esm/ready/tracker.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/tracker.d.cts",
+				"default": "./dist/cjs/ready/tracker.cjs"
+			}
+		},
+		"./data-list": {
+			"solid": {
+				"types": "./dist/types/ready/data-list.d.ts",
+				"default": "./dist/source/ready/data-list.js"
+			},
+			"import": {
+				"types": "./dist/types/ready/data-list.d.ts",
+				"default": "./dist/esm/ready/data-list.js"
+			},
+			"require": {
+				"types": "./dist/types-cjs/ready/data-list.d.cts",
+				"default": "./dist/cjs/ready/data-list.cjs"
+			}
+		},
 		"./steps": {
 			"solid": {
 				"types": "./dist/types/ready/steps.d.ts",
@@ -1888,6 +1944,18 @@
 			],
 			"statistic": [
 				"dist/types/ready/statistic.d.ts"
+			],
+			"segment-bar": [
+				"dist/types/ready/segment-bar.d.ts"
+			],
+			"bar-list": [
+				"dist/types/ready/bar-list.d.ts"
+			],
+			"tracker": [
+				"dist/types/ready/tracker.d.ts"
+			],
+			"data-list": [
+				"dist/types/ready/data-list.d.ts"
 			],
 			"steps": [
 				"dist/types/ready/steps.d.ts"

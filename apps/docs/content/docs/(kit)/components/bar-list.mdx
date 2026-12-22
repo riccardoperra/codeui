@@ -1,0 +1,77 @@
+---
+title: "BarList"
+description: "Rank items by value, with a bar behind each label."
+---
+
+## When to use
+
+Use BarList to rank a few items by one value, such as pages by visits or people by cost.
+
+## Live demo
+
+<SolidDemo name="bar-list/basic" />
+
+## When to choose another component
+
+Use [Table](/docs/components/table) when each row has more than one value, and [SegmentBar](/docs/components/segment-bar) when the items add up to a whole.
+
+## Anatomy
+
+<Anatomy demo="bar-list/anatomy" />
+
+| Element | Renders       | `classes` key | `data-cui`         | Role   |
+| ------- | ------------- | ------------- | ------------------ | ------ |
+| Root    | `ol`          | `root`        | `bar-list`         | `list` |
+| Item    | `li`          | `item`        | `bar-list-item`    | —      |
+| Bar     | `span`        | `bar`         | `bar-list-bar`     | —      |
+| Leading | `span`        | `leading`     | `bar-list-leading` | —      |
+| Label   | `span` or `a` | `label`       | `bar-list-label`   | —      |
+| Value   | `span`        | `value`       | `bar-list-value`   | —      |
+
+## Variants and states
+
+Bars are relative to the largest item. The list keeps the order of `items`, so sort them first.
+
+An item with an `href` is a link across its whole row. `leading` takes an icon or an avatar that tells the row apart.
+
+<SolidDemo name="bar-list/leading" />
+
+## API reference [#ready-api]
+
+### `BarList`
+
+Import `BarList` from `@codeui/solid/bar-list` or `@codeui/solid`.
+
+<PropsTable name="BarList" />
+
+#### Items
+
+Each entry of `items` is a `BarListItem`.
+
+<PropsTable name="BarListItem" />
+
+## Styles export
+
+The Solid import loads the component stylesheet. For standalone markup, import `@codeui/styles/theme.css` and `@codeui/styles/bar-list.css`. The `@codeui/styles/bar-list` subpath exports class names such as `root`, `item`, `bar`, `label`.
+
+## Accessibility
+
+An ordered list with a name. Each row reads as its label and its value, and the bar is hidden. A long label is cut with an ellipsis on screen and stays whole for assistive technology. Links are native anchors in the tab order.
+
+## SSR notes
+
+Keep `items` and `format` stable between the server and the client. Pass a `format` with a fixed locale when the server and the reader can differ.
+
+## Theming hooks
+
+The stylesheet uses `--cui-surface-input`, `--cui-surface-field-hover`, `--cui-text-default`, `--cui-text-muted`, `--cui-radius-nav`, `--cui-control-height-sm`. Rows follow the density.
+
+See [Color](/docs/design/color) and [Space and shape](/docs/design/space-and-shape) for theme values.
+
+## Composition examples
+
+Put a BarList and its title on an [Island](/docs/components/island).
+
+## Related
+
+[SegmentBar](/docs/components/segment-bar) · [Table](/docs/components/table)

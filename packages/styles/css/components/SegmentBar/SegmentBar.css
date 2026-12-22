@@ -1,0 +1,63 @@
+@layer cui.components {
+	.cui-segment-bar {
+		/* Steps of the text colour, so data stays neutral until an item brings its own colour. */
+		--cui-segment-bar-color-1: var(--cui-text-default);
+		--cui-segment-bar-color-2: color-mix(in oklab, var(--cui-text-default) 70%, var(--cui-surface-canvas));
+		--cui-segment-bar-color-3: color-mix(in oklab, var(--cui-text-default) 48%, var(--cui-surface-canvas));
+		--cui-segment-bar-color-4: color-mix(in oklab, var(--cui-text-default) 32%, var(--cui-surface-canvas));
+		display: grid;
+		width: 100%;
+		align-content: start;
+		gap: var(--cui-space-2);
+		min-width: 0;
+		color: var(--cui-text-default);
+		font-family: var(--cui-font-family-sans);
+		font-size: var(--cui-font-size-caption);
+		line-height: var(--cui-font-line-height-normal);
+	}
+	.cui-segment-bar-bar {
+		display: flex;
+		gap: var(--cui-space-0-5);
+		block-size: var(--cui-space-2);
+		border-radius: var(--cui-radius-full);
+		background: var(--cui-surface-field-hover);
+		overflow: hidden;
+	}
+	.cui-segment-bar-segment {
+		min-inline-size: var(--cui-space-0-5);
+		/* The gap shows the surface, not the track. */
+		box-shadow: 0 0 0 var(--cui-space-0-5) var(--cui-surface-canvas);
+	}
+	.cui-segment-bar-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--cui-space-1) var(--cui-space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--cui-text-muted);
+	}
+	.cui-segment-bar-legend:is(:not([data-legend]), [data-legend="values"]) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cui-segment-bar-legend[data-legend="names"] {
+		row-gap: var(--cui-space-0-5);
+	}
+	.cui-segment-bar-legend-item {
+		display: flex;
+		align-items: center;
+		gap: var(--cui-space-2);
+	}
+	.cui-segment-bar-legend-mark {
+		flex: none;
+		inline-size: var(--cui-space-2);
+		block-size: var(--cui-space-2);
+		border-radius: calc(var(--cui-radius-xs) / 3);
+	}
+	.cui-segment-bar-legend-value {
+		margin-inline-start: auto;
+		color: var(--cui-text-default);
+		font-variant-numeric: tabular-nums;
+	}
+}
