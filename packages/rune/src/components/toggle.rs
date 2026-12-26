@@ -35,16 +35,19 @@ impl<'a> Toggle<'a> {
         }
     }
 
+    /// Keep the current value visible while preventing activation.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
         self
     }
 
+    /// Update the value in your app state when the user activates the control.
     pub fn on_toggle<M>(mut self, handler: impl IntoPressHandler<M>) -> Self {
-        self.toggle = Some(handler.into_tx_handler());
+        self.toggle = Some(motion::activation(handler.into_tx_handler()));
         self
     }
 
+    /// Build the control with the mark and label in a single hit target.
     pub fn build(self) -> El {
         let t = self.theme;
         let (mark, style) = match self.kind {
@@ -74,8 +77,7 @@ impl<'a> Toggle<'a> {
         } else {
             content.cursor(Cursor::Pointer)
         };
-        let interactive = self.toggle.is_some() && !self.disabled;
-        let control = match self.kind {
+        match self.kind {
             Kind::Switch => {
                 let mut control = headless::Switch::new(self.checked, content)
                     .label(self.label)
@@ -94,11 +96,6 @@ impl<'a> Toggle<'a> {
                 }
                 control.build()
             }
-        };
-        if interactive {
-            control.chain_on_press(motion::instant_activation())
-        } else {
-            control
         }
     }
 }

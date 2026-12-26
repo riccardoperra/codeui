@@ -10,6 +10,7 @@ use rune::{Cursor, El, IconSource, IntoPressHandler, TxHandler, icon, row, text}
 const ICON_SIZE: f32 = SPACE_4;
 
 impl Theme {
+    /// Start a button with a visible label and a stable key.
     pub fn button(&self, key: impl Into<String>, label: impl Into<String>) -> Button<'_> {
         Button {
             theme: self,
@@ -37,6 +38,7 @@ impl Theme {
     }
 }
 
+/// A text or icon button built with [`Theme::button`] or [`Theme::icon_button`].
 #[must_use]
 pub struct Button<'a> {
     theme: &'a Theme,
@@ -49,21 +51,25 @@ pub struct Button<'a> {
 }
 
 impl Button<'_> {
+    /// Use the brand colour for the primary action.
     pub fn primary(mut self) -> Self {
         self.primary = true;
         self
     }
 
+    /// Keep the action visible and prevent activation when disabled.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
         self
     }
 
+    /// Handle pointer, keyboard and accessibility activation.
     pub fn on_press<M>(mut self, handler: impl IntoPressHandler<M>) -> Self {
-        self.press = Some(handler.into_tx_handler());
+        self.press = Some(motion::activation(handler.into_tx_handler()));
         self
     }
 
+    /// Build the labelled button with the configured interaction handlers.
     pub fn build(self) -> El {
         let t = self.theme;
         let (fill, hover, active, ink) = if self.primary && !self.disabled {
@@ -103,9 +109,6 @@ impl Button<'_> {
             .disabled(self.disabled);
         if let Some(handler) = self.press {
             button = button.on_press(handler);
-            if !self.disabled {
-                return button.build().chain_on_press(motion::instant_activation());
-            }
         }
         button.build()
     }

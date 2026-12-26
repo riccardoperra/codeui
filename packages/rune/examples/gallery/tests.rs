@@ -183,3 +183,94 @@ fn the_two_segmented_controls_animate_independently_and_retarget() {
     assert_eq!(at(&rt, "backdrop-item-0/indicator"), original);
     assert_eq!(at(&rt, "theme-item-0/indicator"), other);
 }
+
+#[test]
+fn theme_colors_follow_the_inkstone_curve_and_retarget_from_the_visible_color() {
+    let mut rt = mount((1024., 768.), false);
+    let artwork = rt.presented("artwork").unwrap();
+    let page = |s: &Studio| s.theme(s.dark.unwrap_or(false)).page;
+    let light = page(&rt.state);
+    let dark = codeui_rune::Theme::dark().page;
+    let duration = f64::from(MOTION_NORMAL);
+    support::tap(&mut rt, "mode");
+    // Process the click at time zero. Runtime timestamps queued input at the
+    // requested frame, then polls timers against that same logical clock.
+    rt.frame(0.);
+    assert_eq!(page(&rt.state), light);
+    rt.frame(duration / 4.);
+    let during = page(&rt.state);
+    assert_eq!(during, light.mix_premul(dark, EASE_OUT.eval(0.25)));
+    assert_eq!(artwork, rt.presented("artwork").unwrap());
+    support::tap(&mut rt, "mode");
+    rt.frame(0.);
+    assert_eq!(page(&rt.state), during);
+    rt.frame(duration);
+    assert_eq!(page(&rt.state), light);
+    assert!(rt.state.fade.is_none());
+    assert_eq!(rt.next_wake(), None);
+    assert!(!rt.animating());
+}
+
+#[test]
+fn keyboard_changes_theme_instantly_even_during_a_pointer_transition() {
+    let mut rt = mount((1024., 768.), false);
+    support::tap(&mut rt, "theme-item-1");
+    rt.frame(f64::from(MOTION_NORMAL) / 4.);
+    assert_eq!(rt.state.palette, 1);
+    assert!(rt.state.fade.is_some());
+    rt.update(|_, tx| tx.focus("theme-item-1", true));
+    rt.frame(0.);
+    press(&mut rt, Key::Right);
+    assert_eq!(rt.state.palette, 2);
+    assert!(rt.state.fade.is_none());
+    rt.update(|_, tx| tx.focus("mode", true));
+    rt.frame(0.);
+    press(&mut rt, Key::Text(" ".into()));
+    assert_eq!(rt.state.dark, Some(true));
+    assert!(rt.state.fade.is_none());
+}
+
+#[test]
+fn tooltip_pops_after_the_delay_but_reopens_immediately() {
+    let mut rt = mount((1024., 768.), false);
+    let (x, y) = rt.find("more").unwrap();
+    let key = "snippet-hint-tooltip";
+    rt.pointer_move(x, y);
+    rt.frame(0.);
+    let due = rt.state.actions_hint.next_due().unwrap();
+    assert!(rt.presented(key).is_none());
+    let step = f64::from(MOTION_NORMAL) / 4.;
+    rt.frame(due - rt.clock() - step);
+    assert!(rt.presented(key).is_none());
+    rt.frame(step);
+    let opacity = rt.presented(key).unwrap().1;
+    assert!(
+        (opacity - EASE_OUT.eval(0.25)).abs() < 0.001,
+        "opacity {opacity}"
+    );
+    rt.frame(f64::from(MOTION_NORMAL));
+    rt.pointer_move(0., 0.);
+    rt.frame(0.);
+    rt.frame(f64::from(MOTION_NORMAL));
+    assert!(rt.presented(key).is_none());
+    rt.pointer_move(x, y);
+    rt.frame(0.);
+    assert_eq!(rt.presented(key).unwrap().1, 1.);
+}
+
+#[test]
+fn touch_density_skips_hover_hints_and_preserves_keyboard_descriptions() {
+    let mut rt = mount((390., 844.), false);
+    let (x, y) = rt.find("more").unwrap();
+    rt.pointer_move(x, y);
+    rt.frame(0.);
+    assert!(rt.state.actions_hint.next_due().is_none());
+    rt.frame(1.);
+    assert!(!rt.state.actions_hint.is_open());
+    for key in ["open-commands", "copy", "more"] {
+        press(&mut rt, Key::Tab);
+        assert_eq!(focused(&rt).as_deref(), Some(key));
+    }
+    assert_eq!(rt.presented("snippet-hint-tooltip").unwrap().1, 1.);
+    support::assert_frame(&rt, 40.);
+}

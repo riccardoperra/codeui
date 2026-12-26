@@ -68,3 +68,18 @@ fn contrast_across_inkstone_schemes() {
         }
     }
 }
+
+#[test]
+fn color_interpolation_preserves_transparency_and_uses_target_geometry() {
+    let light = Theme::light();
+    let dark = Theme::dark().with_density(Density::Touch);
+    assert_eq!(light.mix_colors(&dark, 0.).page, light.page);
+    assert_eq!(light.mix_colors(&dark, 1.).text, dark.text);
+    let mid = light.mix_colors(&dark, 0.5);
+    assert_eq!(mid.density, Density::Touch);
+    assert_eq!(mid.control_height(), dark.control_height());
+    assert_eq!(
+        mid.island_edge,
+        light.island_edge.alpha(light.island_edge.a * 0.5)
+    );
+}

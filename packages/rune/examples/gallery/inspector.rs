@@ -2,7 +2,7 @@ use super::{BACKDROPS, PADDING, PALETTES, SAMPLES, STEP, Studio};
 use codeui_rune::{
     META, Theme,
     headless::{SegmentedItem, Select, SelectOption},
-    rune::{El, col, row},
+    rune::{El, Tx, col, row},
     tokens::*,
 };
 
@@ -12,14 +12,14 @@ fn choice<const N: usize>(
     label: &str,
     names: [&str; N],
     index: usize,
-    select: fn(&mut Studio, usize),
+    select: impl Fn(&mut Studio, usize, &mut Tx) + 'static,
 ) -> El {
     let mut group = t.segmented(key, label).selected(index);
     for name in names {
         group = group.item(SegmentedItem::new(name, name));
     }
     group
-        .on_select(move |s: &mut Studio, i, _| select(s, i))
+        .on_select_tx(move |s, i, _, tx| select(s, i, tx))
         .build()
 }
 
@@ -75,7 +75,7 @@ fn backdrop(s: &Studio, t: &Theme) -> El {
             "Backdrop",
             BACKDROPS,
             s.backdrop,
-            |s, i| s.backdrop = i,
+            |s, i, _| s.backdrop = i,
         ))
         .child(
             row()
@@ -104,11 +104,11 @@ fn appearance(s: &Studio, t: &Theme, dark: bool) -> El {
             "Interface theme",
             PALETTES.map(|(name, ..)| name),
             s.palette,
-            |s, i| s.palette = i,
+            move |s, i, tx| s.set_palette(i, dark, tx),
         ))
         .child(
             t.switch("mode", "Dark mode", dark)
-                .on_toggle(move |s: &mut Studio| s.dark = Some(!dark))
+                .on_toggle(move |s: &mut Studio, tx: &mut Tx| s.toggle_dark(dark, tx))
                 .build(),
         )
 }

@@ -299,3 +299,33 @@ pub(crate) fn resolve(scheme: Scheme) -> Theme {
         },
     }
 }
+
+pub(super) fn mix_colors(from: &Theme, to: &Theme, t: f32) -> Theme {
+    Theme {
+        page: from.page.mix_premul(to.page, t),
+        island: from.island.mix_premul(to.island, t),
+        group: from.group.mix_premul(to.group, t),
+        inset: from.inset.mix_premul(to.inset, t),
+        field: from.field.mix_premul(to.field, t),
+        field_hover: from.field_hover.mix_premul(to.field_hover, t),
+        dialog: from.dialog.mix_premul(to.dialog, t),
+        scrim: from.scrim.mix_premul(to.scrim, t),
+        island_edge: from.island_edge.mix_premul(to.island_edge, t),
+        menu_edge: from.menu_edge.mix_premul(to.menu_edge, t),
+        text: from.text.mix_premul(to.text, t),
+        muted: from.muted.mix_premul(to.muted, t),
+        tertiary: from.tertiary.mix_premul(to.tertiary, t),
+        disabled: from.disabled.mix_premul(to.disabled, t),
+        track: from.track.mix_premul(to.track, t),
+        focus: from.focus.mix_premul(to.focus, t),
+        brand: from.brand.mix_premul(to.brand, t),
+        brand_hover: from.brand_hover.mix_premul(to.brand_hover, t),
+        brand_active: from.brand_active.mix_premul(to.brand_active, t),
+        on_brand: from.on_brand.mix_premul(to.on_brand, t),
+        neutral: from.neutral.mix_premul(to.neutral, t),
+        neutral_hover: from.neutral_hover.mix_premul(to.neutral_hover, t),
+        neutral_active: from.neutral_active.mix_premul(to.neutral_active, t),
+        on_neutral: from.on_neutral.mix_premul(to.on_neutral, t),
+        ..*to
+    }
+}

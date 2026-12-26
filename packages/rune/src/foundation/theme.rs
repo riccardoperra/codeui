@@ -1,6 +1,7 @@
 use crate::tokens::*;
 use rune::{Color, Shadow};
 
+/// The Inkstone colour schemes available to native apps. Obsidian is dark only.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Scheme {
     InkstoneLight,
@@ -12,6 +13,7 @@ pub enum Scheme {
     ObsidianDark,
 }
 
+/// Control sizing and input defaults. Touch keeps full hit targets and suppresses hover feedback.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Density {
     Compact,
@@ -32,6 +34,7 @@ impl Density {
     }
 }
 
+/// Resolved Inkstone colours, geometry and constructors for one view.
 #[derive(Clone, Copy, Debug)]
 pub struct Theme {
     pub density: Density,
@@ -64,27 +67,39 @@ pub struct Theme {
 }
 
 impl Theme {
+    /// Resolve a scheme at [comfortable density](Density::Comfortable).
     pub fn new(scheme: Scheme) -> Self {
         resolve(scheme)
     }
 
+    /// Use the standard light Inkstone scheme.
     pub fn light() -> Self {
         Self::new(Scheme::InkstoneLight)
     }
 
+    /// Use the standard dark Inkstone scheme.
     pub fn dark() -> Self {
         Self::new(Scheme::InkstoneDark)
     }
 
+    /// Interpolate the semantic colours in linear light with premultiplied alpha.
+    /// Use a fraction from zero to one. Geometry and shadows follow the target.
+    pub fn mix_colors(&self, target: &Self, amount: f32) -> Self {
+        mix_colors(self, target, amount)
+    }
+
+    /// Return the same scheme with different control sizing.
     pub fn with_density(mut self, density: Density) -> Self {
         self.density = density;
         self
     }
 
+    /// Height of a standard button or field in logical points.
     pub fn control_height(&self) -> f32 {
         self.density.height(HEIGHT_SM)
     }
 
+    /// Apply the scheme’s radius multiplier to an Inkstone radius token.
     pub fn radius(&self, base: f32) -> f32 {
         base * self.radius_scale
     }

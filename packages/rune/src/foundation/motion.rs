@@ -21,11 +21,12 @@ pub(crate) fn instant_keys(element: El) -> El {
 }
 
 // A Space release or accessibility activation can fire outside key preview.
-pub(crate) fn instant_activation() -> TxHandler {
-    TxHandler::any(|tx| {
+pub(crate) fn activation(handler: TxHandler) -> TxHandler {
+    TxHandler::from_erased(move |state, tx| {
         if tx.by_keys() {
             tx.instant();
         }
+        handler.call(state, tx);
     })
 }
 

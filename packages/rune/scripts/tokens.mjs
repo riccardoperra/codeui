@@ -168,6 +168,16 @@ for (const [variant, context] of Object.entries(schemes)) {
 }
 lines.push("    }", "}", "");
 
+// Keep interpolation in sync when a semantic colour is added.
+lines.push(
+	"pub(super) fn mix_colors(from: &Theme, to: &Theme, t: f32) -> Theme {",
+	"    Theme {",
+);
+for (const name of Object.keys(roles)) {
+	lines.push(`        ${name}: from.${name}.mix_premul(to.${name}, t),`);
+}
+lines.push("        ..*to", "    }", "}", "");
+
 const target = new URL("../src/foundation/tokens.rs", import.meta.url);
 const source = lines.join("\n");
 if (process.argv.includes("--check")) {

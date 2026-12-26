@@ -1,4 +1,5 @@
 mod actions;
+mod appearance;
 mod art;
 mod clipboard;
 mod commands;
@@ -11,10 +12,11 @@ mod support;
 #[cfg(test)]
 mod tests;
 
+use appearance::{PALETTES, ThemeFade};
 use art::{BACKDROPS, SAMPLES, artwork};
 use clipboard::CopyState;
 use codeui_rune::{
-    Density, Scheme, TITLE, Theme,
+    Density, TITLE, Theme,
     headless::{ComboboxState, SelectState, TooltipState},
     root,
     rune::{
@@ -29,12 +31,6 @@ use inspector::inspector;
 const PANEL: f32 = 360.;
 const PADDING: std::ops::RangeInclusive<f32> = 16.0..=64.0;
 const STEP: f32 = 4.;
-const PALETTES: [(&str, Scheme, Scheme); 3] = [
-    ("Inkstone", Scheme::InkstoneLight, Scheme::InkstoneDark),
-    ("Iris", Scheme::IrisLight, Scheme::IrisDark),
-    ("Opal", Scheme::OpalLight, Scheme::OpalDark),
-];
-
 struct Studio {
     sample: usize,
     filename: TextEdit,
@@ -44,6 +40,7 @@ struct Studio {
     padding: f32,
     palette: usize,
     dark: Option<bool>,
+    fade: Option<ThemeFade>,
     commands: ComboboxState,
     picker: SelectState,
     actions_open: bool,
@@ -64,6 +61,7 @@ impl Default for Studio {
             padding: 48.,
             palette: 0,
             dark: None,
+            fade: None,
             commands: ComboboxState::default(),
             picker: SelectState::default(),
             actions_open: false,
@@ -84,7 +82,8 @@ impl Studio {
     fn poll(&mut self, _: f64, tx: &mut Tx) -> bool {
         let hint_changed = self.update_hint(tx);
         let copy_changed = self.poll_copy(tx);
-        hint_changed || copy_changed
+        let theme_changed = self.poll_theme(tx);
+        hint_changed || copy_changed || theme_changed
     }
 }
 
@@ -133,8 +132,7 @@ fn view(s: &Studio, cx: &mut Cx<Studio>) -> El {
     let (width, height) = cx.window_size();
     let narrow = width <= BREAKPOINT_MD;
     let dark = s.dark.unwrap_or_else(|| cx.system_dark());
-    let (_, day, night) = PALETTES[s.palette];
-    let t = Theme::new(if dark { night } else { day }).with_density(if narrow {
+    let t = s.theme(dark).with_density(if narrow {
         Density::Touch
     } else {
         Density::Comfortable

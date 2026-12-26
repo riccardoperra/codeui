@@ -1,6 +1,6 @@
 use super::{SAMPLES, Studio};
 use codeui_rune::{
-    Theme,
+    Density, Theme,
     headless::{Menu, MenuItem, Placement, TooltipEffect, TooltipEvent},
     rune::{El, Icon, Tx},
 };
@@ -37,14 +37,14 @@ impl Studio {
         for effect in self.actions_hint.step(event) {
             match effect {
                 TooltipEffect::WakeAt(when) => tx.wake_at(when),
-                TooltipEffect::Opened | TooltipEffect::Closed => {
-                    // A delayed hover runs in a poll, outside Rune's input transaction.
-                    if matches!(event, TooltipEvent::Tick { .. }) {
-                        tx.animated();
-                    } else if tx.by_keys() {
-                        tx.instant();
-                    }
+                // Only the first delayed hover pops. A repeat within Rune's
+                // skip-delay window and a keyboard focus both open immediately.
+                TooltipEffect::Opened if matches!(event, TooltipEvent::Tick { .. }) => {
+                    tx.animated()
                 }
+                TooltipEffect::Opened => tx.instant(),
+                TooltipEffect::Closed if tx.by_keys() => tx.instant(),
+                TooltipEffect::Closed => {}
             }
         }
     }
@@ -74,10 +74,14 @@ impl Studio {
             .on_choose_tx(|s: &mut Studio, _, id, tx| s.run_action(id, tx))
             .on_close(|s: &mut Studio| s.actions_open = false);
         let menu = theme.menu(menu, trigger, overlays);
+        let hover = theme.density != Density::Touch;
         theme
             .tooltip("snippet-hint", LABEL, menu)
             .open(self.actions_hint.is_open() && !self.actions_open && !self.commands.is_open())
-            .on_trigger_hover(|s: &mut Studio, over, tx| {
+            .on_trigger_hover(move |s: &mut Studio, over, tx| {
+                if over && !hover {
+                    return;
+                }
                 let now = tx.clock();
                 s.hint(
                     if over {
@@ -89,6 +93,9 @@ impl Studio {
                 );
             })
             .on_trigger_focus(|s: &mut Studio, focus, tx| {
+                if focus && !tx.focus_visible() {
+                    return;
+                }
                 let now = tx.clock();
                 s.hint(
                     if focus {

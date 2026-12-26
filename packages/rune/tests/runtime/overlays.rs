@@ -1,7 +1,6 @@
 use super::support::{assert_frame, focused, press};
 use codeui_rune::{
-    Theme,
-    headless::root,
+    Theme, root,
     rune::{Cx, El, Env, Key, Runtime, col},
 };
 
@@ -79,9 +78,11 @@ fn keyboard_and_hover_describe_a_control_without_taking_focus() {
     press(&mut rt, Key::Tab);
     assert_eq!(focused(&rt).as_deref(), Some("theme"));
     assert!(rt.find_by_role("tooltip", "Change appearance").is_ok());
+    assert_eq!(rt.presented("hint-tooltip").unwrap().1, 1.);
     assert_frame(&rt, 28.);
     press(&mut rt, Key::Escape);
     assert!(!rt.state.hint);
+    assert!(rt.presented("hint-tooltip").is_none());
     assert_eq!(focused(&rt).as_deref(), Some("theme"));
     press(&mut rt, Key::Tab);
     let [x, y, w, h] = rt.presented("theme").unwrap().0;

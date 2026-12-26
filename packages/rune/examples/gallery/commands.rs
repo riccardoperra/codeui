@@ -44,8 +44,11 @@ impl Studio {
                 "copy" => s.copy_image(tx),
                 "lines" => s.lines = !s.lines,
                 "header" => s.header = !s.header,
-                "dark" => s.dark = Some(!dark),
-                "system" => s.dark = None,
+                "dark" => s.toggle_dark(dark, tx),
+                "system" => {
+                    s.fade = None;
+                    s.dark = None;
+                }
                 "padding" => tx.focus(id, true),
                 id => {
                     if let Some(i) = SAMPLES.iter().position(|sample| sample.filename == id) {
@@ -53,7 +56,7 @@ impl Studio {
                     } else if let Some(i) = BACKDROPS.iter().position(|name| *name == id) {
                         s.backdrop = i;
                     } else if let Some(i) = PALETTES.iter().position(|(name, ..)| *name == id) {
-                        s.palette = i;
+                        s.set_palette(i, dark, tx);
                     } else {
                         s.run_action(id, tx);
                     }
