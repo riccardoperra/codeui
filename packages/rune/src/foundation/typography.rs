@@ -23,14 +23,17 @@ impl Theme {
         }
     }
 
+    /// Body text in the default foreground colour.
     pub fn text(&self, content: impl IntoTextStr) -> El {
         text(content).font(BODY).color(self.text)
     }
 
+    /// Secondary text for hints and supporting details.
     pub fn description(&self, content: impl IntoTextStr) -> El {
         text(content).font(META).color(self.muted)
     }
 
+    /// A section title exposed as a heading to assistive technology.
     pub fn heading(&self, content: impl IntoTextStr) -> El {
         text(content)
             .role("heading")

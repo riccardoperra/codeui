@@ -3,6 +3,7 @@ use crate::{Theme, foundation::motion::FAST, tokens::*};
 use rune::{Color, El, el};
 
 impl Theme {
+    /// Start a labelled switch for an immediately applied setting.
     pub fn switch(
         &self,
         key: impl Into<String>,

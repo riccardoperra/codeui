@@ -3,6 +3,7 @@ use rune::{Cursor, el, row, text};
 use rune_headless::Segmented;
 
 impl Theme {
+    /// Choose one option from a row of related settings. Supply items and the selected index.
     pub fn segmented(&self, key: impl Into<String>, label: impl Into<String>) -> Segmented {
         let t = *self;
         let padding = if t.density == Density::Compact {

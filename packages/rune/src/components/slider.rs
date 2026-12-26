@@ -7,6 +7,7 @@ const BORDER_STRONG: f32 = 2.0;
 const DISABLED_OPACITY: f32 = 0.4;
 
 impl Theme {
+    /// Start a slider with an app-owned value and an inclusive range.
     pub fn slider(
         &self,
         key: impl Into<String>,
@@ -22,6 +23,7 @@ impl Theme {
     }
 }
 
+/// A single-value slider with a pointer target spanning the track.
 #[must_use]
 pub struct Slider<'a> {
     theme: &'a Theme,
@@ -30,16 +32,19 @@ pub struct Slider<'a> {
 }
 
 impl Slider<'_> {
+    /// Prevent pointer and keyboard changes while retaining the current value.
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
         self
     }
 
+    /// Set the increment used for dragging and keyboard adjustments.
     pub fn step(mut self, step: f32) -> Self {
         self.control = self.control.step(step);
         self
     }
 
+    /// Announce a formatted value such as a measurement with units.
     pub fn value_text(mut self, text: impl Into<String>) -> Self {
         self.control = self.control.value_text(text);
         self
@@ -51,6 +56,7 @@ impl Slider<'_> {
         self
     }
 
+    /// Build the labelled track, fill and thumb.
     pub fn build(self) -> El {
         let t = self.theme;
         let hit = match t.density {

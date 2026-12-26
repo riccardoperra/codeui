@@ -3,6 +3,7 @@ use rune::{El, Transition};
 use rune_headless::Popover;
 
 impl Theme {
+    /// Anchor a floating panel to a trigger and build it into the overlays passed to [`crate::root`].
     pub fn popover(
         &self,
         key: impl Into<String>,

@@ -3,6 +3,7 @@ use crate::{Density, Theme, foundation::motion::FAST, tokens::*};
 use rune::{El, Shape, el};
 
 impl Theme {
+    /// Start a labelled checkbox with the current value from your app state.
     pub fn checkbox(
         &self,
         key: impl Into<String>,

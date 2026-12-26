@@ -11,6 +11,7 @@ pub fn root(base: El, overlays: impl IntoIterator<Item = El>) -> El {
     motion::instant_keys(headless::root(base, overlays)).motion(Spring::NONE)
 }
 
+/// Arrange children along one axis with the standard control gap.
 pub fn stack(direction: Orientation) -> El {
     match direction {
         Orientation::Horizontal => row(),
@@ -29,6 +30,7 @@ pub fn divider(direction: Orientation) -> El {
 }
 
 impl Theme {
+    /// A padded outer surface for a group of related sections.
     pub fn island(&self) -> El {
         col()
             .padding(SPACE_4)
@@ -38,6 +40,7 @@ impl Theme {
             .border(1.0, self.island_edge)
     }
 
+    /// A compact vertical group of related controls inside an island.
     pub fn group(&self) -> El {
         stack(Orientation::Vertical)
             .padding(SPACE_3)
