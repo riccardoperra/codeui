@@ -2,9 +2,32 @@
 
 Build a Rust desktop app with [Inkstone](../kit/DESIGN.md) controls. [Rune](https://github.com/anomalyco/rune) draws the UI, manages windows and routes input. The app runs without a browser, a webview, or a JavaScript runtime. `@codeui/solid` continues to ship separately for the web.
 
-## Run the gallery
+## Explore the catalog
+
+The [component index](docs/components.md) maps all 80 public ready components in `@codeui/solid` to Rust constructors, examples and tests. The native API uses Rust types and Rune state machines. It covers the component families. Compound parts, CSS classes, DOM events and browser form submission belong to the web API.
 
 With [rustup](https://rustup.rs/) and your platform's native build tools installed, run this from the repository root.
+
+```sh
+cargo run --locked -p codeui-rune --example catalog
+```
+
+Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux to find a page or jump to a component. Try `date-picker`, `color wheel` or `alert-dialog`. Use the arrow keys to navigate, Return to choose and Escape to dismiss. The page selector moves into the header at narrow widths.
+
+| Page | What to try |
+| --- | --- |
+| Release | Edit a segmented date, open the calendar, paste a code or drop a file. See [fields](docs/fields.md). |
+| Code review | Filter a branch, change diff layout, inspect a virtual list or navigate a grid. See [collections](docs/collections.md). |
+| Syntax colors | Change hue, enter a hex value or rate the theme. See [colors](docs/colors.md). |
+| Overlays | Compare a popover, dialog, drawer and sheet. Pause a notification by focusing it. |
+| Editor | Resize a pane with arrows, toggle preferences and compare selection indicators. |
+| Project files | Explore a menubar, focus the star button and press Shift+F10 for its context menu. |
+| Build report | Explore a set of results and switch between loading and completed views. |
+| Notifications | Compare two ways to edit the same multiple selection. |
+
+The [interaction guide](docs/interaction.md) covers focus, shortcuts, modal layers and notifications. Use `-- --scene surfaces` after the Cargo command to open the overlays page directly.
+
+## Run Snippet Studio
 
 ```sh
 cargo run --locked -p codeui-rune --example gallery
@@ -76,16 +99,20 @@ Give each interactive control a stable key and an accessible name. Keep the valu
 
 - Use `stack` and `divider` with Rune's `Orientation` for layout. A theme provides `island`, `group`, `heading`, `text`, and `description`.
 - Build buttons, icon buttons, checkboxes, switches, text fields, sliders, tabs and segmented controls from the theme. Rune's headless controls provide keyboard interaction and accessibility.
-- Collect overlays in a fresh `Vec<El>` during each view and return `codeui_rune::root(content, overlays)`. Themed selects, dropdown menus, popovers and tooltips return a trigger in the layout. Dialogs and command menus mount in the overlay list. See the [gallery](examples/gallery/main.rs) for selection, text editing and command search, or [snippet actions](examples/gallery/actions.rs) for an icon button with a tooltip and dropdown.
+- Collect overlays in a fresh `Vec<El>` during each view and return `codeui_rune::root(content, overlays)`. Themed selects, dropdown menus, popovers and tooltips return a trigger in the layout. Dialogs and command menus mount in the overlay list. Use `menu_config` and `select_config` for the web kit's default placement and gap. You can also pass a configured Rune builder. See [snippet actions](examples/gallery/actions.rs) for an icon button with a tooltip and dropdown.
 - Choose `Theme::new(Scheme::IrisDark)` or another Inkstone scheme and use `.with_density(Density::Compact)` for a tighter desktop layout. Inkstone, Iris and Opal support light and dark. Obsidian is dark only.
 
 ### Motion and input
 
-`codeui_rune::root` mounts the overlays and keeps ordinary layout changes immediate. Inkstone controls opt into the [shared motion rules](../kit/DESIGN.md#7-motion). Pointer presses and switches take 120 ms. Selection indicators and small popovers take 160 ms, dialogs take 200 ms, and floating surfaces exit in 120 ms. At touch density, floating surfaces fade in place to keep hit targets at full size.
+`codeui_rune::root` mounts the overlays and keeps ordinary layout changes immediate. Inkstone controls opt into the [shared motion rules](../kit/DESIGN.md#7-motion). Pointer presses and switches take 120 ms. Selection indicators and small popovers take 160 ms, dialogs take 200 ms, and floating surfaces exit in 120 ms. A popup fades and scales from 0.96 to 1 around its resolved edge, including when a collision flips it above the trigger. It exits toward 0.98. Touch controls keep their full hit area while the surrounding surface scales.
 
 Keyboard navigation and the command menu respond immediately. Call `tx.instant()` in app shortcuts that run outside the view's key handlers. For a custom animated subtree, use Rune's `.animated_changes()` with an explicit motion curve. Rune handles reduced motion for the control tracks. The [gallery appearance code](examples/gallery/appearance.rs) shows how to blend colours without moving the layout.
 
-Use Rune for operations it already handles, such as clipboard writes, subtree capture and system appearance. Keep additional OS integrations in the app. A shared Rust library can cover a platform service. Add a target-specific adapter only when the service needs one. Installers, signing and updates belong to the desktop app.
+### Host integration
+
+Rune handles windows, keyboard input, IME, clipboard, system appearance, capture and native file dialogs. `FileField` hands the app file handles and leaves reading and validation to its caller. The app supplies decoded pixels to Image and Avatar, handles link destinations and can connect its own eyedropper to ColorPicker. Use a shared Rust library for other services where one exists. Installers, signing and updates belong to the app.
+
+The crate is pinned to one Rune revision. Include keyboard and screen reader checks on the target OS when shipping an app. Runtime tests exercise the semantics tree and host requests in memory. Desktop permissions, screen reader speech and the actual OS file panel need checks on that platform.
 
 ## Develop the kit
 
@@ -95,6 +122,7 @@ Rust consumers use checked-in theme data. Node is needed to regenerate or verify
 export CODEUI_NATIVE=true
 pnpm --filter "@codeui/inkstone" install --frozen-lockfile
 pnpm native:check
+pnpm native:catalog
 pnpm native:gallery
 ```
 
@@ -102,7 +130,7 @@ In PowerShell use `$env:CODEUI_NATIVE = "true"` for the first line. If you alrea
 
 After changing Inkstone, run `pnpm --filter @codeui/inkstone build` and `pnpm native:tokens`. Commit the regenerated [Rust tokens](src/foundation/tokens.rs) with the source change.
 
-`pnpm native:lint` checks generated tokens, rustfmt, Clippy and rustdoc links. `pnpm native:check` also builds the library without the gallery features, runs the gallery and component tests, and checks both Rust examples in this README.
+`pnpm native:lint` checks generated tokens, component coverage, rustfmt, Clippy and rustdoc links. `pnpm native:check` also builds the library without the example tooling, runs both apps' tests and the component tests, and compiles the examples in this README and the guides.
 
 ## Add a component
 
@@ -110,6 +138,7 @@ After changing Inkstone, run `pnpm --filter @codeui/inkstone build` and `pnpm na
 2. Add a private module in [`src/components/`](src/components/) and declare it in [`components.rs`](src/components.rs). Put the constructor on `Theme`. Re-export a new public builder through [`lib.rs`](src/lib.rs) only when callers need to name it.
 3. Keep single-use helpers next to their component. [`src/parts/`](src/parts/) holds shared rendering such as floating surfaces. [`src/foundation/`](src/foundation/) holds theme, layout, typography, motion and generated tokens. Keep app-specific behavior in [`examples/gallery/`](examples/gallery/).
 4. Register a matching module in [`tests/runtime/main.rs`](tests/runtime/main.rs) and test the public API through Rune. Include disabled controls, keyboard focus, accessible names, and density where applicable.
+5. Add an interactive example in [`examples/catalog/`](examples/catalog/). For a Solid entry, map its subpath to the page and a stable, visible key in [`coverage.mjs`](scripts/coverage.mjs). Run `pnpm native:coverage` and commit the generated index and search data. The catalog tests search each subpath and check that its example is on screen.
 
 ## Test without a window
 

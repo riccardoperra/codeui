@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: &native-paths
       - '.github/workflows/native.yml'
+      - '.gitattributes'
       - '.cargo/**'
       - 'Cargo.*'
       - 'rust-toolchain.toml'
@@ -13,6 +14,9 @@ on:
       - 'pnpm-lock.yaml'
       - 'packages/inkstone/**'
       - 'packages/rune/**'
+      - 'packages/kit/package.json'
+      - 'packages/kit/src/index.tsx'
+      - 'packages/kit/src/ready/**'
   pull_request:
     paths: *native-paths
 
