@@ -5,7 +5,7 @@ import { load, Resolver } from "@toghen/lib";
 import { tokens as paletteTokens } from "./palette.mjs";
 
 const coarsePointer = "(pointer: coarse)";
-const controlDensities = {
+export const controlDensities = {
 	compact: 0.875,
 	comfortable: 1,
 	touch: 1.125,
@@ -114,14 +114,10 @@ async function writeIfChanged(file, source) {
 		await writeFile(file, source);
 }
 
-export async function generateTokens(root) {
-	const dir = path.join(root, "tokens");
-	await writeIfChanged(
-		path.join(dir, "palette.tokens.json"),
-		JSON.stringify(paletteTokens, null, 2) + "\n",
-	);
-	const resolverPath = path.join(dir, "inkstone.resolver.json");
-	const { document } = await load(resolverPath, { read: file => readFile(file, "utf8") });
+export async function resolveInkstone(root) {
+	const { document } = await load("tokens/inkstone.resolver.json", {
+		read: file => readFile(path.join(root, file), "utf8"),
+	});
 	assert.equal(document.version, "2025.10");
 	// Toghen 0.1.1 validates against this spelling. Keep source files interoperable.
 	const resolver = new Resolver({
@@ -129,6 +125,16 @@ export async function generateTokens(root) {
 		version: "2025-11-01",
 	});
 	const system = resolver.resolveContextsToDesignSystem();
+	return { document, resolver, system };
+}
+
+export async function generateTokens(root) {
+	const dir = path.join(root, "tokens");
+	await writeIfChanged(
+		path.join(dir, "palette.tokens.json"),
+		JSON.stringify(paletteTokens, null, 2) + "\n",
+	);
+	const { document, resolver, system } = await resolveInkstone(root);
 	const collection = system.getCollection(document.name);
 	const values = await readJson(path.join(dir, "web-values.json"));
 	const references = {};

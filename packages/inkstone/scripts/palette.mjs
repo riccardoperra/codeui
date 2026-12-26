@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { parsePaletteSpec, resolvePalette, toW3CTokens, wcag } from "gosfuig";
+import { parsePaletteSpec, resolvePalette, toHex, toW3CTokens, wcag } from "gosfuig";
+import { colorOffset, hexToOklch } from "../src/relative-color.ts";
+
+export function relativeColorHex(source, target, override) {
+	if (source === override) return target;
+	const base = hexToOklch(override);
+	const delta = colorOffset(source, target);
+	return toHex({ l: base.l + delta.l, c: base.c + delta.c, h: base.h + delta.h });
+}
 
 const rolePaths = {
 	"surface.page": "surface.panel",
