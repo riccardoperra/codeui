@@ -1,1 +1,3 @@
-packages/rune/src/tokens.rs text eol=lf linguist-generated=true
+packages/rune/src/foundation/tokens.rs text eol=lf linguist-generated=true
+packages/rune/examples/catalog/index.rs text eol=lf linguist-generated=true
+packages/rune/docs/components.md text eol=lf linguist-generated=true

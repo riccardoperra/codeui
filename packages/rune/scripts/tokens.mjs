@@ -26,6 +26,17 @@ const schemes = {
 	ObsidianDark: "obsidian",
 };
 const roles = {
+	danger: "action.danger.base",
+	danger_hover: "action.danger.hover",
+	danger_active: "action.danger.active",
+	on_danger: "action.danger.text",
+	error: "text.danger",
+	caution: "action.caution.base",
+	success: "action.success.base",
+	toast: "surface.toast",
+	on_toast: "text.toast",
+	brand_soft: "action.brandSoft.base",
+	on_brand_soft: "action.brandSoft.text",
 	page: "surface.panel",
 	island: "surface.canvas",
 	group: "surface.group",
@@ -116,7 +127,7 @@ for (const [prefix, path, keys, resolve = points] of [
 for (const [name, scale] of Object.entries(controlDensities)) {
 	lines.push(`pub const DENSITY_${name.toUpperCase()}: f32 = ${float(scale)};`);
 }
-for (const name of ["fast", "normal", "panel"]) {
+for (const name of ["fast", "normal", "panel", "slow", "rise"]) {
 	const duration = value(`motion.duration.${name}`);
 	assert.equal(duration.unit, "ms");
 	lines.push(
@@ -125,6 +136,8 @@ for (const name of ["fast", "normal", "panel"]) {
 }
 const easing = value("motion.ease.out").map(float).join(", ");
 lines.push(`pub const EASE_OUT: rune::Easing = rune::Easing::cubic(${easing});`);
+const drawer = value("motion.ease.drawer").map(float).join(", ");
+lines.push(`pub const EASE_DRAWER: rune::Easing = rune::Easing::cubic(${drawer});`);
 for (const [mode, shadows] of Object.entries(web.shadow.dialog)) {
 	const layers = shadows.split(", ");
 	lines.push(
@@ -181,7 +194,7 @@ lines.push("        ..*to", "    }", "}", "");
 const target = new URL("../src/foundation/tokens.rs", import.meta.url);
 const source = lines.join("\n");
 if (process.argv.includes("--check")) {
-	if ((await readFile(target, "utf8")) !== source) {
+	if ((await readFile(target, "utf8")).replaceAll("\r\n", "\n") !== source) {
 		throw new Error("Rune tokens are stale. Run pnpm native:tokens.");
 	}
 } else {
