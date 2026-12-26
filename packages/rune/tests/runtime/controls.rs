@@ -1,4 +1,4 @@
-use super::support::focused;
+use super::support::{focused, press};
 use codeui_rune::Theme;
 use rune::a11y::{Action, Role, Toggled};
 use rune::{Color, Cx, El, Env, Key, KeyEvent, Mods, PaintCommand, Runtime, col};
@@ -62,22 +62,15 @@ fn mount() -> Runtime<Settings> {
     rt
 }
 
-fn press(rt: &mut Runtime<Settings>, key: Key) {
-    press_with(rt, key, Mods::default());
-}
-
-fn press_with(rt: &mut Runtime<Settings>, key: Key, mods: Mods) {
-    rt.key(KeyEvent { key, mods });
-    rt.frame(0.0);
-}
-
 fn shift_tab(rt: &mut Runtime<Settings>) {
-    press_with(
+    press(
         rt,
-        Key::Tab,
-        Mods {
-            shift: true,
-            ..Mods::default()
+        KeyEvent {
+            key: Key::Tab,
+            mods: Mods {
+                shift: true,
+                ..Mods::default()
+            },
         },
     );
 }

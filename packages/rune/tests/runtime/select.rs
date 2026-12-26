@@ -1,7 +1,9 @@
+use super::inspect::{a11y, has_state, node, rect};
 use super::support::{focused, press};
 use codeui_rune::{
     Theme,
-    headless::{Select, SelectOption, SelectState, root},
+    headless::{Select, SelectOption, SelectState},
+    root,
     rune::{Cx, El, Env, Key, Runtime, col, rune_json::Value, text},
 };
 
@@ -52,31 +54,8 @@ fn app(sample: Option<&str>) -> Runtime<App> {
     rt
 }
 
-fn rect(rt: &Runtime<App>, key: &str) -> [f32; 4] {
-    rt.elements()
-        .into_iter()
-        .find(|e| e.key.as_deref() == Some(key) && !e.exiting)
-        .unwrap_or_else(|| panic!("missing {key}"))
-        .rect
-}
-
-fn node<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
-    if v["key"] == key {
-        return Some(v);
-    }
-    v["children"].as_array()?.iter().find_map(|c| node(c, key))
-}
-
-fn has_state(v: &Value, state: &str) -> bool {
-    v["states"]
-        .as_array()
-        .is_some_and(|states| states.iter().any(|s| s == state))
-}
-
 fn trigger(rt: &Runtime<App>) -> Value {
-    node(&rt.accessibility_json(), "sample-trigger")
-        .expect("trigger")
-        .clone()
+    a11y(rt, "sample-trigger")
 }
 
 #[test]

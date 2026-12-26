@@ -1,7 +1,9 @@
+use super::inspect::{a11y, has_state, rect};
 use super::support::{assert_frame, focused, press};
 use codeui_rune::{
     Theme,
-    headless::{Menu, MenuItem, root},
+    headless::{Menu, MenuItem},
+    root,
     rune::{Cx, El, Env, Key, Runtime, col, el, rune_json::Value, text},
 };
 
@@ -54,33 +56,6 @@ fn app() -> Runtime<App> {
     rt.enable_key_warnings();
     rt.frame(0.);
     rt
-}
-
-fn rect(rt: &Runtime<App>, key: &str) -> [f32; 4] {
-    rt.elements()
-        .into_iter()
-        .find(|e| e.key.as_deref() == Some(key) && !e.exiting)
-        .unwrap_or_else(|| panic!("missing {key}"))
-        .rect
-}
-
-fn node<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
-    if v["key"] == key {
-        return Some(v);
-    }
-    v["children"].as_array()?.iter().find_map(|c| node(c, key))
-}
-
-fn a11y(rt: &Runtime<App>, key: &str) -> Value {
-    node(&rt.accessibility_json(), key)
-        .unwrap_or_else(|| panic!("missing {key}"))
-        .clone()
-}
-
-fn has_state(v: &Value, state: &str) -> bool {
-    v["states"]
-        .as_array()
-        .is_some_and(|states| states.iter().any(|s| s == state))
 }
 
 #[test]

@@ -1,3 +1,4 @@
+allow-expect-in-tests = true
 allow-unwrap-in-tests = true
 disallowed-methods = [
     { path = "std::env::var", reason = "use rune::env::var so Rune can supply the environment" },

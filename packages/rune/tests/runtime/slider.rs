@@ -1,7 +1,7 @@
 use codeui_rune::{
     Density, Theme,
     rune::{
-        Color, Cx, El, Env, Key, KeyEvent, PaintCommand, Runtime,
+        Color, Cx, El, Env, Key, PaintCommand, Runtime,
         a11y::Action,
         col,
         rune_json::{Value, json},
@@ -53,8 +53,8 @@ fn mount(padding: f32, disabled: bool, density: Density) -> Runtime<Gallery> {
 }
 
 fn press(rt: &mut Runtime<Gallery>, key: Key) {
-    rt.key(KeyEvent::from(key));
-    assert!(!rt.frame(0.), "keyboard changes never animate");
+    super::support::press(rt, key);
+    assert!(!rt.animating(), "keyboard changes never animate");
 }
 
 fn control(rt: &Runtime<Gallery>) -> [f32; 4] {
@@ -67,15 +67,7 @@ fn at_fraction(rt: &Runtime<Gallery>, frac: f32) -> (f32, f32) {
 }
 
 fn a11y_node(rt: &Runtime<Gallery>) -> Value {
-    fn find(v: &Value) -> Option<&Value> {
-        if v["key"] == "padding" {
-            return Some(v);
-        }
-        v["children"].as_array()?.iter().find_map(find)
-    }
-    find(&rt.accessibility_json())
-        .cloned()
-        .expect("slider node")
+    super::inspect::a11y(rt, "padding")
 }
 
 fn same(a: Color, b: Color) -> bool {

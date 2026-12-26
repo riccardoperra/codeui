@@ -1,15 +1,16 @@
-use codeui_rune::rune::{A11yAuditOptions, Key, KeyEvent, Runtime};
+use codeui_rune::rune::{A11yAuditOptions, KeyEvent, Runtime};
 
-pub fn press<S: 'static>(rt: &mut Runtime<S>, key: Key) {
-    rt.key(KeyEvent::from(key));
+pub(crate) fn press<S: 'static>(rt: &mut Runtime<S>, key: impl Into<KeyEvent>) {
+    rt.key(key.into());
     rt.frame(0.);
 }
 
-pub fn focused<S: 'static>(rt: &Runtime<S>) -> Option<String> {
-    rt.elements().into_iter().find(|e| e.focused)?.key
+pub(crate) fn focused<S: 'static>(rt: &Runtime<S>) -> Option<String> {
+    rt.presented_focus_key().map(str::to_owned)
 }
 
-pub fn assert_frame<S: 'static>(rt: &Runtime<S>, min_target: f32) {
+#[track_caller]
+pub(crate) fn assert_frame<S: 'static>(rt: &Runtime<S>, min_target: f32) {
     let rules = A11yAuditOptions::all().min_target_size(min_target);
     let issues = rt.a11y_audit_with(&rules);
     assert!(issues.is_empty(), "accessibility issues: {issues:#?}");
@@ -34,7 +35,8 @@ pub fn assert_frame<S: 'static>(rt: &Runtime<S>, min_target: f32) {
 
 /// Send real pointer events without advancing or settling the simulation.
 /// Rune's `Runtime::click` first finishes every animation in the window.
-pub fn tap<S: 'static>(rt: &mut Runtime<S>, key: &str) {
+#[track_caller]
+pub(crate) fn tap<S: 'static>(rt: &mut Runtime<S>, key: &str) {
     let (x, y) = rt
         .find(key)
         .unwrap_or_else(|| panic!("missing target {key}"));

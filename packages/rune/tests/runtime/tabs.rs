@@ -1,12 +1,9 @@
+use super::inspect::{has_state, node};
 use super::support::{focused, press};
 use codeui_rune::{
     Density, Theme,
     headless::TabItem,
-    rune::{
-        Cx, El, Env, Key, Runtime,
-        rune_json::{Value, json},
-        text,
-    },
+    rune::{Cx, El, Env, Key, Runtime, rune_json::json, text},
 };
 
 #[derive(Default)]
@@ -41,29 +38,13 @@ fn mounted() -> Runtime<App> {
     rt
 }
 
-fn node(tree: &Value, key: &str) -> Option<Value> {
-    if tree["key"] == key {
-        return Some(tree.clone());
-    }
-    tree["children"]
-        .as_array()?
-        .iter()
-        .find_map(|child| node(child, key))
-}
-
-fn has_state(node: &Value, state: &str) -> bool {
-    node["states"]
-        .as_array()
-        .is_some_and(|states| states.iter().any(|s| s == state))
-}
-
 fn assert_selected(rt: &Runtime<App>, index: usize, label: &str) {
     super::support::assert_frame(rt, 28.);
     let tree = rt.accessibility_json();
     let panel = format!("workspace-panel-{index}");
     for i in 0..3 {
         let tab = node(&tree, &format!("workspace-tab-{i}")).expect("mounted tab");
-        assert_eq!(has_state(&tab, "selected"), i == index);
+        assert_eq!(has_state(tab, "selected"), i == index);
         let controls = (i == index).then(|| json!([&panel]));
         assert_eq!(tab.get("controls").cloned(), controls);
     }
@@ -87,7 +68,7 @@ fn names_the_tablist_and_marks_the_disabled_tab() {
     assert_eq!(tab["name"], "Editor");
     assert_eq!(tab["bounds"][3], json!(theme().control_height()));
     assert!(has_state(
-        &node(&tree, "workspace-tab-1").unwrap(),
+        node(&tree, "workspace-tab-1").unwrap(),
         "disabled"
     ));
     assert_selected(&rt, 0, "Editor");

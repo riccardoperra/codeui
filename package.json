@@ -31,7 +31,7 @@
 		"docs:lint": "node tools/docs/lint-demos.mjs && node tools/docs/lint-links.mjs && node tools/docs/lint-anatomy.mjs",
 		"native:tokens": "node packages/rune/scripts/tokens.mjs",
 		"native:gallery": "cargo run --locked -p codeui-rune --example gallery",
-		"native:lint": "pnpm native:tokens --check && cargo fmt --all -- --check && cargo clippy --locked --workspace --all-targets -- -D warnings",
+		"native:lint": "pnpm native:tokens --check && cargo fmt --all -- --check && cargo clippy --locked --workspace --all-targets -- -D warnings && cargo doc --locked --workspace --no-deps",
 		"native:test": "cargo test --locked --workspace --all-targets && cargo test --locked --workspace --doc",
 		"native:check": "pnpm native:lint && cargo build --locked -p codeui-rune --lib && pnpm native:test",
 		"palette:generate": "node tools/palette/generate.mjs",

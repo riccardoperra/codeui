@@ -1,7 +1,8 @@
 use super::support::{focused, press};
 use codeui_rune::{
     Theme,
-    headless::{Button, ComboboxEvent, ComboboxOption, ComboboxState, root},
+    headless::{Button, ComboboxEvent, ComboboxOption, ComboboxState},
+    root,
     rune::{Cx, El, Env, Ime, Key, Runtime, col, text},
 };
 
