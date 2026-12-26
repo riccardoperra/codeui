@@ -13,8 +13,9 @@ use codeui_rune::{
     Density, Scheme, TITLE, Theme,
     headless::{
         ComboboxEvent, ComboboxOption, ComboboxState, SegmentedItem, Select, SelectOption,
-        SelectState, TooltipState, root,
+        SelectState, TooltipState,
     },
+    root,
     rune::{
         App, AppSpec, ClipboardContent, ClipboardImage, Cx, El, KeyEvent, LiveRegion, ScrollSpec,
         Shape, SubtreeCaptureOptions, TextEdit, Tx, Waker, col, el, prefs::Prefs, row, task, text,
@@ -430,6 +431,7 @@ fn shortcut(s: &mut Studio, key: &KeyEvent, tx: &mut Tx) -> bool {
         return false;
     }
     if !tx.key_repeat() {
+        tx.instant();
         s.toggle_commands();
     }
     true

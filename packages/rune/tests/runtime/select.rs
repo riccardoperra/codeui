@@ -128,6 +128,7 @@ fn keyboard_opens_on_the_value_skips_disabled_and_restores_focus() {
     press(&mut rt, Key::Down);
     assert!(rt.state.picker.is_open());
     assert_eq!(focused(&rt).as_deref(), Some("sample-option-dawn"));
+    assert_eq!(rt.presented("sample-content").unwrap().1, 1.);
     let tree = rt.accessibility_json();
     assert!(has_state(
         node(&tree, "sample-option-dawn").unwrap(),
@@ -144,6 +145,7 @@ fn keyboard_opens_on_the_value_skips_disabled_and_restores_focus() {
     assert_eq!(focused(&rt).as_deref(), Some("sample-option-noon"));
 
     press(&mut rt, Key::Escape);
+    assert!(rt.presented("sample-content").is_none());
     assert!(!rt.state.picker.is_open());
     assert_eq!(rt.state.sample.as_deref(), Some("dawn"));
     assert_eq!(focused(&rt).as_deref(), Some("sample-trigger"));
@@ -191,9 +193,15 @@ fn popup_floats_over_the_page_at_least_as_wide_as_the_trigger() {
     let below = rect(&rt, "below");
     assert_eq!(trigger[2], 288.);
 
-    rt.click("sample-trigger");
-    rt.frame(0.);
-    rt.frame(0.);
+    let duration = f64::from(codeui_rune::tokens::MOTION_NORMAL);
+    super::support::tap(&mut rt, "sample-trigger");
+    rt.frame(duration / 4.);
+    let first = rt.presented("sample-content").unwrap();
+    assert!((first.1 - codeui_rune::tokens::EASE_OUT.eval(0.25)).abs() < 0.001);
+    assert_eq!(rect(&rt, "below"), below);
+    assert_eq!(rt.presented("sample-scrim").unwrap().1, 1.);
+    rt.frame(duration);
+    assert!(!rt.animating(), "including the invisible dismiss target");
     let popup = rect(&rt, "sample-content");
     assert_eq!(
         rect(&rt, "below"),

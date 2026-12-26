@@ -152,3 +152,33 @@ fn copy_exports_only_the_artwork_at_double_resolution() {
     rt.frame(0.);
     assert!(matches!(rt.state.copy, CopyState::Copied(_)));
 }
+
+#[test]
+fn the_two_segmented_controls_animate_independently_and_retarget() {
+    let mut rt = mount((1024., 768.), false);
+    let at = |rt: &Runtime<Studio>, key: &str| rt.presented(key).unwrap().0;
+    let original = at(&rt, "backdrop-item-0/indicator");
+    let other = at(&rt, "theme-item-0/indicator");
+    let end = at(&rt, "backdrop-item-2");
+    let label = at(&rt, "backdrop-item-2/label");
+    let step = f64::from(MOTION_NORMAL) / 4.;
+    super::support::tap(&mut rt, "backdrop-item-2");
+    rt.frame(step);
+    let moving = at(&rt, "backdrop-item-2/indicator");
+    let progress = (moving[0] - original[0]) / (end[0] - original[0]);
+    assert!(
+        (progress - EASE_OUT.eval(0.25)).abs() < 0.001,
+        "progress {progress}"
+    );
+    assert_eq!(at(&rt, "theme-item-0/indicator"), other);
+    assert_eq!(at(&rt, "backdrop-item-2/label"), label);
+    support::assert_frame(&rt, 28.);
+
+    super::support::tap(&mut rt, "backdrop-item-0");
+    rt.frame(step);
+    let returning = at(&rt, "backdrop-item-0/indicator");
+    assert!((original[0]..moving[0]).contains(&returning[0]));
+    rt.frame(f64::from(MOTION_NORMAL));
+    assert_eq!(at(&rt, "backdrop-item-0/indicator"), original);
+    assert_eq!(at(&rt, "theme-item-0/indicator"), other);
+}

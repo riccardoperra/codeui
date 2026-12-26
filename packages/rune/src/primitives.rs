@@ -1,6 +1,7 @@
-use crate::{Density, Theme, tokens::*};
+use crate::{Density, Theme, motion, tokens::*};
 use rune::{
-    Align, Cursor, El, IntoTextStr, Orientation, TextEdit, TextStyle, col, row, text, text_input,
+    Align, Cursor, El, IntoTextStr, Orientation, TextEdit, TextStyle, col, el, row, text,
+    text_input,
 };
 use rune_headless::{Segmented, TextField};
 
@@ -88,10 +89,12 @@ impl Theme {
             .px(SPACE_3)
             .color(self.text)
             .fill(self.field)
-            .hover_fill(self.field_hover)
             .radius(self.radius(RADIUS_MD))
             .focus_ring(FOCUS_WIDTH, FOCUS_OFFSET, self.focus);
-        TextField::wrap(input).single_line().key(key).label(label)
+        TextField::wrap(self.hover_fill(input, self.field_hover))
+            .single_line()
+            .key(key)
+            .label(label)
     }
 
     pub fn segmented(&self, key: impl Into<String>, label: impl Into<String>) -> Segmented {
@@ -106,6 +109,8 @@ impl Theme {
         } else {
             t.control_height()
         };
+        let key = key.into();
+        let indicator_id = format!("{key}-pill");
         Segmented::new(key)
             .label(label)
             .container(
@@ -124,12 +129,18 @@ impl Theme {
                     .radius(t.radius(RADIUS_NAV))
                     .focus_ring(FOCUS_WIDTH, FOCUS_OFFSET, t.focus);
                 if item.selected {
-                    segment = segment.fill(t.island);
+                    let pill = el()
+                        .absolute(0., 0.)
+                        .w_full()
+                        .h_full()
+                        .radius(t.radius(RADIUS_NAV))
+                        .fill(t.island);
+                    segment = segment.child(motion::indicator(pill, &indicator_id));
                 } else if !disabled {
-                    segment = segment.hover_fill(t.field_hover);
+                    segment = t.hover_fill(segment, t.field_hover);
                 }
                 if !disabled {
-                    segment = segment.cursor(Cursor::Pointer);
+                    segment = motion::instant_keys(segment.cursor(Cursor::Pointer));
                 }
                 let color = if disabled {
                     t.disabled
@@ -138,7 +149,13 @@ impl Theme {
                 } else {
                     t.muted
                 };
-                segment.child(text(item.label).font(LABEL).color(color).a11y_hidden())
+                segment.child(
+                    text(item.label)
+                        .key("label")
+                        .font(LABEL)
+                        .color(color)
+                        .a11y_hidden(),
+                )
             })
     }
 }

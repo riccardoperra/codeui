@@ -180,9 +180,15 @@ fn menu_floats_below_the_trigger_without_reflowing_the_page() {
     let trigger = rect(&rt, "export");
     let below = rect(&rt, "below");
 
-    rt.click("export");
-    rt.frame(0.);
-    rt.frame(0.);
+    let duration = f64::from(codeui_rune::tokens::MOTION_NORMAL);
+    super::support::tap(&mut rt, "export");
+    rt.frame(duration / 4.);
+    let first = rt.presented("actions-content").unwrap();
+    assert!((first.1 - codeui_rune::tokens::EASE_OUT.eval(0.25)).abs() < 0.001);
+    assert_eq!(rect(&rt, "below"), below);
+    assert_eq!(rt.presented("actions-scrim").unwrap().1, 1.);
+    rt.frame(duration);
+    assert!(!rt.animating(), "including the invisible dismiss target");
     let menu = rect(&rt, "actions-content");
     assert_eq!(
         rect(&rt, "below"),
@@ -212,6 +218,9 @@ fn a_plain_trigger_element_opens_on_enter() {
     assert_eq!(focused(&rt).as_deref(), Some("export"));
     press(&mut rt, Key::Enter);
     assert!(rt.state.open);
+    assert_eq!(rt.presented("actions-content").unwrap().1, 1.);
     assert_eq!(focused(&rt).as_deref(), Some("actions-content-item-png"));
     assert_frame(&rt, 28.);
+    press(&mut rt, Key::Escape);
+    assert!(rt.presented("actions-content").is_none());
 }

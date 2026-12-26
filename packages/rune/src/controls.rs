@@ -1,10 +1,12 @@
-use crate::{Density, LABEL, Theme, headless, tokens::*};
+use crate::{
+    Density, LABEL, Theme, headless,
+    motion::{self, FAST},
+    tokens::*,
+};
 use rune::{
-    Color, Cursor, Curve, El, IconSource, IntoPressHandler, Shape, Spring, TxHandler, el, icon,
-    row, text,
+    Color, Cursor, El, IconSource, IntoPressHandler, Shape, TxHandler, el, icon, row, text,
 };
 
-const FAST: Curve = Curve::tween(MOTION_FAST, EASE_OUT);
 /// Inkstone draws icons in controls at 16px.
 const ICON_SIZE: f32 = SPACE_4;
 
@@ -108,18 +110,21 @@ impl Button<'_> {
         let face = if self.disabled {
             face.layer_opacity(0.5)
         } else {
-            face.cursor(Cursor::Pointer)
-                .hover_fill(hover)
+            let face = face
+                .cursor(Cursor::Pointer)
                 .press_fill(active)
                 .press_scale(0.97)
-                .hover_motion(FAST, FAST)
-                .press_motion(FAST, FAST)
+                .press_motion(FAST, FAST);
+            t.hover_fill(face, hover)
         };
         let mut button = headless::Button::new(face)
             .label(self.label)
             .disabled(self.disabled);
         if let Some(handler) = self.press {
             button = button.on_press(handler);
+            if !self.disabled {
+                return button.build().chain_on_press(motion::instant_activation());
+            }
         }
         button.build()
     }
@@ -187,27 +192,21 @@ impl<'a> Toggle<'a> {
             .min_h(target)
             .center_y()
             .gap(SPACE_2)
-            .child(mark.a11y_hidden())
+            .child(mark.animated_changes().a11y_hidden())
             .child(text(&self.label).font(style).color(t.text).a11y_hidden());
         let content = if self.disabled {
             content.layer_opacity(0.4)
         } else {
             content.cursor(Cursor::Pointer)
         };
-        match self.kind {
+        let interactive = self.toggle.is_some() && !self.disabled;
+        let control = match self.kind {
             Kind::Switch => {
                 let mut control = headless::Switch::new(self.checked, content)
                     .label(self.label)
                     .disabled(self.disabled);
                 if let Some(handler) = self.toggle {
                     control = control.on_toggle_handler(handler);
-                    if !self.disabled {
-                        return control.build().chain_on_press(TxHandler::any(|tx| {
-                            if tx.by_keys() {
-                                tx.instant();
-                            }
-                        }));
-                    }
                 }
                 control.build()
             }
@@ -220,6 +219,11 @@ impl<'a> Toggle<'a> {
                 }
                 control.build()
             }
+        };
+        if interactive {
+            control.chain_on_press(motion::instant_activation())
+        } else {
+            control
         }
     }
 }
@@ -239,36 +243,63 @@ fn switch_track(t: &Theme, checked: bool) -> El {
         .offset_motion(FAST)
         .fill(t.on_brand)
         .shadow(1., 2., Color::BLACK.alpha(0.3));
+    // Crossfade the on colour on the same timed curve as the thumb. Rune's
+    // inherited fill animation accepts springs only.
+    let active = el()
+        .key("active")
+        .absolute(0., 0.)
+        .size(WIDTH, HEIGHT)
+        .radius(HEIGHT / 2.)
+        .fill(t.brand)
+        .opacity(if checked { 1. } else { 0. })
+        .opacity_motion(FAST);
     el().key("track")
         .size(WIDTH, HEIGHT)
         .radius(HEIGHT / 2.)
-        .fill(if checked { t.brand } else { t.track })
-        .motion(Spring::new(MOTION_FAST, 0.))
+        .fill(t.track)
         .focus_ring(FOCUS_WIDTH, FOCUS_OFFSET, t.focus)
+        .child(active)
         .child(thumb)
 }
 
 fn checkbox_mark(t: &Theme, checked: bool, disabled: bool) -> El {
-    let frame = el()
+    let radius = t.radius(RADIUS_MD * 0.6);
+    let mut frame = el()
         .key("box")
         .size(SPACE_6, SPACE_6)
         .center()
-        .radius(t.radius(RADIUS_MD * 0.6))
+        .radius(radius)
         .focus_ring(FOCUS_WIDTH, FOCUS_OFFSET, t.focus);
-    let (frame, hover) = if checked {
-        let mark = Shape::new().stroke([[3., 8.], [6.5, 11.5], [13.5, 4.5]], 2., t.on_brand);
-        (
-            frame
-                .fill(t.brand)
-                .child(el().size(SPACE_4, SPACE_4).shape(mark)),
-            t.brand_hover,
-        )
-    } else {
-        (frame.border(2., t.muted), t.field)
-    };
-    if disabled {
-        frame
-    } else {
-        frame.hover_fill(hover).hover_motion(FAST, FAST)
+    let opacity = if checked { 1. } else { 0. };
+    let mut border = el()
+        .key("unchecked")
+        .size(SPACE_6, SPACE_6)
+        .absolute(0., 0.)
+        .radius(radius)
+        .border(2., t.muted)
+        .opacity(1. - opacity)
+        .opacity_motion(FAST);
+    let mut fill = el()
+        .key("checked")
+        .size(SPACE_6, SPACE_6)
+        .absolute(0., 0.)
+        .radius(radius)
+        .fill(t.brand)
+        .scale(if checked { 1. } else { 0.5 })
+        .scale_motion(FAST)
+        .opacity(opacity)
+        .opacity_motion(FAST);
+    if !disabled && t.density != Density::Touch {
+        frame = frame.hover_group_pointer();
+        border = border.group_fill(t.field).group_motion(FAST, FAST);
+        fill = fill.group_fill(t.brand_hover).group_motion(FAST, FAST);
     }
+    let mark = Shape::new().stroke([[3., 8.], [6.5, 11.5], [13.5, 4.5]], 2., t.on_brand);
+    frame.child(border).child(fill).child(
+        el().key("check")
+            .size(SPACE_4, SPACE_4)
+            .shape(mark)
+            .opacity(opacity)
+            .opacity_motion(FAST),
+    )
 }

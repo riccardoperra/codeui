@@ -1,5 +1,9 @@
-use crate::{Theme, tokens::*};
-use rune::{Cursor, El, ScrollSpec, TextStyle, row, text};
+use crate::{
+    Theme,
+    motion::{self, FAST},
+    tokens::*,
+};
+use rune::{Cursor, El, ScrollSpec, TextStyle, Transition, el, row, text};
 use rune_headless::{ListboxItemState, Menu};
 
 const INSET: f32 = SPACE_1_5;
@@ -19,10 +23,20 @@ impl Theme {
             .min_w(SPACE_48)
             .max_h(ROWS_MAX_HEIGHT + 2. * INSET)
             .scroll(ScrollSpec::default());
-        menu.trigger(trigger.press_on_return())
+        let start = overlays.len();
+        let trigger = menu
+            .trigger(motion::instant_keys(trigger.press_on_return()))
             .container(surface)
             .render_item(move |item| t.menu_item(item, style))
-            .build_anchored(overlays)
+            .build_anchored(overlays);
+        // Menu mounts its anchored surface last, after its optional dismiss target.
+        if let Some((surface, targets)) = overlays[start..].split_last_mut() {
+            for target in targets {
+                *target = std::mem::replace(target, el()).transition(Transition::none());
+            }
+            *surface = motion::anchored(std::mem::replace(surface, el()), self.density);
+        }
+        trigger
     }
 
     fn menu_item(&self, item: ListboxItemState<'_>, style: TextStyle) -> El {
@@ -48,6 +62,7 @@ impl Theme {
             return row;
         }
         row.focus_highlight(self.field_hover)
+            .hover_motion(FAST, FAST)
             .cursor(Cursor::Pointer)
     }
 }

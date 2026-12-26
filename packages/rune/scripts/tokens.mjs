@@ -116,13 +116,15 @@ for (const [prefix, path, keys, resolve = points] of [
 for (const [name, scale] of Object.entries(controlDensities)) {
 	lines.push(`pub const DENSITY_${name.toUpperCase()}: f32 = ${float(scale)};`);
 }
-const duration = value("motion.duration.fast");
-assert.equal(duration.unit, "ms");
+for (const name of ["fast", "normal", "panel"]) {
+	const duration = value(`motion.duration.${name}`);
+	assert.equal(duration.unit, "ms");
+	lines.push(
+		`pub const MOTION_${name.toUpperCase()}: f32 = ${float(duration.value / 1000)};`,
+	);
+}
 const easing = value("motion.ease.out").map(float).join(", ");
-lines.push(
-	`pub const MOTION_FAST: f32 = ${float(duration.value / 1000)};`,
-	`pub const EASE_OUT: rune::Easing = rune::Easing::cubic(${easing});`,
-);
+lines.push(`pub const EASE_OUT: rune::Easing = rune::Easing::cubic(${easing});`);
 for (const [mode, shadows] of Object.entries(web.shadow.dialog)) {
 	const layers = shadows.split(", ");
 	lines.push(

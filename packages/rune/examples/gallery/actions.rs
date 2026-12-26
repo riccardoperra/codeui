@@ -35,8 +35,16 @@ impl Studio {
 
     fn hint(&mut self, event: TooltipEvent, tx: &mut Tx) {
         for effect in self.actions_hint.step(event) {
-            if let TooltipEffect::WakeAt(when) = effect {
-                tx.wake_at(when);
+            match effect {
+                TooltipEffect::WakeAt(when) => tx.wake_at(when),
+                TooltipEffect::Opened | TooltipEffect::Closed => {
+                    // A delayed hover runs in a poll, outside Rune's input transaction.
+                    if matches!(event, TooltipEvent::Tick { .. }) {
+                        tx.animated();
+                    } else if tx.by_keys() {
+                        tx.instant();
+                    }
+                }
             }
         }
     }

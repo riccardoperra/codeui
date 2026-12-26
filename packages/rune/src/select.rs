@@ -1,5 +1,10 @@
-use crate::{META, Theme, menu::ROWS_MAX_HEIGHT, tokens::*};
-use rune::{Cursor, El, ScrollSpec, Shape, TextStyle, col, el, row, text};
+use crate::{
+    META, Theme,
+    menu::ROWS_MAX_HEIGHT,
+    motion::{self, FAST},
+    tokens::*,
+};
+use rune::{Cursor, El, ScrollSpec, Shape, TextStyle, Transition, col, el, row, text};
 use rune_headless::{Select, SelectOptionState, trigger_key};
 
 const GROUP: TextStyle = TextStyle {
@@ -34,8 +39,8 @@ impl Theme {
             .child(text(value).font(style).color(ink).truncate().a11y_hidden())
             .child(mark(chevron(if disabled { t.disabled } else { t.muted })));
         if !disabled {
-            trigger = trigger
-                .hover_fill(t.field_hover)
+            trigger = t
+                .hover_fill(trigger, t.field_hover)
                 .cursor(Cursor::Pointer)
                 .focus_ring(FOCUS_WIDTH, FOCUS_OFFSET, t.focus);
         }
@@ -43,7 +48,7 @@ impl Theme {
         let anchor = trigger_key(select.key());
         let open = select.is_open() && !disabled;
         let control = select
-            .trigger(trigger)
+            .trigger(motion::instant_keys(trigger))
             .press_on_return(true)
             .surface(t.floating(RADIUS_CARD, SPACE_1_5))
             .rows_container(
@@ -64,12 +69,16 @@ impl Theme {
                     .child(text(label).font(GROUP).color(t.muted))
             })
             .render_option(move |option| t.select_row(option, style))
-            .wrap_anchored(
-                move |surface| match rune::memo::layout_with(&anchor, width) {
+            // Disable the transparent dismiss target's default fade. The anchored
+            // listbox gets its own transition after placement.
+            .transition(Transition::none())
+            .wrap_anchored(move |surface| {
+                let surface = motion::anchored(surface, t.density);
+                match rune::memo::layout_with(&anchor, width) {
                     Some(w) => surface.min_w(w),
                     None => surface,
-                },
-            )
+                }
+            })
             .build(overlays);
         // Rune also links a collapsed select to its unmounted listbox.
         if open { control } else { control.controls("") }
@@ -109,6 +118,7 @@ impl Theme {
         }
         item = item
             .focus_highlight(self.field_hover)
+            .hover_motion(FAST, FAST)
             .cursor(Cursor::Pointer);
         if option.highlighted {
             item = item.fill(self.field_hover);

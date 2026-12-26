@@ -19,7 +19,7 @@ fn theme() -> Theme {
 }
 
 fn view(s: &App, _: &mut Cx<App>) -> El {
-    theme()
+    let tabs = theme()
         .tabs("workspace", "Workspace views")
         .selected(s.selected)
         .tab(TabItem::new("editor", "Editor").panel(text("Editor body")))
@@ -30,7 +30,8 @@ fn view(s: &App, _: &mut Cx<App>) -> El {
         )
         .tab(TabItem::new("output", "Output").panel(text("Output body")))
         .on_select(|s: &mut App, i, _| s.selected = i)
-        .build()
+        .build();
+    codeui_rune::root(tabs, [])
 }
 
 fn mounted() -> Runtime<App> {
@@ -127,4 +128,34 @@ fn pointer_selects_enabled_tabs_only() {
     rt.frame(0.);
     assert_eq!(rt.state.selected, 2);
     assert_selected(&rt, 2, "Output");
+}
+
+#[test]
+fn only_the_underline_travels_and_only_for_pointer_selection() {
+    for reduced in [false, true] {
+        let mut rt = mounted();
+        rt.set_system_reduced_motion(reduced);
+        rt.frame(0.);
+        let start = rt.presented("indicator").unwrap().0;
+        let editor = rt.presented("workspace-tab-0").unwrap().0;
+        let output = rt.presented("workspace-tab-2").unwrap().0;
+        assert_eq!(start[2], editor[2]);
+        assert_eq!(start[1] + start[3], editor[1] + editor[3]);
+        rt.click("workspace-tab-2");
+        rt.frame(0.);
+        assert_eq!(rt.presented("workspace-panel-2").unwrap().1, 1.);
+        assert!(rt.presented("workspace-panel-0").is_none());
+        let x = rt.presented("indicator").unwrap().0[0];
+        if reduced {
+            assert_eq!(x, output[0]);
+        } else {
+            assert!(start[0] < x && x < output[0]);
+        }
+        assert_eq!(rt.presented("workspace-tab-0").unwrap().0, editor);
+        assert_eq!(rt.presented("workspace-tab-2").unwrap().0, output);
+        rt.frame(f64::from(codeui_rune::tokens::MOTION_NORMAL));
+        assert_eq!(rt.presented("indicator").unwrap().0[0], output[0]);
+        press(&mut rt, Key::Home);
+        assert_eq!(rt.presented("indicator").unwrap().0, start);
+    }
 }

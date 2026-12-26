@@ -46,6 +46,8 @@ pub const DENSITY_COMPACT: f32 = 0.875;
 pub const DENSITY_COMFORTABLE: f32 = 1.0;
 pub const DENSITY_TOUCH: f32 = 1.125;
 pub const MOTION_FAST: f32 = 0.12;
+pub const MOTION_NORMAL: f32 = 0.16;
+pub const MOTION_PANEL: f32 = 0.2;
 pub const EASE_OUT: rune::Easing = rune::Easing::cubic(0.23, 1.0, 0.32, 1.0);
 
 static DARK_SHADOW: LazyLock<[Shadow; 2]> = LazyLock::new(|| {

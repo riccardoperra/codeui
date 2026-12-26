@@ -105,3 +105,17 @@ fn pointer_activation_uses_the_same_command_ids() {
     assert_eq!(rt.state.selected, ["copy"]);
     assert_eq!(focused(&rt).as_deref(), Some("open"));
 }
+
+#[test]
+fn palette_and_search_results_are_instant_even_when_opened_with_a_click() {
+    let mut rt = opened();
+    for key in ["palette-dialog", "palette-search", "palette-list"] {
+        assert_eq!(rt.presented(key).unwrap().1, 1., "{key}");
+    }
+    assert!(!rt.animating());
+    press(&mut rt, Key::Text("save".into()));
+    assert_eq!(rt.presented("palette-list").unwrap().1, 1.);
+    press(&mut rt, Key::Escape);
+    assert!(rt.presented("palette-dialog").is_none());
+    assert!(rt.presented("palette-scrim").is_none());
+}

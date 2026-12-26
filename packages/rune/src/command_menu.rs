@@ -1,7 +1,10 @@
 use std::rc::Rc;
 
 use crate::{Density, LABEL, MICRO, Theme, primitives::QUERY, tokens::*};
-use rune::{Align, AutoComplete, Cursor, El, ScrollSpec, Tx, col, row, text, text_input};
+use rune::{
+    Align, AutoComplete, Cursor, El, ScrollSpec, Spring, Transition, Tx, col, el, row, text,
+    text_input,
+};
 use rune_headless::{
     ComboboxFilter, ComboboxOption, ComboboxSearchKeyConfig, ComboboxSearchKeyOutcome,
     ComboboxState, Dialog, ListboxItem, combobox_option_key, dialog_focus_shield,
@@ -138,8 +141,16 @@ impl Theme {
             .child(query)
             .child(list)
             .child(self.command_footer());
+        // The palette, search results and active row respond in the input frame.
         dialog
-            .layer_box(layer.items_center())
+            .scrim(el().transition(Transition::none()))
+            .layer_box(
+                layer
+                    .items_center()
+                    .transition(Transition::none())
+                    .instant_changes()
+                    .motion(Spring::NONE),
+            )
             .content(panel)
             .on_close(move |s: &mut S| access(s).close())
     }

@@ -249,3 +249,75 @@ fn the_focus_ring_shows_for_keyboard_focus_only() {
     );
     assert!(focus_ring_drawn(&mut rt), "keyboard focus draws the ring");
 }
+
+#[test]
+fn switch_and_check_use_one_curve_and_reverse_before_settling() {
+    use codeui_rune::tokens::{EASE_OUT, MOTION_FAST};
+    let mut rt = mount();
+    let start = rt.presented("thumb").unwrap().0[0];
+    let track = rt.presented("track").unwrap().0;
+    let travel = track[2] - track[3];
+    let keys = ["active", "checked", "check"];
+    let toggle = |rt: &mut Runtime<Settings>| {
+        for key in ["wrap", "telemetry"] {
+            super::support::tap(rt, key);
+        }
+    };
+    toggle(&mut rt);
+    rt.frame(f64::from(MOTION_FAST) / 4.);
+    let first = rt.presented("active").unwrap().1;
+    let expected = EASE_OUT.eval(0.25);
+    assert!(
+        (first - expected).abs() < 0.01,
+        "expected {expected}, got {first}"
+    );
+    for key in keys {
+        assert_eq!(rt.presented(key).unwrap().1, first, "{key}");
+    }
+    let thumb = rt.presented("thumb").unwrap().0[0];
+    assert!(((thumb - start) / travel - first).abs() < 0.002);
+    let fill = rt.presented("checked").unwrap().0[2];
+    let side = rt.presented("box").unwrap().0[2];
+    assert!((fill / side - (0.5 + first * 0.5)).abs() < 0.002);
+
+    toggle(&mut rt);
+    rt.frame(0.01);
+    for key in keys {
+        let opacity = rt.presented(key).unwrap().1;
+        assert!(
+            (0.0..first).contains(&opacity),
+            "{key} continued to {opacity}"
+        );
+    }
+    rt.frame(f64::from(MOTION_FAST));
+    assert_eq!(rt.presented("thumb").unwrap().0[0], start);
+    for key in keys {
+        assert_eq!(rt.presented(key).unwrap().1, 0.);
+    }
+}
+
+#[test]
+fn button_press_scales_on_pointer_down_only_when_motion_is_allowed() {
+    for reduced in [false, true] {
+        let mut rt = mount();
+        rt.set_system_reduced_motion(reduced);
+        rt.frame(0.);
+        let [x, y, w, h] = rt.presented("save").unwrap().0;
+        rt.pointer_move(x + w * 0.5, y + h * 0.5);
+        rt.pointer_down(x + w * 0.5, y + h * 0.5);
+        rt.frame(f64::from(codeui_rune::tokens::MOTION_FAST) / 4.);
+        let first = rt.presented("save").unwrap().0[2];
+        rt.frame(f64::from(codeui_rune::tokens::MOTION_FAST));
+        let pressed = rt.presented("save").unwrap().0[2];
+        if reduced {
+            assert_eq!((first, pressed), (w, w));
+        } else {
+            assert!(pressed < first && first < w, "{pressed} < {first} < {w}");
+            assert!((pressed / w - 0.97).abs() < 0.001);
+        }
+        rt.pointer_up(x + w * 0.5, y + h * 0.5);
+        rt.frame(0.);
+        rt.frame(f64::from(codeui_rune::tokens::MOTION_FAST));
+        assert_eq!(rt.presented("save").unwrap().0[2], w);
+    }
+}

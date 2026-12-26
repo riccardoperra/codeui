@@ -120,3 +120,89 @@ fn popover_and_dialog_keep_layout_still_and_return_focus() {
         }
     }
 }
+
+#[test]
+fn pointer_pop_stays_attached_and_exits_with_focus_already_returned() {
+    use codeui_rune::tokens::{EASE_OUT, MOTION_FAST, MOTION_NORMAL, MOTION_PANEL};
+    for (open, close, panel, duration) in [
+        ("open", "close", "settings-dialog", MOTION_PANEL),
+        ("pick", "blue", "palette-content", MOTION_NORMAL),
+    ] {
+        let mut rt = mounted(720.);
+        let at = rt.presented(open).unwrap().0;
+        super::support::tap(&mut rt, open);
+        rt.frame(f64::from(duration) / 4.);
+        let (first, opacity) = rt.presented(panel).unwrap();
+        assert!(
+            (opacity - EASE_OUT.eval(0.25)).abs() < 0.001,
+            "{panel} {opacity}"
+        );
+        assert_eq!(focused(&rt).as_deref(), Some(close));
+        assert_eq!(rt.presented(open).unwrap().0, at);
+        rt.frame(f64::from(duration));
+        let (final_rect, alpha) = rt.presented(panel).unwrap();
+        assert_eq!(alpha, 1.);
+        assert!(first[2] < final_rect[2]);
+        if open == "pick" {
+            assert_eq!(first[..2], final_rect[..2], "stays on the trigger corner");
+        } else {
+            assert!((first[0] + first[2] * 0.5 - 360.).abs() < 0.01);
+        }
+
+        super::support::tap(&mut rt, close);
+        rt.frame(f64::from(MOTION_FAST) / 4.);
+        assert_eq!(focused(&rt).as_deref(), Some(open));
+        let (exiting, opacity) = rt.presented(panel).unwrap();
+        assert!((opacity - (1. - EASE_OUT.eval(0.25))).abs() < 0.001);
+        assert!(exiting[2] < final_rect[2]);
+        if open == "open" {
+            assert_eq!(opacity, rt.presented("settings-scrim").unwrap().1);
+        }
+        rt.frame(f64::from(MOTION_FAST));
+        assert!(rt.presented(panel).is_none());
+    }
+}
+
+#[test]
+fn keyboard_skips_both_transitions_and_reduce_motion_keeps_only_the_fade() {
+    for (trigger, panel) in [("open", "settings-dialog"), ("pick", "palette-content")] {
+        let mut rt = mounted(720.);
+        rt.update(|_, tx| tx.focus(trigger, true));
+        rt.frame(0.);
+        press(&mut rt, Key::Enter);
+        let (rect, opacity) = rt.presented(panel).unwrap();
+        assert_eq!(opacity, 1.);
+        press(&mut rt, Key::Escape);
+        assert!(rt.presented(panel).is_none(), "{panel}");
+        rt.set_system_reduced_motion(true);
+        rt.frame(0.);
+        rt.click(trigger);
+        let (reduced, opacity) = rt.presented(panel).unwrap();
+        assert_eq!(reduced, rect);
+        assert!((0.0..1.0).contains(&opacity));
+    }
+}
+
+#[test]
+fn reopening_a_popover_during_exit_does_not_duplicate_the_layer() {
+    use super::support::tap;
+    let mut rt = mounted(720.);
+    tap(&mut rt, "pick");
+    rt.frame(0.05);
+    let opening = rt.presented("palette-content").unwrap().1;
+    tap(&mut rt, "blue");
+    rt.frame(0.02);
+    let closing = rt.presented("palette-content").unwrap().1;
+    assert!(closing > 0. && closing < opening);
+    assert_eq!(focused(&rt).as_deref(), Some("pick"));
+    tap(&mut rt, "pick");
+    rt.frame(0.02);
+    let reopened = rt.presented("palette-content").unwrap().1;
+    assert!(
+        closing < reopened && reopened < 1.,
+        "closed {closing}, reopened {reopened}"
+    );
+    assert_eq!(rt.find_all_by_role("dialog", "Pick a palette").len(), 1);
+    assert_eq!(focused(&rt).as_deref(), Some("blue"));
+    assert_frame(&rt, 28.);
+}

@@ -31,3 +31,14 @@ pub fn assert_frame<S: 'static>(rt: &Runtime<S>, min_target: f32) {
         rt.portal_warnings()
     );
 }
+
+/// Send real pointer events without advancing or settling the simulation.
+/// Rune's `Runtime::click` first finishes every animation in the window.
+pub fn tap<S: 'static>(rt: &mut Runtime<S>, key: &str) {
+    let (x, y) = rt
+        .find(key)
+        .unwrap_or_else(|| panic!("missing target {key}"));
+    rt.pointer_move(x, y);
+    rt.pointer_down(x, y);
+    rt.pointer_up(x, y);
+}
