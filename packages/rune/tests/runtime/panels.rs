@@ -93,6 +93,8 @@ fn pointer_expand_reverses_during_motion_and_skips_travel_when_reduced() {
 
 #[test]
 fn split_handle_resizes_clamps_collapses_and_restores() {
+    use rune::a11y::{Action, ActionData};
+
     for axis in [Orientation::Horizontal, Orientation::Vertical] {
         let mut rt = Runtime::new(
             (axis, PaneSize::new(120.)),
@@ -116,11 +118,24 @@ fn split_handle_resizes_clamps_collapses_and_restores() {
         assert_frame(&rt, 40.);
         press(&mut rt, Key::Tab);
         assert_eq!(focused(&rt).as_deref(), Some("split-handle"));
-        let (key, dx, dy) = if axis == Orientation::Horizontal {
-            (Key::Right, 40., 0.)
+        let (key, cross_axis, dx, dy) = if axis == Orientation::Horizontal {
+            (Key::Right, [Key::Up, Key::Down], 40., 0.)
         } else {
-            (Key::Down, 0., 40.)
+            (Key::Down, [Key::Left, Key::Right], 0., 40.)
         };
+        for arrow in cross_axis {
+            press(&mut rt, arrow);
+            assert_eq!(rt.state.1.extent(), 120.);
+        }
+        press(&mut rt, Key::PageDown);
+        assert_eq!(rt.state.1.extent(), 40.);
+        press(&mut rt, Key::PageUp);
+        assert_eq!(rt.state.1.extent(), 120.);
+        for (action, extent) in [(Action::Increment, 128.), (Action::Decrement, 120.)] {
+            assert!(rt.accessibility_action("split-handle", action, None));
+            rt.frame(0.);
+            assert_eq!(rt.state.1.extent(), extent);
+        }
         press(&mut rt, key);
         assert_eq!(rt.state.1.extent(), 128.);
         press(&mut rt, Key::Enter);
@@ -137,6 +152,16 @@ fn split_handle_resizes_clamps_collapses_and_restores() {
         assert_eq!(rt.state.1.extent(), 200.);
         press(&mut rt, Key::Home);
         assert_eq!(rt.state.1.extent(), 0.);
+        assert!(rt.accessibility_action("split-handle", Action::Decrement, None));
+        rt.frame(0.);
+        assert_eq!(rt.state.1.extent(), 0.);
+        assert!(rt.accessibility_action(
+            "split-handle",
+            Action::SetValue,
+            Some(ActionData::NumericValue(225.))
+        ));
+        rt.frame(0.);
+        assert_eq!(rt.state.1.extent(), 200.);
         assert_frame(&rt, 40.);
     }
 }

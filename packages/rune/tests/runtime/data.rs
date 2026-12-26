@@ -10,6 +10,10 @@ use rune::{Env, Key, Runtime, col};
 
 #[test]
 fn inspect_history_with_arrows_home_end_and_escape() {
+    use rune::{
+        TouchPhase::{Ended, Started},
+        a11y::{Action, ActionData},
+    };
     let mut rt = Runtime::new(
         None,
         |&active, _| {
@@ -59,6 +63,18 @@ fn inspect_history_with_arrows_home_end_and_escape() {
     rt.pointer_move(1., 1.);
     rt.frame(0.);
     assert!(rt.state.is_none());
+    rt.touch(1, Started, x + w * 0.1, y + h / 2., 0.10);
+    rt.touch(1, Ended, x + w * 0.1, y + h / 2., 0.15);
+    rt.frame(0.);
+    assert_eq!(rt.state, Some(0));
+    assert!(rt.accessibility_action("ci", Action::Increment, None));
+    rt.frame(0.);
+    assert_eq!(rt.state, Some(1));
+    assert_eq!(a11y(&rt, "ci")["value"], "Tuesday failed");
+    assert!(rt.accessibility_action("ci", Action::SetValue, Some(ActionData::NumericValue(3.))));
+    rt.frame(0.);
+    assert_eq!(rt.state, Some(2));
+    assert_frame(&rt, 40.);
 }
 
 #[test]
@@ -100,6 +116,9 @@ fn measures_stay_bounded_and_labelled_with_zero_or_missing_values() {
         rt.enable_key_warnings();
         rt.frame(0.);
         assert_eq!(a11y(&rt, "disk")["name"], "Storage");
+        let [x, _, w, _] = rect(&rt, "disk");
+        let [mark, _, width, _] = rect(&rt, "target");
+        assert!(mark >= x && mark + width <= x + w && width > 0.);
         assert_frame(&rt, 28.);
     }
 }

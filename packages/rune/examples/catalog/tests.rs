@@ -3,7 +3,7 @@ use super::{
     support::{assert_frame, focused, press, tap},
     view,
 };
-use rune::{Env, Key, Runtime};
+use rune::{Env, Key, KeyEvent, Mods, Runtime};
 
 fn mount(page: usize, width: f32, height: f32, dark: bool) -> Runtime<Catalog> {
     let state = Catalog {
@@ -12,6 +12,8 @@ fn mount(page: usize, width: f32, height: f32, dark: bool) -> Runtime<Catalog> {
         ..Default::default()
     };
     let mut rt = Runtime::new(state, view, (width, height), Env::new(dark, 1.));
+    rt.poll = Some(Catalog::poll);
+    rt.on_key = Some(Catalog::shortcuts);
     rt.enable_key_warnings();
     rt.set_tab_visits_controls(true);
     rt.frame(0.);
@@ -162,5 +164,48 @@ fn the_catalog_can_find_every_public_subpath_and_reveal_its_example() {
             );
             assert_frame(&rt, if width <= 768. { 40. } else { 28. });
         }
+    }
+}
+
+fn shortcut() -> KeyEvent {
+    KeyEvent {
+        key: Key::Command('k'),
+        mods: Mods::CMD,
+    }
+}
+
+#[test]
+fn canceling_a_shortcut_returns_to_the_focused_editor() {
+    let mut rt = mount(4, 1100., 812., false);
+    rt.click("document");
+    rt.frame(0.);
+    assert_eq!(focused(&rt).as_deref(), Some("document"));
+    press(&mut rt, shortcut());
+    assert_eq!(focused(&rt).as_deref(), Some("commands-search"));
+    press(&mut rt, Key::Escape);
+    assert_eq!(focused(&rt).as_deref(), Some("document"));
+    press(&mut rt, shortcut());
+    press(&mut rt, Key::Text("date-picker".into()));
+    press(&mut rt, Key::Enter);
+    assert_eq!(rt.state.page, 0);
+    assert_eq!(focused(&rt).as_deref(), Some("search"));
+}
+
+#[test]
+fn a_global_shortcut_does_not_replace_a_modal_or_orphan_its_focus() {
+    for (trigger, first) in [
+        ("drawer", "close-drawer"),
+        ("help-button", "access-done"),
+        ("clear-notices", "cancel"),
+    ] {
+        let mut rt = mount(3, 1100., 812., false);
+        rt.click(trigger);
+        rt.frame(0.);
+        rt.frame(0.35);
+        press(&mut rt, shortcut());
+        assert_eq!(focused(&rt).as_deref(), Some(first), "{trigger}");
+        assert!(!rt.state.commands.is_open());
+        press(&mut rt, Key::Escape);
+        assert_eq!(focused(&rt).as_deref(), Some(trigger));
     }
 }

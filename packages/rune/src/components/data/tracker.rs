@@ -1,5 +1,5 @@
 use crate::{Theme, tokens::*};
-use rune::{Direction, El, Key, col, el, row};
+use rune::{Direction, El, Key, PointerEvent, Tx, col, el, row};
 
 /// Colour and height encode the state independently.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -58,7 +58,7 @@ impl Tracker {
         self.active = index.filter(|&i| i < self.items.len());
         self
     }
-    /// Report pointer and keyboard inspection. Escape restores the summary
+    /// Report pointer, keyboard and assistive inspection. Escape restores the summary
     /// and is consumed only while a mark is being inspected.
     pub fn on_inspect<S: 'static>(
         self,
@@ -77,12 +77,29 @@ impl Tracker {
             return header;
         }
         let last = len - 1;
+        let inspect = move |s: &mut S, point: PointerEvent, tx: &mut Tx| {
+            if point.w <= 0. {
+                return;
+            }
+            let fraction = (point.x / point.w).clamp(0., 1.);
+            let fraction = if tx.key_direction() == Direction::Rtl {
+                1. - fraction
+            } else {
+                fraction
+            };
+            let i = ((fraction * len as f32) as usize).min(last);
+            if active != Some(i) {
+                change(s, Some(i));
+            } else {
+                tx.live_only();
+            }
+        };
         let mut marks = row()
             .key(self.key)
             .role("slider")
             .label(self.label)
             .range_value((active.unwrap_or(last) + 1) as f64, 1., len as f64)
-            .read_only(true)
+            .range_step(1.)
             .a11y_value(value)
             .focusable(true)
             .focus_ring(FOCUS_WIDTH, FOCUS_OFFSET, t.focus)
@@ -114,18 +131,22 @@ impl Tracker {
                 change(s, index);
                 true
             })
-            .on_pointer_move_local(move |s: &mut S, ev, tx| {
-                if ev.w > 0. {
-                    let frac = (ev.x / ev.w).clamp(0., 1.);
-                    let frac = if tx.key_direction() == Direction::Rtl {
-                        1. - frac
-                    } else {
-                        frac
-                    };
-                    let i = ((frac * len as f32) as usize).min(last);
-                    if active != Some(i) {
-                        change(s, Some(i));
-                    }
+            // The inspected index is adjustable. The underlying data stays read-only.
+            .on_set_value(move |s: &mut S, value, _| {
+                if value.is_finite() {
+                    change(s, Some(value.round().clamp(1., len as f64) as usize - 1));
+                }
+            })
+            .on_step(move |s: &mut S, delta, _| {
+                let i = active.unwrap_or(len).saturating_add_signed(delta as isize);
+                change(s, Some(i.min(last)));
+            })
+            .on_pointer_move_local(inspect)
+            .on_press(move |s: &mut S, tx: &mut Tx| {
+                if let Some(point) = tx.press_point() {
+                    inspect(s, point, tx);
+                } else {
+                    change(s, Some(active.unwrap_or(last)));
                 }
             })
             .on_hover_change(move |s: &mut S, over, _| {

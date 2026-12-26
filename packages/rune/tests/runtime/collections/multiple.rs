@@ -141,3 +141,15 @@ fn multiple_pickers_keep_committed_choices_and_backspace_edits_the_query_first()
         assert_frame(&rt, 40.);
     }
 }
+
+#[test]
+fn multiple_select_keeps_touch_targets_full_size_during_the_entrance() {
+    let mut rt = mount(App::default(), view);
+    crate::support::tap(&mut rt, "fruit-value");
+    rt.frame(0.016);
+    let (frame, alpha) = rt.presented("fruit-content").unwrap();
+    assert!(alpha > 0. && alpha < 1.);
+    let (item, _) = rt.presented("fruit-content-item-a").unwrap();
+    assert!(item[3] >= 40., "item {item:?}, surface {frame:?}");
+    assert_frame(&rt, 40.);
+}

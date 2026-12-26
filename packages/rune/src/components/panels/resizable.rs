@@ -135,6 +135,7 @@ impl Resizable {
             .focus_ring(FOCUS_WIDTH, -FOCUS_WIDTH, t.focus)
             .focus_ring_radius(t.radius(RADIUS_SM))
             .range_value(size.extent.into(), min.into(), max.into())
+            .range_step(step.into())
             .a11y_value(format!("{:.0} pt", size.extent))
             .child(grip.radius(SPACE_0_5).fill(t.muted).a11y_hidden())
             .on_key(move |s: &mut S, e, tx| {
@@ -153,6 +154,12 @@ impl Resizable {
                     Key::Right if horizontal => size.extent + delta,
                     Key::Down if !horizontal => size.extent + delta,
                     Key::Up if !horizontal => size.extent - delta,
+                    // Rune's default step handler treats both axes as a slider.
+                    // A splitter must only move on its own axis.
+                    Key::Left | Key::Right | Key::Up | Key::Down => {
+                        tx.live_only();
+                        return true;
+                    }
                     Key::Enter => {
                         if !tx.key_repeat() {
                             change(s, size.toggle(min, max), true);
@@ -163,6 +170,10 @@ impl Resizable {
                 };
                 change(s, PaneSize::new(value.clamp(min, max)), true);
                 true
+            })
+            .on_step(move |s: &mut S, delta, _| {
+                let value = size.extent + step * delta as f32;
+                change(s, PaneSize::new(value.clamp(min, max)), true);
             })
             .on_set_value(move |s: &mut S, v, _| {
                 if v.is_finite() {

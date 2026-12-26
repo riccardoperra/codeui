@@ -208,3 +208,85 @@ fn reopening_a_popover_during_exit_does_not_duplicate_the_layer() {
     assert_eq!(focused(&rt).as_deref(), Some("blue"));
     assert_frame(&rt, 28.);
 }
+
+#[test]
+fn all_anchor_sides_and_alignments_preserve_the_origin_during_scale() {
+    use Placement::*;
+    use codeui_rune::{
+        headless::{Placement, hover_card_key, tooltip_key},
+        tokens::{EASE_OUT, MOTION_NORMAL},
+    };
+    for (placement, px, py) in [
+        (TopStart, 0., 1.),
+        (Top, 0.5, 1.),
+        (TopEnd, 1., 1.),
+        (BottomStart, 0., 0.),
+        (Bottom, 0.5, 0.),
+        (BottomEnd, 1., 0.),
+        (LeftStart, 1., 0.),
+        (Left, 1., 0.5),
+        (LeftEnd, 1., 1.),
+        (RightStart, 0., 0.),
+        (Right, 0., 0.5),
+        (RightEnd, 0., 1.),
+    ] {
+        for kind in ["popover", "hover", "tooltip"] {
+            let key = match kind {
+                "hover" => hover_card_key("panel"),
+                "tooltip" => tooltip_key("panel"),
+                _ => "panel-content".into(),
+            };
+            let mut rt = Runtime::new(
+                (placement, kind, false),
+                |&(place, kind, open), _| {
+                    let t = Theme::dark();
+                    let mut layers = vec![];
+                    let button = t
+                        .button("trigger", "Details")
+                        .on_press(|s: &mut (Placement, &'static str, bool)| s.2 = true)
+                        .build();
+                    let trigger = match kind {
+                        "hover" => t
+                            .hover_card("panel", "Author", button, t.text("My profile"))
+                            .placement(place)
+                            .open(open)
+                            .build(&mut layers),
+                        "tooltip" => t
+                            .tooltip("panel", "Show profile", button)
+                            .placement(place)
+                            .open(open)
+                            .build(&mut layers),
+                        _ => t
+                            .popover("panel", "Preferences", t.text("Settings"))
+                            .trigger(button)
+                            .placement(place)
+                            .open(open)
+                            .build(&mut layers),
+                    };
+                    root(col().center().child(trigger), layers)
+                },
+                (1280., 780.),
+                Env::new(true, 1.),
+            );
+            rt.frame(0.);
+            super::support::tap(&mut rt, "trigger");
+            rt.frame(0.016);
+            let (start, a) = rt.presented(&key).unwrap();
+            let progress = EASE_OUT.eval(0.016 / MOTION_NORMAL);
+            assert!(
+                (a - progress).abs() < 0.002,
+                "{kind} {placement:?} alpha {a}"
+            );
+            rt.frame(f64::from(MOTION_NORMAL));
+            let (end, _) = rt.presented(&key).unwrap();
+            for (axis, ratio) in [(0, px), (1, py)] {
+                let pivot = |r: [f32; 4]| r[axis] + ratio * r[axis + 2];
+                assert!(
+                    (pivot(start) - pivot(end)).abs() < 0.03,
+                    "{kind} {placement:?} from {start:?} to {end:?}"
+                );
+                assert!((start[axis + 2] - end[axis + 2] * (0.96 + 0.04 * progress)).abs() < 0.03);
+            }
+        }
+    }
+}

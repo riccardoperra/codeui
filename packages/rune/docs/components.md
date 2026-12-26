@@ -29,7 +29,7 @@ Run `pnpm native:coverage` to update the index. The native lint job checks both 
 | [`color-swatch`](../../kit/src/ready/color-swatch.ts) | [`Theme::color_swatch`](../src/components/colors/swatch.rs) | [Colors](../examples/catalog/colors.rs) | [Test](../tests/runtime/colors.rs) |
 | [`color-swatch-picker`](../../kit/src/ready/color-swatch-picker.ts) | [`Theme::color_swatch_picker`](../src/components/colors/swatch.rs) | [Colors](../examples/catalog/colors.rs) | [Test](../tests/runtime/colors.rs) |
 | [`color-wheel`](../../kit/src/ready/color-wheel.ts) | [`Theme::color_wheel`](../src/components/colors/tracks.rs) | [Colors](../examples/catalog/colors.rs) | [Test](../tests/runtime/colors.rs) |
-| [`combobox`](../../kit/src/ready/combobox.ts) | [`Theme::combobox`](../src/components/collections/combobox/editor.rs) | [Collections](../examples/catalog/collections.rs) | [Test](../tests/runtime/collections/layout.rs) |
+| [`combobox`](../../kit/src/ready/combobox.ts) | [`Theme::combobox`](../src/components/collections/combobox/editor.rs) | [Collections](../examples/catalog/collections.rs) | [Test](../tests/runtime/collections/pickers.rs) |
 | [`command-menu`](../../kit/src/ready/command-menu.ts) | [`Theme::command_menu`](../src/components/command_menu.rs) | [Actions](../examples/catalog/actions.rs) | [Test](../tests/runtime/command_menu.rs) |
 | [`context-menu`](../../kit/src/ready/context-menu.ts) | [`Theme::context_menu`](../src/components/navigation/context_menu.rs) | [Project](../examples/catalog/project.rs) | [Test](../tests/runtime/navigation.rs) |
 | [`data-list`](../../kit/src/ready/data-list.ts) | [`Theme::data_list`](../src/components/data/lists.rs) | [Insights](../examples/catalog/insights.rs) | [Test](../tests/runtime/data.rs) |
@@ -39,7 +39,7 @@ Run `pnpm native:coverage` to update the index. The native lint job checks both 
 | [`divider`](../../kit/src/ready/divider.ts) | [`divider`](../src/foundation/layout.rs) | [Workspace](../examples/catalog/workspace.rs) | [Test](../tests/runtime/layout.rs) |
 | [`drawer`](../../kit/src/ready/drawer.ts) | [`Theme::drawer`](../src/components/panels/sliding.rs) | [Surfaces](../examples/catalog/surfaces.rs) | [Test](../tests/runtime/panels.rs) |
 | [`dropdown-menu`](../../kit/src/ready/dropdown-menu.ts) | [`Theme::menu`](../src/components/menu.rs) | [Actions](../examples/catalog/actions.rs) | [Test](../tests/runtime/menu.rs) |
-| [`dropdown-picker`](../../kit/src/ready/dropdown-picker.ts) | [`Theme::dropdown_picker`](../src/components/collections/combobox/dropdown_picker.rs) | [Collections](../examples/catalog/collections.rs) | [Test](../tests/runtime/collections/multiple.rs) |
+| [`dropdown-picker`](../../kit/src/ready/dropdown-picker.ts) | [`Theme::dropdown_picker`](../src/components/collections/combobox/dropdown_picker.rs) | [Collections](../examples/catalog/collections.rs) | [Test](../tests/runtime/collections/pickers.rs) |
 | [`file-field`](../../kit/src/ready/file-field.ts) | [`Theme::file_field`](../src/components/fields/file_field.rs) | [Fields](../examples/catalog/fields.rs) | [Test](../tests/runtime/fields/file_field.rs) |
 | [`hover-card`](../../kit/src/ready/hover-card.ts) | [`Theme::hover_card`](../src/components/panels/hover_card.rs) | [Surfaces](../examples/catalog/surfaces.rs) | [Test](../tests/runtime/panels.rs) |
 | [`icon-button`](../../kit/src/ready/icon-button.ts) | [`Theme::icon_button`](../src/components/button.rs) | [Surfaces](../examples/catalog/surfaces.rs) | [Test](../tests/runtime/icon_button.rs) |
@@ -57,7 +57,7 @@ Run `pnpm native:coverage` to update the index. The native lint job checks both 
 | [`pagination`](../../kit/src/ready/pagination.ts) | [`Theme::pagination`](../src/components/navigation/pagination.rs) | [Project](../examples/catalog/project.rs) | [Test](../tests/runtime/navigation.rs) |
 | [`password-input`](../../kit/src/ready/password-input.ts) | [`Theme::password_input`](../src/components/fields/password_input.rs) | [Fields](../examples/catalog/fields.rs) | [Test](../tests/runtime/fields/text.rs) |
 | [`popover`](../../kit/src/ready/popover.ts) | [`Theme::popover`](../src/components/popover.rs) | [Surfaces](../examples/catalog/surfaces.rs) | [Test](../tests/runtime/overlays.rs) |
-| [`progress`](../../kit/src/ready/progress.ts) | [`Theme::progress`](../src/components/feedback/loading.rs) | [Insights](../examples/catalog/insights.rs) | [Test](../tests/runtime/data.rs) |
+| [`progress`](../../kit/src/ready/progress.ts) | [`Theme::progress`](../src/components/feedback/loading.rs) | [Insights](../examples/catalog/insights.rs) | [Test](../tests/runtime/feedback.rs) |
 | [`radio-list`](../../kit/src/ready/radio-list.ts) | [`Theme::radio_list`](../src/components/collections/radio_list.rs) | [Collections](../examples/catalog/collections.rs) | [Test](../tests/runtime/collections/choices.rs) |
 | [`rating`](../../kit/src/ready/rating.ts) | [`Theme::rating`](../src/components/colors/rating.rs) | [Colors](../examples/catalog/colors.rs) | [Test](../tests/runtime/colors.rs) |
 | [`resizable`](../../kit/src/ready/resizable.ts) | [`Theme::resizable`](../src/components/panels/resizable.rs) | [Workspace](../examples/catalog/workspace.rs) | [Test](../tests/runtime/panels.rs) |
@@ -87,4 +87,4 @@ Run `pnpm native:coverage` to update the index. The native lint job checks both 
 | [`toggle-group`](../../kit/src/ready/toggle-group.ts) | [`Theme::toggle_group`](../src/components/collections/toggle_button.rs) | [Collections](../examples/catalog/collections.rs) | [Test](../tests/runtime/collections/choices.rs) |
 | [`tooltip`](../../kit/src/ready/tooltip.ts) | [`Theme::tooltip`](../src/components/tooltip.rs) | [Surfaces](../examples/catalog/surfaces.rs) | [Test](../tests/runtime/overlays.rs) |
 | [`tracker`](../../kit/src/ready/tracker.ts) | [`Theme::tracker`](../src/components/data/tracker.rs) | [Insights](../examples/catalog/insights.rs) | [Test](../tests/runtime/data.rs) |
-| [`virtualized-listbox`](../../kit/src/ready/virtualized-listbox.ts) | [`Theme::virtualized_listbox`](../src/components/collections/virtualized_listbox.rs) | [Collections](../examples/catalog/collections.rs) | [Test](../tests/runtime/collections/layout.rs) |
+| [`virtualized-listbox`](../../kit/src/ready/virtualized-listbox.ts) | [`Theme::virtualized_listbox`](../src/components/collections/virtualized_listbox.rs) | [Collections](../examples/catalog/collections.rs) | [Test](../tests/runtime/collections/listbox.rs) |

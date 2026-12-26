@@ -130,6 +130,28 @@ function write(file, content) {
 		assert(read(file) === content, file + " is stale. Run pnpm native:coverage.");
 	} else writeFileSync(join(dir, file), content);
 }
+// Prefer the interaction test over incidental use in another test's layout.
+const suites = {
+	combobox: "collections/pickers",
+	dropdown_picker: "collections/pickers",
+	virtualized_listbox: "collections/listbox",
+	progress: "feedback",
+	hover_card: "panels",
+	button: "controls",
+	switch: "controls",
+	checkbox: "controls",
+	stack: "layout",
+	divider: "layout",
+	island: "layout",
+	text: "layout",
+	alert_dialog: "panels",
+	link: "display",
+	svg_icon: "display",
+	avatar: "display",
+	tooltip: "overlays",
+	dialog: "overlays",
+	popover: "overlays",
+};
 const rows = [];
 const catalog = [];
 for (const name of ready) {
@@ -154,28 +176,13 @@ for (const name of ready) {
 	);
 	const [source] = owners[0];
 	const usage = method => new RegExp((free ? "\\b" : "\\.") + method + "\\s*\\(");
-	const preferred = {
-		button: "controls",
-		switch: "controls",
-		checkbox: "controls",
-		stack: "layout",
-		divider: "layout",
-		island: "layout",
-		text: "layout",
-		alert_dialog: "panels",
-		link: "display",
-		svg_icon: "display",
-		avatar: "display",
-		tooltip: "overlays",
-		dialog: "overlays",
-		popover: "overlays",
-	};
+	const suite = suites[method];
 	const witness =
 		tests.find(
 			([file, code]) =>
-				file.endsWith("/" + (preferred[method] ?? method) + ".rs") &&
-				usage(method).test(code),
-		) ?? tests.find(([, code]) => usage(method).test(code));
+				file.endsWith("/" + (suite ?? method) + ".rs") && usage(method).test(code),
+		) ??
+		(!suite && tests.find(([, code]) => usage(method).test(code)));
 	assert(witness, call + " needs a runtime test");
 	const example = "examples/catalog/" + page + ".rs";
 	const demo = name === "toast" ? /\.toasts\s*\.show\(/ : usage(method);

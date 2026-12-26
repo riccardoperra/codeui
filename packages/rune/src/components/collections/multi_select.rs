@@ -124,7 +124,7 @@ impl MultiSelect<'_> {
             .wrap_anchored(move |surface| {
                 let surface = floating::anchored(surface);
                 match rune::memo::layout_with(&anchor, |rect| rect[2]) {
-                    Some(w) => surface.min_w(w),
+                    Some(w) => surface.w(w),
                     None => surface,
                 }
             })
@@ -135,8 +135,9 @@ impl MultiSelect<'_> {
                 .min_h(0.)
                 .max_h(floating::ROWS_MAX_HEIGHT)
                 .scroll(ScrollSpec::default());
-            let mut list = t
-                .listbox(content_key(&self.key), &self.label)
+            let t = *t;
+            let mut list = rune_headless::Listbox::new(content_key(&self.key))
+                .label(&self.label)
                 .multiselectable(true)
                 .container(motion::instant_keys(surface))
                 .on_choose_tx(move |s: &mut S, _, id, tx| {
@@ -144,7 +145,7 @@ impl MultiSelect<'_> {
                         choose(s, id, tx);
                     }
                 });
-            for option in self.options {
+            for option in &self.options {
                 let mut row = ListboxItem::new(option.id(), option.label())
                     .selected(self.selected.contains(option.id()))
                     .disabled(option.is_disabled());
@@ -153,7 +154,13 @@ impl MultiSelect<'_> {
                 }
                 list = list.item(row);
             }
-            popup = popup.content(list.build());
+            popup = popup.content(
+                list.render_item(move |item| {
+                    let detail = self.options[item.index].detail_text().unwrap_or_default();
+                    t.floating_target(t.list_item(item, detail))
+                })
+                .build(),
+            );
         }
         popup.build(overlays).w_full()
     }

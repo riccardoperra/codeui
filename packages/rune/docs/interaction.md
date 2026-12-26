@@ -8,7 +8,7 @@ Use stable keys for focus, overlay anchors and selection. Label the control in t
 - Tabs, segmented controls, radio groups and listboxes use arrow keys and skip disabled items. Arrow keys move the highlighted choice in a picker. Return commits it. The [collections guide](collections.md) distinguishes selection from focus.
 - Each accordion header remains a button. Up, Down, Home and End move among enabled headers. Return and Space toggle the focused section. Collapsed content leaves the focus order.
 - Use Left and Right for the menubar and Up or Down to open a menu. Right-click or press Shift+F10 on the context trigger. If an action is important, provide a visible way to reach it too.
-- A resizable divider responds to arrows on its axis. Home and End move to the configured limits. Return collapses the primary pane or restores its size. Supply a label identifying that pane.
+- A resizable divider responds to arrows on its axis. Assistive increment and decrement actions resize by the same step. Page Up and Page Down resize by ten steps. Home and End move to the configured limits. Return collapses the primary pane or restores its size. Supply a label identifying that pane.
 - Use a descriptive value for a meter or tracker. Include the date and result in each tracker label. Arrows, Home and End inspect results. Escape returns to the summary.
 - See [fields](fields.md) for IME, validation, calendar navigation and file selection, and [colors](colors.md) for the controls' channel and rating shortcuts.
 

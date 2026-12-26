@@ -5,7 +5,7 @@ use crate::{
     tokens::*,
 };
 use rune::{Cursor, El, ScrollSpec, col, el, icon, row, text};
-use rune_headless::{ComboboxOptionState, Listbox};
+use rune_headless::{ComboboxOptionState, Listbox, ListboxItemState};
 
 impl Theme {
     /// A roving listbox. Add Rune listbox items and handle `on_choose`.
@@ -15,12 +15,14 @@ impl Theme {
         Listbox::new(key)
             .label(label)
             .container(motion::instant_keys(rows()))
-            .render_item(move |item| {
-                let content = t.option_label(item.label, "", item.disabled);
-                t.list_option(content, item.disabled, item.selected, false)
-                    .focus_highlight(t.field_hover)
-                    .focus_ring(FOCUS_WIDTH, -FOCUS_WIDTH, t.focus)
-            })
+            .render_item(move |item| t.list_item(item, ""))
+    }
+
+    pub(super) fn list_item(&self, item: ListboxItemState<'_>, detail: &str) -> El {
+        let content = self.option_label(item.label, detail, item.disabled);
+        self.list_option(content, item.disabled, item.selected, false)
+            .focus_highlight(self.field_hover)
+            .focus_ring(FOCUS_WIDTH, -FOCUS_WIDTH, self.focus)
     }
 
     pub(super) fn combo_option(&self, item: ComboboxOptionState<'_>, custom: Option<El>) -> El {

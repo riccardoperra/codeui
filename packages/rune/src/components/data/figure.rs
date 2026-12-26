@@ -198,9 +198,10 @@ impl Meter {
             description.push(format!("Target {target}"));
             track = track.child(
                 row()
-                    .pin(Some(0.), Some(0.), Some(0.), Some(0.))
+                    // Reserve the marker's width so the maximum stays visible.
+                    .pin(Some(0.), Some(0.), Some(SPACE_0_5), Some(0.))
                     .child(el().w_frac(frac(target)))
-                    .child(el().w(SPACE_0_5).h_full().fill(t.field).border(1., t.muted)),
+                    .child(el().key("target").w(SPACE_0_5).h_full().fill(t.muted)),
             );
         }
         if let Some((_, warning)) = warning {

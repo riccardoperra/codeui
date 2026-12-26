@@ -53,6 +53,7 @@ const PAGES: &[(&str, &str, &str)] = &[
 struct Catalog {
     page: usize,
     commands: ComboboxState,
+    search_return: Option<String>,
     toasts: Toaster,
     surfaces: surfaces::State,
     workspace: workspace::State,
@@ -67,7 +68,10 @@ struct Catalog {
 }
 
 impl Catalog {
-    fn open_search(&mut self) {
+    fn toggle_search(&mut self, opener: Option<&str>) {
+        if !self.commands.is_open() {
+            self.search_return = opener.map(str::to_owned);
+        }
         self.menu = false;
         self.commands.step(ComboboxEvent::Toggle { current: None });
     }
@@ -78,9 +82,13 @@ impl Catalog {
         if !event.is_command('k') {
             return false;
         }
+        // A dialog, menu or picker owns keyboard input until it closes.
+        if !self.commands.is_open() && tx.focused().is_some() && !tx.focus_within("catalog") {
+            return false;
+        }
         if !tx.key_repeat() {
             tx.instant();
-            self.open_search();
+            self.toggle_search(tx.focused());
         }
         true
     }
@@ -103,6 +111,8 @@ impl Catalog {
     }
 
     fn show_example(&mut self, id: &str, tx: &mut Tx) {
+        // The previous control may unmount when navigation succeeds.
+        tx.focus("search", tx.by_keys());
         if let Some(i) = PAGES.iter().position(|p| p.0 == id) {
             self.page = i;
             return;
@@ -133,7 +143,7 @@ impl Catalog {
             |s: &mut Catalog| &mut s.commands,
             Self::show_example,
         )
-        .focus_return("search")
+        .focus_return(self.search_return.as_deref().unwrap_or("search"))
         .build(overlays);
     }
 }
@@ -243,7 +253,7 @@ fn view(s: &Catalog, cx: &mut Cx<Catalog>) -> El {
         .child(rune::spacer())
         .child(
             t.icon_button("search", "Find an example", &icons::SEARCH)
-                .on_press(|s: &mut Catalog| s.open_search())
+                .on_press(|s: &mut Catalog| s.toggle_search(Some("search")))
                 .build()
                 .help("Find an example"),
         )
@@ -291,6 +301,7 @@ fn view(s: &Catalog, cx: &mut Cx<Catalog>) -> El {
     s.search(&t, &mut overlays);
     root(
         col()
+            .key("catalog")
             .padding(gap)
             .gap(gap)
             .fill(t.page)
