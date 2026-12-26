@@ -11,14 +11,14 @@ static MORE: Icon = Icon {
     view: 16.,
     body: r#"<path d="M3 8h.1M8 8h.1M13 8h.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>"#,
 };
-pub const ITEMS: [(&str, &str); 3] = [
+pub(super) const ITEMS: [(&str, &str); 3] = [
     ("code", "Copy code"),
     ("filename", "Edit file name"),
     ("reset", "Reset artwork"),
 ];
 
 impl Studio {
-    pub fn run_action(&mut self, id: &str, tx: &mut Tx) {
+    pub(super) fn run_action(&mut self, id: &str, tx: &mut Tx) {
         self.actions_open = false;
         match id {
             "code" => tx.copy(SAMPLES[self.sample].code),
@@ -49,7 +49,7 @@ impl Studio {
         }
     }
 
-    pub fn update_hint(&mut self, tx: &mut Tx) -> bool {
+    pub(super) fn update_hint(&mut self, tx: &mut Tx) -> bool {
         let now = tx.clock();
         if self.actions_hint.next_due().is_some_and(|due| now >= due) {
             self.hint(TooltipEvent::Tick { now }, tx);
@@ -58,7 +58,7 @@ impl Studio {
         false
     }
 
-    pub fn actions(&self, theme: &Theme, overlays: &mut Vec<El>) -> El {
+    pub(super) fn actions(&self, theme: &Theme, overlays: &mut Vec<El>) -> El {
         let trigger = theme
             .icon_button("more", LABEL, &MORE)
             .on_press(|s: &mut Studio| {

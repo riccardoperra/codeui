@@ -1,6 +1,7 @@
 use super::support::{focused, press};
-use super::*;
-use rune::{Env, Key, Mods, Runtime};
+use super::{CopyState, SAMPLES, Studio, shortcut, support, view};
+use codeui_rune::tokens::{BREAKPOINT_MD, EASE_OUT, MOTION_NORMAL};
+use rune::{Env, Key, KeyEvent, Mods, Runtime};
 use std::{
     sync::{Arc, mpsc},
     time::Duration,
@@ -162,7 +163,7 @@ fn the_two_segmented_controls_animate_independently_and_retarget() {
     let end = at(&rt, "backdrop-item-2");
     let label = at(&rt, "backdrop-item-2/label");
     let step = f64::from(MOTION_NORMAL) / 4.;
-    super::support::tap(&mut rt, "backdrop-item-2");
+    support::tap(&mut rt, "backdrop-item-2");
     rt.frame(step);
     let moving = at(&rt, "backdrop-item-2/indicator");
     let progress = (moving[0] - original[0]) / (end[0] - original[0]);
@@ -174,7 +175,7 @@ fn the_two_segmented_controls_animate_independently_and_retarget() {
     assert_eq!(at(&rt, "backdrop-item-2/label"), label);
     support::assert_frame(&rt, 28.);
 
-    super::support::tap(&mut rt, "backdrop-item-0");
+    support::tap(&mut rt, "backdrop-item-0");
     rt.frame(step);
     let returning = at(&rt, "backdrop-item-0/indicator");
     assert!((original[0]..moving[0]).contains(&returning[0]));

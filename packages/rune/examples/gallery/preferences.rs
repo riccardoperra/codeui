@@ -8,7 +8,7 @@ use codeui_rune::rune::{
 const KEY: &str = "studio";
 
 impl Studio {
-    pub fn load() -> Self {
+    pub(super) fn load() -> Self {
         if rune::is_headless() {
             return Self::default();
         }
@@ -53,7 +53,7 @@ impl Studio {
         s
     }
 
-    pub fn save(&mut self) -> Result<(), PrefsError> {
+    pub(super) fn save(&mut self) -> Result<(), PrefsError> {
         let v = json!({
             "sample": SAMPLES[self.sample].filename,
             "palette": PALETTES[self.palette].0,

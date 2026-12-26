@@ -5,9 +5,9 @@ use codeui_rune::{
 };
 
 pub(super) struct Sample {
-    pub name: &'static str,
-    pub filename: &'static str,
-    pub code: &'static str,
+    pub(super) name: &'static str,
+    pub(super) filename: &'static str,
+    pub(super) code: &'static str,
     keywords: &'static [&'static str],
     calls: &'static [&'static str],
 }
