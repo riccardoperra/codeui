@@ -1,0 +1,7 @@
+allow-unwrap-in-tests = true
+disallowed-methods = [
+    { path = "std::env::var", reason = "use rune::env::var so Rune can supply the environment" },
+    { path = "std::time::Instant::now", reason = "use the Rune frame clock for deterministic playback" },
+    { path = "std::time::SystemTime::now", reason = "use rune::time::system_now for the Rune host clock" },
+    { path = "std::thread::sleep", reason = "schedule a Rune wake instead of blocking the UI thread" },
+]

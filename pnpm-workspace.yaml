@@ -2,6 +2,10 @@ packages:
   - packages/*
   - apps/*
 
+# Web-only installs skip the Rust toolchain and Rune checkout.
+cargo:
+  enabled: ${CODEUI_NATIVE:-false}
+
 catalog:
   '@solidjs/vite-plugin': 3.0.1
   '@testing-library/jest-dom': 7.0.1

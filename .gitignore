@@ -54,3 +54,7 @@ __screenshots__
 /.claude/settings.json
 /.claude/settings.local.json
 /.codegraph/
+
+# Native Rust builds and pnpm's local toolchain and crate links
+/target/
+/.pnpm/
