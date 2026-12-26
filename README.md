@@ -12,6 +12,12 @@
 
 </div>
 
+## Choose a kit
+
+Use [`@codeui/solid`](packages/kit) for the web or [`codeui-rune`](packages/rune) for a native Rust desktop app. Both use the [Inkstone design system](packages/kit/DESIGN.md) and have independent component APIs and release schedules.
+
+To try the native snippet editor with Rust installed, run `cargo run --locked -p codeui-rune --example gallery`. The [native guide](packages/rune/README.md) also covers the optional pnpm toolchain, platform requirements, and a standalone app.
+
 ## Try packages from a pull request
 
 Use the `pkg.pr.new` install command in the **CodeUI package preview** comment on the pull request. It points to a specific commit. The kit preview includes matching previews of `@codeui/styles` and `@codeui/inkstone` as dependencies. The Solid 2 kit requires both `solid-js@^2` and `@solidjs/web@^2`.
@@ -31,9 +37,11 @@ Run these commands from the repository root.
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Builds the docs dependencies and starts workspace development tasks. |
-| `pnpm build` | Builds the whole workspace in dependency order. |
+| `pnpm build` | Builds the web workspace in dependency order. |
 | `pnpm build:kit` | Builds Inkstone, styles, and the Solid kit. |
 | `pnpm build:docs` | Builds the docs and the packages and apps it reads. |
+| `pnpm native:gallery` | Opens the native Rune example. |
+| `pnpm native:check` | Checks native tokens, formatting, Clippy, the library build, and Rune tests. |
 | `pnpm test` | Builds the kit and runs package tests and Storybook tests. |
 | `pnpm typecheck` | Builds the kit and checks workspace types. |
 | `pnpm build-test` | Builds, tests, and checks types across the workspace. |
@@ -45,7 +53,7 @@ Run these commands from the repository root.
 
 ## Local development
 
-### Quickstart
+### Web quickstart
 
 1. Install Node.js `^24.15.0` or `>=26.0.0` and the pnpm version pinned in `package.json`.
 2. Install dependencies and Chromium from the repository root. Chromium is required for browser tests.

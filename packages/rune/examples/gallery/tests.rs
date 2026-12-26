@@ -1,0 +1,154 @@
+use super::support::{focused, press};
+use super::*;
+use rune::{Env, Key, Mods, Runtime};
+use std::{
+    sync::{Arc, mpsc},
+    time::Duration,
+};
+
+fn mount(size: (f32, f32), dark: bool) -> Runtime<Studio> {
+    let mut rt = Runtime::new(Studio::default(), view, size, Env::new(dark, 1.));
+    rt.on_key = Some(shortcut);
+    rt.poll = Some(Studio::poll);
+    rt.enable_key_warnings();
+    rt.frame(0.);
+    rt
+}
+
+#[test]
+fn gallery_passes_rune_audits_and_rests_without_an_animation_loop() {
+    for size in [(1440., 900.), (1024., 768.), (390., 844.), (360., 480.)] {
+        let minimum = if size.0 <= BREAKPOINT_MD { 40. } else { 28. };
+        for dark in [false, true] {
+            let mut rt = mount(size, dark);
+            support::assert_frame(&rt, minimum);
+            assert!(!rt.animating());
+            let frame = rt.presented("artwork").unwrap().0;
+            rt.click("open-commands");
+            rt.frame(0.);
+            assert!(rt.state.commands.is_open());
+            assert_eq!(frame, rt.presented("artwork").unwrap().0);
+            support::assert_frame(&rt, minimum);
+        }
+    }
+}
+
+#[test]
+fn every_sample_fits_at_both_ends_of_the_padding_range() {
+    for size in [(360., 480.), (770., 540.), (1440., 900.)] {
+        let mut rt = mount(size, false);
+        let target = if size.0 <= BREAKPOINT_MD { 40. } else { 28. };
+        for sample in SAMPLES {
+            rt.click("sample-trigger");
+            rt.frame(0.);
+            support::assert_frame(&rt, target);
+            rt.click(&format!("sample-option-{}", sample.filename));
+            rt.frame(0.);
+            assert_eq!(rt.state.filename.text, sample.filename);
+            let mut last = f32::INFINITY;
+            for padding in [16., 56., 60., 64.] {
+                rt.update(|s, _| s.padding = padding);
+                rt.frame(0.);
+                let width = rt.presented("snippet-window").unwrap().0[2];
+                assert!(
+                    width < last,
+                    "padding {padding} at {size:?} changed width from {last} to {width}"
+                );
+                last = width;
+                support::assert_frame(&rt, target);
+            }
+        }
+    }
+}
+
+#[test]
+fn editing_and_commands_update_the_same_preview() {
+    let mut rt = mount((1024., 768.), false);
+    rt.click("filename");
+    rt.frame(0.);
+    press(&mut rt, Key::Text("demo".into()));
+    assert!(rt.state.filename.text.contains("demo"));
+    rt.key(KeyEvent {
+        key: Key::Command('k'),
+        mods: Mods::CMD,
+    });
+    rt.frame(0.);
+    assert!(rt.state.commands.is_open());
+    press(&mut rt, Key::Text("python".into()));
+    press(&mut rt, Key::Enter);
+    assert_eq!(rt.state.filename.text, "colors.py");
+    assert!(!rt.state.commands.is_open());
+    assert_eq!(focused(&rt).as_deref(), Some("filename"));
+    rt.click("backdrop-item-2");
+    rt.frame(0.);
+    assert_eq!(rt.state.backdrop, 2);
+    rt.click("mode");
+    rt.frame(0.);
+    assert_eq!(rt.state.dark, Some(true));
+}
+
+#[test]
+fn snippet_menu_shares_actions_and_preserves_focus() {
+    let mut rt = mount((1024., 768.), true);
+    let [x, y, ..] = rt.presented("more").unwrap().0;
+    rt.pointer_move(x + 2., y + 2.);
+    rt.frame(0.);
+    assert!(!rt.state.actions_hint.is_open());
+    rt.frame(1.);
+    assert!(rt.find_by_role("tooltip", "Snippet actions").is_ok());
+    support::assert_frame(&rt, 28.);
+    rt.click("more");
+    rt.frame(0.);
+    assert!(rt.state.actions_open);
+    assert!(rt.find_by_role("tooltip", "Snippet actions").is_err());
+    support::assert_frame(&rt, 28.);
+    rt.click("snippet-content-item-filename");
+    rt.frame(0.);
+    assert!(!rt.state.actions_open);
+    assert_eq!(focused(&rt).as_deref(), Some("filename"));
+
+    rt.click("line-numbers");
+    rt.frame(0.);
+    assert!(!rt.state.lines);
+    rt.click("more");
+    rt.frame(0.);
+    rt.click("snippet-content-item-reset");
+    rt.frame(0.);
+    assert!(rt.state.lines);
+    assert_eq!(focused(&rt).as_deref(), Some("more"));
+    rt.click("more");
+    rt.frame(0.);
+    rt.key(KeyEvent {
+        key: Key::Command('k'),
+        mods: Mods::CMD,
+    });
+    rt.frame(0.);
+    assert!(rt.state.commands.is_open());
+    assert!(!rt.state.actions_open);
+    support::assert_frame(&rt, 28.);
+}
+
+#[test]
+fn copy_exports_only_the_artwork_at_double_resolution() {
+    let mut rt = mount((1024., 768.), true);
+    let (wake, encoded) = mpsc::channel();
+    rt.state.wake = Some(Arc::new(move || wake.send(()).unwrap()));
+    let [_, _, w, h] = rt.presented("artwork").unwrap().0;
+    rt.click("copy");
+    for _ in 0..3 {
+        rt.frame(0.);
+    }
+    encoded
+        .recv_timeout(Duration::from_secs(30))
+        .expect("image encoder should wake the app");
+    rt.frame(0.);
+    let write = rt
+        .take_copy_request()
+        .expect("gallery should request an image write");
+    let (width, height) = write.content().image().expect("missing image").size();
+    assert_eq!(width, (w * 2.).round() as u32);
+    assert!((height as f32 - h * 2.).abs() <= 2.);
+    assert!(rt.complete_copy(write.id().unwrap(), Ok(())));
+    rt.frame(0.);
+    assert!(matches!(rt.state.copy, CopyState::Copied(_)));
+}

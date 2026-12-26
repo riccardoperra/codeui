@@ -1,3 +1,5 @@
+#![doc = include_str!("../README.md")]
+
 pub use rune;
 pub use rune_headless as headless;
 
