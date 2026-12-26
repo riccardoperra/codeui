@@ -1,10 +1,14 @@
 pub use rune;
 pub use rune_headless as headless;
 
+mod command_menu;
 mod controls;
+mod menu;
 mod overlay;
 mod primitives;
+mod select;
 mod slider;
+mod tabs;
 mod theme;
 pub mod tokens;
 
