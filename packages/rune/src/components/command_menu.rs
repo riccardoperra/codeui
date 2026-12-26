@@ -96,6 +96,7 @@ impl Theme {
             .role("listbox")
             .label(label)
             .preserve_focus_on_press(true)
+            .reveal_selected(true)
             .min_h(0.)
             .h(PAGE_SIZE as f32 * height)
             .scroll(ScrollSpec::default());
@@ -116,8 +117,15 @@ impl Theme {
                 let id = option.id.clone();
                 item = item
                     .cursor(Cursor::Pointer)
-                    .on_hover(move |s: &mut S| {
-                        on_combobox_option_hover(access(s), &options, &matches, index)
+                    // Keyboard scrolling moves rows beneath a stationary pointer.
+                    // Only an actual pointer move may replace the active command.
+                    .on_pointer_move_local(move |s: &mut S, _, tx| {
+                        let state = access(s);
+                        if state.active() == Some(&options[matches[index]].id) {
+                            tx.live_only();
+                        } else {
+                            on_combobox_option_hover(state, &options, &matches, index)
+                        }
                     })
                     .on_press(move |s: &mut S, tx: &mut Tx| {
                         access(s).close();
@@ -165,6 +173,8 @@ impl Theme {
             .radius(self.radius(RADIUS_NAV))
             .child(
                 text(&option.label)
+                    .truncate()
+                    .min_w(0.)
                     .font(LABEL)
                     .color(if option.disabled {
                         self.disabled
@@ -177,7 +187,7 @@ impl Theme {
             item = item.fill(self.field_hover);
         }
         if !option.detail.is_empty() {
-            item = item.child(self.description(&option.detail).a11y_hidden());
+            item = item.child(self.description(&option.detail).truncate().a11y_hidden());
         }
         item
     }

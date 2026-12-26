@@ -15,6 +15,7 @@ rune = { workspace = true, features = [
     "embedded-fonts",
     "icons",
     "metal-backend",
+    "native-file-dialog",
     "partial-damage",
     "retained-paint",
     "text-edit",

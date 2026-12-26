@@ -17,7 +17,7 @@ impl Theme {
             key: key.into(),
             label: label.into(),
             glyph: None,
-            primary: false,
+            intent: Intent::Neutral,
             disabled: false,
             press: None,
         }
@@ -38,6 +38,12 @@ impl Theme {
     }
 }
 
+enum Intent {
+    Neutral,
+    Primary,
+    Destructive,
+}
+
 /// A text or icon button built with [`Theme::button`] or [`Theme::icon_button`].
 #[must_use]
 pub struct Button<'a> {
@@ -45,7 +51,7 @@ pub struct Button<'a> {
     key: String,
     label: String,
     glyph: Option<IconSource>,
-    primary: bool,
+    intent: Intent,
     disabled: bool,
     press: Option<TxHandler>,
 }
@@ -53,7 +59,13 @@ pub struct Button<'a> {
 impl Button<'_> {
     /// Use the brand colour for the primary action.
     pub fn primary(mut self) -> Self {
-        self.primary = true;
+        self.intent = Intent::Primary;
+        self
+    }
+
+    /// Confirm a destructive action inside an alert dialog.
+    pub fn destructive(mut self) -> Self {
+        self.intent = Intent::Destructive;
         self
     }
 
@@ -72,10 +84,14 @@ impl Button<'_> {
     /// Build the labelled button with the configured interaction handlers.
     pub fn build(self) -> El {
         let t = self.theme;
-        let (fill, hover, active, ink) = if self.primary && !self.disabled {
-            (t.brand, t.brand_hover, t.brand_active, t.on_brand)
-        } else {
-            (t.neutral, t.neutral_hover, t.neutral_active, t.on_neutral)
+        let (fill, hover, active, ink) = match self.intent {
+            Intent::Primary if !self.disabled => {
+                (t.brand, t.brand_hover, t.brand_active, t.on_brand)
+            }
+            Intent::Destructive if !self.disabled => {
+                (t.danger, t.danger_hover, t.danger_active, t.on_danger)
+            }
+            _ => (t.neutral, t.neutral_hover, t.neutral_active, t.on_neutral),
         };
         let height = t.control_height();
         let face = row()

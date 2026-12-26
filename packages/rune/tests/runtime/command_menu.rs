@@ -120,3 +120,46 @@ fn palette_and_search_results_are_instant_even_when_opened_with_a_click() {
     assert!(rt.presented("palette-dialog").is_none());
     assert!(rt.presented("palette-scrim").is_none());
 }
+
+#[test]
+fn keyboard_reveals_the_last_command_beneath_a_stationary_pointer() {
+    let mut rt = Runtime::new(
+        App::default(),
+        |s: &App, _| {
+            let options = (0..60)
+                .map(|n| ComboboxOption::new(n.to_string(), format!("Action {n}")))
+                .collect::<Vec<_>>();
+            let mut overlays = Vec::new();
+            Theme::dark()
+                .command_menu(
+                    "all",
+                    "All commands",
+                    &s.menu,
+                    options,
+                    |s: &mut App| &mut s.menu,
+                    |s, id, _| s.selected.push(id.to_owned()),
+                )
+                .build(&mut overlays);
+            root(col(), overlays)
+        },
+        (720., 540.),
+        Env::new(true, 1.),
+    );
+    rt.state.menu.step(ComboboxEvent::Toggle { current: None });
+    rt.frame(0.);
+    let (x, y) = rt.find("all-option-3").unwrap();
+    rt.pointer_move(x, y);
+    rt.frame(0.);
+    assert_eq!(rt.state.menu.active(), Some("3"));
+    press(&mut rt, Key::End);
+    rt.frame(0.5);
+    assert_eq!(rt.state.menu.active(), Some("59"));
+    let [_, top, _, h] = rt.presented("all-list").unwrap().0;
+    let [_, row, _, height] = rt.presented("all-option-59").unwrap().0;
+    assert!(
+        top <= row && row + height <= top + h + 1.,
+        "row {row} in {top} + {h}"
+    );
+    press(&mut rt, Key::Enter);
+    assert_eq!(rt.state.selected, ["59"]);
+}

@@ -17,7 +17,8 @@ use art::{BACKDROPS, SAMPLES, artwork};
 use clipboard::CopyState;
 use codeui_rune::{
     Density, TITLE, Theme,
-    headless::{ComboboxState, SelectState, TooltipState},
+    headless::{ComboboxState, SelectState},
+    panels::Hint,
     root,
     rune::{
         App, AppSpec, Cx, El, ScrollSpec, Shape, TextEdit, Tx, Waker, col, el, prefs::Prefs, row,
@@ -44,7 +45,7 @@ struct Studio {
     commands: ComboboxState,
     picker: SelectState,
     actions_open: bool,
-    actions_hint: TooltipState,
+    actions_hint: Hint,
     wake: Option<Waker>,
     copy: CopyState,
     prefs: Prefs,
@@ -65,7 +66,7 @@ impl Default for Studio {
             commands: ComboboxState::default(),
             picker: SelectState::default(),
             actions_open: false,
-            actions_hint: TooltipState::tooltip(),
+            actions_hint: Hint::tooltip(),
             wake: None,
             copy: CopyState::Ready,
             prefs: Prefs::memory(),
@@ -80,7 +81,7 @@ impl Studio {
     }
 
     fn poll(&mut self, _: f64, tx: &mut Tx) -> bool {
-        let hint_changed = self.update_hint(tx);
+        let hint_changed = self.actions_hint.poll(tx);
         let copy_changed = self.poll_copy(tx);
         let theme_changed = self.poll_theme(tx);
         hint_changed || copy_changed || theme_changed

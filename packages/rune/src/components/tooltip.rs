@@ -30,13 +30,8 @@ impl Theme {
         }));
         Tooltip::new(key)
             .label(label)
-            .gap(SPACE_2)
+            .gap(SPACE_1)
             .trigger(motion::instant_keys(trigger))
-            .content(floating::pop(
-                tip,
-                floating::origin(placement),
-                NORMAL,
-                self.density,
-            ))
+            .content(floating::pop(tip, floating::origin(placement), NORMAL))
     }
 }

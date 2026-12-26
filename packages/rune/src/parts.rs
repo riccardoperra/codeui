@@ -1,5 +1,6 @@
 //! Shared visual pieces used by more than one component.
 pub(crate) mod floating;
+pub mod icons;
 
 use crate::foundation::motion::NORMAL;
 use rune::{El, Transition};

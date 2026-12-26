@@ -9,6 +9,16 @@ use rune::{Align, Anim, El, Side, Transition, Vec2, col, memo};
 pub(crate) const ROWS_MAX_HEIGHT: f32 = 2. * SPACE_48;
 
 impl Theme {
+    // Keep touch hit boxes at 40pt inside a scaling surface. Rune still moves
+    // their centres with the parent so they track the opening and closing edge.
+    pub(crate) fn floating_target(&self, el: El) -> El {
+        if self.density == Density::Touch {
+            el.screen_box(true)
+        } else {
+            el
+        }
+    }
+
     pub(crate) fn floating(&self, radius: f32, padding: f32) -> El {
         let surface = col()
             .fill(self.dialog)
@@ -20,23 +30,17 @@ impl Theme {
     }
 }
 
-pub(crate) fn pop(el: El, origin: Vec2, enter: Anim, density: Density) -> El {
-    // Rune transforms hit targets along with the panel. Keep 40pt targets
-    // full size throughout the fade at touch density.
-    let transition = if density == Density::Touch {
-        Transition::opacity()
-    } else {
-        Transition::asymmetric(
+pub(crate) fn pop(el: El, origin: Vec2, enter: Anim) -> El {
+    instant_keys(el)
+        .origin(origin.x, origin.y)
+        .transition(Transition::asymmetric(
             Transition::scale_anchor(0.96, origin),
             Transition::scale_anchor(0.98, origin),
-        )
-    };
-    instant_keys(el)
-        .transition(transition)
+        ))
         .transition_motion(enter, FAST)
 }
 
-pub(crate) fn anchored(el: El, density: Density) -> El {
+pub(crate) fn anchored(el: El) -> El {
     // The resolved side accounts for collision flips. On the first layout the
     // headless builder has already attached the caller's requested placement.
     let placement = el.key_ref().and_then(memo::anchor_placement).or_else(|| {
@@ -47,7 +51,6 @@ pub(crate) fn anchored(el: El, density: Density) -> El {
         el,
         origin(placement.unwrap_or((Side::Bottom, Align::Start))),
         NORMAL,
-        density,
     )
 }
 

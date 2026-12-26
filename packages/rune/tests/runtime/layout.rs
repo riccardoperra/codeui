@@ -34,3 +34,20 @@ fn stacks_and_separators_use_the_same_spacing_in_both_directions() {
         assert_frame(&rt, 28.);
     }
 }
+
+#[test]
+fn island_keeps_its_child_inside_the_shared_padding() {
+    let mut rt = Runtime::new(
+        (),
+        |_, _| {
+            let t = Theme::light();
+            t.island().child(t.text("Content").key("inside"))
+        },
+        (360., 144.),
+        Env::new(false, 1.),
+    );
+    rt.frame(0.);
+    let [x, y, ..] = super::inspect::rect(&rt, "inside");
+    assert_eq!([x, y], [codeui_rune::tokens::SPACE_4; 2]);
+    assert_frame(&rt, 28.);
+}

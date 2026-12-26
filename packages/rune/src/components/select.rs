@@ -5,7 +5,7 @@ use crate::{
     tokens::*,
 };
 use rune::{Cursor, El, ScrollSpec, Shape, TextStyle, Transition, col, el, row, text};
-use rune_headless::{Select, SelectOptionState, trigger_key};
+use rune_headless::{Placement, Select, SelectOptionState, trigger_key};
 
 const GROUP: TextStyle = TextStyle {
     weight: WEIGHT_SEMIBOLD,
@@ -13,20 +13,23 @@ const GROUP: TextStyle = TextStyle {
 };
 const MARK: f32 = SPACE_4;
 
+/// Start a select below the centre of its trigger with the web kit's eight-point gutter.
+/// [`Theme::select`] also accepts a caller-configured [`Select`] and respects its placement.
+pub fn select_config(key: impl Into<String>) -> Select {
+    Select::new(key).placement(Placement::Bottom).gap(SPACE_2)
+}
+
 impl Theme {
-    /// Builds the trigger in place and the open listbox in the overlays passed to [`crate::root`].
-    pub fn select(&self, select: Select, overlays: &mut Vec<El>) -> El {
+    pub(super) fn select_trigger(&self, value: &str, placeholder: bool, disabled: bool) -> El {
         let t = *self;
         let style = t.input_style();
-        let disabled = select.is_disabled();
-        let (value, ink) = match select.resolve_current_label() {
-            Some(label) => (label, t.text),
-            None if !select.placeholder_text().is_empty() => {
-                (select.placeholder_text().to_owned(), t.muted)
-            }
-            None => (select.accessible_name(), t.muted),
+        let ink = if disabled {
+            t.disabled
+        } else if placeholder {
+            t.muted
+        } else {
+            t.text
         };
-        let ink = if disabled { t.disabled } else { ink };
         let mut trigger = row()
             .w_full()
             .h(t.control_height())
@@ -36,7 +39,14 @@ impl Theme {
             .justify_between()
             .fill(t.field)
             .radius(t.radius(RADIUS_MD))
-            .child(text(value).font(style).color(ink).truncate().a11y_hidden())
+            .child(
+                text(value)
+                    .font(style)
+                    .color(ink)
+                    .min_w(0.)
+                    .truncate()
+                    .a11y_hidden(),
+            )
             .child(mark(chevron(if disabled { t.disabled } else { t.muted })));
         if !disabled {
             trigger = t
@@ -45,10 +55,28 @@ impl Theme {
                 .focus_ring(FOCUS_WIDTH, FOCUS_OFFSET, t.focus);
         }
 
+        motion::instant_keys(trigger)
+    }
+
+    /// Builds the trigger in place and the open listbox in the overlays passed to [`crate::root`].
+    pub fn select(&self, select: Select, overlays: &mut Vec<El>) -> El {
+        let t = *self;
+        let style = t.input_style();
+        let disabled = select.is_disabled();
+        let label = select.resolve_current_label();
+        let placeholder = label.is_none();
+        let value = label.unwrap_or_else(|| {
+            if select.placeholder_text().is_empty() {
+                select.accessible_name()
+            } else {
+                select.placeholder_text().to_owned()
+            }
+        });
+        let trigger = t.select_trigger(&value, placeholder, disabled);
         let anchor = trigger_key(select.key());
         let open = select.is_open() && !disabled;
         let control = select
-            .trigger(motion::instant_keys(trigger))
+            .trigger(trigger)
             .press_on_return(true)
             .surface(t.floating(RADIUS_CARD, SPACE_1_5))
             .rows_container(
@@ -73,7 +101,7 @@ impl Theme {
             // listbox gets its own transition after placement.
             .transition(Transition::none())
             .wrap_anchored(move |surface| {
-                let surface = floating::anchored(surface, t.density);
+                let surface = floating::anchored(surface);
                 match rune::memo::layout_with(&anchor, width) {
                     Some(w) => surface.min_w(w),
                     None => surface,
@@ -90,7 +118,8 @@ impl Theme {
         } else {
             self.text
         };
-        let mut item = row()
+        let mut item = self
+            .floating_target(row())
             .min_h(self.control_height())
             .px(SPACE_3)
             .py(SPACE_1_5)

@@ -1,8 +1,9 @@
 use super::{BACKDROPS, PADDING, PALETTES, SAMPLES, STEP, Studio};
 use codeui_rune::{
     META, Theme,
-    headless::{SegmentedItem, Select, SelectOption},
+    headless::{SegmentedItem, SelectOption},
     rune::{El, Tx, col, row},
+    select_config,
     tokens::*,
 };
 
@@ -25,7 +26,7 @@ fn choice<const N: usize>(
 
 fn snippet(s: &Studio, t: &Theme, overlays: &mut Vec<El>) -> El {
     let sample = t.select(
-        Select::new("sample")
+        select_config("sample")
             .label("Sample")
             .options(
                 SAMPLES

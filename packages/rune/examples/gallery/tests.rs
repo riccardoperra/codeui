@@ -274,3 +274,61 @@ fn touch_density_skips_hover_hints_and_preserves_keyboard_descriptions() {
     assert_eq!(rt.presented("snippet-hint-tooltip").unwrap().1, 1.);
     support::assert_frame(&rt, 40.);
 }
+
+#[test]
+fn desktop_and_narrow_popups_scale_from_the_resolved_edge_without_shrinking_touch_targets() {
+    for size in [(1180., 760.), (390., 844.), (360., 480.)] {
+        let touch = size.0 <= BREAKPOINT_MD;
+        for (trigger, key, item, pivot_x, gutter) in [
+            (
+                "sample-trigger",
+                "sample-content",
+                "sample-option-editor.rs",
+                0.5,
+                8.,
+            ),
+            (
+                "more",
+                "snippet-content",
+                "snippet-content-item-code",
+                1.,
+                6.,
+            ),
+        ] {
+            let mut rt = mount(size, false);
+            let anchor = rt.presented(trigger).unwrap().0;
+            let (x, y) = rt.find(trigger).unwrap();
+            rt.pointer_move(x, y);
+            rt.frame(0.25);
+            rt.pointer_down(x, y);
+            rt.frame(0.05);
+            rt.pointer_up(x, y);
+            rt.frame(0.016);
+            let (frame, alpha) = rt.presented(key).unwrap();
+            let progress = EASE_OUT.eval(0.016 / MOTION_NORMAL);
+            assert!((alpha - progress).abs() < 0.001);
+            if touch {
+                assert!(rt.presented(item).unwrap().0[3] >= 40.);
+            }
+            support::assert_frame(&rt, if touch { 40. } else { 28. });
+            rt.frame(f64::from(MOTION_NORMAL));
+            let (end, alpha) = rt.presented(key).unwrap();
+            assert_eq!(alpha, 1.);
+            let above = end[1] < anchor[1];
+            assert_eq!(above, size.1 == 480.);
+            let edge = if above {
+                anchor[1] - gutter
+            } else {
+                anchor[1] + anchor[3] + gutter
+            };
+            let scale = 0.96 + 0.04 * progress;
+            assert!((frame[2] - end[2] * scale).abs() < 0.03);
+            assert!((frame[3] - end[3] * scale).abs() < 0.03);
+            assert!(
+                (frame[0] + frame[2] * pivot_x - (anchor[0] + anchor[2] * pivot_x)).abs() < 0.03
+            );
+            assert!((frame[1] + if above { frame[3] } else { 0. } - edge).abs() < 0.03);
+            assert_eq!(rt.presented(trigger).unwrap().0, anchor);
+        }
+    }
+}

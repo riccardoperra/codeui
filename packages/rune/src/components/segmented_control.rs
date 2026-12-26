@@ -22,6 +22,7 @@ impl Theme {
             .label(label)
             .container(
                 row()
+                    .w_full()
                     .h(height)
                     .padding(padding)
                     .gap(SPACE_0_5)
@@ -31,6 +32,7 @@ impl Theme {
             .render_item(move |item| {
                 let disabled = item.disabled || item.aria_disabled;
                 let mut segment = row()
+                    .min_w(height - 2. * padding)
                     .grow(1.)
                     .center()
                     .radius(t.radius(RADIUS_NAV))
@@ -60,6 +62,7 @@ impl Theme {
                     text(item.label)
                         .key("label")
                         .font(LABEL)
+                        .truncate()
                         .color(color)
                         .a11y_hidden(),
                 )

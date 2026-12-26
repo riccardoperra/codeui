@@ -145,7 +145,8 @@ fn pointer_pop_stays_attached_and_exits_with_focus_already_returned() {
         assert_eq!(alpha, 1.);
         assert!(first[2] < final_rect[2]);
         if open == "pick" {
-            assert_eq!(first[..2], final_rect[..2], "stays on the trigger corner");
+            assert_eq!(first[1], final_rect[1]);
+            assert!((first[0] + first[2] / 2. - (final_rect[0] + final_rect[2] / 2.)).abs() < 0.02);
         } else {
             assert!((first[0] + first[2] * 0.5 - 360.).abs() < 0.01);
         }
