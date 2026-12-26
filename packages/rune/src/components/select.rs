@@ -1,7 +1,7 @@
 use crate::{
     META, Theme,
-    menu::ROWS_MAX_HEIGHT,
-    motion::{self, FAST},
+    foundation::motion::{self, FAST},
+    parts::floating::{self, ROWS_MAX_HEIGHT},
     tokens::*,
 };
 use rune::{Cursor, El, ScrollSpec, Shape, TextStyle, Transition, col, el, row, text};
@@ -14,7 +14,7 @@ const GROUP: TextStyle = TextStyle {
 const MARK: f32 = SPACE_4;
 
 impl Theme {
-    /// Builds the trigger in place and the open listbox in the overlays passed to [`rune_headless::root`].
+    /// Builds the trigger in place and the open listbox in the overlays passed to [`crate::root`].
     pub fn select(&self, select: Select, overlays: &mut Vec<El>) -> El {
         let t = *self;
         let style = t.input_style();
@@ -73,7 +73,7 @@ impl Theme {
             // listbox gets its own transition after placement.
             .transition(Transition::none())
             .wrap_anchored(move |surface| {
-                let surface = motion::anchored(surface, t.density);
+                let surface = floating::anchored(surface, t.density);
                 match rune::memo::layout_with(&anchor, width) {
                     Some(w) => surface.min_w(w),
                     None => surface,

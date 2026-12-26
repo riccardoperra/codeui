@@ -168,7 +168,7 @@ for (const [variant, context] of Object.entries(schemes)) {
 }
 lines.push("    }", "}", "");
 
-const target = new URL("../src/tokens.rs", import.meta.url);
+const target = new URL("../src/foundation/tokens.rs", import.meta.url);
 const source = lines.join("\n");
 if (process.argv.includes("--check")) {
 	if ((await readFile(target, "utf8")) !== source) {

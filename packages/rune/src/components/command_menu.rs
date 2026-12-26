@@ -1,6 +1,6 @@
 use std::rc::Rc;
 
-use crate::{Density, LABEL, MICRO, Theme, primitives::QUERY, tokens::*};
+use crate::{Density, LABEL, MICRO, Theme, foundation::typography::QUERY, tokens::*};
 use rune::{
     Align, AutoComplete, Cursor, El, ScrollSpec, Spring, Transition, Tx, col, el, row, text,
     text_input,

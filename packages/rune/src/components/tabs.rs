@@ -1,6 +1,7 @@
 use crate::{
     Density, SECTION, Theme,
-    motion::{self, FAST},
+    foundation::motion::{self, FAST},
+    parts::selection_indicator,
     tokens::*,
 };
 use rune::{Cursor, el, row, text};
@@ -27,7 +28,7 @@ impl Theme {
                     .pin(Some(0.), None, Some(0.), Some(0.))
                     .h(INDICATOR)
                     .fill(t.brand);
-                trigger = trigger.child(motion::indicator(line, &indicator_id));
+                trigger = trigger.child(selection_indicator(line, &indicator_id));
             }
             let label = text(tab.label).key("label").font(SECTION).a11y_hidden();
             let label = if disabled {

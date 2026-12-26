@@ -1,16 +1,16 @@
 use crate::{
     Theme,
-    motion::{self, FAST},
+    foundation::motion::{self, FAST},
+    parts::floating::{self, ROWS_MAX_HEIGHT},
     tokens::*,
 };
 use rune::{Cursor, El, ScrollSpec, TextStyle, Transition, el, row, text};
 use rune_headless::{ListboxItemState, Menu};
 
 const INSET: f32 = SPACE_1_5;
-pub(crate) const ROWS_MAX_HEIGHT: f32 = 2. * SPACE_48;
 
 impl Theme {
-    /// Builds `trigger` in place and the open menu in the overlays passed to [`rune_headless::root`].
+    /// Builds `trigger` in place and the open menu in the overlays passed to [`crate::root`].
     ///
     /// The app owns the open state. The trigger toggles it, and the menu's `on_choose` and
     /// `on_close` clear it. Closing returns focus to `trigger`.
@@ -34,7 +34,7 @@ impl Theme {
             for target in targets {
                 *target = std::mem::replace(target, el()).transition(Transition::none());
             }
-            *surface = motion::anchored(std::mem::replace(surface, el()), self.density);
+            *surface = floating::anchored(std::mem::replace(surface, el()), self.density);
         }
         trigger
     }

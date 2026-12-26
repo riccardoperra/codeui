@@ -93,6 +93,6 @@ pnpm native:gallery
 
 In PowerShell use `$env:CODEUI_NATIVE = "true"` for the first line. If you already manage Rust with rustup, leave the variable unset and use the same commands. Cargo resolves Rust dependencies from `Cargo.lock`.
 
-After changing Inkstone, run `pnpm --filter @codeui/inkstone build` and `pnpm native:tokens`. Commit the regenerated [Rust tokens](src/tokens.rs) with the source change.
+After changing Inkstone, run `pnpm --filter @codeui/inkstone build` and `pnpm native:tokens`. Commit the regenerated [Rust tokens](src/foundation/tokens.rs) with the source change.
 
 `pnpm native:lint` checks generated tokens, rustfmt and Clippy. Use Rune's clock and scheduled wakes for deterministic interactions. `pnpm native:check` also builds the library without the gallery features, runs the example and component tests, and compiles the counter above. The tests drive Rune directly and check keyboard focus, pointer input, accessibility, layout, and idle frames. Clipboard tests intercept the write before it reaches the operating system.
