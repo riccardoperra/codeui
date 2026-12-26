@@ -1,0 +1,44 @@
+---
+title: Meter
+description: "Show a reading within a known range, with a target or warning."
+---
+
+Use for storage or quota. For a running operation, use [progress](/docs/native/components/progress). The default range is 0 through 100.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn meter(t: &Theme, used_gb: f64) -> El {
+    t.meter("Storage", used_gb)
+        .range(0., 10.)
+        .target(7.)
+        .warn_at(8., "Remove old builds")
+        .value_text(format!("{used_gb:.1} GB"))
+        .build()
+}
+```
+
+## API
+
+`Theme::meter` returns `Meter`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `label` | `impl Into<String>` | Name of the quantity. |
+| `value` | `f64` | Numeric reading in the same units as the range. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `range` | `min: f64, max: f64` | Lower and upper bounds. |
+| `target` | `target: f64` | Place a marker at the given value. |
+| `warn_at` | `threshold: f64, message: impl Into<String>` | Threshold and associated warning text. |
+| `value_text` | `text: impl Into<String>` | Human-readable value with units. |
+| `description` | `text: impl Into<String>` | Supporting context. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `meter`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/data/figure.rs).

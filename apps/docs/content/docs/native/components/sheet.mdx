@@ -1,0 +1,66 @@
+---
+title: Sheet
+description: "Present a panel from the bottom with adjustable height."
+---
+
+The handle supports Up, Down, Home, End and Return when both heights are available. Supply current window metrics including safe area and keyboard insets. The example assumes zero insets.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{SheetMetrics, SheetState},
+    rune::El,
+};
+
+fn sheet(
+    t: &Theme,
+    state: &SheetState,
+    size: (f32, f32),
+    overlays: &mut Vec<El>,
+) -> El {
+    let close = t
+        .button("done", "Done")
+        .on_press(|s: &mut SheetState| drop(s.close()))
+        .build()
+        .autofocus();
+    t.sheet(
+        "details",
+        "Details",
+        SheetMetrics::new(size, [0.; 4], 0.),
+        state,
+        |s: &mut SheetState| s,
+        close,
+    )
+    .focus_return("show")
+    .build(overlays);
+    t.button("show", "Show details")
+        .on_press(|s: &mut SheetState| drop(s.open()))
+        .build()
+}
+```
+
+## API
+
+`Theme::sheet` returns `Dialog`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `metrics` | `SheetMetrics` | Window size, safe area and keyboard inset. |
+| `state` | `&SheetState` | Keep the same `SheetState` across frames to preserve gesture state. |
+| `access` | `fn(&mut S) -> &mut SheetState` | Return the matching mutable field from the app state. |
+| `content` | `El` | Rune element to place inside the surface. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `focus_return` | `trigger_key: impl Into<String>` | Key of the opener to focus after dismissal. |
+| `build` | `layer: &mut Vec<El>` | Append the modal layer to `overlays`. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `sheet`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/panels/sliding.rs).

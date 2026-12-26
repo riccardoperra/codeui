@@ -1,0 +1,41 @@
+---
+title: Statistic
+description: "Present a headline measurement with a unit or comparison."
+---
+
+Use a statistic for a single key figure. Use a [meter](/docs/native/components/meter) when the value has a meaningful upper bound.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn statistic(t: &Theme) -> El {
+    t.statistic("Build time", "76")
+        .unit("seconds")
+        .trend(Some(-8.), "vs previous build")
+        .build()
+}
+```
+
+## API
+
+`Theme::statistic` returns `Statistic`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `label` | `impl Into<String>` | Name of the measurement. |
+| `value` | `impl Into<String>` | Formatted number or text. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `unit` | `unit: impl Into<String>` | Unit of the formatted value. |
+| `size` | `size: FigureSize` | Choose a `FigureSize`. |
+| `visual` | `child: El` | Attach a supporting element. |
+| `trend` | `change: Option<f64>, comparison: impl Into<String>` | Percentage change and comparison text. Use `None` for unavailable data. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `statistic`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/data/figure.rs).

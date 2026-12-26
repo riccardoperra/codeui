@@ -1,0 +1,39 @@
+---
+title: Tooltip
+description: "Describe an existing trigger on hover or keyboard focus."
+---
+
+Name the control independently so its action is clear before the tooltip opens. Create the hint with `Hint::tooltip()` and call `hint.poll(tx)` from the app poll hook. Escape dismisses it. Touch density skips hover opening.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, panels::Hint, rune::El};
+
+fn tooltip(t: &Theme, hint: &Hint, trigger: El, overlays: &mut Vec<El>) -> El {
+    let hint_view = t.tooltip("hint", "Copy code", trigger);
+    hint.bind_tooltip(hint_view, t.density, |s: &mut Hint| s, overlays)
+}
+```
+
+## API
+
+`Theme::tooltip` returns `Tooltip`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Short hint shown to the user. |
+| `trigger` | `El` | Existing element with its own focus and activation behavior. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `placement` | `placement: Placement` | Preferred side and alignment of the hint. |
+| `Hint::bind_tooltip` | `tip: Tooltip, density: Density, access: fn(&mut S) -> &mut Self, overlays: &mut Vec<El>` | Wire hover, focus and dismissal to the trigger and overlay list. |
+| `Hint::reset` | — | Clear pending timers and hide the hint when another action takes over. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `tooltip`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/tooltip.rs).

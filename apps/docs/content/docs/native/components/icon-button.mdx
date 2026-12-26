@@ -1,0 +1,41 @@
+---
+title: Icon button
+description: "Give a familiar command a square, icon-only target."
+---
+
+Choose a name that describes the action. Pair the control with a [tooltip](/docs/native/components/tooltip) for pointer users. Enter and Space activate it.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, icons, rune::El};
+
+fn icon_button(t: &Theme) -> El {
+    t.icon_button("find", "Find a file", &icons::SEARCH)
+        .on_press(|open: &mut bool| *open = true)
+        .build()
+}
+```
+
+## API
+
+`Theme::icon_button` returns `Button<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `glyph` | `impl Into<IconSource>` | An icon source. The button draws a 16-point glyph. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `primary` | — | Apply the primary intent. |
+| `destructive` | — | Use the destructive intent for a destructive action. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+| `on_press` | `handler: impl IntoPressHandler<M>` | Handle pointer, keyboard and accessibility activation. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `icon-button`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/button.rs).

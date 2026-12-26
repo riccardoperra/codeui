@@ -1,0 +1,55 @@
+---
+title: Keyboard and accessibility
+description: Keep focus predictable, name controls and test interactions with Rune’s in-memory runtime.
+---
+
+Give each interactive control a unique, stable key and a human-readable name. In a sortable list, derive keys from record IDs so the same item keeps focus after a reorder. Name an [icon button](/docs/native/components/icon-button) after its action, even when it also has a tooltip.
+
+## Keyboard behavior
+
+| Control | What to check |
+| --- | --- |
+| Buttons and toggles | Tab reaches the control according to platform preferences. Space or Return activates it. Disabled controls ignore activation. |
+| Tabs, segmented controls and radio groups | Arrows move between enabled choices. Keep the focus indicator visible. |
+| Pickers | Arrows change the highlighted option. Return commits. Escape dismisses the popup. Keep the selected value separate from the query. |
+| Accordion | Up, Down, Home and End reach enabled headers. Return and Space toggle the focused section. Collapsed content leaves the focus order. |
+| Menus | Left and Right move along a menubar. Up and Down open a menu. Shift+F10 opens a context menu on its trigger. |
+| Resizable panes | Arrows move the divider along its axis. Home and End reach the limits. Return collapses or restores the primary pane. Label the pane. |
+| Dialogs | Set initial focus, keep a reachable close action and return focus to the actual opener. In an [alert dialog](/docs/native/components/alert-dialog), prefer the safe action. |
+
+Pair invalid fields with text that explains what to fix. Use [alert](/docs/native/components/alert) for persistent problems and [toast](/docs/native/components/toast) for brief results. Keep essential information available without hovering.
+
+## Test a control without opening a window
+
+This check drives the same view as an app. Put it in an integration test and run `cargo test`. The two frame calls render the initial and updated state.
+
+```rust
+use codeui_rune::{
+    Theme, root,
+    rune::{Env, Runtime, col},
+};
+
+#[test]
+fn switching_updates_the_model() {
+    let mut app = Runtime::new(
+        false,
+        |enabled: &bool, _| {
+            let switch = Theme::light()
+                .switch("lines", "Line numbers", *enabled)
+                .on_toggle(|enabled: &mut bool| *enabled = !*enabled)
+                .build();
+            root(col().child(switch), [])
+        },
+        (320., 120.),
+        Env::new(false, 1.),
+    );
+    app.frame(0.);
+    app.click("lines");
+    app.frame(0.);
+    assert!(app.state);
+}
+```
+
+The clock uses seconds. `Runtime::click` settles animations first. For an interrupted transition, send pointer events directly and advance by part of the duration. In the CodeUI checkout run `cargo test --locked -p codeui-rune --test runtime` for the interaction suite.
+
+Use the [catalog](/docs/native/installation#run-the-catalog) for a keyboard-only pass. Check names, roles, values and focus return with the target platform’s screen reader too.

@@ -1,0 +1,35 @@
+---
+title: Text
+description: "Display a string using the current theme and body style."
+---
+
+Choose `t.heading()` for section headings and `t.description()` for supporting copy. Use a [text field](/docs/native/components/text-field) for editable content.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn text(t: &Theme, name: &str) -> El {
+    t.text(format!("Welcome, {name}")).wrap()
+}
+```
+
+## API
+
+`Theme::text` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `content` | `impl IntoTextStr` | Plain text or an owned formatted string. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `wrap` | — | Allow a paragraph to break across lines. |
+| `truncate` | — | Keep a constrained single line and shorten its visible end. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `text`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/actions.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/foundation/typography.rs).

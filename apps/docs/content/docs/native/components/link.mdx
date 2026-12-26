@@ -1,0 +1,40 @@
+---
+title: Link
+description: "Navigate to a URL or an application destination."
+---
+
+Use a link for navigation and a [button](/docs/native/components/button) for a command. Return follows a focused link. Use a meaningful label even when the visible destination is short.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn link(t: &Theme) -> El {
+    t.link(
+        "repo",
+        "CodeUI repository",
+        "https://github.com/riccardoperra/codeui",
+    )
+}
+```
+
+## API
+
+`Theme::link` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Visible link text and accessible name. |
+| `url` | `impl Into<String>` | Absolute URL to open through the host, or a local destination handled by the app. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `on_press` | `handler: impl IntoPressHandler<M>` | Attach a handler to the returned element for in-app navigation. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `link`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display.rs).

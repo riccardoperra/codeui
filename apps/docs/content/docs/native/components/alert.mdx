@@ -1,0 +1,34 @@
+---
+title: Alert
+description: "Keep an important result or warning visible in the layout."
+---
+
+Use an alert for a message that should remain on the page. A [toast](/docs/native/components/toast) can disappear. An [alert dialog](/docs/native/components/alert-dialog) asks for a decision.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, feedback::Tone, rune::El};
+
+fn alert(t: &Theme) -> El {
+    t.alert(
+        Tone::Caution,
+        "Low storage",
+        "Remove old exports to continue.",
+    )
+}
+```
+
+## API
+
+`Theme::alert` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `tone` | `Tone` | Choose `Neutral`, `Success`, `Caution` or `Danger`. Caution and Danger use urgent announcements. |
+| `title` | `impl Into<String>` | Short description of what happened. |
+| `description` | `impl Into<String>` | Explain the consequence or the next action. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `alert`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/feedback.rs).

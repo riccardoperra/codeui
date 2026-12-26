@@ -1,0 +1,34 @@
+---
+title: Card
+description: "Keep a heading, related content and actions together."
+---
+
+Use a card for one self-contained object in a list or dashboard. The card groups its children. Put actions on named buttons inside it.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn card(t: &Theme) -> El {
+    t.card()
+        .label("Storage")
+        .child(t.heading("Storage"))
+        .child(t.text("4 GB free"))
+}
+```
+
+## API
+
+`Theme::card` returns `El`.
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `label` | `label: impl Into<String>` | Name the group in the accessibility tree. |
+| `child` | `child: El` | Append an element to the vertical layout. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `card`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display.rs).

@@ -1,0 +1,40 @@
+---
+title: Collapsible
+description: "Reveal optional content under a single disclosure button."
+---
+
+Use the same key across frames so the transition can reverse smoothly. Return or Space toggles the header. Hidden content leaves the focus order.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn collapsible(t: &Theme, expanded: bool) -> El {
+    t.collapsible("details", "Details", expanded, t.text("Build completed"))
+        .on_toggle(|v: &mut bool| *v = !*v)
+        .build()
+}
+```
+
+## API
+
+`Theme::collapsible` returns `Collapsible`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Visible heading of the disclosure button. |
+| `open` | `bool` | Read the current visibility from your app state. |
+| `content` | `El` | Rune element to place inside the surface. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `on_toggle` | `handler: impl IntoPressHandler<M>` | Update the value in your app when the user activates the control. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `collapsible`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/panels/disclosure.rs).

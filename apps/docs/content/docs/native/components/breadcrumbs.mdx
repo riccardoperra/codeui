@@ -1,0 +1,31 @@
+---
+title: Breadcrumbs
+description: "Show the path from an ancestor to the current location."
+---
+
+Supply ancestors in navigation order and give each link its own key. The current item is plain text. For movement between sibling pages use [pagination](/docs/native/components/pagination).
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn breadcrumbs(t: &Theme) -> El {
+    let parent = t.link("repo", "CodeUI", "https://github.com/riccardoperra/codeui");
+    t.breadcrumbs("Current path", [parent], "README.md")
+}
+```
+
+## API
+
+`Theme::breadcrumbs` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `label` | `impl Into<String>` | Name of the navigation region. |
+| `ancestors` | `impl IntoIterator<Item = El>` | Built elements for navigable parent locations. |
+| `current` | `impl Into<String>` | Name of the current location. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `breadcrumbs`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/navigation/breadcrumbs.rs).

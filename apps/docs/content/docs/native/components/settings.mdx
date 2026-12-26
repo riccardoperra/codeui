@@ -1,0 +1,35 @@
+---
+title: Settings row
+description: "Pair a preference with its control and adapt the row to available space."
+---
+
+Measure the containing panel in logical points. The row can place its control below the descriptive text when space is tight. Label the control even when the row has a title.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn settings_row(t: &Theme, width: f32, enabled: &bool) -> El {
+    let toggle = t
+        .switch("autosave", "Autosave", *enabled)
+        .on_toggle(|v: &mut bool| *v = !*v)
+        .build();
+    t.settings_row(width, "Autosave", "Keep a local draft", toggle)
+}
+```
+
+## API
+
+`Theme::settings_row` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `width` | `f32` | Available width inside the parent padding. |
+| `title` | `impl Into<String>` | Visible preference name. |
+| `detail` | `impl Into<String>` | Supporting text. An empty string omits it. |
+| `control` | `El` | Built interactive element, such as a switch or select. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `settings`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display/settings.rs).

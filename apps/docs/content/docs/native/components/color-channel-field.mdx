@@ -1,0 +1,52 @@
+---
+title: Color channel field
+description: "Edit an individual color channel numerically."
+---
+
+Hue uses degrees, RGB uses bytes and the other channels use percentages. Escape restores the previous precision.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    colors::{ColorChannel, ColorState},
+    rune::El,
+};
+
+fn color_channel_field(t: &Theme, color: &ColorState) -> El {
+    t.color_channel_field(
+        "color-channel-field",
+        "Keyword red channel",
+        ColorChannel::Red,
+        color,
+        |s: &mut ColorState| s,
+    )
+    .build()
+}
+```
+
+## API
+
+`Theme::color_channel_field` returns `ColorChannelField<'a, S>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `channel` | `ColorChannel` | Select a channel such as `ColorChannel::Red`. |
+| `state` | `&'a ColorState` | Shared editor state. Initialize with `ColorState::new(value)` and update with `set_value` from other controls. |
+| `lens` | `impl Fn(&mut S) -> &mut ColorState + 'static` | Return mutable access to this same color state. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `steppers` | `visible: bool` | Hide the buttons with `false` and keep keyboard and assistive stepping. |
+| `read_only` | `read_only: bool` | Keep the value available for inspection and prevent edits. |
+| `on_change` | `f: impl Fn(&mut S, Hsva, ColorOutcome) + 'static` | Observe the updated color and `ColorOutcome`. Save a history entry on commit. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `color-channel-field`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/colors.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/colors/editor.rs).

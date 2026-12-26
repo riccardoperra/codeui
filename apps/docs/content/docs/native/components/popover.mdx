@@ -1,0 +1,54 @@
+---
+title: Popover
+description: "Anchor an interactive panel to a trigger."
+---
+
+Use for brief controls that belong next to the opener. Set the initial focus inside. Escape or an outside press requests dismissal. The panel scales from its resolved edge, even after a layout flip.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn popover(t: &Theme, open: bool, overlays: &mut Vec<El>) -> El {
+    let trigger = t
+        .button("show", "Details")
+        .on_press(|v: &mut bool| *v = !*v)
+        .build();
+    let done = t
+        .button("done", "Done")
+        .on_press(|v: &mut bool| *v = false)
+        .build()
+        .autofocus();
+    t.popover("details", "Details", done)
+        .trigger(trigger)
+        .open(open)
+        .on_close(|v: &mut bool| *v = false)
+        .build(overlays)
+}
+```
+
+## API
+
+`Theme::popover` returns `Popover`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `content` | `El` | Rune element to place inside the surface. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `trigger` | `trigger: El` | Element that opens the panel and provides its anchor. |
+| `open` | `open: bool` | Read the current visibility from your app state. |
+| `on_close` | `f: impl Fn(&mut S) + 'static` | Clear the open flag when Rune requests dismissal. |
+| `placement` | `placement: Placement` | Set a preferred `headless::Placement`. The default is bottom center. |
+| `gap` | `gap: f32` | Distance from the anchor in logical points. |
+| `build` | `layer: &mut Vec<El>` | Return the trigger and add the floating panel to the overlay list. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `popover`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/popover.rs).

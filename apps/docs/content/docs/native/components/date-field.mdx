@@ -1,0 +1,53 @@
+---
+title: Date field
+description: "Type a date one segment at a time."
+---
+
+Left and Right change the active segment. Type digits or step with Up and Down. Choose [date picker](/docs/native/components/date-picker) when users also need a calendar.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{DateField, DateFieldState, DateValue},
+    rune::El,
+};
+
+fn date_field(t: &Theme, draft: &DateFieldState, today: DateValue) -> El {
+    let field = DateField::new(draft)
+        .key("publish")
+        .label("Publish date")
+        .today(today)
+        .min(today)
+        .on_edit(|s: &mut DateFieldState| s);
+    t.date_field(field)
+}
+```
+
+## API
+
+`Theme::date_field` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `field` | `DateField` | Build a `DateField` from the saved `DateFieldState`. Set options on this builder. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `key` | `key: impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `label: impl Into<String>` | Name announced to assistive technology. |
+| `today` | `date: DateValue` | Supply the app’s current local date. |
+| `min` | `min: DateValue` | Bound the allowed dates. |
+| `max` | `max: DateValue` | Bound the allowed dates. |
+| `locale` | `locale: &str` | Configure display order and locale conventions. |
+| `date_order` | `order: DateOrder` | Configure display order and locale conventions. |
+| `on_edit` | `f: impl for<'a> Fn(&'a mut S) -> &'a mut DateFieldState + 'static` | Return a mutable reference to the same editor in app state. |
+| `on_change` | `f: impl Fn(&mut S, Option<DateValue>) + 'static` | Observe changes to the accepted value. |
+| `on_commit` | `f: impl Fn(&mut S, Option<DateValue>) + 'static` | Handle a committed edit. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `date-field`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/fields.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/fields/date_time.rs).

@@ -1,0 +1,61 @@
+---
+title: Dropdown picker
+description: "Open a separate search field from a compact trigger."
+---
+
+Use when the closed control should show the selection. Search receives focus on open. Choosing a value or pressing Escape restores the trigger.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    collections::Combobox,
+    headless::{ComboboxOption, ComboboxState},
+    rune::El,
+};
+
+#[derive(Default)]
+struct App {
+    query: ComboboxState,
+    city: Option<String>,
+}
+
+fn dropdown_picker(t: &Theme, s: &App, overlays: &mut Vec<El>) -> El {
+    let cities = [
+        ComboboxOption::new("rome", "Rome"),
+        ComboboxOption::new("tokyo", "Tokyo"),
+    ];
+    let picker =
+        Combobox::new("city", "City", &s.query, cities, |s: &mut App| &mut s.query)
+            .current(s.city.as_deref())
+            .on_choose(|s, id, _| s.city = Some(id.to_owned()));
+    t.dropdown_picker(picker, overlays)
+}
+```
+
+## API
+
+`Theme::dropdown_picker` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `combo` | `Combobox<'_, S>` | Build `collections::Combobox` with a key, label, query state, choices and mutable state accessor. |
+| `overlays` | `&mut Vec<El>` | Append the floating layer to the list passed to `root` this frame. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `current` | `id: Option<&str>` | Single selected ID or `None`. |
+| `current_label` | `label: impl Into<String>` | Supply the display value when its ID is outside the results. |
+| `selected` | `ids: impl IntoIterator<Item = impl AsRef<str>>` | Use multiple IDs. Backspace edits a nonempty query before removing a choice. |
+| `placeholder` | `placeholder: impl Into<String>` | Hint displayed in the empty field. |
+| `on_choose` | `choose: impl Fn(&mut S, &str, &mut Tx) + 'static` | Update the chosen ID separately from the query. |
+| `on_search_change` | `change: impl Fn(&mut S, &str, &mut Tx) + 'static` | Respond to query changes. |
+| `read_only` | `read_only: bool` | Keep the value available for inspection and prevent edits. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `dropdown-picker`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/collections.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/collections/combobox/dropdown_picker.rs).

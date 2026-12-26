@@ -1,0 +1,32 @@
+---
+title: Keyboard shortcut
+description: "Show a shortcut beside its command."
+---
+
+Bind the actual shortcut in the app key handler. Display the command symbol on macOS and the matching modifier on other platforms.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn kbd(t: &Theme) -> El {
+    t.kbd(if cfg!(target_os = "macos") {
+        "⌘ K"
+    } else {
+        "Ctrl K"
+    })
+}
+```
+
+## API
+
+`Theme::kbd` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `shortcut` | `impl Into<String>` | Display string for the key combination. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `kbd`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display.rs).

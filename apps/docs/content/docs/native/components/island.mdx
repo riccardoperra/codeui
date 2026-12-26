@@ -1,0 +1,33 @@
+---
+title: Island
+description: "Group related sections on a padded outer surface."
+---
+
+Use an island as the outer container for a settings section. Use `t.group()` inside it for a compact cluster of controls.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn island(t: &Theme) -> El {
+    t.island()
+        .child(t.heading("Account"))
+        .child(t.text("Signed in"))
+}
+```
+
+## API
+
+`Theme::island` returns `El`.
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `child` | `child: El` | Add a heading, body or control to the column. |
+| `key` | `key: impl IntoMemoKey` | Give a changing section a stable identity. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `island`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/actions.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/foundation/layout.rs).

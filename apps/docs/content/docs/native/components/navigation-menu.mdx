@@ -1,0 +1,43 @@
+---
+title: Navigation menu
+description: "Combine top-level destinations with panels of related links."
+---
+
+Choose navigation for destinations. Use a [menubar](/docs/native/components/menubar) for groups of commands. Down opens the focused panel. Escape returns focus to its trigger.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, navigation::NavigationState, rune::El};
+
+fn navigation_menu(t: &Theme, nav: &NavigationState, overlays: &mut Vec<El>) -> El {
+    let home = t.link("home", "Home", "https://example.com");
+    let help = t.link("guide", "Guide", "https://example.com/guide");
+    t.navigation_menu("nav", "Main navigation")
+        .link(home, true)
+        .panel("resources", "Resources", help)
+        .build(nav, |s: &mut NavigationState| s, overlays)
+}
+```
+
+## API
+
+`Theme::navigation_menu` returns `NavigationMenu`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `link` | `link: El, current: bool` | Add a built link and a flag indicating the current destination. |
+| `panel` | `id: impl Into<String>, label: impl Into<String>, content: El` | Add a panel ID, trigger label and content. |
+| `build` | `state: &NavigationState, access: fn(&mut S) -> &mut NavigationState, overlays: &mut Vec<El>` | Pass `NavigationState`, a mutable accessor and the overlay list. |
+| `NavigationState::close` | — | Dismiss the active panel when an in-app destination changes. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `navigation-menu`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/navigation/navigation_menu.rs).

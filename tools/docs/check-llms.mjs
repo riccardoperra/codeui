@@ -37,6 +37,7 @@ if (page) {
 	check(index.status === 200 && index.type.startsWith('text/plain'), `/llms.txt is ${index.status} ${index.type}`);
 	check(/^# CodeUI kit \(@codeui\/solid \d/.test(index.body), '/llms.txt names the kit and its version');
 	check(index.body.includes('[Inkstone colour rules](/docs/design/color.md)'), '/llms.txt points to the colour rules');
+	check(index.body.includes('](/docs/native/agents.md)') && index.body.includes('](/llms-native.txt)'), '/llms.txt links to both native references');
 	const links = [...index.body.matchAll(/\]\((\/[^)]+)\)/g)].map(m => m[1]);
 	check(links.length > 60, `/llms.txt links ${links.length} files`);
 	const broken = [];
@@ -46,6 +47,17 @@ if (page) {
 	const full = await get('/llms-full.txt');
 	check(full.status === 200 && full.type.startsWith('text/plain'), `/llms-full.txt is ${full.status} ${full.type}`);
 	const titles = full.body.match(/^# .+ \(\/docs[^)]*\)$/gm) ?? [];
+	check(titles.every(t => !t.includes('(/docs/native')), 'The Solid bundle excludes native pages');
+	const native = await get('/llms-native.txt');
+	check(native.status === 200 && native.type.startsWith('text/plain'), '/llms-native.txt serves plain text');
+	const agents = await get('/docs/native/agents.md');
+	const components = [...agents.body.matchAll(/\]\((\/docs\/native\/components\/[\w-]+)\)/g)].map(m => m[1]);
+	const nativePages = [...native.body.matchAll(/^# .+ \((\/docs[^)]*)\)$/gm)].map(m => m[1]);
+	check(nativePages.every(url => url.startsWith('/docs/native')) && new Set(nativePages).size === nativePages.length, 'The native bundle contains only native pages, each once');
+	check(components.length > 0 && components.every(url => nativePages.includes(url)), 'The native bundle includes each indexed component');
+	check(native.body.includes('Theme::button') && native.body.includes('```rust') && native.body.includes('impl Into<String>'), 'Native Markdown preserves Rust examples and input types');
+	await checkPage('native/agents');
+	await checkPage('native/components/button');
 	check(titles.length === new Set(titles).size, `/llms-full.txt has ${titles.length} pages, each once`);
 	const designTitles = titles.filter(t => t.includes('(/docs/design'));
 	check(designTitles.length === 1 && designTitles[0] === '# Colour (/docs/design/color)', '/llms-full.txt includes the Inkstone colour guide');

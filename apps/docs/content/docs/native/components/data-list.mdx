@@ -1,0 +1,35 @@
+---
+title: Data list
+description: "Pair labels with values such as text, badges or links."
+---
+
+Use a data list for the properties of one object. Choose a [table](/docs/native/components/table) for comparisons across objects.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn data_list(t: &Theme) -> El {
+    t.data_list(
+        "Release",
+        [
+            ("Version".into(), t.text("1.2.0")),
+            ("State".into(), t.badge("Draft")),
+        ],
+    )
+}
+```
+
+## API
+
+`Theme::data_list` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `label` | `impl Into<String>` | Accessible name of the collection. |
+| `items` | `impl IntoIterator<Item = (String, El)>` | Ordered pairs of owned label and Rune element. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `data-list`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/data/lists.rs).

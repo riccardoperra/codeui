@@ -1,0 +1,42 @@
+---
+title: Segmented control
+description: "Switch between a few mutually exclusive modes."
+---
+
+Use when the surrounding content stays in place. Use [tabs](/docs/native/components/tabs) when each choice has an associated panel. Arrows skip disabled segments.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::SegmentedItem, rune::El};
+
+fn segmented(t: &Theme, mode: &usize) -> El {
+    t.segmented("units", "Units")
+        .item(SegmentedItem::new("px", "Pixels"))
+        .item(SegmentedItem::new("pt", "Points"))
+        .selected(*mode)
+        .on_select_tx(|s: &mut usize, index, _, _| *s = index)
+        .build()
+}
+```
+
+## API
+
+`Theme::segmented` returns `Segmented`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `item` | `item: SegmentedItem` | Append a segment with an ID and label. |
+| `selected` | `index: usize` | Selected index, starting at zero. |
+| `on_select_tx` | `f: impl Fn(&mut S, usize, &str, &mut Tx) + 'static` | Receive state, index, ID and the Rune transaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `segmented-control`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/segmented_control.rs).

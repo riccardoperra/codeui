@@ -24,6 +24,6 @@ export function homeOptions(): BaseLayoutProps {
   const base = baseOptions();
   return {
     ...base,
-    links: [{ text: 'Docs', url: '/docs' }, { text: 'Inkstone', url: '/docs/design' }, ...(base.links ?? [])],
+    links: [{ text: 'Docs', url: '/docs' }, { text: 'Native', url: '/docs/native' }, { text: 'Inkstone', url: '/docs/design' }, ...(base.links ?? [])],
   };
 }

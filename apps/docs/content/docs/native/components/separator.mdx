@@ -1,0 +1,29 @@
+---
+title: Separator
+description: "Insert a semantic or purely visual break between groups."
+---
+
+Use a decorative break between controls whose grouping is already clear. Pass `false` when the break itself helps explain the structure.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El, rune::Orientation};
+
+fn separator(t: &Theme) -> El {
+    t.separator(Orientation::Vertical, true)
+}
+```
+
+## API
+
+`Theme::separator` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `direction` | `Orientation` | Choose `Orientation::Horizontal` or `Orientation::Vertical`. |
+| `decorative` | `bool` | Hide the separator from the accessibility tree when true. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `separator`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display.rs).

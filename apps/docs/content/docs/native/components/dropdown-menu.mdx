@@ -1,0 +1,58 @@
+---
+title: Dropdown menu
+description: "Open a list of commands from a button."
+---
+
+Use a menu for actions and a [select](/docs/native/components/select) for a persistent value. Arrow keys move among enabled items. Return activates a command and Escape closes the menu.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::MenuItem, menu_config, rune::El};
+
+#[derive(Default)]
+struct App {
+    open: bool,
+    starred: bool,
+}
+
+fn menu(t: &Theme, s: &App, overlays: &mut Vec<El>) -> El {
+    let button = t
+        .button("actions", "Actions")
+        .on_press(|s: &mut App| s.open = !s.open)
+        .build();
+    let menu = menu_config("file-menu")
+        .label("File actions")
+        .open(s.open)
+        .items([MenuItem::new("star", "Star file")])
+        .on_choose(|s: &mut App, _, _| {
+            s.starred = true;
+            s.open = false;
+        })
+        .on_close(|s: &mut App| s.open = false);
+    t.menu(menu, button, overlays)
+}
+```
+
+## API
+
+`Theme::menu` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `menu` | `Menu` | Start with `menu_config(key)` for Inkstone placement and spacing. |
+| `trigger` | `El` | Element that opens the panel and provides its anchor. |
+| `overlays` | `&mut Vec<El>` | Append the floating layer to the list passed to `root` this frame. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `open` | `v: bool` | Read the current visibility from your app state. |
+| `items` | `items: impl IntoIterator<Item = MenuItem>` | Add `MenuItem` entries with stable command IDs. |
+| `on_choose` | `f: impl Fn(&mut S, usize, &str) + 'static` | Dispatch the action and update visibility. |
+| `on_close` | `f: impl Fn(&mut S) + 'static` | Clear the open flag when Rune requests dismissal. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `dropdown-menu`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/actions.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/menu.rs).

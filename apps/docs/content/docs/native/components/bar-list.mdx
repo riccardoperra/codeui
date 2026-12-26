@@ -1,0 +1,43 @@
+---
+title: Bar list
+description: "Compare named magnitudes on a shared scale."
+---
+
+Provide one numeric value per category. Keep display units consistent. Use a [segment bar](/docs/native/components/segment-bar) for portions of a whole.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, data::Datum, rune::El};
+
+fn bar_list(t: &Theme) -> El {
+    t.bar_list(
+        "Build times",
+        [
+            Datum::new("Editor", 76.).formatted("76 s"),
+            Datum::new("Docs", 42.).formatted("42 s"),
+        ],
+    )
+}
+```
+
+## API
+
+`Theme::bar_list` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `label` | `impl Into<String>` | Name of the comparison. |
+| `items` | `impl IntoIterator<Item = Datum>` | Ordered measurements, each built with `Datum::new(label, value)`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `Datum::formatted` | `value: impl Into<String>` | Override a displayed value without changing its magnitude. |
+| `Datum::leading` | `content: El` | Place an element beside the category name. |
+| `Datum::href` | `url: impl Into<String>` | Add a destination to the row. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `bar-list`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/data/lists.rs).

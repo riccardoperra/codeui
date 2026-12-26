@@ -1,0 +1,117 @@
+---
+title: State, events and overlays
+description: Connect Rune controls to application state and mount floating content once per frame.
+---
+
+## Own the value in your app
+
+A view reads `&App`. Handlers receive `&mut App` when the user makes a change. Keep editor buffers, popup state and selection IDs in that struct. Rebuilding the view should preserve a text selection, highlighted item or unfinished gesture.
+
+```rust
+use codeui_rune::{
+    Theme, root,
+    rune::{El, TextEdit},
+};
+
+#[derive(Default)]
+struct App {
+    name: TextEdit,
+    autosave: bool,
+}
+
+fn form(s: &App, t: &Theme) -> El {
+    let name = t
+        .text_field("name", "File name", &s.name)
+        .on_edit(|s: &mut App| &mut s.name)
+        .build();
+    let autosave = t
+        .switch("autosave", "Autosave", s.autosave)
+        .on_toggle(|s: &mut App| s.autosave = !s.autosave)
+        .build();
+    root(t.island().child(name).child(autosave), [])
+}
+```
+
+The `on_edit` accessor must return the same field passed to `text_field`. A toggle receives the app and changes the boolean itself. In a larger application use the actual top-level state type in every callback, including those in helper functions.
+
+## Choose a return shape
+
+| Expression | Result | What to do next |
+| --- | --- | --- |
+| `t.text("Ready")` | `El` | Add it directly as a child. |
+| `t.button("save", "Save")` | `Button` | Configure it, call `.build()`, then add the element. |
+| `t.pagination("pages", "Results", 1, 5)` | `Pagination` | The final `.on_change(...)` returns the element. |
+| `t.select(config, overlays)` | `El` | Add the trigger to the layout. The popup goes into the overlay list. |
+| `t.dialog(key, label, content)` | `Dialog` | Call `.build(overlays)`. Render the opener separately. |
+
+## Mount floating content
+
+Create one fresh `Vec<El>` for each view. Pass a mutable reference to every control that can float, then pass the finished list to `root`. Use a stable key for each live layer. Do not retain elements in the app state.
+
+```rust
+use codeui_rune::{Theme, root, rune::El};
+
+#[derive(Default)]
+struct App {
+    open: bool,
+}
+
+fn panel(s: &App, t: &Theme) -> El {
+    let mut overlays = Vec::new();
+    let trigger = t
+        .button("show", "Details")
+        .on_press(|s: &mut App| s.open = !s.open)
+        .build();
+    let close = t
+        .button("done", "Done")
+        .on_press(|s: &mut App| s.open = false)
+        .build()
+        .autofocus();
+    let button = t
+        .popover("panel", "Details", close)
+        .trigger(trigger)
+        .open(s.open)
+        .on_close(|s: &mut App| s.open = false)
+        .build(&mut overlays);
+    root(t.island().child(button), overlays)
+}
+```
+
+A popup can close through a button or an outside interaction. Update the same flag in both handlers. For modal dialogs remember the opener key and set `.focus_return(...)`.
+
+## Separate preview from commit
+
+- [Combobox](/docs/native/components/combobox) keeps the typed query and highlighted row in `ComboboxState`. Store the chosen ID separately.
+- [Slider](/docs/native/components/slider) calls `on_change` during a drag. Apply each value and save the result when the commit flag is true.
+- [Color area](/docs/native/components/color-area) reports `ColorOutcome`. Apply a canceled interaction’s restored color too. Save undo history on commit.
+- [Virtualized listbox](/docs/native/components/virtualized-listbox) accepts a shared slice of options. If you enable the version cache, change the revision whenever the IDs or order change.
+
+## Schedule hints and notifications
+
+Use `AppSpec::poll` for delayed hints and the toast queue. Evaluate every controller on each poll. Boolean `|` runs both calls even when the first reports a change.
+
+```rust
+use codeui_rune::{
+    feedback::Toaster,
+    panels::Hint,
+    rune::{AppSpec, Cx, El, Tx},
+};
+
+struct App {
+    help: Hint,
+    notices: Toaster,
+}
+
+fn spec(view: fn(&App, &mut Cx<App>) -> El) -> AppSpec<App> {
+    let init = || App {
+        help: Hint::tooltip(),
+        notices: Toaster::default(),
+    };
+    AppSpec {
+        poll: Some(|s, _, tx: &mut Tx| s.help.poll(tx) | s.notices.poll(tx)),
+        ..AppSpec::new("Editor", (640., 480.), init, view)
+    }
+}
+```
+
+See [tooltip](/docs/native/components/tooltip) and [toast](/docs/native/components/toast) for the matching render calls. Keep file reads, decoding and other blocking work outside the view and poll callbacks.

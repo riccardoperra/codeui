@@ -1,0 +1,40 @@
+---
+title: Hover card
+description: "Preview richer information about an item on hover or focus."
+---
+
+Choose a [popover](/docs/native/components/popover) for interactive content. Create the hint with `Hint::hover_card()` and call `hint.poll(tx)` from the app poll hook. Escape dismisses it. Touch density skips hover opening.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, panels::Hint, rune::El};
+
+fn hover_card(t: &Theme, hint: &Hint, trigger: El, overlays: &mut Vec<El>) -> El {
+    let hint_view = t.hover_card("hint", "Author", trigger, t.text("Ada Lovelace"));
+    hint.bind_hover_card(hint_view, t.density, |s: &mut Hint| s, overlays)
+}
+```
+
+## API
+
+`Theme::hover_card` returns `HoverCard`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name of the preview. |
+| `trigger` | `El` | Existing element with its own focus and activation behavior. |
+| `content` | `El` | Supplementary content for the floating preview. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `placement` | `placement: Placement` | Preferred side and alignment of the hint. |
+| `Hint::bind_hover_card` | `card: HoverCard, density: Density, access: fn(&mut S) -> &mut Self, overlays: &mut Vec<El>` | Wire hover, focus and dismissal to the trigger and overlay list. |
+| `Hint::reset` | — | Clear pending timers and hide the hint when another action takes over. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `hover-card`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/panels/hover_card.rs).

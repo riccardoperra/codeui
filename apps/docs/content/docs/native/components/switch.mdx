@@ -1,0 +1,39 @@
+---
+title: Switch
+description: "Turn a persistent setting on or off immediately."
+---
+
+Apply the setting as soon as the user toggles it. Keep the label constant across both states. Space toggles the focused control.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn switch(t: &Theme, active: &bool) -> El {
+    t.switch("autosave", "Autosave", *active)
+        .on_toggle(|value: &mut bool| *value = !*value)
+        .build()
+}
+```
+
+## API
+
+`Theme::switch` returns `Toggle<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `checked` | `bool` | Current boolean value. The app owns it. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+| `on_toggle` | `handler: impl IntoPressHandler<M>` | Update the value in your app when the user activates the control. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `switch`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/toggle/switch.rs).

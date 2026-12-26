@@ -1,0 +1,52 @@
+---
+title: Checkbox group
+description: "Choose several independent options under one group label."
+---
+
+Use stable IDs so reordering preserves each checked value. Each enabled checkbox has its own Tab stop. Space toggles the focused item.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::ComboboxOption, rune::El};
+
+fn checkbox_group(t: &Theme, selected: &[String]) -> El {
+    t.checkbox_group("save", "On save")
+        .options([
+            ComboboxOption::new("lint", "Lint"),
+            ComboboxOption::new("fmt", "Format"),
+        ])
+        .selected(selected)
+        .on_toggle(|s: &mut Vec<String>, id, checked, _| {
+            s.retain(|v| v != id);
+            if checked {
+                s.push(id.into());
+            }
+        })
+        .build()
+}
+```
+
+## API
+
+`Theme::checkbox_group` returns `CheckboxGroup<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `options` | `items: impl IntoIterator<Item = ComboboxOption>` | Pass option IDs and labels as `ComboboxOption` values. |
+| `selected` | `values: impl IntoIterator<Item = impl AsRef<str>>` | IDs of checked options. |
+| `orientation` | `orientation: Orientation` | Set the layout axis. |
+| `description` | `text: impl Into<String>` | Supporting text for the group. |
+| `on_toggle` | `handler: impl Fn(&mut S, &str, bool, &mut Tx) + 'static` | Receive state, ID, new checked value and transaction. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `checkbox-group`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/collections.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/collections/checkbox_group.rs).

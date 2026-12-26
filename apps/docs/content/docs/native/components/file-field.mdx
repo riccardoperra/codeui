@@ -1,0 +1,58 @@
+---
+title: File field
+description: "Choose local files with the system picker or drop them into a form."
+---
+
+Enter and Space open the system picker. Cancel keeps the previous selection. Use the same validation for drops and picks. Read accepted handles off the UI thread.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, fields::FileFieldState, rune::El};
+
+fn file_field(t: &Theme, assets: &FileFieldState) -> El {
+    t.file_field(
+        "assets",
+        "Release files",
+        assets,
+        |s: &mut FileFieldState| s,
+    )
+    .multiple(true)
+    .max_files(4)
+    .accept_extensions(&["md", "zip"])
+    .max_file_size(8_000_000)
+    .build()
+}
+```
+
+## API
+
+`Theme::file_field` returns `FileField<'a, S>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `state` | `&'a FileFieldState` | Store accepted handles, item identities and the validation message in `FileFieldState`. |
+| `access` | `fn(&mut S) -> &mut FileFieldState` | Return the matching mutable field from the app state. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `multiple` | `multiple: bool` | Allow more than one file. |
+| `max_files` | `limit: usize` | Limit the accepted count. |
+| `accept_extensions` | `extensions: &[&str]` | Check extensions without a leading dot, ignoring case. |
+| `min_file_size` | `bytes: u64` | Enforce byte limits. Unknown sizes fail a configured size check. |
+| `max_file_size` | `bytes: u64` | Enforce byte limits. Unknown sizes fail a configured size check. |
+| `dialog_options` | `options: FileDialogOptions` | Set native picker hints. |
+| `validate` | `validate: impl Fn(&FileHandle) -> Result<(), String> + 'static` | Add application checks. |
+| `render_preview` | `preview: impl Fn(&FileItem) -> El + 'a` | Use a cached preview identified by `FileItem::id()`. |
+| `on_change` | `change: impl Fn(&mut S, &mut Tx) + 'static` | Handle accepted changes and rejections separately. |
+| `on_reject` | `reject: impl Fn(&mut S, &[FileRejection], &mut Tx) + 'static` | Handle accepted changes and rejections separately. |
+| `on_dialog_error` | `error: impl Fn(&mut S, FileDialogError, &mut Tx) + 'static` | Handle an operating system error. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `file-field`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/fields.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/fields/file_field.rs).

@@ -1,0 +1,39 @@
+---
+title: Toggle button
+description: "Represent a pressed or released toolbar command."
+---
+
+Keep the name stable so the pressed state communicates whether the mode is active. For several related modes use a [toggle group](/docs/native/components/toggle-group). Space toggles the focused control.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn toggle_button(t: &Theme, active: &bool) -> El {
+    t.toggle_button("bold", "Bold", *active)
+        .on_toggle(|value: &mut bool| *value = !*value)
+        .build()
+}
+```
+
+## API
+
+`Theme::toggle_button` returns `ToggleButton<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `pressed` | `bool` | Current boolean value. The app owns it. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+| `on_toggle` | `handler: impl IntoPressHandler<M>` | Update the value in your app when the user activates the control. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `toggle-button`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/collections.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/collections/toggle_button.rs).

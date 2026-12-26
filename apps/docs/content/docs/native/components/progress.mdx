@@ -1,0 +1,29 @@
+---
+title: Progress
+description: "Report how much of a task has completed."
+---
+
+Use a fraction for known progress and `None` when the total is unknown. Use a [meter](/docs/native/components/meter) for a bounded measurement.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn progress(t: &Theme) -> El {
+    t.progress("Upload", Some(0.65))
+}
+```
+
+## API
+
+`Theme::progress` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `label` | `impl Into<String>` | Name the task. |
+| `value` | `Option<f32>` | Pass a fraction between 0 and 1. `Some(0.65)` means 65 percent. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `progress`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/feedback/loading.rs).

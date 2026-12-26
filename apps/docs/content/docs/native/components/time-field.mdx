@@ -1,0 +1,49 @@
+---
+title: Time field
+description: "Enter a local time with individually editable segments."
+---
+
+Supply a clock time such as `TimeValue::new(9, 30, 0)` to `TimeFieldState::new`. Move between segments with Left and Right. Up and Down adjust the current segment.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{TimeField, TimeFieldState},
+    rune::El,
+};
+
+fn time_field(t: &Theme, time: &TimeFieldState) -> El {
+    let field = TimeField::new(time)
+        .key("start")
+        .label("Start time")
+        .minute_step(5)
+        .on_edit(|s: &mut TimeFieldState| s);
+    t.time_field(field)
+}
+```
+
+## API
+
+`Theme::time_field` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `field` | `TimeField` | Headless time builder bound to a persistent `TimeFieldState`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `key` | `key: impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `label: impl Into<String>` | Name announced to assistive technology. |
+| `minute_step` | `step: u8` | Number of minutes per adjustment. |
+| `min` | `min: TimeValue` | Set allowed local times. |
+| `max` | `max: TimeValue` | Set allowed local times. |
+| `on_edit` | `f: impl for<'a> Fn(&'a mut S) -> &'a mut TimeFieldState + 'static` | Return a mutable reference to the same editor in app state. |
+| `on_change` | `f: impl Fn(&mut S, Option<TimeValue>) + 'static` | Receive changes to the accepted time. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `time-field`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/fields.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/fields/date_time.rs).

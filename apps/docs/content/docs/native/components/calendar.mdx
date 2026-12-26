@@ -1,0 +1,50 @@
+---
+title: Calendar
+description: "Show a persistent calendar for selecting a date or a range."
+---
+
+Arrow keys move by day or week. Return or Space chooses a date. For a two-pick range initialize `DatePickerState::new_range`. Escape cancels a pending range.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{DatePicker, DatePickerState, Weekday},
+    rune::El,
+};
+
+fn calendar(t: &Theme, dates: &DatePickerState) -> El {
+    let grid = DatePicker::new(dates)
+        .key("schedule")
+        .label("Release date")
+        .first_day_of_week(Weekday::Monday)
+        .on_edit(|s: &mut DatePickerState| s);
+    t.calendar(grid)
+}
+```
+
+## API
+
+`Theme::calendar` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `calendar` | `DatePicker` | The headless `DatePicker` grid. For the popup version use `Theme::date_picker` with a `DateField`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `key` | `key: impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `label: impl Into<String>` | Name announced to assistive technology. |
+| `first_day_of_week` | `day: Weekday` | Set the first weekday column. |
+| `year_navigation` | `show: bool` | Show or hide year controls. |
+| `min` | `min: DateValue` | Restrict the available dates. |
+| `max` | `max: DateValue` | Restrict the available dates. |
+| `on_edit` | `f: impl for<'a> Fn(&'a mut S) -> &'a mut DatePickerState + 'static` | Return a mutable reference to the same editor in app state. |
+| `on_select` | `f: impl Fn(&mut S, DateValue) + 'static` | Receive a selected date. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `calendar`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/fields.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/fields/calendar.rs).

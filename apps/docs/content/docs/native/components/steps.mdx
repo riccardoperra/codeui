@@ -1,0 +1,42 @@
+---
+title: Steps
+description: "Display an ordered sequence with selectable step panels."
+---
+
+Use for ordered stages such as a build pipeline. The app decides which steps are available. For continuous completion use [progress](/docs/native/components/progress).
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::TabItem, rune::El};
+
+fn steps(t: &Theme, current: usize) -> El {
+    t.steps("pipeline", "Pipeline", current)
+        .tab(TabItem::new("build", "Build").panel(t.text("Compiled")))
+        .tab(TabItem::new("test", "Test").panel(t.text("Checks passed")))
+        .on_select(|s: &mut usize, i, _| *s = i)
+        .build()
+}
+```
+
+## API
+
+`Theme::steps` returns `Tabs`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `current` | `usize` | Zero-based active step. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `tab` | `item: TabItem` | Append an ID, label and panel with `TabItem`. |
+| `on_select` | `f: impl Fn(&mut S, usize, &str) + 'static` | Receive the index and ID of the new selection. |
+| `build` | — | Build the tab list and selected panel. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `steps`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/data/steps.rs).

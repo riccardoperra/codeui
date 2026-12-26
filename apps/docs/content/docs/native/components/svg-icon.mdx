@@ -1,0 +1,30 @@
+---
+title: SVG icon
+description: "Draw a vector glyph from a Rune icon resource."
+---
+
+Use a standalone icon to convey information. For an actionable glyph use an [icon button](/docs/native/components/icon-button) so it has a focus target and a name.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, icons, rune::El};
+
+fn svg_icon(t: &Theme) -> El {
+    t.svg_icon(&icons::CHECK, 16., "Complete")
+}
+```
+
+## API
+
+`Theme::svg_icon` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `glyph` | `&'static Icon` | Static Rune icon, for example a value exported by `codeui_rune::icons`. |
+| `size` | `f32` | Square side length in logical points. |
+| `alt` | `impl Into<String>` | Meaning of the glyph. Use an empty string beside equivalent text. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `svg-icon`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display.rs).

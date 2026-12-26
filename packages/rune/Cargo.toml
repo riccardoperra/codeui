@@ -1,0 +1,28 @@
+[package]
+name = "codeui-rune"
+version = "0.1.0"
+edition = "2024"
+description = "Inkstone controls for native Rune applications"
+license = "MIT"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+rune = { workspace = true, features = [
+    "accessibility",
+    "embedded-fonts",
+    "icons",
+    "metal-backend",
+    "native-file-dialog",
+    "partial-damage",
+    "retained-paint",
+    "text-edit",
+    "uber-shaders",
+    "x11",
+] }
+rune-headless.workspace = true
+
+[dev-dependencies]
+rune = { workspace = true, features = ["cpu-boot", "png", "tooling"] }

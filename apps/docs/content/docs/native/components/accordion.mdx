@@ -1,0 +1,45 @@
+---
+title: Accordion
+description: "Organize multiple disclosures with keyboard navigation between headers."
+---
+
+Up, Down, Home and End skip disabled headers. Space or Return toggles the current section. Store independent flags for several open sections or a single selected ID for exclusive expansion.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn accordion(t: &Theme, flags: &[bool; 2]) -> El {
+    let files = t
+        .collapsible("files", "Files", flags[0], t.text("2 changed"))
+        .on_toggle(|s: &mut [bool; 2]| s[0] = !s[0]);
+    let tests = t
+        .collapsible("tests", "Tests", flags[1], t.text("All passed"))
+        .on_toggle(|s: &mut [bool; 2]| s[1] = !s[1]);
+    t.accordion("report", "Build report")
+        .item(files)
+        .item(tests)
+        .build()
+}
+```
+
+## API
+
+`Theme::accordion` returns `Accordion`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `item` | `item: Collapsible` | Append a `Collapsible` builder with its own stable key and toggle handler. |
+| `build` | — | Create the group and connect keyboard navigation. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `accordion`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/panels/disclosure.rs).

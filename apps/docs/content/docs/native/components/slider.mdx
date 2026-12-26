@@ -1,0 +1,44 @@
+---
+title: Slider
+description: "Adjust a single value by dragging or using the keyboard."
+---
+
+Use a slider to preview a change continuously. For precise typed input consider a [number field](/docs/native/components/number-field). Arrows change the value by the configured step.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn slider(t: &Theme, zoom: &f32) -> El {
+    t.slider("zoom", "Zoom", *zoom, 50.0..=200.0)
+        .step(5.)
+        .value_text(format!("{zoom}%"))
+        .on_change(|value: &mut f32, next, _committed| *value = next)
+        .build()
+}
+```
+
+## API
+
+`Theme::slider` returns `Slider<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `value` | `f32` | Current value from the app state. |
+| `range` | `RangeInclusive<f32>` | Inclusive lower and upper bounds. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `step` | `step: f32` | Increment for dragging and keyboard input. |
+| `value_text` | `text: impl Into<String>` | Formatted accessible value with units. |
+| `on_change` | `change: impl Fn(&mut S, f32, bool) + 'static` | Receive app state, the new value and a commit flag. Defer expensive work until the flag is true. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `slider`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/slider.rs).

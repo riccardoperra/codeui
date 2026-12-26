@@ -1,0 +1,53 @@
+---
+title: Rating
+description: "Collect a score in whole or half stars."
+---
+
+Keep a hover preview separate from the committed score. Tab enters the group once. Arrows change the score and Home or End move to the extremes.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+#[derive(Default)]
+struct Review {
+    score: f32,
+    preview: Option<f32>,
+}
+
+fn rating(t: &Theme, s: &Review) -> El {
+    t.rating("score", "Rate this theme", s.score)
+        .allow_half(true)
+        .preview(s.preview, |s: &mut Review, value| s.preview = value)
+        .on_change(|s: &mut Review, value| s.score = value)
+        .build()
+}
+```
+
+## API
+
+`Theme::rating` returns `Rating<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `value` | `f32` | Committed score. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `count` | `count: u8` | Set the number of stars. |
+| `allow_half` | `allow: bool` | Allow half-star increments. |
+| `orientation` | `orientation: Orientation` | Set the axis. |
+| `item_label` | `label: impl Fn(f32) -> String + 'static` | Customize each score’s accessible label. |
+| `preview` | `value: Option<f32>, f: impl Fn(&mut S, Option<f32>) + 'static` | Provide the temporary value and a callback to update it. |
+| `on_change` | `f: impl Fn(&mut S, f32) + 'static` | Store the selected score. |
+| `read_only` | `read_only: bool` | Keep the value available for inspection and prevent edits. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `rating`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/colors.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/colors/rating.rs).

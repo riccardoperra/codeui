@@ -1,0 +1,22 @@
+---
+title: Distribution and versions
+description: Pin a working Rust dependency and understand which changes reach desktop apps.
+---
+
+`codeui-rune` is an experimental Cargo package. Its manifest sets `publish = false`. The version in the page header comes from that manifest. It does not imply a release on crates.io.
+
+## Use a specific revision
+
+1. Follow [installation](/docs/native/installation) to pin CodeUI by Git revision. Commit the app’s `Cargo.lock`.
+2. Build the application with `cargo build --locked` in CI. The lockfile records the resolved CodeUI and Rune revisions.
+3. To upgrade, change `rev`, run `cargo check` and review the lockfile. Run your interaction tests before committing the update. Use `cargo tree -p codeui-rune` to inspect the resolved dependencies.
+
+For a local checkout, a path dependency uses the current files, including uncommitted changes. Switch back to a Git revision before distributing a project that others need to build.
+
+## Web and native versions
+
+The repository’s Changesets workflow versions and publishes the JavaScript packages. It does not update the Rust manifest or publish the crate. A new `@codeui/solid` version has no effect on a pinned Rust application. The two implementations share Inkstone design decisions and have their own APIs.
+
+## Packaging an app
+
+The crate provides controls. The application owns the executable, installer, signing and updates. Rune handles windows, keyboard input, IME, clipboard and native file dialogs. Your application decides how to read a selected file, open a URL and persist settings. Keep platform-specific integrations behind application services so the view can use the same event handlers on every platform.

@@ -1,0 +1,29 @@
+---
+title: Spinner
+description: "Signal ongoing work when completion time is unknown."
+---
+
+Use a short accessible label when the spinner stands alone. Leave it empty when nearby text already conveys the same status.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn spinner(t: &Theme) -> El {
+    t.spinner(16., "Refreshing files")
+}
+```
+
+## API
+
+`Theme::spinner` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `size` | `f32` | Square side length in logical points. |
+| `label` | `impl Into<String>` | Status announced politely. An empty label makes the spinner decorative. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `spinner`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/feedback/loading.rs).

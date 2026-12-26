@@ -1,0 +1,45 @@
+---
+title: Text area
+description: "Edit paragraphs, release notes or other multiline text."
+---
+
+Return inserts a newline. Command+Return on macOS or Ctrl+Return elsewhere submits. Tab leaves the field.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El, rune::TextEdit};
+
+fn text_area(t: &Theme, notes: &TextEdit) -> El {
+    t.text_area("notes", "Release notes", notes)
+        .on_edit(|s: &mut TextEdit| s)
+        .auto_grow(3, 10)
+        .build()
+}
+```
+
+## API
+
+`Theme::text_area` returns `TextArea<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `edit` | `&TextEdit` | Multiline editor state, including the caret and selection. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `rows` | `rows: usize` | Set a fixed viewport height in lines. The default is three. |
+| `auto_grow` | `min: usize, max: usize` | Grow between a minimum and maximum line count, then scroll. |
+| `on_edit` | `access: impl Fn(&mut S) -> &mut TextEdit + 'static` | Return a mutable reference to the same editor in app state. |
+| `on_change` | `change: impl Fn(&mut S, &mut Tx) + 'static` | React to edits. |
+| `on_submit` | `submit: impl Fn(&mut S, &mut Tx) + 'static` | Handle the submit shortcut. |
+| `read_only` | `read_only: bool` | Keep the value available for inspection and prevent edits. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `text-area`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/fields.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/fields/text_area.rs).

@@ -1,0 +1,49 @@
+---
+title: Number field
+description: "Edit a bounded numeric value with stepper buttons."
+---
+
+Use a number field for exact input. Up and Down step the value. The buttons and assistive actions follow the same range. Use `t.number_input` for the version without stepper buttons.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{NumberField, NumberFieldState},
+    rune::El,
+};
+
+fn number_field(t: &Theme, amount: &NumberFieldState) -> El {
+    let field = NumberField::new(amount)
+        .label("Rollout percentage")
+        .integer()
+        .range(0.0..=100.0)
+        .step(5.)
+        .on_edit(|s: &mut NumberFieldState| s);
+    t.number_field("rollout", field)
+}
+```
+
+## API
+
+`Theme::number_field` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `field` | `NumberField` | Configure the headless builder before passing it to the theme. Initialize the state with `NumberFieldState::new(Some(25.))`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `label` | `label: impl Into<String>` | Name announced to assistive technology. |
+| `integer` | — | Restrict entry to integers. |
+| `range` | `range: RangeInclusive<f64>` | Inclusive lower and upper bounds. |
+| `step` | `step: f64` | Amount to add or subtract on each step. |
+| `on_edit` | `f: impl for<'a> Fn(&'a mut S) -> &'a mut NumberFieldState + 'static` | Return a mutable reference to the same editor in app state. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `number-field`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/fields.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/fields/number.rs).

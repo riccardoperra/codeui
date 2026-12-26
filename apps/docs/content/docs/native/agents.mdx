@@ -1,0 +1,144 @@
+---
+title: API reference for agents
+description: Find the Rust constructor, purpose and API page for every CodeUI desktop control.
+---
+
+Use `codeui-rune` for native Rust windows. For a browser app use the [Solid reference](/docs/agents). Each component below links to a standalone example, input types, configuration and a catalog entry.
+
+## Fetch just the context you need
+
+| Path | Content |
+| --- | --- |
+| `/docs/native/agents.md` | This index of Rust entry points. |
+| `/docs/native/installation.md` | Git dependency and a complete app with a window. |
+| `/docs/native/state-and-events.md` | State, handlers, overlay mounting and polling. |
+| `/docs/native/components/button.md` | One component. Append `.md` or `.txt` to any component URL below. |
+| `/llms-native.txt` | All native guides and component pages in a single file. |
+
+## Generate a view
+
+1. Import `Theme` and `root` from `codeui_rune`. Use `codeui_rune::rune` for `El`, `Cx`, `Tx` and the runtime, and `codeui_rune::headless` for unstyled primitives. Use the [pinned dependency](/docs/native/installation).
+2. Pass `&Theme` to view helpers. Read each API table in argument order. `S` means the root app state and `'a` marks a borrow. Replace the small state types in examples with your own app type in every handler and accessor.
+3. Give controls stable keys and accessible labels. Keep selection, editing buffers and open state in the app. A builder usually ends in `.build()`. Add an `El` directly to the layout.
+4. Collect floating content into one fresh vector per frame. Finish the view with `root(content, overlays)`. Poll timed hints and notices. See [state and events](/docs/native/state-and-events).
+5. Run `cargo check` in the consuming app and verify [keyboard behavior](/docs/native/accessibility). In the CodeUI workspace, `pnpm native:docs` checks the examples against the public crate and `pnpm native:check` also runs lint and tests.
+
+## Layout and content
+
+| Component | Rust entry | Use it to |
+| --- | --- | --- |
+| [Stack](/docs/native/components/stack) | `stack` | arrange children in a row or column with Inkstone spacing |
+| [Island](/docs/native/components/island) | `Theme::island` | group related sections on a padded outer surface |
+| [Card](/docs/native/components/card) | `Theme::card` | keep a heading, related content and actions together |
+| [Text](/docs/native/components/text) | `Theme::text` | display a string using the current theme and body style |
+| [Divider](/docs/native/components/divider) | `divider` | mark a section boundary with space for a label |
+| [Separator](/docs/native/components/separator) | `Theme::separator` | insert a semantic or purely visual break between groups |
+| [Settings row](/docs/native/components/settings) | `Theme::settings_row` | pair a preference with its control and adapt the row to available space |
+| [Keyboard shortcut](/docs/native/components/kbd) | `Theme::kbd` | show a shortcut beside its command |
+| [Badge](/docs/native/components/badge) | `Theme::badge` | show a short status beside the item it describes |
+| [Avatar](/docs/native/components/avatar) | `Theme::avatar` | identify a person with a picture or initials |
+| [Image](/docs/native/components/image) | `Theme::image` | render a decoded bitmap at a chosen size |
+| [SVG icon](/docs/native/components/svg-icon) | `Theme::svg_icon` | draw a vector glyph from a Rune icon resource |
+
+## Actions and input
+
+| Component | Rust entry | Use it to |
+| --- | --- | --- |
+| [Button](/docs/native/components/button) | `Theme::button` | trigger an action with a visible label |
+| [Icon button](/docs/native/components/icon-button) | `Theme::icon_button` | give a familiar command a square, icon-only target |
+| [Checkbox](/docs/native/components/checkbox) | `Theme::checkbox` | select an independent option in a form |
+| [Switch](/docs/native/components/switch) | `Theme::switch` | turn a persistent setting on or off immediately |
+| [Toggle button](/docs/native/components/toggle-button) | `Theme::toggle_button` | represent a pressed or released toolbar command |
+| [Slider](/docs/native/components/slider) | `Theme::slider` | adjust a single value by dragging or using the keyboard |
+
+## Text, files and dates
+
+| Component | Rust entry | Use it to |
+| --- | --- | --- |
+| [Text field](/docs/native/components/text-field) | `Theme::text_field` | edit a single line of text with cursor and selection state |
+| [Text area](/docs/native/components/text-area) | `Theme::text_area` | edit paragraphs, release notes or other multiline text |
+| [Password input](/docs/native/components/password-input) | `Theme::password_input` | enter a secret with an accessible visibility toggle |
+| [OTP field](/docs/native/components/otp-field) | `Theme::otp_field` | enter a one-time code through a single editor split into visible slots |
+| [File field](/docs/native/components/file-field) | `Theme::file_field` | choose local files with the system picker or drop them into a form |
+| [Number field](/docs/native/components/number-field) | `Theme::number_field` | edit a bounded numeric value with stepper buttons |
+| [Date field](/docs/native/components/date-field) | `Theme::date_field` | type a date one segment at a time |
+| [Date picker](/docs/native/components/date-picker) | `Theme::date_picker` | edit date segments or choose a day from a floating calendar |
+| [Calendar](/docs/native/components/calendar) | `Theme::calendar` | show a persistent calendar for selecting a date or a range |
+| [Time field](/docs/native/components/time-field) | `Theme::time_field` | enter a local time with individually editable segments |
+
+## Selection and collections
+
+| Component | Rust entry | Use it to |
+| --- | --- | --- |
+| [Select](/docs/native/components/select) | `Theme::select` | choose a value from a compact list without a search field |
+| [Combobox](/docs/native/components/combobox) | `Theme::combobox` | type to filter choices while focus stays in the editor |
+| [Dropdown picker](/docs/native/components/dropdown-picker) | `Theme::dropdown_picker` | open a separate search field from a compact trigger |
+| [Search](/docs/native/components/search) | `Theme::search` | search app-provided suggestions and retain the query |
+| [Radio list](/docs/native/components/radio-list) | `Theme::radio_list` | choose one visible option from a short group |
+| [Option card](/docs/native/components/option-card) | `Theme::option_card` | render a radio choice with a preview or badge |
+| [Checkbox group](/docs/native/components/checkbox-group) | `Theme::checkbox_group` | choose several independent options under one group label |
+| [Toggle group](/docs/native/components/toggle-group) | `Theme::toggle_group` | group toggle buttons under a single keyboard entry point |
+| [Segmented control](/docs/native/components/segmented-control) | `Theme::segmented` | switch between a few mutually exclusive modes |
+| [Listbox](/docs/native/components/listbox) | `Theme::listbox` | keep a selectable list visible alongside other content |
+| [Virtualized listbox](/docs/native/components/virtualized-listbox) | `Theme::virtualized_listbox` | browse a large collection while mounting only rows near the viewport |
+| [Table](/docs/native/components/table) | `Theme::table` | display a virtualized table with column headers and optional grid navigation |
+
+## Color and rating
+
+| Component | Rust entry | Use it to |
+| --- | --- | --- |
+| [Color area](/docs/native/components/color-area) | `Theme::color_area` | adjust two color channels on a plane |
+| [Color wheel](/docs/native/components/color-wheel) | `Theme::color_wheel` | select hue on a circular track |
+| [Color slider](/docs/native/components/color-slider) | `Theme::color_slider` | adjust a single channel on a linear track |
+| [Color field](/docs/native/components/color-field) | `Theme::color_field` | edit a color as hexadecimal text |
+| [Color channel field](/docs/native/components/color-channel-field) | `Theme::color_channel_field` | edit an individual color channel numerically |
+| [Color picker](/docs/native/components/color-picker) | `Theme::color_picker` | open a complete color editor from a compact trigger |
+| [Color swatch](/docs/native/components/color-swatch) | `Theme::color_swatch` | show a named sample or turn it into a color action |
+| [Color swatch picker](/docs/native/components/color-swatch-picker) | `Theme::color_swatch_picker` | select a color from a named palette |
+| [Rating](/docs/native/components/rating) | `Theme::rating` | collect a score in whole or half stars |
+
+## Data and status
+
+| Component | Rust entry | Use it to |
+| --- | --- | --- |
+| [Statistic](/docs/native/components/statistic) | `Theme::statistic` | present a headline measurement with a unit or comparison |
+| [Meter](/docs/native/components/meter) | `Theme::meter` | show a reading within a known range, with a target or warning |
+| [Data list](/docs/native/components/data-list) | `Theme::data_list` | pair labels with values such as text, badges or links |
+| [Bar list](/docs/native/components/bar-list) | `Theme::bar_list` | compare named magnitudes on a shared scale |
+| [Segment bar](/docs/native/components/segment-bar) | `Theme::segment_bar` | show how categories contribute to one total |
+| [Tracker](/docs/native/components/tracker) | `Theme::tracker` | inspect individual results in an ordered history |
+| [Alert](/docs/native/components/alert) | `Theme::alert` | keep an important result or warning visible in the layout |
+| [Progress](/docs/native/components/progress) | `Theme::progress` | report how much of a task has completed |
+| [Spinner](/docs/native/components/spinner) | `Theme::spinner` | signal ongoing work when completion time is unknown |
+| [Skeleton](/docs/native/components/skeleton) | `Theme::skeleton` | reserve space for content while its data loads |
+| [Toast](/docs/native/components/toast) | `Theme::toast` | announce a brief result without interrupting the current task |
+
+## Navigation and menus
+
+| Component | Rust entry | Use it to |
+| --- | --- | --- |
+| [Link](/docs/native/components/link) | `Theme::link` | navigate to a URL or an application destination |
+| [Breadcrumbs](/docs/native/components/breadcrumbs) | `Theme::breadcrumbs` | show the path from an ancestor to the current location |
+| [Pagination](/docs/native/components/pagination) | `Theme::pagination` | move through numbered pages of results |
+| [Tabs](/docs/native/components/tabs) | `Theme::tabs` | switch among related panels with one visible at a time |
+| [Steps](/docs/native/components/steps) | `Theme::steps` | display an ordered sequence with selectable step panels |
+| [Navigation menu](/docs/native/components/navigation-menu) | `Theme::navigation_menu` | combine top-level destinations with panels of related links |
+| [Dropdown menu](/docs/native/components/dropdown-menu) | `Theme::menu` | open a list of commands from a button |
+| [Context menu](/docs/native/components/context-menu) | `Theme::context_menu` | offer actions for a specific item at the pointer or focused trigger |
+| [Menubar](/docs/native/components/menubar) | `Theme::menubar` | present groups of application commands in a horizontal bar |
+| [Command menu](/docs/native/components/command-menu) | `Theme::command_menu` | find and run commands by typing into a modal search field |
+
+## Panels and overlays
+
+| Component | Rust entry | Use it to |
+| --- | --- | --- |
+| [Collapsible](/docs/native/components/collapsible) | `Theme::collapsible` | reveal optional content under a single disclosure button |
+| [Accordion](/docs/native/components/accordion) | `Theme::accordion` | organize multiple disclosures with keyboard navigation between headers |
+| [Resizable](/docs/native/components/resizable) | `Theme::resizable` | allow a user to change the split between two panes |
+| [Popover](/docs/native/components/popover) | `Theme::popover` | anchor an interactive panel to a trigger |
+| [Dialog](/docs/native/components/dialog) | `Theme::dialog` | open a modal surface for a focused task |
+| [Alert dialog](/docs/native/components/alert-dialog) | `Theme::alert_dialog` | request a decision before discarding data or taking an irreversible action |
+| [Sheet](/docs/native/components/sheet) | `Theme::sheet` | present a panel from the bottom with adjustable height |
+| [Drawer](/docs/native/components/drawer) | `Theme::drawer` | slide a secondary task or detail panel in from the side |
+| [Tooltip](/docs/native/components/tooltip) | `Theme::tooltip` | describe an existing trigger on hover or keyboard focus |
+| [Hover card](/docs/native/components/hover-card) | `Theme::hover_card` | preview richer information about an item on hover or focus |

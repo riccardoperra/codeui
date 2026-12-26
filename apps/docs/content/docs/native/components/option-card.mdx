@@ -1,0 +1,42 @@
+---
+title: Option card
+description: "Render a radio choice with a preview or badge."
+---
+
+Use inside `t.option_card_group`. The group owns focus and selection. Its item renderer receives the current radio state. Avoid adding another interactive control inside the preview.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::RadioItem, rune::El};
+
+fn option_card(t: &Theme, selected: &usize) -> El {
+    let theme = *t;
+    t.option_card_group("layout", "Layout")
+        .items([
+            RadioItem::new("one", "Single"),
+            RadioItem::new("two", "Split"),
+        ])
+        .selected(*selected)
+        .render_item(move |item| {
+            let badge = (item.index == 0).then(|| theme.badge("Default"));
+            theme.option_card(item, None, badge)
+        })
+        .on_select(|s: &mut usize, i, _| *s = i)
+        .build()
+}
+```
+
+## API
+
+`Theme::option_card` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `state` | `RadioItemState<'_>` | Use the item supplied by the radio group renderer. |
+| `preview` | `Option<El>` | Optional illustration or layout sample. |
+| `badge` | `Option<El>` | Optional status element, such as a recommendation. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `option-card`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/collections.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/collections/option_card.rs).
