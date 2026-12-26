@@ -1,0 +1,69 @@
+---
+title: Table
+description: "Display a virtualized table with column headers and optional grid navigation."
+---
+
+Use for comparable values across rows. The example displays a read-only table. Bind `interactive` for keyboard cell navigation. Perform sorting in the app and preserve row identity.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{TableColumnSpec, TableState},
+    rune::El,
+};
+
+#[derive(Default)]
+struct Report {
+    rows: Vec<(String, u32)>,
+    table: TableState,
+}
+
+fn table(t: &Theme, s: &Report) -> El {
+    t.table("jobs", "Build jobs", s.rows.len())
+        .columns([
+            TableColumnSpec::new("job", "Job"),
+            TableColumnSpec::new("time", "Time"),
+        ])
+        .visible_rows(6)
+        .cells(&s.table, |s: &Report, row, column| {
+            let (name, seconds) = &s.rows[row];
+            if column == "job" {
+                name.clone()
+            } else {
+                format!("{seconds} s")
+            }
+        })
+}
+```
+
+## API
+
+`Theme::table` returns `Table`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `count` | `usize` | Total row count, including offscreen rows. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `columns` | `columns: impl IntoIterator<Item = TableColumnSpec>` | Ordered column IDs, headings and sizing options. |
+| `caption` | `caption: impl Into<String>` | Explain the data in a visible caption. |
+| `visible_rows` | `count: usize` | Set the fixed-height viewport in rows. |
+| `striped` | `striped: bool` | Alternate row backgrounds. |
+| `row_id` | `id: impl for<'a> Fn(&'a S, usize) -> Cow<'a, str> + 'static` | Provide a stable identifier when the order changes. |
+| `version` | `version: u64` | Invalidate the row cache when IDs or ordering change. |
+| `interactive` | `get: impl Fn(&S) -> &TableState + 'static, set: impl Fn(&mut S) -> &mut TableState + 'static` | Bind immutable and mutable accessors to `TableState`. |
+| `on_sort` | `sort: impl Fn(&mut S, &str, Option<SortDir>, &mut Tx) + 'static` | Handle column sorting and cell selection. |
+| `on_cell_select` | `select: impl Fn(&mut S, CellCoord, &mut Tx) + 'static` | Handle column sorting and cell selection. |
+| `cells` | `snapshot: &TableState, value: impl Fn(&S, usize, &str) -> String + 'static` | Finish with text or custom element renderers. Both receive a state snapshot. |
+| `render_cells` | `snapshot: &TableState, render: impl Fn(&S, TableRowRenderState<'_>, &TableColumnSpec) -> El + 'static` | Finish with text or custom element renderers. Both receive a state snapshot. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `table`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/collections.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/collections/table.rs).

@@ -1,0 +1,50 @@
+---
+title: Color slider
+description: "Adjust a single channel on a linear track."
+---
+
+Arrows and Page Up or Page Down step the channel. Home and End reach its limits. A vertical track increases upward. Apply every preview, including the restored value on Escape. Persist only on `ColorOutcome::Commit`.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    colors::{ColorChannel, ColorState},
+    rune::El,
+};
+
+fn color_slider(t: &Theme, color: &ColorState) -> El {
+    t.color_slider(
+        "color-slider",
+        "Opacity",
+        color.value(),
+        ColorChannel::Alpha,
+    )
+    .on_change(|s: &mut ColorState, value, _outcome| s.set_value(value))
+    .build()
+}
+```
+
+## API
+
+`Theme::color_slider` returns `ColorSlider<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `value` | `Hsva` | Current hue, saturation, brightness and alpha from `ColorState::value()`. |
+| `channel` | `ColorChannel` | The channel to adjust, such as `ColorChannel::Alpha`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `orientation` | `orientation: Orientation` | Use a horizontal or vertical axis. |
+| `on_change` | `f: impl Fn(&mut S, Hsva, ColorOutcome) + 'static` | Receive app state, the proposed `Hsva` and the interaction outcome. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `color-slider`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/colors.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/colors/tracks.rs).

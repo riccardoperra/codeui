@@ -1,0 +1,57 @@
+---
+title: Drawer
+description: "Slide a secondary task or detail panel in from the side."
+---
+
+Pass the available window width so the panel can fit. Users can drag to dismiss, press Escape or use the close button. Keep a visible close action for people who cannot drag.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::DrawerState, rune::El};
+
+fn drawer(t: &Theme, state: &DrawerState, width: f32, overlays: &mut Vec<El>) -> El {
+    let close = t
+        .button("done", "Done")
+        .on_press(|s: &mut DrawerState| drop(s.close()))
+        .build()
+        .autofocus();
+    t.drawer(
+        "details",
+        "Details",
+        width,
+        state,
+        |s: &mut DrawerState| s,
+        close,
+    )
+    .focus_return("show")
+    .build(overlays);
+    t.button("show", "Show details")
+        .on_press(|s: &mut DrawerState| drop(s.open()))
+        .build()
+}
+```
+
+## API
+
+`Theme::drawer` returns `Dialog`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `width` | `f32` | Window width in logical points. The state configuration computes panel width. |
+| `state` | `&DrawerState` | Keep the same `DrawerState` across frames to preserve gesture state. |
+| `access` | `fn(&mut S) -> &mut DrawerState` | Return the matching mutable field from the app state. |
+| `content` | `El` | Rune element to place inside the surface. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `focus_return` | `trigger_key: impl Into<String>` | Key of the opener to focus after dismissal. |
+| `build` | `layer: &mut Vec<El>` | Append the modal layer to `overlays`. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `drawer`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/panels/sliding.rs).

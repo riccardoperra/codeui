@@ -1,0 +1,57 @@
+---
+title: Menubar
+description: "Present groups of application commands in a horizontal bar."
+---
+
+Left and Right move between enabled sections. Up and Down open a menu. This renders inside the app window. Use a platform integration for the system menu bar.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::MenuItem,
+    navigation::{MenuSection, MenubarState},
+    rune::El,
+};
+
+#[derive(Default)]
+struct App {
+    bar: MenubarState,
+    documents: usize,
+}
+
+fn menubar(t: &Theme, s: &App, overlays: &mut Vec<El>) -> El {
+    let file = MenuSection::new("file", "File", [MenuItem::new("new", "New")]);
+    t.menubar("commands", "Commands").section(file).build(
+        &s.bar,
+        |s: &mut App| &mut s.bar,
+        |s, section, id| {
+            if (section, id) == ("file", "new") {
+                s.documents += 1;
+            }
+        },
+        overlays,
+    )
+}
+```
+
+## API
+
+`Theme::menubar` returns `Menubar`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `section` | `section: MenuSection` | Add a `MenuSection` with its ID, visible label and menu items. |
+| `build` | `state: &MenubarState, access: fn(&mut S) -> &mut MenubarState, choose: impl Fn(&mut S, &str, &str) + 'static, overlays: &mut Vec<El>` | Bind `MenubarState`, an accessor, a callback receiving section and item IDs, and the overlay list. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `menubar`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/navigation/menubar.rs).

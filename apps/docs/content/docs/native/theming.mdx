@@ -1,0 +1,44 @@
+---
+title: Theme and density
+description: Choose an Inkstone palette, size controls for the input device and respect motion preferences.
+---
+
+Create a `Theme` for the current appearance and pass it through the view. Use `cx.system_dark()` when the app follows system settings. `Theme::light()` and `Theme::dark()` select the default Inkstone pair.
+
+```rust
+use codeui_rune::{Density, Scheme, Theme, rune::El};
+
+fn summary(dark: bool) -> El {
+    let palette = if dark {
+        Scheme::IrisDark
+    } else {
+        Scheme::IrisLight
+    };
+    let t = Theme::new(palette).with_density(Density::Compact);
+    t.island()
+        .child(t.heading("Workspace"))
+        .child(t.text("Three files changed"))
+        .child(t.description("Last saved a minute ago"))
+}
+```
+
+| Palette | Light | Dark |
+| --- | --- | --- |
+| Inkstone | `Scheme::InkstoneLight` | `Scheme::InkstoneDark` |
+| Iris | `Scheme::IrisLight` | `Scheme::IrisDark` |
+| Opal | `Scheme::OpalLight` | `Scheme::OpalDark` |
+| Obsidian | — | `Scheme::ObsidianDark` |
+
+## Choose a density
+
+- `Density::Comfortable` is the default for desktop forms.
+- `Density::Compact` reduces spacing and control height for dense tools.
+- `Density::Touch` preserves large targets and suppresses hover feedback. Provide a visible way to reach each action.
+
+Use [stack](/docs/native/components/stack) for a row or column and [island](/docs/native/components/island) for a padded surface. For custom layouts, import spacing constants from `codeui_rune::tokens` and use `t.control_height()` to align adjacent controls. The [Inkstone guide](/docs/design) explains the roles behind the generated tokens.
+
+## Motion
+
+`root` keeps ordinary layout changes immediate. Controls opt into motion for specific changes. Press feedback takes 120 ms, small popups open in 160 ms and dialogs in 200 ms. An anchored popup scales from 0.96 at its resolved edge. When placement flips above the trigger, the origin follows that edge.
+
+Keep keyboard movement immediate. Use `tx.instant()` for shortcuts outside the view’s key handlers. Rune handles reduced motion for the built-in tracks. When switching schemes, `t.mix_colors(&target, amount)` blends the palette without moving the layout.

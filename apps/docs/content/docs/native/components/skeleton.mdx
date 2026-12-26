@@ -1,0 +1,28 @@
+---
+title: Skeleton
+description: "Reserve space for content while its data loads."
+---
+
+Match the expected content height to reduce layout shift. Skeletons are decorative. Expose a busy state on the containing region and replace the placeholder once the data arrives.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn skeleton(t: &Theme) -> El {
+    t.skeleton(36.)
+}
+```
+
+## API
+
+`Theme::skeleton` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `height` | `f32` | Placeholder height in logical points. The placeholder fills the available width. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `skeleton`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/feedback/loading.rs).

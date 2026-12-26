@@ -1,0 +1,57 @@
+---
+title: Virtualized listbox
+description: "Browse a large collection while mounting only rows near the viewport."
+---
+
+Keep a shared slice of options and a separate focus state for each list. Arrow keys, typeahead and End can reach rows outside the mounted window. Keep custom content within one control height.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme, collections::VirtualizedListboxState, headless::ComboboxOption, rune::El,
+};
+
+struct Log {
+    rows: std::rc::Rc<[ComboboxOption]>,
+    focus: VirtualizedListboxState,
+    selected: Option<String>,
+}
+
+fn virtualized_listbox(t: &Theme, s: &Log) -> El {
+    t.virtualized_listbox("log", "Events", &s.focus, s.rows.clone(), |s: &mut Log| {
+        &mut s.focus
+    })
+    .visible_rows(8)
+    .overscan(4)
+    .current(s.selected.as_deref())
+    .on_choose(|s, id, _| s.selected = Some(id.to_owned()))
+    .build()
+}
+```
+
+## API
+
+`Theme::virtualized_listbox` returns `VirtualizedListbox<S>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `state` | `&VirtualizedListboxState` | The active row, independent of the committed choice. |
+| `options` | `impl Into<Rc<[ComboboxOption]>>` | Pass a shared slice to avoid rebuilding a large data set every frame. |
+| `access` | `fn(&mut S) -> &mut VirtualizedListboxState` | Return the matching mutable field from the app state. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `current` | `id: Option<&str>` | Committed ID or `None`. |
+| `visible_rows` | `count: usize` | Height of the viewport in rows. |
+| `overscan` | `rows: usize` | Extra rows mounted outside the viewport. |
+| `version` | `version: u64` | Enable the row-key cache. Increment when IDs or order change, including sorting and filtering. Omit if unsure. |
+| `on_choose` | `choose: impl Fn(&mut S, &str, &mut Tx) + 'static` | Store the chosen ID. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `virtualized-listbox`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/collections.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/collections/virtualized_listbox.rs).

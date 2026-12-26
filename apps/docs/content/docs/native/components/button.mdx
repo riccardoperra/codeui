@@ -1,0 +1,42 @@
+---
+title: Button
+description: "Trigger an action with a visible label."
+---
+
+Use a button for commands such as saving a draft. Use a [link](/docs/native/components/link) to navigate to a URL. Enter and Space activate a focused button.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn button(t: &Theme) -> El {
+    t.button("save", "Save")
+        .primary()
+        .on_press(|saved: &mut bool| *saved = true)
+        .build()
+}
+```
+
+## API
+
+`Theme::button` returns `Button<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Visible text and accessible name. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `primary` | — | Apply the brand fill to the main action. |
+| `destructive` | — | Mark an action that discards data. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+| `on_press` | `handler: impl IntoPressHandler<M>` | Handle pointer, keyboard and accessibility activation. |
+| `build` | — | Finish the builder and return an `El`. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `button`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/button.rs).

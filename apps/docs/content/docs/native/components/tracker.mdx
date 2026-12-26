@@ -1,0 +1,52 @@
+---
+title: Tracker
+description: "Inspect individual results in an ordered history."
+---
+
+Provide a summary and a descriptive label for each mark. Arrows, Home and End inspect results, and Escape restores the summary. Assistive increment and decrement move between marks.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    data::{Check, CheckState},
+    rune::El,
+};
+
+fn tracker(t: &Theme, selected: Option<usize>) -> El {
+    t.tracker(
+        "ci",
+        "Test history",
+        "1 of 2 passed",
+        [
+            Check::new(CheckState::Ok, "Monday passed"),
+            Check::new(CheckState::Failed, "Tuesday failed"),
+        ],
+    )
+    .inspected(selected)
+    .on_inspect(|s: &mut Option<usize>, index| *s = index)
+}
+```
+
+## API
+
+`Theme::tracker` returns `Tracker`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `summary` | `impl Into<String>` | Text shown when no mark is inspected. |
+| `items` | `impl IntoIterator<Item = Check>` | Chronological checks. Include a time and result in each label. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `inspected` | `index: Option<usize>` | Zero-based active index or `None`. |
+| `on_inspect` | `change: impl Fn(&mut S, Option<usize>) + Copy + 'static` | Receive an optional index and finish the control. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `tracker`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/data/tracker.rs).

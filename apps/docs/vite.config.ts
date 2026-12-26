@@ -9,7 +9,7 @@ import { remarkKit } from './src/lib/remark-kit.ts';
 import { docsUrls, staticFiles } from './scripts/docs-urls.mjs';
 
 // Crawling from `/` finds the HTML pages. The Markdown routes are not linked as `<a>`, so they are listed.
-const prerenderPages = ['/', '/examples', '/llms.txt', '/llms-full.txt', ...docsUrls().flatMap((url) => staticFiles(url).filter((f) => !f.endsWith('.html')))];
+const prerenderPages = ['/', '/examples', '/llms.txt', '/llms-full.txt', '/llms-native.txt', ...docsUrls().flatMap((url) => staticFiles(url).filter((f) => !f.endsWith('.html')))];
 
 /**
  * `/examples/<slug>/` is a static page from `public/examples`. Every host serves a folder's

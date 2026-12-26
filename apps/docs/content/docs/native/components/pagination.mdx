@@ -1,0 +1,40 @@
+---
+title: Pagination
+description: "Move through numbered pages of results."
+---
+
+Page numbers start at one. Empty results show no page buttons. Update the query and the current page together when the user makes a choice.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn pagination(t: &Theme, page: usize, total: usize) -> El {
+    t.pagination("results", "Search pages", page, total)
+        .on_change(|current: &mut usize, next| *current = next)
+}
+```
+
+## API
+
+`Theme::pagination` returns `Pagination`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `page` | `usize` | Current one-based page number. It is clamped to the available range. |
+| `total` | `usize` | Number of pages, independent of the number of records. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `compact` | `compact: bool` | Limit the visible page numbers. Enabled at touch density by default. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+| `on_change` | `choose: impl Fn(&mut S, usize) + Copy + 'static` | Store the requested one-based page and finish the control. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `pagination`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/navigation/pagination.rs).

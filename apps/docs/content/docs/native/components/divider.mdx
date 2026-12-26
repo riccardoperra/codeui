@@ -1,0 +1,34 @@
+---
+title: Divider
+description: "Mark a section boundary with space for a label."
+---
+
+A divider exposes a separator role. For spacing that a screen reader should skip, use a decorative [separator](/docs/native/components/separator).
+
+## Example
+
+```rust
+use codeui_rune::{Theme, divider, rune::El, rune::Orientation};
+
+fn layout(t: &Theme) -> El {
+    divider(Orientation::Horizontal).child(t.description("Earlier"))
+}
+```
+
+## API
+
+`divider` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `direction` | `Orientation` | Choose `Orientation::Horizontal` or `Orientation::Vertical`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `child` | `child: El` | Optionally place a label in the break. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `divider`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/foundation/layout.rs).

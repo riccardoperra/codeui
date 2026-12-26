@@ -1,0 +1,45 @@
+---
+title: OTP field
+description: "Enter a one-time code through a single editor split into visible slots."
+---
+
+Give the whole code one Tab stop. Pasting a complete code replaces an incomplete draft. Use a string to retain leading zeroes.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El, rune::TextEdit};
+
+fn otp_field(t: &Theme, code: &TextEdit) -> El {
+    t.otp_field("code", "Verification code", code, 6, |s: &mut TextEdit| s)
+        .group_size(3)
+        .build()
+}
+```
+
+## API
+
+`Theme::otp_field` returns `OtpField<'a, S>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `edit` | `&'a TextEdit` | One editor shared by all slots. |
+| `length` | `u8` | Number of characters. Values below one become one. |
+| `access` | `fn(&mut S) -> &mut TextEdit` | Return the matching mutable field from the app state. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `group_size` | `size: u8` | Insert a visual separation after each group. |
+| `accepts` | `mode: InputMode, accepts: fn(char) -> bool` | Override the ASCII digit filter and input mode. |
+| `on_change` | `change: impl Fn(&mut S, &mut Tx) + 'static` | Observe the edited code. |
+| `on_complete` | `complete: impl Fn(&mut S, &mut Tx) + 'static` | Handle a filled code. The app verifies it. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+| `read_only` | `read_only: bool` | Keep the value available for inspection and prevent edits. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `otp-field`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/fields.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/fields/otp_field.rs).

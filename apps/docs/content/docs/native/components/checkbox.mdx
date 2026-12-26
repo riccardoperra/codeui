@@ -1,0 +1,39 @@
+---
+title: Checkbox
+description: "Select an independent option in a form."
+---
+
+Use a checkbox for a choice that can be reviewed before submission. For several related options use a [checkbox group](/docs/native/components/checkbox-group). Space toggles the focused control.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn checkbox(t: &Theme, active: &bool) -> El {
+    t.checkbox("tests", "Include tests", *active)
+        .on_toggle(|value: &mut bool| *value = !*value)
+        .build()
+}
+```
+
+## API
+
+`Theme::checkbox` returns `Toggle<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `checked` | `bool` | Current boolean value. The app owns it. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+| `on_toggle` | `handler: impl IntoPressHandler<M>` | Update the value in your app when the user activates the control. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `checkbox`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/toggle/checkbox.rs).

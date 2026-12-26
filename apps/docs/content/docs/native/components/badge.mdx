@@ -1,0 +1,28 @@
+---
+title: Badge
+description: "Show a short status beside the item it describes."
+---
+
+Use a concise word such as Draft or Private. Use an [alert](/docs/native/components/alert) for a message that needs an explanation.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn badge(t: &Theme) -> El {
+    t.badge("Draft")
+}
+```
+
+## API
+
+`Theme::badge` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `label` | `impl Into<String>` | Short visible status. The badge has no press handler. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `badge`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display.rs).

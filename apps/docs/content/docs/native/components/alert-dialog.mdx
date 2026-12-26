@@ -1,0 +1,69 @@
+---
+title: Alert dialog
+description: "Request a decision before discarding data or taking an irreversible action."
+---
+
+Outside presses leave the prompt open. Escape cancels. Put initial focus on the least destructive action. Keep the actual destructive operation in the confirmation callback.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El, rune::col};
+
+#[derive(Default)]
+struct App {
+    open: bool,
+    confirmed: bool,
+}
+
+fn alert_dialog(t: &Theme, s: &App, overlays: &mut Vec<El>) -> El {
+    let cancel = t
+        .button("cancel", "Cancel")
+        .on_press(|s: &mut App| s.open = false)
+        .build()
+        .autofocus();
+    let confirm = t
+        .button("confirm", "Discard")
+        .destructive()
+        .on_press(|s: &mut App| {
+            s.confirmed = true;
+            s.open = false;
+        })
+        .build();
+    let body = col()
+        .child(t.heading("Discard changes?"))
+        .child(cancel)
+        .child(confirm);
+    t.alert_dialog("prompt", "Discard changes?", body)
+        .open(s.open)
+        .focus_return("show")
+        .on_close(|s: &mut App| s.open = false)
+        .build(overlays);
+    t.button("show", "Discard changes")
+        .on_press(|s: &mut App| s.open = true)
+        .build()
+}
+```
+
+## API
+
+`Theme::alert_dialog` returns `Dialog`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name of the dialog, normally the visible title. |
+| `content` | `El` | Rune element to place inside the surface. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `open` | `open: bool` | Read the current visibility from your app state. |
+| `focus_return` | `trigger_key: impl Into<String>` | Key of the opener to focus after dismissal. |
+| `on_close` | `f: impl Fn(&mut S) + 'static` | Clear the open flag when Rune requests dismissal. |
+| `build` | `layer: &mut Vec<El>` | Push the dialog into the frame’s overlays. Return the opener in the ordinary layout. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `alert-dialog`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/dialog.rs).

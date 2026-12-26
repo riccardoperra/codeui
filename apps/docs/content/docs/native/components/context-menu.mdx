@@ -1,0 +1,55 @@
+---
+title: Context menu
+description: "Offer actions for a specific item at the pointer or focused trigger."
+---
+
+Right-click or press Shift+F10 on the focused trigger. Provide an ordinary button or menu for important actions as well. Escape dismisses the menu.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::MenuItem, navigation::ContextMenuState, rune::El};
+
+#[derive(Default)]
+struct App {
+    menu: ContextMenuState,
+    open: bool,
+}
+
+fn context_menu(t: &Theme, s: &App, overlays: &mut Vec<El>) -> El {
+    let trigger = t
+        .button("file", "README.md")
+        .on_press(|s: &mut App| s.open = true)
+        .build();
+    t.context_menu("file-context", "File actions", trigger)
+        .item(MenuItem::new("open", "Open"))
+        .build(
+            &s.menu,
+            |s: &mut App| &mut s.menu,
+            |s, _| s.open = true,
+            overlays,
+        )
+}
+```
+
+## API
+
+`Theme::context_menu` returns `ContextMenu`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `trigger` | `El` | Focusable element whose primary action must stay available. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `item` | `item: MenuItem` | Add one or several `MenuItem` commands. |
+| `items` | `items: impl IntoIterator<Item = MenuItem>` | Add one or several `MenuItem` commands. |
+| `build` | `state: &ContextMenuState, access: fn(&mut S) -> &mut ContextMenuState, choose: impl Fn(&mut S, &str) + 'static, overlays: &mut Vec<El>` | Pass a `ContextMenuState`, mutable accessor, command callback and overlays. The callback receives the item ID. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `context-menu`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/navigation/context_menu.rs).

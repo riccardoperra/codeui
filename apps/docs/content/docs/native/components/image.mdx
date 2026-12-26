@@ -1,0 +1,40 @@
+---
+title: Image
+description: "Render a decoded bitmap at a chosen size."
+---
+
+Decode and cache images in the app. Reuse the same pixels across frames. Supply an alternative that describes the information the image conveys.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    rune::El,
+    rune::{Pixels, SurfaceFit},
+};
+
+fn image(t: &Theme, logo: &Pixels) -> El {
+    t.image(logo, "Acme", SurfaceFit::Fit).size(48., 48.)
+}
+```
+
+## API
+
+`Theme::image` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `pixels` | `&Pixels` | Borrow the image data. Fetching and decoding belong to the app. |
+| `alt` | `impl Into<String>` | Text alternative. Use an empty string for decoration. |
+| `fit` | `SurfaceFit` | Set how the source fits the destination rectangle. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `size` | `w: f32, h: f32` | Set the width and height in logical points. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `image`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display.rs).

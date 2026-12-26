@@ -4,6 +4,8 @@ Build a Rust desktop app with [Inkstone](../kit/DESIGN.md) controls. [Rune](http
 
 ## Explore the catalog
 
+Start with the [Native guides](../../apps/docs/content/docs/native/index.mdx) in Fumadocs. The [API reference for agents](../../apps/docs/content/docs/native/agents.mdx) lists each constructor and its purpose. The docs site serves the index at `/docs/native/agents.md` and the complete native reference at `/llms-native.txt`.
+
 The [component index](docs/components.md) maps all 80 public ready components in `@codeui/solid` to Rust constructors, examples and tests. The native API uses Rust types and Rune state machines. It covers the component families. Compound parts, CSS classes, DOM events and browser form submission belong to the web API.
 
 With [rustup](https://rustup.rs/) and your platform's native build tools installed, run this from the repository root.
@@ -139,6 +141,8 @@ After changing Inkstone, run `pnpm --filter @codeui/inkstone build` and `pnpm na
 3. Keep single-use helpers next to their component. [`src/parts/`](src/parts/) holds shared rendering such as floating surfaces. [`src/foundation/`](src/foundation/) holds theme, layout, typography, motion and generated tokens. Keep app-specific behavior in [`examples/gallery/`](examples/gallery/).
 4. Register a matching module in [`tests/runtime/main.rs`](tests/runtime/main.rs) and test the public API through Rune. Include disabled controls, keyboard focus, accessible names, and density where applicable.
 5. Add an interactive example in [`examples/catalog/`](examples/catalog/). For a Solid entry, map its subpath to the page and a stable, visible key in [`coverage.mjs`](scripts/coverage.mjs). Run `pnpm native:coverage` and commit the generated index and search data. The catalog tests search each subpath and check that its example is on screen.
+
+6. Add a reference page under `apps/docs/content/docs/native/components`, register it in the sidebar and update the agent index. Run `pnpm native:docs` to type-check the Rust examples against the public crate.
 
 ## Test without a window
 

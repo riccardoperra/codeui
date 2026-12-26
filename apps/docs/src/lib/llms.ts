@@ -43,7 +43,7 @@ function section(nodes: Node[], depth: number, links: IndexLinks): string[] {
 function roots(tree: Root) {
 	const folders = tree.children.filter(n => n.type === 'folder');
 	const isDesign = (n: Node) => n.type === 'folder' && n.$id?.includes('design');
-	return { kitRoot: folders.find(n => !isDesign(n)), designRoot: folders.find(isDesign) };
+	return { kitRoot: folders.find(n => n.$id?.includes('(kit)')), designRoot: folders.find(isDesign) };
 }
 
 export function kitIndex(links: IndexLinks = siteLinks) {
@@ -87,6 +87,26 @@ export async function kitFull() {
 	const content = [...pages.map(node => source.getNodePage(node)), colourGuide];
 	const rendered = await Promise.all(content.filter(page => page !== undefined).map(page => docsLlms.page(page)));
 	return rendered.join('\n\n');
+}
+
+// Keep the npm package export and the Solid bundle independent of the Rust site.
+export function siteIndex() {
+	return kitIndex() + [
+		'',
+		'## Native desktop (Rust)',
+		'',
+		'- [CodeUI for Rune](/docs/native.md)',
+		'- [Native component index for agents](/docs/native/agents.md)',
+		'- [All native guides and components](/llms-native.txt)',
+		'',
+	].join('\n');
+}
+
+export async function nativeFull() {
+	const pages = source.getPages()
+		.filter(page => page.slugs[0] === 'native')
+		.sort((a, b) => a.url.localeCompare(b.url, 'en'));
+	return (await Promise.all(pages.map(page => docsLlms.page(page)))).join('\n\n');
 }
 
 export const text = (body: string, type = 'text/plain') =>

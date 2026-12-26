@@ -1,0 +1,40 @@
+---
+title: Color wheel
+description: "Select hue on a circular track."
+---
+
+Red starts at three o’clock. Arrows wrap around zero degrees. Use a [color area](/docs/native/components/color-area) alongside the wheel to adjust saturation and brightness. Apply every preview, including the restored value on Escape. Persist only on `ColorOutcome::Commit`.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, colors::ColorState, rune::El};
+
+fn color_wheel(t: &Theme, color: &ColorState) -> El {
+    t.color_wheel("color-wheel", "Hue", color.value())
+        .on_change(|s: &mut ColorState, value, _outcome| s.set_value(value))
+        .build()
+}
+```
+
+## API
+
+`Theme::color_wheel` returns `ColorWheel<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `value` | `Hsva` | Current hue, saturation, brightness and alpha from `ColorState::value()`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `diameter` | `diameter: f32` | Set the outer diameter in points. |
+| `on_change` | `f: impl Fn(&mut S, Hsva, ColorOutcome) + 'static` | Receive app state, the proposed `Hsva` and the interaction outcome. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `color-wheel`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/colors.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/colors/tracks.rs).

@@ -1,0 +1,35 @@
+---
+title: CodeUI for Rune
+description: Build a native desktop app in Rust with Inkstone components for macOS, Windows and Linux.
+---
+
+`codeui-rune` gives a Rune app the same design language as [CodeUI for Solid](/docs). Rune renders the window, handles input and connects the accessibility tree to the operating system. The app runs without a browser or JavaScript runtime.
+
+Start with [installation and a working counter](/docs/native/installation), or open the [component reference](/docs/native/agents) for the full list of constructors. The crate is experimental. Pin the version you use and check the API against that revision.
+
+## Choose a control
+
+| Task | Start with | When the requirement changes |
+| --- | --- | --- |
+| Run a command | [Button](/docs/native/components/button) | [Dropdown menu](/docs/native/components/dropdown-menu) groups actions. [Command menu](/docs/native/components/command-menu) searches them. |
+| Edit a preference | [Switch](/docs/native/components/switch) applies a setting immediately. | Use a [checkbox](/docs/native/components/checkbox) for a draft that needs submission. |
+| Choose a value | [Select](/docs/native/components/select) keeps the form compact. | [Combobox](/docs/native/components/combobox) filters in place. [Dropdown picker](/docs/native/components/dropdown-picker) moves search into a panel. |
+| Enter a date | [Date field](/docs/native/components/date-field) handles digits. | [Date picker](/docs/native/components/date-picker) adds a popup. [Calendar](/docs/native/components/calendar) stays visible. |
+| Show many records | [Virtualized listbox](/docs/native/components/virtualized-listbox) mounts a window of rows. | [Table](/docs/native/components/table) adds column headers and grid navigation. |
+| Explain an action | [Tooltip](/docs/native/components/tooltip) adds a short hint. | [Popover](/docs/native/components/popover) holds interactive controls. [Dialog](/docs/native/components/dialog) captures focus. |
+| Report a result | [Toast](/docs/native/components/toast) announces a transient message. | [Alert](/docs/native/components/alert) stays visible. [Alert dialog](/docs/native/components/alert-dialog) requires a response. |
+
+## How to read the examples
+
+A component page shows a small Rust function you can call from a view. `t` is the current `Theme`. A builder configures the control, and `.build()` usually finishes it. Some functions already return an `El`. The API table names the inputs in call order. The options table covers common builder methods and events.
+
+The examples use the smallest possible app state. If an example takes `&mut bool` but your app stores a struct, change the handler to accept `&mut App` and update its field. See [state and events](/docs/native/state-and-events).
+
+## Explore a running app
+
+[Run the catalog](/docs/native/installation#run-the-catalog) and press Command+K or Ctrl+K. Search for a component name such as `color-wheel` or `alert-dialog`. The gallery example, Snippet Studio, shows how the same controls fit together in an editor.
+
+- [Theme and density](/docs/native/theming) covers schemes, sizing and motion.
+- [Keyboard and accessibility](/docs/native/accessibility) covers focus, announcements and runtime checks.
+- [Distribution and versions](/docs/native/releases) explains how to consume the crate from Git.
+- [API reference for agents](/docs/native/agents) lists Rust entry points and machine-readable documentation.

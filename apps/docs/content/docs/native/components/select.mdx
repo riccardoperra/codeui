@@ -1,0 +1,59 @@
+---
+title: Select
+description: "Choose a value from a compact list without a search field."
+---
+
+Open with the keyboard, move past disabled items with arrows and press Return to commit. Escape restores focus. For more than one value, `t.multi_select` uses selected IDs and keeps the popup open when toggling.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{SelectOption, SelectState},
+    rune::El,
+    select_config,
+};
+
+#[derive(Default)]
+struct App {
+    picker: SelectState,
+    language: Option<String>,
+}
+
+fn select(t: &Theme, s: &App, overlays: &mut Vec<El>) -> El {
+    let picker = select_config("language")
+        .label("Language")
+        .options([
+            SelectOption::new("rs", "Rust"),
+            SelectOption::new("ts", "TypeScript"),
+        ])
+        .current(s.language.as_deref())
+        .open_state(&s.picker, |s: &mut App| &mut s.picker)
+        .on_choose(|s: &mut App, id, _| s.language = Some(id.into()));
+    t.select(picker, overlays)
+}
+```
+
+## API
+
+`Theme::select` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `select` | `Select` | Start with `select_config(key)` for the Inkstone placement and gap. |
+| `overlays` | `&mut Vec<El>` | Append the floating layer to the list passed to `root` this frame. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `label` | `v: impl Into<String>` | Name announced to assistive technology. |
+| `options` | `items: impl IntoIterator<Item = impl Into<SelectOption>>` | Choices with stable IDs and display labels. |
+| `current` | `v: Option<&str>` | Selected ID or `None`. |
+| `open_state` | `state: &SelectState, access: impl for<'a> Fn(&'a mut S) -> &'a mut SelectState + 'static` | Store popup state separately from the value. |
+| `on_choose` | `f: impl Fn(&mut S, &str, &mut Tx) + Clone + 'static` | Commit the ID into app state. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `select`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/select.rs).

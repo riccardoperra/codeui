@@ -1,0 +1,103 @@
+---
+title: Installation and first window
+description: Add codeui-rune to a Rust app, run a counter and explore the native catalog.
+---
+
+## Add the crate
+
+Install [Rust with rustup](https://rustup.rs/) and the native build tools for your platform. Create a binary project with `cargo new counter`. Add this dependency to the existing `[dependencies]` section of its `Cargo.toml`.
+
+```toml
+[dependencies]
+codeui-rune = { git = "https://github.com/riccardoperra/codeui", rev = "6332a70b64bef2184489a5847ea4c878e3def963" }
+```
+
+This revision contains the native catalog. Cargo finds the crate under `packages/rune`. If you are developing beside a local CodeUI checkout, use `codeui-rune = { path = "../codeui/packages/rune" }` instead. Use one source at a time.
+
+Import the crate as `codeui_rune` with an underscore. Use its `rune` and `headless` re-exports to keep the runtime and builders on the same revision. The similarly named `rune` package on crates.io is a different project.
+
+## Run a counter
+
+Replace `src/main.rs` with this file. Run `cargo run` from the application directory. Clicking **Add one** or activating it with the keyboard increments the counter.
+
+```rust
+use codeui_rune::{
+    Theme, root,
+    rune::{self, AppSpec, Cx, El},
+};
+
+#[derive(Default)]
+struct Counter {
+    count: u32,
+}
+
+fn view(s: &Counter, cx: &mut Cx<Counter>) -> El {
+    let t = if cx.system_dark() {
+        Theme::dark()
+    } else {
+        Theme::light()
+    };
+    let add = t
+        .button("increment", "Add one")
+        .primary()
+        .on_press(|s: &mut Counter| s.count += 1)
+        .build();
+    let body = t
+        .island()
+        .center()
+        .child(t.text(format!("Count {}", s.count)))
+        .child(add);
+    root(body, [])
+}
+
+fn main() {
+    rune::run(AppSpec::new(
+        "Counter",
+        (360., 240.),
+        Counter::default,
+        view,
+    ));
+}
+```
+
+A new view reads the latest state. `"increment"` identifies the same button on each frame. `"Add one"` is its visible and accessible label. The empty list in `root(body, [])` means this view has no overlays.
+
+## Run the catalog
+
+Run these commands from the **CodeUI repository root**. The first opens the component catalog. The second runs Snippet Studio after you close the catalog.
+
+```sh
+cargo run --locked -p codeui-rune --example catalog
+cargo run --locked -p codeui-rune --example gallery
+```
+
+Use Command+K on macOS or Ctrl+K on Windows and Linux. Type a name, press Return and try the example. For a direct start on the overlays page, append `-- --scene surfaces` to the catalog command. Add `--release` before `--example` when assessing performance.
+
+| Page | Try |
+| --- | --- |
+| Release | Paste a verification code, choose a date or drop a file. |
+| Code review | Filter options, move through a virtual list and sort a table. |
+| Syntax colors | Edit a hex value and compare the color area, wheel and sliders. |
+| Overlays | Open a dialog, drag a sheet and check focus after Escape. |
+| Editor | Resize panes, toggle preferences and switch tabs. |
+| Project files | Navigate a menubar and open a context menu. |
+| Build report | Inspect failures and switch to the loading state. |
+| Notifications | Compare a multi-select and a searchable picker. |
+
+## Use pnpm in the monorepo
+
+The normal web installation skips Rust. To manage the pinned toolchain and dependencies with pnpm, enable Cargo support for the current shell. Use the same environment for subsequent native commands.
+
+```sh
+export CODEUI_NATIVE=true
+pnpm --filter "@codeui/inkstone" install --frozen-lockfile
+pnpm native:catalog
+```
+
+In PowerShell set `$env:CODEUI_NATIVE = "true"` before the pnpm commands. A standalone Rust application only needs Cargo and its platform dependencies.
+
+## Platform requirements
+
+- macOS uses the Xcode command line tools and the Metal backend.
+- Windows with the MSVC Rust toolchain needs the Visual Studio C++ build tools.
+- On Linux install the [Rune windowing and graphics libraries](https://github.com/anomalyco/rune/blob/fe9b5cfd5409a32d66958d3ecad4645197ae2c75/crates/rune/README.md#linux-system-packages). On Ubuntu, include `libxkbcommon0`, `libwayland-client0` and `libxkbcommon-x11-0` for X11. Mesa can provide software Vulkan.

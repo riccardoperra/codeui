@@ -1,0 +1,50 @@
+---
+title: Color swatch picker
+description: "Select a color from a named palette."
+---
+
+Arrow keys move through enabled samples. Enter or Space selects the focused color. Provide descriptive names for each option.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    colors::{ColorState, Hsva},
+    rune::Color,
+    rune::El,
+};
+
+fn color_swatch_picker(t: &Theme, color: &ColorState) -> El {
+    t.color_swatch_picker("presets", "Text color", color.value())
+        .swatch("Sky", Hsva::from_color(Color::srgb(0x7dd3fc)))
+        .swatch("Mint", Hsva::from_color(Color::srgb(0x86efac)))
+        .on_change(|s: &mut ColorState, value, _| s.set_value(value))
+        .build()
+}
+```
+
+## API
+
+`Theme::color_swatch_picker` returns `ColorSwatchPicker<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `selected` | `Hsva` | Current color used to identify the selection. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `swatch` | `label: impl Into<String>, color: Hsva` | Append a named color. |
+| `item` | `swatch: Swatch` | Supply a `Swatch` to configure a disabled preset. |
+| `stack` | `stack: bool` | Display samples in a single column. |
+| `on_change` | `f: impl Fn(&mut S, Hsva, ColorOutcome) + 'static` | Update the application with the chosen color. |
+| `read_only` | `read_only: bool` | Keep the value available for inspection and prevent edits. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `color-swatch-picker`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/colors.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/colors/swatch.rs).

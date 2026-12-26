@@ -1,0 +1,53 @@
+---
+title: Resizable
+description: "Allow a user to change the split between two panes."
+---
+
+Drag or use arrows on the resize axis. Assistive actions move by the same step. Home and End reach the limits. Return collapses or restores the first pane. Leave room for the second pane and the handle.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, panels::PaneSize, rune::El, rune::Orientation};
+
+fn resizable(t: &Theme, size: PaneSize) -> El {
+    t.resizable(
+        "preview",
+        "Sources",
+        Orientation::Horizontal,
+        size,
+        0.0..=320.0,
+    )
+    .step(8.)
+    .build(
+        t.text("Files"),
+        t.text("Preview"),
+        |s: &mut PaneSize, next, _| {
+            *s = next;
+        },
+    )
+}
+```
+
+## API
+
+`Theme::resizable` returns `Resizable`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name the pane being resized. |
+| `axis` | `Orientation` | Direction in which the user moves the handle. |
+| `size` | `PaneSize` | App-owned extent and restore state. Start with `PaneSize::new(148.)`. |
+| `range` | `RangeInclusive<f32>` | Inclusive movement limits in points. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `step` | `step: f32` | Keyboard increment in points. Page keys move by ten steps. |
+| `build` | `first: El, second: El, change: impl Fn(&mut S, PaneSize, bool) + Copy + 'static` | Pass two child elements and a callback receiving the new size and commit flag. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `resizable`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/panels/resizable.rs).

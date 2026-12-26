@@ -1,0 +1,42 @@
+---
+title: Text field
+description: "Edit a single line of text with cursor and selection state."
+---
+
+Keep one `TextEdit` per field for the lifetime of the draft. Reconstructing it every frame loses the selection and interrupts IME composition. Use a [text area](/docs/native/components/text-area) for multiple lines.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El, rune::TextEdit};
+
+fn text_field(t: &Theme, name: &TextEdit) -> El {
+    t.text_field("name", "File name", name)
+        .placeholder("main.rs", t.muted)
+        .on_edit(|s: &mut TextEdit| s)
+        .build()
+}
+```
+
+## API
+
+`Theme::text_field` returns `TextField`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+| `edit` | `&TextEdit` | Current text, selection and composition. Initialize with `TextEdit::new("main.rs")`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `on_edit` | `f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static` | Return a mutable reference to the same editor in app state. |
+| `placeholder` | `placeholder: impl Into<String>, color: Color` | Provide a string and hint color. Keep the accessible label separate. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+| `read_only` | `read_only: bool` | Keep the value available for inspection and prevent edits. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `text-field`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/text_field.rs).

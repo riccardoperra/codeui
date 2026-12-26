@@ -1,0 +1,39 @@
+---
+title: Avatar
+description: "Identify a person with a picture or initials."
+---
+
+Use the same identifier across views so that renaming a user preserves their fallback color. Load the picture outside the view.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El};
+
+fn avatar(t: &Theme) -> El {
+    t.avatar("Ada Lovelace").identifier("user-17").build()
+}
+```
+
+## API
+
+`Theme::avatar` returns `Avatar`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `name` | `impl Into<String>` | Display name used for the default initials. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `identifier` | `id: &str` | Stable string used to choose a color. |
+| `initials` | `initials: impl Into<String>` | Override the generated initials. |
+| `picture` | `pixels: &Pixels` | Pass a reference to decoded `Pixels`. |
+| `size` | `base_height: f32` | Set the base size in points. |
+| `tooltip` | `enabled: bool` | Enable or disable the name hint. |
+| `unassigned` | `unassigned: bool` | Display the empty assignment state. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `avatar`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/project.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/display/avatar.rs).

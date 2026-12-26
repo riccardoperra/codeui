@@ -1,0 +1,44 @@
+---
+title: Radio list
+description: "Choose one visible option from a short group."
+---
+
+Tab enters the set once. Arrows move to the next enabled radio and select it. For choices with visual previews use [option cards](/docs/native/components/option-card).
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::RadioItem, rune::El};
+
+fn radio_list(t: &Theme, selected: &usize) -> El {
+    t.radio_list("indent", "Indentation")
+        .items([
+            RadioItem::new("two", "2 spaces"),
+            RadioItem::new("tab", "Tabs"),
+        ])
+        .selected(*selected)
+        .on_select(|s: &mut usize, index, _| *s = index)
+        .build()
+}
+```
+
+## API
+
+`Theme::radio_list` returns `RadioGroup`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `items` | `items: impl IntoIterator<Item = RadioItem>` | An ordered collection of `RadioItem` values. |
+| `selected` | `index: usize` | Zero-based selected index. |
+| `on_select` | `f: impl Fn(&mut S, usize, &str) + 'static` | Receive app state, index and item ID. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `radio-list`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/collections.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/collections/radio_list.rs).

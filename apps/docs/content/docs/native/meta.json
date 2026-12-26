@@ -1,0 +1,18 @@
+{
+  "title": "Native",
+  "description": "Rust desktop controls built on Rune",
+  "icon": "Monitor",
+  "root": true,
+  "pages": [
+    "---Getting started---",
+    "index",
+    "installation",
+    "state-and-events",
+    "theming",
+    "accessibility",
+    "releases",
+    "---Agent reference---",
+    "agents",
+    "...components"
+  ]
+}

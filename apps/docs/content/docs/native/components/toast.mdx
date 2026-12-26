@@ -1,0 +1,56 @@
+---
+title: Toast
+description: "Announce a brief result without interrupting the current task."
+---
+
+`t.toast` builds one notice. For a stack, keep a `Toaster` in the app, render it with `t.toaster` and call `Toaster::poll(tx)` from the app poll hook. Hover or focus pauses expiry. Keep important errors visible in an [alert](/docs/native/components/alert).
+
+## Example
+
+```rust
+use codeui_rune::{Theme, feedback::Toaster, rune::El, rune::Tx};
+
+fn message(t: &Theme) -> El {
+    t.toast("sent", "Message sent", t.text("Message sent"))
+        .build()
+}
+
+fn toast(t: &Theme, s: &Toaster, width: f32, overlays: &mut Vec<El>) -> El {
+    t.toaster(
+        "notices",
+        "Notifications",
+        width,
+        s,
+        |s: &mut Toaster| s,
+        overlays,
+    );
+    t.button("save", "Save")
+        .on_press(|s: &mut Toaster, tx: &mut Tx| {
+            s.show("saved", "Draft saved", Some(4.), tx);
+        })
+        .build()
+}
+```
+
+## API
+
+`Theme::toast` returns `Toast`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable notification ID. Showing the same ID replaces an existing message. |
+| `label` | `impl Into<String>` | Text to announce. |
+| `content` | `El` | Body of an individual notice. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `on_escape` | `f: impl Fn(&mut S, &mut Tx) + 'static` | Dismiss an individual toast on Escape. |
+| `Toaster::show` | `key: impl Into<String>, message: impl Into<String>, seconds: Option<f64>, tx: &mut Tx` | Supply an ID, message, optional lifetime in seconds and transaction. `None` keeps the notice until dismissed. |
+| `Toaster::clear` | `tx: &mut Tx` | Dismiss all notices in the stack. |
+| `Toaster::poll` | `tx: &mut Tx` | Advance the queue using Rune’s clock and schedule the next wake. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `toast`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/surfaces.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/feedback/toast.rs).

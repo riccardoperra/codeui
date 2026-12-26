@@ -1,0 +1,68 @@
+---
+title: Command menu
+description: "Find and run commands by typing into a modal search field."
+---
+
+Bind the opener to a visible button and optionally to a shortcut in `AppSpec::on_key`. Arrows preview results and Return runs a command. Escape closes without committing. Return focus to the actual opener.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{ComboboxEvent, ComboboxOption, ComboboxState},
+    rune::El,
+};
+
+#[derive(Default)]
+struct App {
+    query: ComboboxState,
+    documents: usize,
+}
+
+fn command_menu(t: &Theme, s: &App, overlays: &mut Vec<El>) -> El {
+    t.command_menu(
+        "commands",
+        "Commands",
+        &s.query,
+        [ComboboxOption::new("new", "New document")],
+        |s: &mut App| &mut s.query,
+        |s, id, _| {
+            if id == "new" {
+                s.documents += 1;
+            }
+        },
+    )
+    .focus_return("find")
+    .build(overlays);
+    t.button("find", "Find command")
+        .on_press(|s: &mut App| {
+            s.query.step(ComboboxEvent::Toggle { current: None });
+        })
+        .build()
+}
+```
+
+## API
+
+`Theme::command_menu` returns `Dialog`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `&str` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `&str` | Name announced to assistive technology. |
+| `state` | `&ComboboxState` | The `ComboboxState` owns the open flag, query and keyboard highlight. |
+| `options` | `impl Into<Rc<[ComboboxOption]>>` | Command IDs, visible labels and optional detail text. |
+| `access` | `fn(&mut S) -> &mut ComboboxState` | Return the matching mutable field from the app state. |
+| `choose` | `impl Fn(&mut S, &str, &mut Tx) + 'static` | Receive the selected ID and a transaction to dispatch an app action. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `focus_return` | `trigger_key: impl Into<String>` | Key of the opener to focus after dismissal. |
+| `build` | `layer: &mut Vec<El>` | Mount the dialog into this frame’s overlay list. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `command-menu`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/actions.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/command_menu.rs).

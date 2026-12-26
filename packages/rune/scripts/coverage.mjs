@@ -110,6 +110,19 @@ const pageFor = Object.entries(pages).flatMap(([page, groups]) =>
 );
 assert.deepEqual(subpaths, ready, "Solid subpaths differ from src/ready");
 assert.deepEqual(reexports, ready, "Solid root exports differ from src/ready");
+const docs = "../../apps/docs/content/docs/native";
+const references = readdirSync(join(dir, docs, "components"))
+	.filter(file => file.endsWith(".mdx"))
+	.map(file => file.slice(0, -4))
+	.sort();
+assert.deepEqual(references, ready, "Native Fumadocs pages differ from src/ready");
+const agentIndex = read(docs + "/agents.mdx");
+const sidebar = JSON.parse(read(docs + "/components/meta.json")).pages;
+assert.deepEqual(
+	sidebar.filter(page => !page.startsWith("---")).sort(),
+	ready,
+	"Native Fumadocs sidebar differs from src/ready",
+);
 assert.deepEqual(
 	pageFor.map(row => row[0]).sort(),
 	ready,
@@ -176,6 +189,16 @@ for (const name of ready) {
 	);
 	const [source] = owners[0];
 	const usage = method => new RegExp((free ? "\\b" : "\\.") + method + "\\s*\\(");
+	const reference = read(docs + "/components/" + name + ".mdx");
+	const examples = [...reference.matchAll(/^```rust\r?\n([\s\S]*?)^```\s*$/gm)];
+	assert(
+		examples.some(([, code]) => usage(method).test(code)),
+		name + " needs a Rust example of " + call,
+	);
+	assert(
+		agentIndex.includes("](/docs/native/components/" + name + ") | `" + call + "`"),
+		name + " is missing from the native agent reference",
+	);
 	const suite = suites[method];
 	const witness =
 		tests.find(

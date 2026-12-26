@@ -1,0 +1,59 @@
+---
+title: Date picker
+description: "Edit date segments or choose a day from a floating calendar."
+---
+
+Alt+Down on a segment or Enter on the trigger opens the calendar. Escape returns focus to the trigger. Choose [calendar](/docs/native/components/calendar) for an always-visible grid.
+
+## Example
+
+```rust
+use codeui_rune::{
+    Theme,
+    headless::{DateField, DateFieldState, DateValue},
+    rune::El,
+};
+
+fn date_picker(
+    t: &Theme,
+    draft: &DateFieldState,
+    today: DateValue,
+    overlays: &mut Vec<El>,
+) -> El {
+    let field = DateField::new(draft)
+        .key("publish")
+        .label("Publish date")
+        .today(today)
+        .min(today)
+        .on_edit(|s: &mut DateFieldState| s);
+    t.date_picker(field, overlays)
+}
+```
+
+## API
+
+`Theme::date_picker` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `field` | `DateField` | Build a `DateField` from the saved `DateFieldState`. Set options on this builder. |
+| `overlays` | `&mut Vec<El>` | Append the floating layer to the list passed to `root` this frame. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `key` | `key: impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `label: impl Into<String>` | Name announced to assistive technology. |
+| `today` | `date: DateValue` | Supply the app’s current local date. |
+| `min` | `min: DateValue` | Bound the allowed dates. |
+| `max` | `max: DateValue` | Bound the allowed dates. |
+| `locale` | `locale: &str` | Configure display order and locale conventions. |
+| `date_order` | `order: DateOrder` | Configure display order and locale conventions. |
+| `on_edit` | `f: impl for<'a> Fn(&'a mut S) -> &'a mut DateFieldState + 'static` | Return a mutable reference to the same editor in app state. |
+| `on_change` | `f: impl Fn(&mut S, Option<DateValue>) + 'static` | Observe changes to the accepted value. |
+| `on_commit` | `f: impl Fn(&mut S, Option<DateValue>) + 'static` | Handle a committed edit. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `date-picker`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/fields.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/fields/date_time.rs).

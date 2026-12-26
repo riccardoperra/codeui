@@ -1,0 +1,37 @@
+---
+title: Stack
+description: "Arrange children in a row or column with Inkstone spacing."
+---
+
+Use a stack when the children belong together. Choose an [island](/docs/native/components/island) if the group needs its own background.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, rune::El, rune::Orientation, stack};
+
+fn layout(t: &Theme) -> El {
+    stack(Orientation::Vertical)
+        .child(t.heading("Files"))
+        .child(t.text("3 selected"))
+}
+```
+
+## API
+
+`stack` returns `El`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `direction` | `Orientation` | Choose `Orientation::Horizontal` or `Orientation::Vertical`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `child` | `child: El` | Append a Rune element in layout order. |
+| `gap` | `g: f32` | Override the default `SPACE_2` gap with a token from `codeui_rune::tokens`. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `stack`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/foundation/layout.rs).

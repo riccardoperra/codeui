@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExamplesRouteImport } from './routes/examples'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LlmsNativeDottxtRouteImport } from './routes/llms-native[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as Char123Char125DotmdRouteImport } from './routes/{$}[.]md'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
@@ -32,6 +33,11 @@ const ExamplesRoute = ExamplesRouteImport.update({
 const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
   id: '/llms-full.txt',
   path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsNativeDottxtRoute = LlmsNativeDottxtRouteImport.update({
+  id: '/llms-native.txt',
+  path: '/llms-native.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/examples': typeof ExamplesRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms-native.txt': typeof LlmsNativeDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/{$}.md': typeof Char123Char125DotmdRoute
   '/api/search': typeof ApiSearchRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/examples': typeof ExamplesRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms-native.txt': typeof LlmsNativeDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/{$}.md': typeof Char123Char125DotmdRoute
   '/api/search': typeof ApiSearchRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/examples': typeof ExamplesRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms-native.txt': typeof LlmsNativeDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/{$}.md': typeof Char123Char125DotmdRoute
   '/api/search': typeof ApiSearchRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/'
     | '/examples'
     | '/llms-full.txt'
+    | '/llms-native.txt'
     | '/llms.txt'
     | '/{$}.md'
     | '/api/search'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/examples'
     | '/llms-full.txt'
+    | '/llms-native.txt'
     | '/llms.txt'
     | '/{$}.md'
     | '/api/search'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/'
     | '/examples'
     | '/llms-full.txt'
+    | '/llms-native.txt'
     | '/llms.txt'
     | '/{$}.md'
     | '/api/search'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExamplesRoute: typeof ExamplesRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  LlmsNativeDottxtRoute: typeof LlmsNativeDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   Char123Char125DotmdRoute: typeof Char123Char125DotmdRoute
   ApiSearchRoute: typeof ApiSearchRoute
@@ -169,6 +182,13 @@ declare module '@tanstack/react-router' {
       path: '/llms-full.txt'
       fullPath: '/llms-full.txt'
       preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-native.txt': {
+      id: '/llms-native.txt'
+      path: '/llms-native.txt'
+      fullPath: '/llms-native.txt'
+      preLoaderRoute: typeof LlmsNativeDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExamplesRoute: ExamplesRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  LlmsNativeDottxtRoute: LlmsNativeDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   Char123Char125DotmdRoute: Char123Char125DotmdRoute,
   ApiSearchRoute: ApiSearchRoute,

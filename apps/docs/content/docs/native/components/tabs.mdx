@@ -1,0 +1,43 @@
+---
+title: Tabs
+description: "Switch among related panels with one visible at a time."
+---
+
+Use tabs when each choice reveals a different panel. Arrows move past disabled tabs. Use a [segmented control](/docs/native/components/segmented-control) to change a setting within a panel.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::TabItem, rune::El};
+
+fn tabs(t: &Theme, current: usize) -> El {
+    t.tabs("pipeline", "Pipeline")
+        .selected(current)
+        .tab(TabItem::new("build", "Build").panel(t.text("Compiled")))
+        .tab(TabItem::new("test", "Test").panel(t.text("Checks passed")))
+        .on_select(|s: &mut usize, i, _| *s = i)
+        .build()
+}
+```
+
+## API
+
+`Theme::tabs` returns `Tabs`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `selected` | `index: usize` | Zero-based index of the selected tab. |
+| `tab` | `item: TabItem` | Append an ID, label and panel with `TabItem`. |
+| `on_select` | `f: impl Fn(&mut S, usize, &str) + 'static` | Receive the index and ID of the new selection. |
+| `build` | — | Build the tab list and selected panel. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `tabs`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/workspace.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/tabs.rs).

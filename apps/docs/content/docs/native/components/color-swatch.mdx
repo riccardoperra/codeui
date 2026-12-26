@@ -1,0 +1,38 @@
+---
+title: Color swatch
+description: "Show a named sample or turn it into a color action."
+---
+
+Use one swatch to show a current color. Add a press handler when it opens an editor. For a choice between presets use a [swatch picker](/docs/native/components/color-swatch-picker).
+
+## Example
+
+```rust
+use codeui_rune::{Theme, colors::Hsva, rune::El};
+
+fn color_swatch(t: &Theme, color: Hsva) -> El {
+    t.color_swatch("current", "Current text color", color)
+        .build()
+}
+```
+
+## API
+
+`Theme::color_swatch` returns `ColorSwatch<'_>`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Describe the sample without relying on color alone. |
+| `value` | `Hsva` | Sample color including alpha. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `on_press` | `handler: impl IntoPressHandler<M>` | Make the swatch an interactive button. |
+| `disabled` | `disabled: bool` | Pass `true` to prevent interaction. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `color-swatch`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/colors.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/colors/swatch.rs).

@@ -14,6 +14,8 @@ on:
       - 'pnpm-lock.yaml'
       - 'packages/inkstone/**'
       - 'packages/rune/**'
+      - 'apps/docs/content/docs/native/**'
+      - 'tools/docs/check-native.mjs'
       - 'packages/kit/package.json'
       - 'packages/kit/src/index.tsx'
       - 'packages/kit/src/ready/**'

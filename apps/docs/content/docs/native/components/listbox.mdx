@@ -1,0 +1,45 @@
+---
+title: Listbox
+description: "Keep a selectable list visible alongside other content."
+---
+
+Arrow keys move focus without changing the saved value. Space, Return or a click chooses the focused item. Use a [virtualized listbox](/docs/native/components/virtualized-listbox) for thousands of rows.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, headless::ListboxItem, rune::El};
+
+fn listbox(t: &Theme, selected: &usize) -> El {
+    t.listbox("folder", "Folder")
+        .items([
+            ListboxItem::new("src", "Source").selected(*selected == 0),
+            ListboxItem::new("docs", "Docs").selected(*selected == 1),
+        ])
+        .on_choose(|s: &mut usize, i, _| *s = i)
+        .build()
+}
+```
+
+## API
+
+`Theme::listbox` returns `Listbox`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `key` | `impl Into<String>` | Stable identity across frames. Use a distinct key for each live instance. |
+| `label` | `impl Into<String>` | Name announced to assistive technology. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `items` | `items: impl IntoIterator<Item = ListboxItem>` | Supply `ListboxItem` values with stable IDs and selected flags. |
+| `active_id` | `id: Option<&str>` | Control the preview separately from selection. |
+| `on_active_id` | `f: impl Fn(&mut S, &str) + 'static` | Control the preview separately from selection. |
+| `on_choose` | `f: impl Fn(&mut S, usize, &str) + 'static` | Receive the activated index and ID. |
+| `multiselectable` | `v: bool` | Expose multiple selection. Maintain the selected IDs in app state. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `listbox`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/collections.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/collections/listbox.rs).

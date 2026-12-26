@@ -1,0 +1,42 @@
+---
+title: Segment bar
+description: "Show how categories contribute to one total."
+---
+
+Supply category names and counts so the legend communicates the same information as the colored segments.
+
+## Example
+
+```rust
+use codeui_rune::{Theme, data::Datum, rune::El};
+
+fn segment_bar(t: &Theme) -> El {
+    t.segment_bar(
+        "Artifacts",
+        [Datum::new("JavaScript", 98.), Datum::new("Styles", 24.)],
+    )
+    .legend(true)
+    .build()
+}
+```
+
+## API
+
+`Theme::segment_bar` returns `SegmentBar`.
+
+| Input | Type | Purpose |
+| --- | --- | --- |
+| `label` | `impl Into<String>` | What the combined bar measures. |
+| `items` | `impl IntoIterator<Item = Datum>` | Named values built with `Datum::new`. |
+
+## Options
+
+| Method | Arguments | Effect |
+| --- | --- | --- |
+| `total` | `value: f32` | Override the total used to compute proportions. |
+| `legend` | `show: bool` | Control the visible breakdown. |
+| `Datum::color` | `color: Color` | Assign a color to a category. |
+
+## In the catalog
+
+Open [Native catalog](/docs/native/installation#run-the-catalog) and search for `segment-bar`. See [the full example](https://github.com/riccardoperra/codeui/blob/main/packages/rune/examples/catalog/insights.rs) and [implementation](https://github.com/riccardoperra/codeui/blob/main/packages/rune/src/components/data/lists.rs).
