@@ -56,6 +56,7 @@ Inkstone, Iris and Opal carve darker islands into a lighter page. Obsidian raise
 
 - Light and Dark use the same Gosfuig grey ramp. See §2.6.
 - A surface sits on the level below it. A field goes on an island, not on the page.
+- In every palette, a field and a neutral button differ from the floating surface by at least 1.05:1, so a form in a dialog keeps its edges without lines.
 - State is a step of fill: hover raises one step, selected raises one step (`--cui-surface-field-hover` above a field). Pressed changes the fill and keeps the hover radius.
 - A selected card differs from its island by fill **and** an accent ring, not by the ring alone.
 - User content never uses these tokens.

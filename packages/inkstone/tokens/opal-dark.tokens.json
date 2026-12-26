@@ -11,7 +11,7 @@
     },
     "dialog": {
       "$type": "color",
-      "$value": "{palette.opal.800}"
+      "$value": "{palette.opal.850}"
     },
     "inputAccent": {
       "$type": "color",
@@ -31,11 +31,11 @@
     },
     "menu": {
       "$type": "color",
-      "$value": "{palette.opal.800}"
+      "$value": "{palette.opal.850}"
     },
     "panel": {
       "$type": "color",
-      "$value": "{palette.opal.850}"
+      "$value": "{palette.opal.900}"
     },
     "scrollThumb": {
       "$type": "color",
@@ -51,7 +51,7 @@
     },
     "toast": {
       "$type": "color",
-      "$value": "{palette.opal.800}"
+      "$value": "{palette.opal.850}"
     },
     "track": {
       "$type": "color",
