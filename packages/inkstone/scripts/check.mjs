@@ -158,6 +158,10 @@ for (const [name, contexts] of Object.entries(palettes)) {
 		assert(islands[name].raised ? island < page : island > page, `${name} ${mode} islands are ${islands[name].raised ? "raised" : "carved"}`);
 		assert(depth >= islands[name].depth, `${name} ${mode} island against the page is ${depth.toFixed(2)}:1`);
 		assert(wcag(value("surface-input"), value("surface-canvas")) >= 1.05, `${name} ${mode} field against its island`);
+		for (const token of ["surface-panel", "surface-input", "action-neutral-base"]) {
+			const actual = wcag(value(token), value("surface-dialog"));
+			assert(actual >= 1.05, `${name} ${mode} ${token} against a floating surface is ${actual.toFixed(2)}:1`);
+		}
 		assert(wcag(value("surface-field-hover"), value("surface-canvas")) > wcag(value("surface-input"), value("surface-canvas")), `${name} ${mode} hover steps away from the field`);
 		measured.push(`${name} ${mode}: island/page ${depth.toFixed(2)}, tertiary on field ${wcag(value("text-tertiary"), value("surface-input")).toFixed(2)}`);
 	}

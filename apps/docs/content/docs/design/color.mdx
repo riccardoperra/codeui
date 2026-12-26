@@ -71,6 +71,8 @@ This came from reviewing CodeImage's editor. A compact build with bordered panel
 
 Each surface sits only on the level directly below it. A field goes inside an island, not straight on the page.
 
+A form in a dialog puts fields on a floating surface. Every palette keeps at least 1.05:1 between the two, because a field has no border to fall back on.
+
 <DoDont>
   <Do note="Group with islands and space. The open section sits on an inset, and rows inside it need no separators.">
     <ArtIslandsDo />
@@ -119,7 +121,7 @@ Use [Island](/docs/components/island) for each panel. Its inner edge uses `--cui
 
 ## Opal, the cool grey palette
 
-[Opal](/docs/css/theming#opal) adapts [Blume by chrislaupama](https://t3themes.com/themes/blume/) to Inkstone. In dark mode, the page is `#222328` and the islands are `#191a1e`. In light mode, the page is `#f7f8fa` and the islands are `#eef0f4`. Indigo marks focus and primary actions. The primary fill is `#6b60e0` in both modes. Gosfuig generates the intermediate shades between the colours fixed in `inkstone.palette.json`.
+[Opal](/docs/css/theming#opal) adapts [Blume by chrislaupama](https://t3themes.com/themes/blume/) to Inkstone. In dark mode, the page is `#1d1e24`, the islands are `#141519`, floating surfaces are `#222328` and fields are `#28292e`. In light mode, the page is `#f7f8fa` and the islands are `#eef0f4`. Indigo marks focus and primary actions. The primary fill is `#6b60e0` in both modes. Gosfuig generates the intermediate shades between the colours fixed in `inkstone.palette.json`.
 
 <HtmlDemo name="theming/palettes" />
 

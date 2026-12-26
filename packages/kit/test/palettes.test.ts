@@ -45,7 +45,7 @@ const inkstone = (mode: "light" | "dark") => ({
 });
 const EXPECTED = {
 	"Opal light": { corners: standardCorners, brand: "#6b60e0", selection: "#6b60e0", page: "#f7f8fa", island: "#eef0f4", field: "#e5e7ee", edge: "#0000" },
-	"Opal dark": { corners: standardCorners, brand: "#6b60e0", selection: "#6b60e0", page: "#222328", island: "#191a1e", field: "#28292e", edge: "#0000" },
+	"Opal dark": { corners: standardCorners, brand: "#6b60e0", selection: "#6b60e0", page: "#1d1e24", island: "#141519", field: "#28292e", edge: "#0000" },
 	"Inkstone light": inkstone("light"),
 	"Inkstone dark": inkstone("dark"),
 	Obsidian: { corners: standardCorners, brand: "#0076cf", selection: "#0076cf", page: "#000000", island: "#141414", field: "#292929", edge: "#292929" },
