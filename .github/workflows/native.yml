@@ -1,0 +1,52 @@
+name: Native CodeUI
+
+on:
+  push:
+    branches: [main]
+    paths: &native-paths
+      - '.github/workflows/native.yml'
+      - '.cargo/**'
+      - 'Cargo.*'
+      - 'rust-toolchain.toml'
+      - 'package.json'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - 'packages/inkstone/**'
+      - 'packages/rune/**'
+  pull_request:
+    paths: *native-paths
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      CODEUI_NATIVE: 'true'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+          cache: pnpm
+      - name: Install Linux window libraries and Vulkan software rendering
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxkbcommon0 libxkbcommon-x11-0 libwayland-client0 mesa-vulkan-drivers libvulkan1
+      - run: pnpm --filter "@codeui/inkstone" install --frozen-lockfile
+      - run: pnpm native:check
+        env:
+          CARGO_NET_OFFLINE: 'true'
