@@ -1,5 +1,19 @@
 # @codeui/inkstone
 
+## 0.8.0
+
+### Minor Changes
+
+- b7d66c0: Use Obsidian in light and dark mode with the existing `obsidian.css` import and `data-cui-palette="obsidian"`. Light mode now raises islands above a pale grey page. Dark mode keeps the black page and softens floating surfaces, fields and neutral controls.
+
+  In two-pane Obsidian settings dialogs, the sidebar now wraps around a lighter main pane. The pane loses its inset when navigation stacks above it on narrow screens.
+
+  Supporting descriptions and Select placeholders now use `--cui-text-hint` across palettes. Obsidian separates them from secondary labels and metadata. If you customise these tones, check both `--cui-text-hint` and `--cui-text-muted`.
+
+### Patch Changes
+
+- 06d2499: Make fields, neutral buttons, segmented tracks and option cards visible in Opal dark dialogs and popovers. The field and the floating surface shared `#28292e`. The page is now `#1d1e24`, islands are `#141519` and floating surfaces are `#222328`. Fields keep `#28292e`.
+
 ## 0.7.0
 
 ### Minor Changes
