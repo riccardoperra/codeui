@@ -26,7 +26,7 @@ impl Theme {
         let ink = if disabled {
             t.disabled
         } else if placeholder {
-            t.muted
+            t.hint
         } else {
             t.text
         };

@@ -30,7 +30,7 @@ impl Theme {
 
     /// Secondary text for hints and supporting details.
     pub fn description(&self, content: impl IntoTextStr) -> El {
-        text(content).font(META).color(self.muted)
+        text(content).font(META).color(self.hint)
     }
 
     /// A section title exposed as a heading to assistive technology.

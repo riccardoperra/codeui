@@ -44,7 +44,7 @@ impl Theme {
             .align_y(Align::Center)
             .autofocus()
             .label(label)
-            .placeholder(label, self.muted)
+            .placeholder(label, self.hint)
             .auto_complete(AutoComplete::List)
             .controls(&list_key)
             .h(height)

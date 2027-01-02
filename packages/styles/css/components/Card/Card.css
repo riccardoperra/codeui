@@ -24,7 +24,7 @@
 	.cui-card-description {
 		margin: 0;
 		grid-column: 1;
-		color: var(--cui-text-muted);
+		color: var(--cui-text-hint);
 	}
 	.cui-card-header-action {
 		grid-column: 2;

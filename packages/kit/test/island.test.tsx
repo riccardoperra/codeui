@@ -103,7 +103,7 @@ it("follows the nearest resolved level across content wrappers and updates in pl
 			el => getComputedStyle(el).backgroundColor,
 		);
 	expect(levels()).toEqual(["main", "default", "raised", "raised", "default"]);
-	expect(colors()).toEqual([20, 28, 37, 37, 28].map(n => `rgb(${n}, ${n}, ${n})`));
+	expect(colors()).toEqual([20, 28, 32, 32, 28].map(n => `rgb(${n}, ${n}, ${n})`));
 	expect(getComputedStyle(leaf).boxShadow).toContain("inset");
 	fireEvent.click(button);
 	expect(screen.getByRole("button")).toBe(button);

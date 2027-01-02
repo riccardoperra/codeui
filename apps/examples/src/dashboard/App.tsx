@@ -12,7 +12,7 @@ import { ExampleMenu, MadeWith } from "../shared/ExampleMenu";
 import { modKey, onModK } from "../shared/hotkey";
 import { createIsPhone } from "../shared/media";
 import { createControlSize } from "../shared/size";
-import { activePalette, palette, palettes, previewPalette, setPalette, previewTheme, setTheme, theme, type Palette, type Theme } from "../shared/theme";
+import { palette, palettes, previewPalette, setPalette, previewTheme, setTheme, theme, type Palette, type Theme } from "../shared/theme";
 import { Customers } from "./Customers";
 import { CustomerSheet } from "./CustomerSheet";
 import { type RangeId, ranges } from "./data";
@@ -127,15 +127,9 @@ export function App() {
 			textValue: `${label} palette`,
 			label: `${label} palette`,
 			group: "Theme",
-			current: activePalette() === value,
-			preview: () => {
-				if (value === "obsidian") previewTheme("dark");
-				previewPalette(value);
-			},
-			run: () => {
-				if (value === "obsidian") setTheme("dark");
-				setPalette(value);
-			},
+			current: palette() === value,
+			preview: () => previewPalette(value),
+			run: () => setPalette(value),
 		})),
 		...sections.map<Command>(section => ({
 			id: `settings-${section.id}`,

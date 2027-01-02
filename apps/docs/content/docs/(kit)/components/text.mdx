@@ -69,13 +69,13 @@ Inkstone uses Display sizes only for sheet titles and announcements. See [Typogr
 | `tone`    | Token                                            | Use                                                 |
 | --------- | ------------------------------------------------ | --------------------------------------------------- |
 | `default` | `--cui-text-default`                             | Titles, values the user set, the selected item      |
-| `muted`   | `--cui-text-muted`                               | Descriptions, summaries and metadata                |
-| `hint`    | `--cui-text-hint`                                | Hints and timestamps                                |
+| `muted`   | `--cui-text-muted`                               | Summaries, navigation and metadata                  |
+| `hint`    | `--cui-text-hint`                                | Supporting descriptions and placeholders            |
 | `label`   | `--cui-text-label`                               | Group labels over a set of controls                 |
 | `danger`  | `--cui-text-danger`                              | Error messages                                      |
 | `success` | `--cui-action-success-active` mixed with `--cui-text-panel` | Confirmation messages                    |
 
-Most interface text in Inkstone is secondary, so `muted` is the common tone for anything under a title. Hierarchy comes from tone first, then weight, then size.
+Use `hint` for the description under a title. In Obsidian, it is quieter than `muted`. In the other palettes, the two tones match. Hierarchy comes from tone first, then weight, then size.
 
 ### Polymorphic element
 

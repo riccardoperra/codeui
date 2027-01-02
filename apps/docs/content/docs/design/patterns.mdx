@@ -29,6 +29,8 @@ A settings row is a title, one line of explanation, and the control on the right
 
 The settings dialog has two panes: search and sections on the left, rows on the right. The current section is marked with a fill, not with blue. The title is a breadcrumb ("Settings / Appearance") and there is no footer, because every change is saved immediately. It is 1000×680 on a desktop. On a phone it fills the screen less an 8px gutter, and the sections wrap three to a row. The kit builds it with the [Dialog layout parts](/docs/components/dialog#build-a-custom-layout).
 
+In [Obsidian](/docs/css/theming#obsidian), the sidebar background wraps around the main pane. A 6px inset and 16px corners make the right pane an island inside the 22px panel. The groups of rows sit one shade above it. At 768px and below, the navigation moves above the form and the inset disappears.
+
 Options that are not the default yet live in an **Experiments** section. The current default carries a `Default` tag, and one "Restore defaults" action resets everything. When an experiment wins, it becomes the default and the option it replaced is deleted, not kept as a setting.
 
 ## Option cards

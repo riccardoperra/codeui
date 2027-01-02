@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import Link from 'fumadocs-core/link';
-import { useTheme } from 'fumadocs-ui/provider/base';
 import { setPalette, usePalette, type Palette } from './palette-switch';
 import { useSolidDemo } from './solid-demo';
 
@@ -28,14 +27,13 @@ function themeCss(choice: ThemeChoice, overrides: Record<string, string>) {
 }
 
 export function LandingShowcase() {
-  const { resolvedTheme, setTheme } = useTheme();
   const palette = usePalette();
   const [custom, setCustom] = useState(false);
   const [settings, setSettings] = useState({ accent: '#8055cb', radius: 0 });
   const [copyStatus, setCopyStatus] = useState('');
   const code = useRef<HTMLElement>(null);
 
-  const selection = custom ? 'custom' : palette === 'obsidian' && resolvedTheme !== 'dark' ? 'inkstone' : palette;
+  const selection = custom ? 'custom' : palette;
   const presets = {
     inkstone,
     obsidian: inkstone,
@@ -79,7 +77,6 @@ export function LandingShowcase() {
     setCopyStatus('');
     setCustom(next === 'custom');
     setPalette(next === 'custom' ? 'inkstone' : next);
-    if (next === 'obsidian' && resolvedTheme !== 'dark') setTheme('dark');
   }
 
   const changeAccent = useCallback(
@@ -401,7 +398,7 @@ const paletteCards = [
   {
     id: 'obsidian',
     name: 'Obsidian',
-    description: 'Black surfaces in dark mode',
+    description: 'Raised islands in light and dark',
     swatches: ['var(--cui-surface-panel)', 'var(--cui-surface-canvas)', 'var(--cui-action-brand-base)'],
   },
   {

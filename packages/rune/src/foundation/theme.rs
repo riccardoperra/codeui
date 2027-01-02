@@ -1,7 +1,7 @@
 use crate::tokens::*;
 use rune::{Color, Shadow};
 
-/// The Inkstone colour schemes available to native apps. Obsidian is dark only.
+/// The Inkstone colour schemes available to native apps.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Scheme {
     InkstoneLight,
@@ -10,6 +10,7 @@ pub enum Scheme {
     IrisDark,
     OpalLight,
     OpalDark,
+    ObsidianLight,
     ObsidianDark,
 }
 
@@ -63,6 +64,7 @@ pub struct Theme {
     pub menu_edge: Color,
     pub text: Color,
     pub muted: Color,
+    pub hint: Color,
     pub tertiary: Color,
     pub disabled: Color,
     pub track: Color,

@@ -142,7 +142,7 @@
   .cui-sheet-description {
     margin: 0;
     padding: var(--cui-space-4) var(--cui-space-6) 0;
-    color: var(--cui-text-muted);
+    color: var(--cui-text-hint);
     font-size: var(--cui-font-size-sm);
   }
   .cui-sheet-close-button {

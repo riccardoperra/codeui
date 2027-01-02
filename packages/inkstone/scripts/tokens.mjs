@@ -15,7 +15,7 @@ export const controlDensities = {
  * replaces Inkstone in each mode it covers; a mode it leaves out stays Inkstone.
  */
 export const palettes = {
-	obsidian: { dark: "obsidian" },
+	obsidian: { light: "obsidian-light", dark: "obsidian" },
 	iris: { light: "iris-light", dark: "iris-dark" },
 	opal: { light: "opal-light", dark: "opal-dark" },
 };

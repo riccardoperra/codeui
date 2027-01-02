@@ -57,7 +57,7 @@ impl<S: 'static> PasswordInput<'_, S> {
     }
 
     pub fn placeholder(mut self, placeholder: impl Into<String>) -> Self {
-        self.input = self.input.placeholder(placeholder, self.theme.muted);
+        self.input = self.input.placeholder(placeholder, self.theme.hint);
         self
     }
 

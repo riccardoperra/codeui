@@ -20,7 +20,7 @@ import { For, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { docsUrl, sourceUrl } from "./examples";
 import { createControlSize } from "./size";
-import { activePalette, availablePalettes, setPalette, theme, toggleTheme } from "./theme";
+import { palette, palettes, setPalette, theme, toggleTheme } from "./theme";
 
 const open = (url: string) => window.location.assign(url);
 
@@ -53,14 +53,14 @@ export function ExampleMenu(props: { slug: string; children?: JSX.Element }) {
 						{theme() === "dark" ? "Light theme" : "Dark theme"}
 					</DropdownMenuItem>
 					<DropdownMenuSeparator />
-					<For each={availablePalettes()}>
+					<For each={palettes}>
 						{item => (
 							<DropdownMenuItem
-								aria-current={activePalette() === item.value ? "true" : undefined}
+								aria-current={palette() === item.value ? "true" : undefined}
 								onSelect={() => setPalette(item.value)}
 							>
 								<span class="ex-menu-icon">
-									<Show when={activePalette() === item.value}>
+									<Show when={palette() === item.value}>
 										<Check size={16} />
 									</Show>
 								</span>

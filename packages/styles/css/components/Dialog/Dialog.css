@@ -232,6 +232,35 @@
     --cui-dialog-sidebar-background: var(--cui-component-dialog-panel-sidebar-background);
     --cui-dialog-nav-current-background: var(--cui-component-dialog-panel-nav-current-background);
   }
+  /* Obsidian raises the settings pane above the navigation. Stop at a nested palette. */
+  @scope ([data-cui-palette="obsidian"]) to ([data-cui-palette]) {
+    .cui-dialog-panel[data-size="settings"][data-chrome="inset"]:has(> .cui-dialog-sidebar) {
+      --cui-dialog-sidebar-background: var(--cui-surface-inset);
+      --cui-dialog-nav-current-background: var(--cui-surface-input);
+      --cui-dialog-main-background: var(--cui-surface-canvas);
+      --cui-dialog-island-background: light-dark(var(--cui-surface-dialog), var(--cui-surface-group));
+      --cui-dialog-content-background: var(--cui-dialog-main-background);
+
+      @media screen and (width > 768px) {
+        --cui-dialog-content-background: var(--cui-dialog-sidebar-background);
+        --cui-dialog-panel-radius: var(--cui-radius-command);
+
+        & > .cui-dialog-main {
+          margin-block: var(--cui-space-1-5);
+          margin-inline-end: var(--cui-space-1-5);
+          border-radius: var(--cui-radius-card);
+          box-shadow: inset 0 0 0 var(--cui-border-width) var(--cui-border-island);
+          overflow: clip;
+        }
+
+        /* Keep the title and close button aligned with the sidebar search. */
+        & > .cui-dialog-main > .cui-dialog-title {
+          padding-block-start: var(--cui-space-1-5);
+          padding-inline-end: var(--cui-space-1-5);
+        }
+      }
+    }
+  }
   .cui-dialog-panel[data-expanded] {
     animation: cui-dialog-content-show var(--cui-motion-duration-panel) var(--cui-motion-ease-out);
   }
@@ -308,7 +337,7 @@
   }
   .cui-dialog-description {
     margin: 0;
-    color: var(--cui-text-muted);
+    color: var(--cui-text-hint);
     padding: var(--cui-dialog-content-padding) var(--cui-dialog-content-padding) 0;
   }
   :where(.cui-dialog-description) + .cui-dialog-panel-content {

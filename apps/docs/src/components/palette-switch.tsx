@@ -13,11 +13,9 @@ function read(): Palette {
   const value = root().getAttribute('data-cui-palette');
   return value === 'obsidian' || value === 'iris' || value === 'opal' ? value : 'inkstone';
 }
-const isDark = () => root().classList.contains('dark');
-/** Fumadocs marks dark mode with the `dark` class; the palette is `data-cui-palette`. */
 const subscribe = (onChange: () => void) => {
   const observer = new MutationObserver(onChange);
-  observer.observe(root(), { attributes: true, attributeFilter: ['class', 'data-cui-palette'] });
+  observer.observe(root(), { attributes: true, attributeFilter: ['data-cui-palette'] });
   return () => observer.disconnect();
 };
 
@@ -38,7 +36,6 @@ export function usePalette() {
 
 export function ThemeAndPaletteSwitch(props: ThemeSwitchProps) {
   const palette = usePalette();
-  const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
   return (
     <div className="inline-flex items-center gap-1.5">
@@ -46,12 +43,12 @@ export function ThemeAndPaletteSwitch(props: ThemeSwitchProps) {
       <DocsSelect
         aria-label="Palette"
         className="h-10 rounded-lg bg-fd-secondary px-2 text-sm focus-visible:outline-2 focus-visible:outline-fd-ring pointer-fine:h-8"
-        value={!dark && palette === 'obsidian' ? 'inkstone' : palette}
+        value={palette}
         onChange={event => setPalette(event.currentTarget.value as Palette)}
       >
-        {Object.entries(palettes).map(([value, name]) =>
-          value !== 'obsidian' || dark ? <option key={value} value={value}>{name}</option> : null,
-        )}
+        {Object.entries(palettes).map(([value, name]) => (
+          <option key={value} value={value}>{name}</option>
+        ))}
       </DocsSelect>
     </div>
   );

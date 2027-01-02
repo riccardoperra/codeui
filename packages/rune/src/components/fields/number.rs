@@ -39,7 +39,7 @@ impl Theme {
             .color(ink)
             .no_focus_ring();
         if let Some(placeholder) = placeholder {
-            input = input.placeholder(placeholder, self.muted);
+            input = input.placeholder(placeholder, self.hint);
         }
         let mut group = field_box(self);
         if wire.scrub_active() {

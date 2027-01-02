@@ -1,0 +1,53 @@
+{
+  "$description": "Obsidian light. Raised islands on a pale grey page, with white floating surfaces.",
+  "surface": {
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "{palette.gray.100}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.gray.150}"
+    },
+    "fieldHover": {
+      "$type": "color",
+      "$value": "{palette.gray.250}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{palette.gray.250}"
+    }
+  },
+  "text": {
+    "hint": {
+      "$type": "color",
+      "$value": "{palette.gray.600}"
+    }
+  },
+  "action": {
+    "neutral": {
+      "base": {
+        "$type": "color",
+        "$value": "{palette.gray.150}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.gray.250}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{palette.gray.300}"
+      }
+    }
+  },
+  "border": {
+    "island": {
+      "$type": "color",
+      "$value": "{palette.gray.250}"
+    }
+  }
+}

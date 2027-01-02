@@ -1,5 +1,5 @@
 {
-  "$description": "Obsidian: an optional dark palette. Applied over the Inkstone dark theme; only the values listed here change.",
+  "$description": "Obsidian dark. Raised islands on black, with softer controls and a separate tone for hints.",
   "surface": {
     "panel": {
       "$type": "color",
@@ -42,20 +42,119 @@
         ],
         "hex": "#0c0c0c"
       }
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{palette.gray.850}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12549019607843137,
+          0.12549019607843137,
+          0.12549019607843137
+        ],
+        "hex": "#202020"
+      },
+      "$description": "Between gray.900 and gray.850 so a field stays visible inside a dialog."
+    },
+    "inputAccent": {
+      "$type": "color",
+      "$value": "{palette.gray.700}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.gray.850}"
+    },
+    "fieldHover": {
+      "$type": "color",
+      "$value": "{palette.gray.750}"
+    },
+    "menuHover": {
+      "$type": "color",
+      "$value": "{palette.gray.750}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{surface.dialog}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{palette.gray.750}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{surface.dialog}"
     }
   },
   "text": {
+    "default": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
+    },
+    "dialog": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
+    },
+    "dialogTitle": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
+    },
+    "hint": {
+      "$type": "color",
+      "$value": "{palette.gray.500}"
+    },
     "tertiary": {
       "$type": "color",
-      "$value": "{palette.gray.500}",
-      "$description": "One step lighter than Inkstone dark, to reach 4.5:1 on a field."
+      "$value": "{palette.gray.500}"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
+    },
+    "menu": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{palette.gray.200}"
     }
   },
   "border": {
     "island": {
       "$type": "color",
-      "$value": "{palette.gray.750}",
-      "$description": "The island edge: the field grey, one step above the island."
+      "$value": "{surface.dialog}"
+    }
+  },
+  "action": {
+    "neutral": {
+      "base": {
+        "$type": "color",
+        "$value": "{palette.gray.850}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.gray.750}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{palette.gray.700}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{palette.gray.200}"
+      }
     }
   }
 }

@@ -32,7 +32,7 @@ The build is one HTML page per app, with a relative base, so the same files run 
 1. Add `src/<slug>/main.tsx` and `<slug>/index.html` (copy an existing page).
 2. Add the slug to `pages` in `vite.config.ts` and an entry to `examples.json`.
 3. Render `<ExampleMenu slug="<slug>" />` as the last header control, and `<MadeWith />` once.
-4. Run the review checklist in `DESIGN.md` §12: test Inkstone, Iris, and Opal in both modes and Obsidian in dark mode at 1440×900, 1024×768, and 390×844. Use `Island` for the main panels.
+4. Run the review checklist in `DESIGN.md` §12: test Inkstone, Obsidian, Iris, and Opal in both modes at 1440×900, 1024×768, and 390×844. Use `Island` for the main panels.
 5. Build, then run `pnpm --filter @codeui/examples screenshots` to capture the gallery images in `public/screenshots/`. It uses the Playwright in `tools/baseline` (`npm ci` there once).
 
 ## Workarounds for the kit

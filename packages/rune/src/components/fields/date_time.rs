@@ -92,7 +92,7 @@ impl Theme {
         } else if state.active {
             self.on_brand_soft
         } else if state.placeholder {
-            self.muted
+            self.hint
         } else {
             self.text
         };

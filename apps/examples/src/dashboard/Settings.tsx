@@ -25,7 +25,7 @@ import Users from "@lucide/solid/icons/users";
 import { createMemo, createSignal, For, Match, Show, Switch as SwitchMatch } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { createIsPhone } from "../shared/media";
-import { activePalette, availablePalettes, palette, setPalette, setTheme, theme, type Palette, type Theme } from "../shared/theme";
+import { palette, palettes, setPalette, setTheme, theme, type Palette, type Theme } from "../shared/theme";
 import type { Role, WeekStart } from "./data";
 import { type SectionId, usePulse } from "./pulse";
 
@@ -201,13 +201,13 @@ function Appearance() {
 					/>
 				)}
 			</SettingsRow>
-			<SettingsRow label="Palette" description="Obsidian is available in dark mode." layout="wide">
+			<SettingsRow label="Palette" description="Works with either colour mode." layout="wide">
 				{control => (
 					<OptionCardGroup
 						{...control}
-						value={activePalette()}
+						value={palette()}
 						onChange={setPalette}
-						items={availablePalettes().map(item => ({
+						items={palettes.map(item => ({
 							...item,
 							badge: item.value === "inkstone" ? "Default" : undefined,
 							preview: <ThemePreview theme={theme()} palette={item.value} />,

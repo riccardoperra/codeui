@@ -74,6 +74,7 @@ const obsidianShades = {
 	"surface.panel": "#000000",
 	"surface.inset": "#0c0c0c",
 	"surface.canvas": "#141414",
+	"surface.dialog": "#202020",
 };
 function checkIris(path, value) {
 	if (path === "action.brand.base") assert.equal(value, "{palette.violet.500}");
@@ -91,11 +92,16 @@ function checkOpal(path, value) {
 	}[path] ?? "opal";
 	assert(value.startsWith(`{palette.${family}.`), `Opal ${path} uses the ${family} ramp`);
 }
+function checkGray(path, value) {
+	assert.match(value, /^\{palette\.gray\.\d+\}$/, `Obsidian ${path} uses the grey ramp`);
+}
 const sources = {
-	obsidian: (path, value) =>
-		typeof value === "string"
-			? assert.match(value, /^\{palette\.gray\.\d+\}$/, `obsidian ${path} uses the grey ramp`)
-			: assert.equal(value.hex, obsidianShades[path], `obsidian ${path} must use an approved island shade`),
+	"obsidian-light": checkGray,
+	obsidian(path, value) {
+		if (path in obsidianShades) assert.equal(value.hex, obsidianShades[path]);
+		else if (["surface.menu", "surface.toast", "border.island"].includes(path)) assert.equal(value, "{surface.dialog}");
+		else checkGray(path, value);
+	},
 	"iris-light": checkIris,
 	"iris-dark": checkIris,
 	"opal-light": checkOpal,
@@ -112,6 +118,7 @@ const resting = ["page", "island", "group", "inset", "field"];
 const contrastTargets = [
 	["text-default", everywhere, 4.5],
 	["text-muted", everywhere, 4.5],
+	["text-hint", everywhere, 4.5],
 	["text-tertiary", resting, 4.5],
 	["text-danger", resting, 4.5],
 	["action-brand-soft-text", resting, 4.5],
@@ -149,8 +156,11 @@ for (const [name, contexts] of Object.entries(palettes)) {
 		for (const surface of [...resting, "floating"])
 			assert(wcag(brand.base, value(surfaces[surface])) >= 3, `${name} ${mode} brand fill on ${surface}`);
 		if (name === "obsidian") {
-			const layers = ["panel", "inset", "canvas", "group", "dialog", "input"].map(key => value("surface-" + key));
-			assert(layers.every((fill, i) => !i || wcag(fill, "#fff") < wcag(layers[i - 1], "#fff")), "Obsidian surfaces get lighter with depth");
+			const order = mode === "dark"
+				? ["panel", "inset", "canvas", "group", "dialog", "input"]
+				: ["panel", "input", "canvas", "dialog"];
+			const layers = order.map(key => value("surface-" + key));
+			assert(layers.every((fill, i) => !i || wcag(fill, "#fff") < wcag(layers[i - 1], "#fff")), `Obsidian ${mode} surface order: ${order.join(" < ")}`);
 		}
 		const island = wcag(value("surface-canvas"), "#fff");
 		const page = wcag(value("surface-panel"), "#fff");

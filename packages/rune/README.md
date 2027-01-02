@@ -102,7 +102,7 @@ Give each interactive control a stable key and an accessible name. Keep the valu
 - Use `stack` and `divider` with Rune's `Orientation` for layout. A theme provides `island`, `group`, `heading`, `text`, and `description`.
 - Build buttons, icon buttons, checkboxes, switches, text fields, sliders, tabs and segmented controls from the theme. Rune's headless controls provide keyboard interaction and accessibility.
 - Collect overlays in a fresh `Vec<El>` during each view and return `codeui_rune::root(content, overlays)`. Themed selects, dropdown menus, popovers and tooltips return a trigger in the layout. Dialogs and command menus mount in the overlay list. Use `menu_config` and `select_config` for the web kit's default placement and gap. You can also pass a configured Rune builder. See [snippet actions](examples/gallery/actions.rs) for an icon button with a tooltip and dropdown.
-- Choose `Theme::new(Scheme::IrisDark)` or another Inkstone scheme and use `.with_density(Density::Compact)` for a tighter desktop layout. Inkstone, Iris and Opal support light and dark. Obsidian is dark only.
+- Choose `Theme::new(Scheme::IrisDark)` or another Inkstone scheme and use `.with_density(Density::Compact)` for a tighter desktop layout. Inkstone, Iris, Opal and Obsidian support light and dark modes.
 
 ### Motion and input
 

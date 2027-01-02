@@ -92,7 +92,7 @@ The light and dark surfaces share a grey ramp ([Colour](/docs/design/color#light
 | `text.toast` | `--cui-text-toast` | `#f1f1f1` | `#1c1c1c` |
 | `text.danger` | `--cui-text-danger` | `#fc8181` | `#b52b2b` |
 
-`text.default` is primary and `text.muted` and `text.hint` are secondary in both modes. Use `text.tertiary` only on the page, an island or a field, and `text.disabled` for unavailable controls.
+`text.default` is primary. Use `text.muted` for secondary labels and metadata, and `text.hint` for supporting descriptions and placeholders. Obsidian gives hints a quieter tone in both modes. Use `text.tertiary` only on the page, an island or a field, and `text.disabled` for unavailable controls.
 
 ## Action and accent
 
@@ -158,7 +158,7 @@ In a browser that supports relative colors, each `hover` and `active` is compute
 | `border.width` | `--cui-border-width` | `1px` | `1px` |
 | `border.widthStrong` | `--cui-border-width-strong` | `2px` | `2px` |
 
-`border.input` is `transparent`. Fields are separated by fill, not by a line. `border.island` is transparent too; the optional [Obsidian](/docs/css/theming#obsidian) palette draws it as the edge of an island.
+`border.input` is `transparent`. Fields are separated by fill, not by a line. The optional [Obsidian](/docs/css/theming#obsidian) palette draws `border.island` in both modes. Other palettes keep it transparent.
 
 ## Focus
 

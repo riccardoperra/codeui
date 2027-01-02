@@ -457,7 +457,7 @@
 
   .m-sub {
     font-size: 10.5px;
-    color: var(--ink-t2);
+    color: var(--cui-text-hint);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

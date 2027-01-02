@@ -17,7 +17,7 @@
 	}
 	.cui-menu-item-description {
 		margin-inline-start: auto;
-		color: var(--cui-text-muted);
+		color: var(--cui-text-hint);
 	}
 	.cui-menu-item-indicator,
 	.cui-menu-icon {
