@@ -305,7 +305,7 @@
   }
   .cui-toast-title + .cui-toast-description {
     margin-top: var(--cui-space-0-5);
-    color: var(--cui-text-muted);
+    color: var(--cui-text-hint);
   }
   :not(:has(> .cui-toast-title)) > .cui-toast-description {
     grid-row: 1 / span 2;

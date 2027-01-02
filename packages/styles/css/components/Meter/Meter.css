@@ -56,7 +56,7 @@
 	}
 	.cui-meter-description {
 		grid-column: 1 / -1;
-		color: var(--cui-text-muted);
+		color: var(--cui-text-hint);
 		font-size: var(--cui-font-size-xs);
 		line-height: var(--cui-font-line-height-xs);
 	}

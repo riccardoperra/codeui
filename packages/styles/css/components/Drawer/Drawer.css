@@ -50,7 +50,7 @@
 	}
 	.cui-drawer-description {
 		margin: 0;
-		color: var(--cui-text-muted);
+		color: var(--cui-text-hint);
 	}
 	.cui-drawer-content[data-side="bottom"],
 	.cui-drawer-content[data-side="top"] {

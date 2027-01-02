@@ -23,6 +23,7 @@ const docsThemes = {
 	light: { selector: ":root:not(.dark)", dark: false },
 	dark: { selector: ":root.dark", dark: true },
 	// Picked in the sidebar next to the theme switch; see palette-switch.tsx.
+	"obsidian-light": { selector: ":root:not(.dark)[data-cui-palette=obsidian]", dark: false },
 	obsidian: { selector: ":root.dark[data-cui-palette=obsidian]", dark: true },
 	"iris-light": { selector: ":root:not(.dark)[data-cui-palette=iris]", dark: false },
 	"iris-dark": { selector: ":root.dark[data-cui-palette=iris]", dark: true },

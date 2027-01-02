@@ -17,7 +17,7 @@ Gosfuig reads `packages/inkstone/tokens/inkstone.palette.json` and generates the
 | --- | --- |
 | Light | Palette and foundation |
 | Dark | Palette and foundation, then `dark.tokens.json` |
-| Obsidian | Dark sources, then `obsidian.tokens.json` |
+| Obsidian | Light sources plus `obsidian-light.tokens.json`, or dark sources plus `obsidian.tokens.json` |
 | Iris | Light sources plus `iris-light.tokens.json`, or dark sources plus `iris-dark.tokens.json` |
 | Opal | Light sources plus `opal-light.tokens.json`, or dark sources plus `opal-dark.tokens.json` |
 
@@ -28,7 +28,7 @@ Toghen resolves the references for each context. The source files use the [DTCG 
 | Published entry | Use it to |
 | --- | --- |
 | `@codeui/inkstone/theme.css` | Load CSS variables on `:root` and in explicit light or dark scopes. The default follows the system preference. |
-| `@codeui/inkstone/obsidian.css` | Add the token values that differ from Inkstone dark. |
+| `@codeui/inkstone/obsidian.css` | Add the Obsidian overrides for both modes. |
 | `@codeui/inkstone/iris.css` | Add the Iris overrides for both modes. |
 | `@codeui/inkstone/opal.css` | Add the Opal overrides for both modes. |
 | `@codeui/inkstone/light.json` and `dark.json` | Read resolved DTCG values for light or dark. |

@@ -48,7 +48,8 @@ const EXPECTED = {
 	"Opal dark": { corners: standardCorners, brand: "#6b60e0", selection: "#6b60e0", page: "#1d1e24", island: "#141519", field: "#28292e", edge: "#0000" },
 	"Inkstone light": inkstone("light"),
 	"Inkstone dark": inkstone("dark"),
-	Obsidian: { corners: standardCorners, brand: "#0076cf", selection: "#0076cf", page: "#000000", island: "#141414", field: "#292929", edge: "#292929" },
+	"Obsidian light": { ...inkstone("light"), page: "#ececec", island: "#fafafa", field: "#f1f1f1", edge: "#e6e6e6" },
+	"Obsidian dark": { ...inkstone("dark"), page: "#000000", island: "#141414", field: "#252525", edge: "#202020" },
 	"Iris light": { corners: irisCorners, brand: "#7c60de", selection: "#7c60de", page: "#f6f4ff", island: "#ece9fa", field: "#e0dcf3", edge: "#0000" },
 	"Iris dark": { corners: irisCorners, brand: "#7c60de", selection: "#7c60de", page: "#1d1b28", island: "#12111b", field: "#2e2a3c", edge: "#0000" },
 };
@@ -75,13 +76,13 @@ const cases: [name: string, markup: string, look: Look][] = [
 	["a dark scope stays Inkstone while the palettes are only loaded", `<div ${dark}></div>`, "Inkstone dark"],
 	["a light scope stays Inkstone while the palettes are only loaded", `<div ${light}></div>`, "Inkstone light"],
 
-	["a dark scope that picks Obsidian", `<div ${dark} ${obsidian}></div>`, "Obsidian"],
-	["a light scope that picks Obsidian stays light", `<div ${light} ${obsidian}></div>`, "Inkstone light"],
-	["a dark scope inside an Obsidian subtree", `<div ${obsidian}><div ${dark} ${probe}></div></div>`, "Obsidian"],
-	["an Obsidian subtree inside a dark scope", `<div ${dark}><div ${obsidian} ${probe}></div></div>`, "Obsidian"],
-	["a light scope inside an Obsidian dark scope", `<div ${dark} ${obsidian}><div ${light} ${probe}></div></div>`, "Inkstone light"],
-	["an Obsidian subtree inside a nested light scope stays light", `<div ${dark}><div ${light}><div ${obsidian} ${probe}></div></div></div>`, "Inkstone light"],
-	["an Obsidian subtree inside a nested dark scope turns black", `<div ${light}><div ${dark}><div ${obsidian} ${probe}></div></div></div>`, "Obsidian"],
+	["a dark scope that picks Obsidian", `<div ${dark} ${obsidian}></div>`, "Obsidian dark"],
+	["a light scope that picks Obsidian stays light", `<div ${light} ${obsidian}></div>`, "Obsidian light"],
+	["a dark scope inside an Obsidian subtree", `<div ${obsidian}><div ${dark} ${probe}></div></div>`, "Obsidian dark"],
+	["an Obsidian subtree inside a dark scope", `<div ${dark}><div ${obsidian} ${probe}></div></div>`, "Obsidian dark"],
+	["a light scope inside an Obsidian dark scope", `<div ${dark} ${obsidian}><div ${light} ${probe}></div></div>`, "Obsidian light"],
+	["an Obsidian subtree inside a nested light scope stays light", `<div ${dark}><div ${light}><div ${obsidian} ${probe}></div></div></div>`, "Obsidian light"],
+	["an Obsidian subtree inside a nested dark scope turns black", `<div ${light}><div ${dark}><div ${obsidian} ${probe}></div></div></div>`, "Obsidian dark"],
 
 	["Opal inside Iris restores standard corners", `<div ${dark} ${iris}><div ${opal} ${probe}></div></div>`, "Opal dark"],
 	["Iris inside Opal restores lavender surfaces", `<div ${light} ${opal}><div ${iris} ${probe}></div></div>`, "Iris light"],
@@ -99,12 +100,12 @@ const cases: [name: string, markup: string, look: Look][] = [
 	["an Iris subtree follows the nearest theme scope", `<div ${dark}><div ${light}><div ${iris} ${probe}></div></div></div>`, "Iris light"],
 	["content inside a theme scope inside Iris", `<div ${iris}><div ${dark}><p ${probe}></p></div></div>`, "Iris dark"],
 
-	["Obsidian inside Iris drops the Iris fields", `<div ${dark} ${iris}><div ${obsidian} ${probe}></div></div>`, "Obsidian"],
+	["Obsidian inside Iris drops the Iris fields", `<div ${dark} ${iris}><div ${obsidian} ${probe}></div></div>`, "Obsidian dark"],
 	["Iris inside Obsidian drops the island edge", `<div ${dark} ${obsidian}><div ${iris} ${probe}></div></div>`, "Iris dark"],
-	["Obsidian inside light Iris returns to Inkstone light", `<div ${light} ${iris}><div ${obsidian} ${probe}></div></div>`, "Inkstone light"],
-	["a dark scope takes the nearest palette, Obsidian", `<div ${dark} ${iris}><div ${obsidian}><div ${dark} ${probe}></div></div></div>`, "Obsidian"],
+	["Obsidian inside light Iris restores the island edge", `<div ${light} ${iris}><div ${obsidian} ${probe}></div></div>`, "Obsidian light"],
+	["a dark scope takes the nearest palette, Obsidian", `<div ${dark} ${iris}><div ${obsidian}><div ${dark} ${probe}></div></div></div>`, "Obsidian dark"],
 	["a dark scope takes the nearest palette, Iris", `<div ${dark} ${obsidian}><div ${iris}><div ${dark} ${probe}></div></div></div>`, "Iris dark"],
-	["a light scope under Obsidian inside Iris is Inkstone light", `<div ${dark} ${iris}><div ${obsidian}><div ${light} ${probe}></div></div></div>`, "Inkstone light"],
+	["a light scope under Obsidian inside Iris is Obsidian light", `<div ${dark} ${iris}><div ${obsidian}><div ${light} ${probe}></div></div></div>`, "Obsidian light"],
 	["a light scope under Iris inside Obsidian is Iris light", `<div ${dark} ${obsidian}><div ${iris}><div ${light} ${probe}></div></div></div>`, "Iris light"],
 	["Iris again inside Obsidian inside Iris", `<div ${light} ${iris}><div ${dark} ${obsidian}><div ${iris} ${probe}></div></div></div>`, "Iris dark"],
 
@@ -180,14 +181,14 @@ describe.each([
 		const scope = host.firstElementChild!;
 		const content = host.querySelector("#probe")!;
 		const steps: [attribute: string, value: string | null, look: Look][] = [
-			["data-cui-palette", "obsidian", "Obsidian"],
+			["data-cui-palette", "obsidian", "Obsidian dark"],
 			["data-cui-palette", "iris", "Iris dark"],
 			["data-cui-theme", "light", "Iris light"],
 			["data-cui-palette", "opal", "Opal light"],
 			["data-cui-theme", "dark", "Opal dark"],
 			["data-cui-theme", "light", "Opal light"],
-			["data-cui-palette", "obsidian", "Inkstone light"],
-			["data-cui-theme", "dark", "Obsidian"],
+			["data-cui-palette", "obsidian", "Obsidian light"],
+			["data-cui-theme", "dark", "Obsidian dark"],
 			["data-cui-palette", null, "Inkstone dark"],
 		];
 		for (const [attribute, value, look] of steps) {
@@ -200,8 +201,8 @@ describe.each([
 	});
 
 	describe.each([
-		["dark", { obsidian: "Obsidian", iris: "Iris dark", opal: "Opal dark", none: "Inkstone dark" }],
-		["light", { obsidian: "Inkstone light", iris: "Iris light", opal: "Opal light", none: "Inkstone light" }],
+		["dark", { obsidian: "Obsidian dark", iris: "Iris dark", opal: "Opal dark", none: "Inkstone dark" }],
+		["light", { obsidian: "Obsidian light", iris: "Iris light", opal: "Opal light", none: "Inkstone light" }],
 	] as const)("without a theme scope, in system %s mode", (scheme, looks) => {
 		const root = document.documentElement;
 		beforeAll(() =>

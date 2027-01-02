@@ -23,7 +23,7 @@
     grid-column: 1 / -1;
     font-size: var(--cui-font-size-xs);
     line-height: var(--cui-font-line-height-xs);
-    color: var(--cui-text-muted);
+    color: var(--cui-text-hint);
   }
   .cui-optioncard-error-message {
     grid-column: 1 / -1;
@@ -102,7 +102,7 @@
   .cui-optioncard-item-description {
     font-size: var(--cui-font-size-xs);
     line-height: var(--cui-font-line-height-xs);
-    color: var(--cui-text-muted);
+    color: var(--cui-text-hint);
   }
   .cui-optioncard-preview {
     display: flex;

@@ -1,13 +1,19 @@
+import "@codeui/styles/obsidian.css";
 import { cleanup, fireEvent, render, screen, within } from "@solidjs/testing-library";
 import { createSignal, For } from "solid-js";
 import { page } from "vitest/browser";
 import { Button } from "../src/components/Button/Button";
 import { Dialog } from "../src/components/Dialog/Dialog";
+import { Select } from "../src/ready/select";
+import { SettingsGroup } from "../src/ready/settings";
+import { Text } from "../src/ready/text";
+import { TextField } from "../src/ready/text-field";
 import * as D from "../src/parts/dialog";
 import { expectDismissed, press, tick } from "./helpers";
 
 afterEach(cleanup);
 
+const gray = (n: number) => `rgb(${n}, ${n}, ${n})`;
 const sections = ["General", "Appearance", "Export", "About"] as const;
 
 it.each(["inline", "bar", "inset"] as const)("uses the header typography for a %s dialog title without a reset", chrome => {
@@ -22,6 +28,37 @@ it.each(["inline", "bar", "inset"] as const)("uses the header typography for a %
 	expect(titleStyle.fontWeight).toBe(headerStyle.fontWeight);
 	expect(titleStyle.marginBlockStart).toBe("0px");
 	expect(titleStyle.marginBlockEnd).toBe("0px");
+});
+
+it.each([
+	{ mode: "light", panel: 255, field: 241, primary: 28, muted: 83, hint: 102 },
+	{ mode: "dark", panel: 32, field: 37, primary: 236, muted: 170, hint: 155 },
+])("separates labels, metadata and hints in an Obsidian $mode dialog", ({ mode, panel, field, primary, muted, hint }) => {
+	const { container } = render(() => <div data-cui-theme={mode} data-cui-palette="obsidian" />);
+	render(() => (
+		<Dialog open mount={container.firstElementChild!} title="Rename project" description="Choose a new name.">
+			<D.Body>
+				<Text tone="muted">Last edited today</Text>
+				<TextField label="Name" placeholder="Project name" description="Up to 40 characters" />
+				<Select label="Owner" placeholder="Choose an owner" options={["Alex"]} />
+				<Select label="Visibility" value="Private" options={["Private", "Public"]} />
+			</D.Body>
+		</Dialog>
+	));
+
+	const dialog = screen.getByRole("dialog");
+	const input = within(dialog).getByRole("textbox");
+	expect(getComputedStyle(dialog).backgroundColor).toBe(gray(panel));
+	expect(getComputedStyle(within(dialog).getByRole("heading")).color).toBe(gray(primary));
+	expect(getComputedStyle(screen.getByText("Name")).color).toBe(gray(primary));
+	expect(getComputedStyle(screen.getByText("Last edited today")).color).toBe(gray(muted));
+	expect(getComputedStyle(screen.getByText("Choose a new name.")).color).toBe(gray(hint));
+	expect(getComputedStyle(screen.getByText("Up to 40 characters")).color).toBe(gray(hint));
+	expect(getComputedStyle(input).backgroundColor).toBe(gray(field));
+	expect(getComputedStyle(input).color).toBe(gray(primary));
+	expect(getComputedStyle(input, "::placeholder").color).toBe(gray(hint));
+	expect(getComputedStyle(screen.getByText("Choose an owner")).color).toBe(gray(hint));
+	expect(getComputedStyle(screen.getByText("Private")).color).toBe(gray(primary));
 });
 
 describe("Inline dialog", () => {
@@ -138,11 +175,11 @@ describe("Inline dialog", () => {
 	});
 });
 
-function SettingsDialog() {
+function SettingsDialog(props: { mount?: Element }) {
 	const [section, setSection] = createSignal<(typeof sections)[number]>("General");
 	return (
 		<D.Root defaultOpen>
-			<D.Portal>
+			<D.Portal mount={props.mount}>
 				<D.Overlay />
 				<D.Positioner size="settings">
 					<D.Content size="settings" chrome="inset">
@@ -166,6 +203,9 @@ function SettingsDialog() {
 								<D.Section title="Interface">
 									<div>Language</div>
 								</D.Section>
+								<SettingsGroup title="Appearance">
+									<div>Colour mode</div>
+								</SettingsGroup>
 							</D.Body>
 						</D.Main>
 					</D.Content>
@@ -176,6 +216,39 @@ function SettingsDialog() {
 }
 
 describe("Dialog settings layout", () => {
+	it.each([
+		{ mode: "light", sidebar: 236, main: 250, group: 255, field: 241 },
+		{ mode: "dark", sidebar: 12, main: 20, group: 28, field: 37 },
+	])("insets the Obsidian $mode settings pane only while the panes are side by side", async ({ mode, sidebar, main, group, field }) => {
+		const { container } = render(() => <div data-cui-theme={mode} data-cui-palette="obsidian" />);
+		const scope = container.firstElementChild!;
+		render(() => <SettingsDialog mount={scope} />);
+		const dialog = screen.getByRole("dialog");
+		const pane = dialog.querySelector(".cui-dialog-main")!;
+		const fill = (selector: string) => getComputedStyle(dialog.querySelector(selector)!).backgroundColor;
+		await page.viewport(1024, 768);
+		expect(fill(".cui-dialog-sidebar")).toBe(gray(sidebar));
+		expect(fill(".cui-dialog-main")).toBe(gray(main));
+		expect(fill(".cui-dialog-nav-item[aria-current]")).toBe(gray(field));
+		expect(fill(".cui-dialog-section-content")).toBe(gray(group));
+		expect(fill(".cui-settings-group-content")).toBe(gray(group));
+		expect(getComputedStyle(dialog).borderRadius).toBe("22px");
+		expect(getComputedStyle(pane).borderRadius).toBe("16px");
+		expect(getComputedStyle(pane).marginInlineEnd).toBe("6px");
+		expect(getComputedStyle(dialog).backgroundColor).toBe(gray(sidebar));
+
+		await page.viewport(390, 844);
+		expect(getComputedStyle(pane).display).toBe("contents");
+		expect(getComputedStyle(pane).marginInlineEnd).toBe("0px");
+		expect(fill(".cui-dialog-panel-content")).toBe(gray(main));
+		expect(getComputedStyle(dialog).backgroundColor).toBe(gray(main));
+
+		await page.viewport(1440, 900);
+		dialog.setAttribute("data-cui-palette", "inkstone");
+		expect(getComputedStyle(pane).marginInlineEnd).toBe("0px");
+		expect(fill(".cui-dialog-main")).toBe(gray(mode === "light" ? 250 : 28));
+	});
+
 	it("lists the sections and marks the current one with aria-current", () => {
 		render(() => <SettingsDialog />);
 		const nav = screen.getByRole("navigation", { name: "Settings sections" });

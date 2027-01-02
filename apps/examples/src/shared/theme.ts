@@ -29,7 +29,7 @@ export const toggleTheme = () => setTheme(theme() === "dark" ? "light" : "dark")
 
 export const palettes = [
 	{ value: "inkstone", label: "Inkstone", description: "Matte grey with recessed islands" },
-	{ value: "obsidian", label: "Obsidian", description: "Raised islands on pure black" },
+	{ value: "obsidian", label: "Obsidian", description: "Raised islands on a darker page" },
 	{ value: "iris", label: "Iris", description: "Soft lavender surfaces" },
 	{ value: "opal", label: "Opal", description: "Cool greys with an indigo accent" },
 ] as const;
@@ -40,9 +40,6 @@ const initial = document.documentElement.getAttribute("data-cui-palette");
 const [palette, setPaletteSignal] = createSignal<Palette>(palettes.find(item => item.value === initial)?.value ?? "inkstone");
 
 export { palette };
-
-export const availablePalettes = () => palettes.filter(item => item.value !== "obsidian" || theme() === "dark");
-export const activePalette = () => theme() === "light" && palette() === "obsidian" ? "inkstone" : palette();
 
 export function previewPalette(next: Palette) {
 	if (next !== "inkstone") document.documentElement.setAttribute("data-cui-palette", next);

@@ -44,7 +44,7 @@ impl Theme {
             content = content.child(self.description(detail).truncate().color(if disabled {
                 self.disabled
             } else {
-                self.muted
+                self.hint
             }));
         }
         content

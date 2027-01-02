@@ -62,6 +62,7 @@ const sharedAttributes = new Set([
 	"data-cui",
 	"data-cui-density",
 	"data-cui-input",
+	"data-cui-palette",
 	"data-cui-theme",
 ]);
 // Entry names are one lowercase word (`textfield`). Their JavaScript names keep the camel case of

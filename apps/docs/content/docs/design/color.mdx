@@ -12,7 +12,7 @@ Light and Dark use one grey ramp. Blue covers primary actions and focus. Red, or
 ### Use colours by role
 
 - **Build the surface hierarchy.** Use `--cui-surface-panel` for the page, `--cui-surface-canvas` inside it, and `--cui-surface-input` for fields and tiles on the island. Use `--cui-surface-dialog` for floating UI.
-- **Pair the surface with its text.** Use `--cui-text-default` for titles and values. Use `--cui-text-muted` for descriptions and metadata.
+- **Pair the surface with its text.** Use `--cui-text-default` for titles and values. Use `--cui-text-muted` for metadata and `--cui-text-hint` for supporting descriptions.
 - **Keep selected rows neutral.** Use `--cui-surface-field-hover` and primary text. For a selected card, add an accent ring as well as the fill change.
 - **Reserve a filled accent for one primary action per surface.** Pair `--cui-action-brand-base` with `--cui-action-brand-text`. Use `--cui-focus-color` for keyboard focus.
 - **Use status colours for feedback.** Use `--cui-action-danger-base` for destructive confirmation, `--cui-action-caution-base` for risk, and `--cui-action-success-base` for a positive outcome. Pair status colour with a label or icon.
@@ -65,7 +65,7 @@ Fumadocs projects the same ramps into its `--color-fd-*` tokens. To inspect the 
 
 <FigSurfaces n={1} caption={<><b>Five surfaces, no borders.</b> Each level sits on the one below it. Only the floating menu has a shadow, because only it floats.</>} />
 
-The dark page uses `#1c1c1c`. Its islands use `#111111`. An open section uses the page colour, and a field uses `#292929`.
+The Inkstone dark page uses `#1c1c1c`. Its islands use `#111111`. An open section uses the page colour, and a field uses `#292929`.
 
 This came from reviewing CodeImage's editor. A compact build with bordered panels was rejected because it felt fragmented. The maintainer asked for "un layout più unito e a isole", a more unified layout made of islands. Fill steps group controls without adding lines, and lines would compete with the user's content for attention.
 
@@ -96,24 +96,32 @@ The page and an island differ by about 1.1:1. On a dim or cheap screen an island
 
 The kit's tokens were named before the carved layout existed. `--cui-surface-canvas` is the island, and `--cui-surface-panel` is the page. Until they are renamed, go by the table in `DESIGN.md` §2.1, not by the token names. The proposed names are `surface-page`, `surface-island`, `surface-field` and `surface-floating`.
 
-## Obsidian, the black palette
+## Obsidian, raised islands [#obsidian-the-black-palette]
 
-[Obsidian](/docs/css/theming#obsidian) keeps the page pure black in dark mode. The island sits above it. This makes the gap between panels visible even when the sidebar and workspace share a fill.
+[Obsidian](/docs/css/theming#obsidian) raises the main island above a pale grey page in light mode and a black page in dark mode. Keep the same palette selected when you change modes.
 
-| Level    | Inkstone dark | Obsidian |
-| -------- | ------------- | -------- |
-| Page     | `#1c1c1c`     | `#000000` |
-| Inset    | `#1c1c1c`     | `#0c0c0c` |
-| Main     | `#111111`     | `#141414` |
-| Default  | `#1c1c1c`     | `#1c1c1c` |
-| Raised   | `#252525`     | `#252525` |
-| Field    | `#292929`     | `#292929` |
-| Hover    | `#373737`     | `#373737` |
-| Floating | `#252525`     | `#252525` |
+| Level | Obsidian light | Obsidian dark |
+| --- | --- | --- |
+| Page | `#ececec` | `#000000` |
+| Inset | `#ececec` | `#0c0c0c` |
+| Main | `#fafafa` | `#141414` |
+| Main edge | `#e6e6e6` | `#202020` |
+| Default | `#ececec` | `#1c1c1c` |
+| Raised and floating | `#ffffff` | `#202020` |
+| Field and neutral button | `#f1f1f1` | `#252525` |
+| Hover | `#e6e6e6` | `#292929` |
 
-Obsidian uses `gray.500` (`#9b9b9b`) for tertiary text on fields.
+| Text | Obsidian light | Obsidian dark |
+| --- | --- | --- |
+| Titles, labels and values | `#1c1c1c` | `#ececec` |
+| Navigation and metadata | `#535353` | `#aaaaaa` |
+| Descriptions, placeholders and captions | `#666666` | `#9b9b9b` |
 
-Use [Island](/docs/components/island) for each panel. Its inner edge uses `--cui-border-island`, which is transparent outside Obsidian. Solid automatically chooses main, default and raised as you nest islands. Use `variant="inset"` for a recessed area. Only the page uses pure black. Reserve drop shadows for floating controls.
+A dialog description uses `--cui-text-hint`. It reaches 5.74:1 against white in light mode and 5.86:1 against `#202020` in dark mode. A placeholder uses the same tone inside a field, where it reaches 5.08:1 and 5.51:1 respectively.
+
+Use [Island](/docs/components/island) for each panel. Its inner edge uses `--cui-border-island`, which is transparent outside Obsidian. Solid automatically chooses main, default and raised as you nest islands. Use `variant="inset"` for a recessed area. In dark mode, only the page uses pure black. Reserve drop shadows for floating controls.
+
+In [settings dialogs](/docs/design/patterns#settings), the sidebar uses the inset fill. The main pane uses the main island fill. Row groups use `#ffffff` in light mode and `#1c1c1c` in dark mode. This keeps the navigation quieter than the content in both modes.
 
 ## Iris, the lavender palette
 
@@ -125,14 +133,14 @@ Use [Island](/docs/components/island) for each panel. Its inner edge uses `--cui
 
 <HtmlDemo name="theming/palettes" />
 
-## Text has two working tones
+## Text hierarchy [#text-has-two-working-tones]
 
-Descriptions, summaries, hints and unselected navigation use `--cui-text-muted`. Use `--cui-text-default` for titles, values the user set and selected items.
+Use `--cui-text-default` for titles, values the user set and selected items. Use `--cui-text-muted` for summaries, metadata and unselected navigation. Supporting descriptions and placeholders use `--cui-text-hint`. In Inkstone, Iris and Opal, hints match the secondary tone. In Obsidian, they are a step quieter.
 
 This is what keeps the screen calm. A panel full of bright labels looks busy even when it has few controls. Visual weight comes from tone first, then from weight, and only then from size.
 
 <DoDont>
-  <Do note="Titles in the primary tone at weight 500, descriptions in the secondary tone at weight 400. The eye finds the titles first.">
+  <Do note="Titles in the primary tone at weight 500, descriptions in the hint tone at weight 400. The eye finds the titles first.">
     <ArtTextDo />
   </Do>
   <Dont note="Everything bright and bold. When every line asks for attention, none of them gets it.">
@@ -144,7 +152,7 @@ Use tertiary text for captions on the page, an island or a field. Keep the disab
 
 ## Light mode is one grey family
 
-Both modes use the 19-step achromatic ramp shown above. The light page uses `gray.100`, the island uses `gray.150`, and the field uses `gray.250`. In dark mode those roles use `gray.900`, `gray.950`, and `gray.750`.
+Both Inkstone modes use the 19-step achromatic ramp shown above. The light page uses `gray.100`, the island uses `gray.150`, and the field uses `gray.250`. In dark mode those roles use `gray.900`, `gray.950`, and `gray.750`.
 
 The off switch track uses `gray.600` in light mode and `gray.550` in dark mode. It reaches 3:1 against the white thumb and at least 4:1 against a field in either theme.
 
@@ -213,7 +221,7 @@ A line is allowed only where a fill would disappear:
 1. **The inner ring of a floating surface in dark mode.** A shadow does not show on a near-black page, so a 1px ring traces the edge instead.
 2. **Focus and selection rings.**
 3. **A ring around a colour swatch, orb or avatar** whose colour could match the background. Use a neutral grey at 16–35% opacity.
-4. **The edge of an island in Obsidian.** On a black page, an island one step lighter is hard to see without it. Use `--cui-border-island`, which is transparent in Inkstone.
+4. **The edge of an island in Obsidian.** The edge separates the lighter island from the page in both modes. Use `--cui-border-island`, which is transparent in Inkstone.
 5. **Repeated island levels.** A child at the same level as its parent uses an inner edge in `--cui-border-menu`.
 
 A split button such as Export is still a single control. Its two parts are separated by a 2px gap and 4px inner corners, not by a border.

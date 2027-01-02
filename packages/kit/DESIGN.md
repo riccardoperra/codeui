@@ -16,7 +16,7 @@ In Inkstone, the interface is the stone and the user's work is the ink. The inte
 
 | Trait                                 | Not          | In practice                                                                                           |
 | ------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| **Carved**                            | stacked      | Islands use fill for depth. Only Obsidian raises them above a black page.                       |
+| **Carved**                            | stacked      | Islands use fill for depth. Obsidian raises them above the page in both modes.                       |
 | **Matte**                             | glossy       | No glass, blur, gradients or glow on the interface. Colour and effects belong to the user's content.  |
 | **The work moves, controls respond**  | lively       | The content changes smoothly. Controls answer in 120ms or not at all. The keyboard is never animated.  |
 | **One signal**                        | colourful    | Neutral or softly tinted surfaces. One accent for focus, selection, "on", "new" and the single primary action.              |
@@ -43,7 +43,7 @@ Use semantic `--cui-*` tokens in component styles. Keep raw colour values and ra
 
 ### 2.1 Surfaces
 
-Inkstone, Iris and Opal carve darker islands into a lighter page. Obsidian raises them above black.
+Inkstone, Iris and Opal carve darker islands into a lighter page. Obsidian raises its main islands above a pale grey or black page.
 
 | Level    | Use                                                       | Dark                      | Light               | Token today                |
 | -------- | --------------------------------------------------------- | ------------------------- | ------------------- | -------------------------- |
@@ -66,21 +66,22 @@ Why: a bordered, compact build was rejected for "un layout più unito e a isole"
 
 Use `Island` for the outer panel. It supplies the fill, radius and inner edge. The root adds no padding or layout. Use `IslandContent` for 16px of padding or `padding="3"` for 12px. Omit it around content that owns its spacing. Solid resolves `auto` against the nearest parent island. The root uses `main`, its children use `default`, and their children use `raised`. Further levels keep the raised fill and get an inner edge. Choose `inset` explicitly for recessed content. Its automatic child starts at `main`. Only main uses the command radius. Other levels use the group radius.
 
-**Obsidian** keeps the page pure black. Load `@codeui/solid/obsidian.css` and set `data-cui-palette="obsidian"`. Offer it in dark mode. A full-page preview can select Obsidian and dark mode together.
+**Obsidian** uses the same palette selection in light and dark mode. Load `@codeui/solid/obsidian.css` and set `data-cui-palette="obsidian"`. Keep the selected palette when the mode changes.
 
-| Level    | Obsidian                  |
-| -------- | ------------------------- |
-| Page     | `#000000`                 |
-| Inset    | `#0c0c0c`                 |
-| Main     | `#141414`, edge `#292929` |
-| Default  | `#1c1c1c`                 |
-| Raised   | `#252525`                 |
-| Field    | `#292929`                 |
-| Floating | `#252525` + ring          |
+| Level | Obsidian light | Obsidian dark |
+| --- | --- | --- |
+| Page | `#ececec` | `#000000` |
+| Inset | `#ececec` | `#0c0c0c` |
+| Main | `#fafafa` | `#141414` |
+| Main edge | `#e6e6e6` | `#202020` |
+| Default | `#ececec` | `#1c1c1c` |
+| Raised and floating | `#ffffff` | `#202020` |
+| Field and neutral button | `#f1f1f1` | `#252525` |
+| Hover | `#e6e6e6` | `#292929` |
 
-- Reserve black for the page. A recessed group stays above black, and a field stays lighter than the raised fill.
+- In light mode, use white for raised and floating surfaces. Fields sit between the page and the main island.
+- In dark mode, reserve black for the page. The inset and main fills straddle gray.950. The floating fill sits between gray.900 and gray.850 so a field remains visible inside a dialog.
 - Use `--cui-border-island` (§2.5) on the island only. It is transparent in Inkstone, Iris and Opal.
-- The page and inset fall below gray.950. Main sits between gray.950 and gray.900.
 
 **Iris** uses pale lavender in light mode and muted violet in dark mode. Load `@codeui/solid/iris.css` and set `data-cui-palette="iris"`. It keeps Inkstone's recessed islands and uses violet for the accent. The primary fill is `#7c60de` in both modes. Use the same semantic roles in both modes. Keep the tint in the palette definition.
 
@@ -91,16 +92,18 @@ Use `Island` for the outer panel. It supplies the fill, radius and inner edge. T
 | Tone      | Use                                                             | Dark      | Light     | Token                                    |
 | --------- | --------------------------------------------------------------- | --------- | --------- | ---------------------------------------- |
 | Primary   | Titles, row titles, values the user set, the selected item      | `#f1f1f1` | `#1c1c1c` | `--cui-text-default`                     |
-| Secondary | Descriptions, summaries, hints, unselected nav, metadata        | `#aaaaaa`    | `#535353` | `--cui-text-muted`, `--cui-text-hint`    |
+| Secondary | Summaries, unselected navigation, metadata                      | `#aaaaaa` | `#535353` | `--cui-text-muted`                       |
+| Hint      | Supporting descriptions and placeholders                        | `#aaaaaa` | `#535353` | `--cui-text-hint`                        |
 | Tertiary  | Captions and metadata on page, island or field only             | `#8c8c8c` | `#666666` | `--cui-text-tertiary`                    |
 | Disabled  | Unavailable controls                                            | `#666666`    | `#bbbbbb` | `--cui-text-disabled`                    |
 
-- Obsidian uses `gray.500` (`#9b9b9b`) for tertiary text so captions stay legible on a field. Iris and Opal each use their own text ramp in both modes.
+- In Obsidian, titles, labels and values use `#ececec` in dark mode and `#1c1c1c` in light mode. Secondary text keeps the Inkstone values. Hints match the tertiary tone at `#9b9b9b` in dark mode and `#666666` in light mode.
+- In Inkstone, Iris and Opal, hints match secondary text. Keep the roles separate so each palette can set the contrast of supporting copy.
 - Most text is secondary. Primary marks what matters or what is selected.
 - Hierarchy comes from tone, then weight, then size.
 - Accent text is only for links and inline text actions.
 - Add neutral colours through the shared grey ramp.
-- On a light field, primary, secondary and tertiary text reach 13.7:1, 6.2:1 and 4.6:1. Reserve tertiary text for the page, an island or a field.
+- On an Inkstone light field, primary, secondary and tertiary text reach 13.7:1, 6.2:1 and 4.6:1. Reserve tertiary text for the page, an island or a field.
 - The other light text tokens alias these roles: `text-dialog`, `text-label`, `text-menu`, `text-input`, `text-toast` and `text-panel` are primary; `text-toolbar` and `text-panel-muted` are secondary.
 
 ### 2.3 Accent
@@ -120,7 +123,7 @@ The accent is never a surface or a large fill. It has five uses:
 - "On" uses the soft wash. "Do" uses the filled button. Two same-shaped blue controls side by side read as one.
 - Accent on user content must not read as semantic red or green.
 - The Inkstone and Obsidian brand fill is `#0076cf` in both themes. Hover uses `#0068b9` and active uses `#004f8e`. White labels reach 4.7:1, 5.7:1, and 8.4:1 in those states. The filled button, checked controls, progress indicator and active tab share the base.
-- The focus ring uses `--cui-accent-focus`. Inkstone and Obsidian use `#63b3ed` in dark mode and Inkstone uses `#0068b9` in light mode. Iris uses `#bbaaff` in dark mode and `#694cc5` in light mode.
+- The focus ring uses `--cui-accent-focus`. Inkstone and Obsidian use `#63b3ed` in dark mode and `#0068b9` in light mode. Iris uses `#bbaaff` in dark mode and `#694cc5` in light mode.
 - Links and labels on the 15% wash use `--cui-action-brand-soft-text`. In Inkstone this is `#63b3ed` in dark mode and `#004f8e` in light mode.
 - `--cui-accent-selection` is kept for compatibility and equals the brand base. No kit component reads it; use `--cui-action-brand-base`.
 - The other brand and accent tokens are relative colors computed from `--cui-action-brand-base`: the same OKLCH steps that take `#0076cf` to each value above. A theme changes the brand with the base alone. Browsers without relative colors keep the fixed values. Check contrast for each palette’s base.
@@ -145,7 +148,7 @@ A line is allowed only where a fill would vanish:
 1. the 1px inner ring of a floating surface in dark mode;
 2. a focus or selection ring;
 3. a ring around a colour fill that could match its background (swatch, orb, avatar), neutral at 16–35% alpha;
-4. the edge of an island, `--cui-border-island`. It is transparent in Inkstone and visible in Obsidian, where an island one step above a black page needs it.
+4. the edge of an island, `--cui-border-island`. It is transparent in Inkstone and visible in both Obsidian modes.
 
 When parent and child resolve to the same level, use a single inner edge in `--cui-border-menu` to separate them.
 
@@ -375,11 +378,13 @@ Alert Dialog follows the same centered Pop and scrim timing with reversible tran
 
 ### 9.2 Settings row
 
-Title (Label 500, primary) and one-line description (Meta, secondary) on the left, control on the right. Min 56px, padding 8px 16px. Rows touch inside one group island with 6px vertical padding. Below 900px the control drops under the text.
+Title (Label 500, primary) and one-line description (Meta, hint) on the left, control on the right. Min 56px, padding 8px 16px. Rows touch inside one group island with 6px vertical padding. Below 900px the control drops under the text.
 
 ### 9.3 Settings dialog
 
 Two panes: a 232px left pane with search and nav items at the shared sm height (radius 10, Label 500; current item gets field fill, not accent), and the rows. Breadcrumb title, close button, no footer. 1000×680, capped by the viewport; on a phone it fills the screen less an 8px gutter and the sections wrap three to a row. The kit builds it with `Dialog` `size="settings"`, `chrome="inset"` and the `Sidebar`, `Nav`, `NavItem`, `Main` and `Section` parts. Every section reachable from the command menu. Choices not yet default live in Experiments with a `Default` tag and one "Restore defaults".
+
+In Obsidian, the sidebar uses the inset fill and the main pane uses the canvas fill. Above 768px, inset the main pane by 6px at the top, bottom and outer edge. Its 16px corners follow the panel’s 22px corners. Use the island edge where the panes meet. Keep the title aligned with the sidebar search. At 768px and below, stack the panes and remove the inset. Row groups use white in light mode and the group fill in dark mode.
 
 ### 9.4 Option card
 

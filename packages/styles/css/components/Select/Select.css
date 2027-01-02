@@ -108,6 +108,9 @@
     text-overflow: ellipsis;
     text-align: start;
   }
+  .cui-select-trigger [data-cui="select-value"][data-placeholder-shown] {
+    color: var(--cui-text-hint);
+  }
   .cui-select-trigger [data-cui="select-icon"] {
     display: inline-flex;
     flex-shrink: 0;

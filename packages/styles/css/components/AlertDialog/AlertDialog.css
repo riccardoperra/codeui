@@ -56,7 +56,7 @@
 	}
 	.cui-alert-dialog-description {
 		margin: 0;
-		color: var(--cui-text-muted);
+		color: var(--cui-text-hint);
 	}
 	:is(.cui-alert-dialog-trigger, .cui-alert-dialog-close-button):focus-visible {
 		outline: var(--cui-focus-width) solid var(--cui-focus-color);

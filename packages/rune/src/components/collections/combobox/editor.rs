@@ -41,7 +41,7 @@ impl Theme {
             .read_only(combo.read_only)
             .invalid(combo.invalid)
             .required(combo.required)
-            .placeholder(&combo.placeholder, self.muted)
+            .placeholder(&combo.placeholder, self.hint)
             .grow(1.)
             .min_w(0.)
             .h(self.control_height())

@@ -41,8 +41,10 @@ This example uses Obsidian’s page, island, and field values as a starting poin
     --cui-surface-canvas: #141414;
     --cui-surface-group: #1c1c1c;
     --cui-surface-inset: #0c0c0c;
-    --cui-surface-input: #292929;
-    --cui-border-island: #292929;
+    --cui-surface-dialog: #202020;
+    --cui-surface-input: #252525;
+    --cui-surface-field-hover: #292929;
+    --cui-border-island: #202020;
   }
 }
 ```
@@ -63,7 +65,7 @@ Apply `.cui-island` to a panel. Use `data-variant="default"` for a nested group 
 
 ### Obsidian
 
-CodeUI ships the full Obsidian example as a stylesheet. It applies the same approach to menus, floating surfaces, and neutral controls.
+Obsidian raises the main island above a pale grey page in light mode and a black page in dark mode. Its [text hierarchy](/docs/design/color#text-has-two-working-tones) makes descriptions and placeholders quieter than navigation and metadata.
 
 <HtmlDemo name="theming/palettes" />
 
@@ -80,7 +82,7 @@ document.documentElement.setAttribute("data-cui-palette", "obsidian");
 document.documentElement.removeAttribute("data-cui-palette");
 ```
 
-Obsidian applies in a dark scope and on the root when it follows the system’s dark preference. Set the attribute before first paint. If your app has a separate palette picker, offer Obsidian in dark mode. A full-page preview can set the theme to dark and apply Obsidian together.
+Set the palette before first paint. Obsidian follows the nearest `data-cui-theme` scope or the system preference when there is no explicit mode. Keep the palette attribute in place when switching between light and dark.
 
 If you activate Obsidian below a theme scope, the browser needs [CSS `@scope` support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40scope). For older browsers, set both attributes on the same element.
 

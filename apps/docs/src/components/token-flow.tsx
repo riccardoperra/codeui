@@ -13,8 +13,7 @@ const flows = {
         contexts: [
           { name: 'Light', sources: 'Palette + foundation' },
           { name: 'Dark', sources: 'Light sources + dark overrides' },
-          { name: 'Obsidian', sources: 'Dark sources + palette overrides' },
-          { name: 'Iris and Opal', sources: 'Light or dark sources + palette overrides' },
+          { name: 'Obsidian, Iris and Opal', sources: 'Light or dark sources + palette overrides' },
         ],
       },
       {

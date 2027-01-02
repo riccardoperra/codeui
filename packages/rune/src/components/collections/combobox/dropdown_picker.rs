@@ -35,7 +35,7 @@ impl Theme {
         } else if selected.is_some() {
             t.text
         } else {
-            t.muted
+            t.hint
         };
         let shown = text(selected.unwrap_or(fallback))
             .font(t.input_style())
@@ -111,7 +111,7 @@ impl Theme {
             .color(t.text)
             .fill(t.dialog)
             .focus_ring(FOCUS_WIDTH, -FOCUS_WIDTH, t.focus)
-            .placeholder(&combo.label, t.muted);
+            .placeholder(&combo.label, t.hint);
         let (search, rows) = binding.suggestions(
             self,
             combo.state,

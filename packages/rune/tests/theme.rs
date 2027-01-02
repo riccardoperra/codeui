@@ -12,11 +12,18 @@ fn shared_inkstone_roles_and_geometry() {
     assert_eq!(Theme::dark().page, Color::srgb(0x1c1c1c));
     assert_eq!(Theme::light().island, Color::srgb(0xf1f1f1));
     assert_eq!(Theme::dark().island_edge.a, 0.0);
-    assert_eq!(Theme::new(Scheme::ObsidianDark).page, Color::BLACK);
-    assert_eq!(
-        Theme::new(Scheme::ObsidianDark).island_edge,
-        Color::srgb(0x292929)
-    );
+    let dark = Theme::new(Scheme::ObsidianDark);
+    assert_eq!(dark.page, Color::BLACK);
+    assert_eq!(dark.island_edge, Color::srgb(0x202020));
+    assert_eq!(dark.text, Color::srgb(0xececec));
+    assert_eq!(dark.muted, Color::srgb(0xaaaaaa));
+    assert_eq!(dark.hint, Color::srgb(0x9b9b9b));
+    let light = Theme::new(Scheme::ObsidianLight);
+    assert_eq!(light.page, Color::srgb(0xececec));
+    assert_eq!(light.island, Color::srgb(0xfafafa));
+    assert_eq!(light.text, Color::srgb(0x1c1c1c));
+    assert_eq!(light.muted, Color::srgb(0x535353));
+    assert_eq!(light.hint, Color::srgb(0x666666));
     assert_eq!(Theme::new(Scheme::IrisLight).radius(RADIUS_MD), 10.5);
     assert_eq!(Theme::new(Scheme::OpalDark).brand, Color::srgb(0x6b60e0));
     assert_eq!(
@@ -43,6 +50,7 @@ fn contrast_across_inkstone_schemes() {
         Scheme::IrisDark,
         Scheme::OpalLight,
         Scheme::OpalDark,
+        Scheme::ObsidianLight,
         Scheme::ObsidianDark,
     ] {
         let t = Theme::new(scheme);
@@ -55,6 +63,7 @@ fn contrast_across_inkstone_schemes() {
         for surface in [t.page, t.island, t.field, t.group, t.dialog] {
             assert!(contrast(t.text, surface) >= 4.5, "{scheme:?} text");
             assert!(contrast(t.muted, surface) >= 4.5, "{scheme:?} muted");
+            assert!(contrast(t.hint, surface) >= 4.5, "{scheme:?} hint");
             assert!(contrast(t.focus, surface) >= 3.0, "{scheme:?} focus");
         }
         for surface in [t.page, t.island, t.field, t.on_brand] {

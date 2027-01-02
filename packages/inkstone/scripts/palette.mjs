@@ -18,6 +18,7 @@ const rolePaths = {
 	"surface.floating": "surface.dialog",
 	"text.default": "text.default",
 	"text.muted": "text.muted",
+	"text.hint": "text.hint",
 	"accent.focus": "accent.focus",
 	"action.brand.base": "action.brand.base",
 	"action.danger.base": "action.danger.base",
@@ -34,9 +35,10 @@ const rolePaths = {
 
 const readTokenFile = async file =>
 	JSON.parse(await readFile(new URL(`../tokens/${file}`, import.meta.url), "utf8"));
-const [foundation, dark, obsidian, irisLight, irisDark, opalLight, opalDark, config] = await Promise.all([
+const [foundation, dark, obsidianLight, obsidian, irisLight, irisDark, opalLight, opalDark, config] = await Promise.all([
 	readTokenFile("foundation.tokens.json"),
 	readTokenFile("dark.tokens.json"),
+	readTokenFile("obsidian-light.tokens.json"),
 	readTokenFile("obsidian.tokens.json"),
 	readTokenFile("iris-light.tokens.json"),
 	readTokenFile("iris-dark.tokens.json"),
@@ -47,12 +49,13 @@ const [foundation, dark, obsidian, irisLight, irisDark, opalLight, opalDark, con
 const valueAt = (tree, path) => path.split(".").reduce((value, key) => value?.[key], tree);
 /**
  * Each theme's roles, as `[family, step]` of a ramp. A palette layers over the mode it replaces.
- * Obsidian's page black sits below the grey ramp, so that role holds its colour value instead.
+ * Obsidian dark also has surface shades between or below the grey ramp.
  */
 export const themes = Object.fromEntries(
 	Object.entries({
 		light: [foundation],
 		dark: [dark, foundation],
+		"obsidian-light": [obsidianLight, foundation],
 		obsidian: [obsidian, dark, foundation],
 		"iris-light": [irisLight, foundation],
 		"iris-dark": [irisDark, dark, foundation],
@@ -123,6 +126,7 @@ function verifyContrast(theme, roles) {
 		const background = colorAt(roles[surface]).hex;
 		checkContrast(theme, colorAt(roles["text.default"]).hex, background, 4.5);
 		checkContrast(theme, colorAt(roles["text.muted"]).hex, background, 4.5);
+		checkContrast(theme, colorAt(roles["text.hint"]).hex, background, 4.5);
 		checkContrast(theme, colorAt(roles["accent.focus"]).hex, background, 3);
 	}
 

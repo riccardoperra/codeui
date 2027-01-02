@@ -32,7 +32,7 @@
         },
         "descriptionColor": {
           "$type": "color",
-          "$value": "{text.muted}"
+          "$value": "{text.hint}"
         },
         "contentBorderColor": {
           "$type": "color",

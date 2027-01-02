@@ -23,6 +23,7 @@ const schemes = {
 	IrisDark: "iris-dark",
 	OpalLight: "opal-light",
 	OpalDark: "opal-dark",
+	ObsidianLight: "obsidian-light",
 	ObsidianDark: "obsidian",
 };
 const roles = {
@@ -49,6 +50,7 @@ const roles = {
 	menu_edge: "border.menu",
 	text: "text.default",
 	muted: "text.muted",
+	hint: "text.hint",
 	tertiary: "text.tertiary",
 	disabled: "text.disabled",
 	track: "surface.track",

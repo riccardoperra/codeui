@@ -77,7 +77,7 @@ The positioner keeps an 8px gutter on every side, 16px around an `export` panel,
 
 `inline` is the default. The icon, title, and ghost close button share a row. The description spans the panel below it.
 `bar` uses the original 56px header with a divider.
-`inset` uses 20px panel padding and gaps, 24px corners, and a ghost close button. A `settings` panel keeps 14px corners because its panes reach the edges.
+`inset` uses 20px panel padding and gaps, 24px corners, and a ghost close button. A `settings` panel normally has 14px corners. In Obsidian, the two-pane layout uses a 22px outer radius around the inset main pane.
 Both layouts align actions to the right. At 768px and below, `inset` stacks the actions. The `inline` footer stacks them in portrait and keeps a wrapping row in landscape.
 
 ### Density
@@ -195,6 +195,7 @@ This form puts each set of fields in a `Section` inside the scrolling `Body`. Th
 
 This settings dialog follows [Inkstone's settings dialog](/docs/design/patterns): a 232px sidebar with the sections, a breadcrumb title, a close button, and no footer.
 `Content` with a `Sidebar` child lays out in two panes and drops its padding. Each pane holds its own. At 768px and below, the header moves to the top, the sections wrap into rows of three, and the body fills the rest.
+In [Obsidian](/docs/css/theming#obsidian), the sidebar uses the inset fill and the main pane uses the canvas fill. Above 768px the main pane has 16px corners, with a 6px gap at the top, bottom and outer edge. The gap disappears when the panes stack.
 The title is still the `Title` part, so the breadcrumb names the dialog. The body is still the `Body` part, so the rows scroll.
 Put each group of rows in a [`SettingsGroup`](/docs/components/settings-row): a title over one island, with the rows touching inside it. The [Build settings](/docs/patterns/build-settings) pattern adds a search field and CodeImage's six sections.
 
@@ -262,7 +263,7 @@ The same component as `DialogPanelFooter`. Inline and inset chrome right-align t
 
 ### `Sidebar`
 
-A 232px column on the panel's own surface, for the sections of a settings dialog. Put a `Nav` in it.
+A 232px column for the sections of a settings dialog. Put a `Nav` in it.
 `search` renders above the navigation, in a wrapper with the same side padding as the items.
 
 <PropsTable name="DialogSidebarPart" />
@@ -283,7 +284,7 @@ A `button` in an `li`. 36px tall, 40px at 768px and below, with 10px corners.
 
 ### `Main`
 
-A `div` that fills the pane next to the `Sidebar`, on the page surface. Put the `Header` and the `Body` in it. It takes every `div` attribute.
+A `div` that fills the pane next to the `Sidebar`. It uses the page surface by default and the canvas surface in Obsidian settings. Put the `Header` and the `Body` in it. It takes every `div` attribute.
 
 ### `Section`
 
@@ -348,13 +349,14 @@ IDs for the title and the description come from Solid's `createUniqueId`, so the
 | `--cui-surface-dialog` | Panel fill |
 | `--cui-shadow-dialog` | Panel shadow |
 | `--cui-text-dialog` | Body text |
-| `--cui-text-muted` | Description text |
+| `--cui-text-hint` | Description text |
 | `--cui-surface-scroll-thumb` | Scrollbar thumb |
 | `--cui-text-dialog-title` | Title text |
 | `--cui-border-dialog-title`, `--cui-border-width` | Divider under the header |
 | `--cui-surface-scrim` | Scrim behind the panel |
 | `--cui-radius-card` | Default panel radius (16px) |
-| `--cui-radius-lg` | Inset settings panel radius (14px) |
+| `--cui-radius-lg` | Default settings panel radius (14px) |
+| `--cui-radius-command`, `--cui-radius-card` | Obsidian settings panel and main pane when side by side (22px and 16px) |
 | `--cui-radius-dialog` | Panel radius with `chrome="inset"`, except `settings` |
 | `--cui-space-6` | Bar panel padding |
 | `--cui-space-4`, `--cui-space-5` | Inline insets at compact and comfortable density |
